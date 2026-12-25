@@ -75,17 +75,24 @@ public static class Encoder
     /// </summary>
     public const int ActionSize = ChoiceBlock + ChoiceSlots;
 
-    public static float[] Encode(GameEngine g)
+    public static float[] Encode(GameEngine g) => Encode(g, g.S.Current, playerView: false);
+
+    // 只让策略使用公开信息。对潜伏单位保留占位，移除身份、属性和汇总中的数值。
+    public static bool Concealed(Card card, Side viewer) =>
+        card.Owner != viewer && (card.Covert || card.Has(Kw.Covert));
+
+    public static float[] EncodeForPlayer(GameEngine g, Side viewer) => Encode(g, viewer, playerView: true);
+
+    private static float[] Encode(GameEngine g, Side me, bool playerView)
     {
         var v = new float[StateSize];
-        var me = g.S.Current;
         var foe = GameState.Foe(me);
         var i = 0;
 
         // 3 行 × 5 格：前线（双方共用一条，谁占着看全局量「前线归属」）+ 双方支援线
-        i = WriteRow(v, i, g.S.Frontline);
+        i = WriteRow(v, i, g.S.Frontline, playerView ? me : Side.None);
         i = WriteRow(v, i, g.S.Player(me).Board);
-        i = WriteRow(v, i, g.S.Player(foe).Board);
+        i = WriteRow(v, i, g.S.Player(foe).Board, playerView ? me : Side.None);
 
         var mp = g.S.Player(me);
         var fp = g.S.Player(foe);
@@ -103,7 +110,7 @@ public static class Encoder
         v[i++] = mp.Discard.Count / (float)Rules.StandardDeckSize;
         v[i++] = fp.Discard.Count / (float)Rules.StandardDeckSize;
         v[i++] = g.S.Turn / 40f;
-        v[i++] = g.S.Current == Side.Left ? 1f : 0f;
+        v[i++] = me == Side.Left ? 1f : 0f;
         v[i++] = g.S.FrontlineOwner == me ? 1f : (g.S.FrontlineOwner == Side.None ? 0.5f : 0f);
         v[i++] = g.S.UnitsOnBoard(me).Count() / (float)(Rules.MaxCardsPerRow * 2);
         v[i++] = g.S.UnitsOnBoard(foe).Count() / (float)(Rules.MaxCardsPerRow * 2);
@@ -111,22 +118,28 @@ public static class Encoder
         v[i++] = fp.Fatigue / 10f;
         // 手牌平均费用（粗略的手牌质量信号）
         v[i++] = mp.Hand.Count > 0 ? (float)(mp.Hand.Average(c => c.KreditCost) / (double)Rules.MaxKredits) : 0f;
-        v[i++] = fp.Hand.Count > 0 ? (float)(fp.Hand.Average(c => c.KreditCost) / (double)Rules.MaxKredits) : 0f;
+        v[i++] = !playerView && fp.Hand.Count > 0 ? (float)(fp.Hand.Average(c => c.KreditCost) / (double)Rules.MaxKredits) : 0f;
         v[i++] = g.S.UnitsOnBoard(me).Sum(c => c.TotalAttack) / 30f;
-        v[i++] = g.S.UnitsOnBoard(foe).Sum(c => c.TotalAttack) / 30f;
+        v[i++] = g.S.UnitsOnBoard(foe).Sum(c => playerView && Concealed(c, me) ? 0 : c.TotalAttack) / 30f;
         v[i++] = g.S.UnitsOnBoard(me).Sum(c => c.TotalDefense) / 60f;
-        v[i++] = g.S.UnitsOnBoard(foe).Sum(c => c.TotalDefense) / 60f;
+        v[i++] = g.S.UnitsOnBoard(foe).Sum(c => playerView && Concealed(c, me) ? 0 : c.TotalDefense) / 60f;
 
         return v;
     }
 
-    private static int WriteRow(float[] v, int i, IEnumerable<Card> cards)
+    private static int WriteRow(float[] v, int i, IEnumerable<Card> cards, Side viewer = Side.None)
     {
         var n = 0;
         foreach (var c in cards)
         {
             if (n >= PerRow) break;
             v[i + 0] = 1f;
+            if (viewer != Side.None && Concealed(c, viewer))
+            {
+                i += CardFeatures;
+                n++;
+                continue;
+            }
             v[i + 1] = (float)c.Type / 7f;
             v[i + 2] = c.TotalAttack / 12f;
             v[i + 3] = c.TotalDefense / 12f;

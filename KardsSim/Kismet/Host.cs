@@ -525,15 +525,11 @@ public class Host : IHost
         return made;
     }
 
-    private static readonly Random Rng = new(12345);
-    private static void Shuffle(KArr a)
+    // 每局使用自己的随机源。单独运行的宿主也不跨局共享状态。
+    protected Core.Rng ShuffleRng { get; set; } = new(12345);
+    private void Shuffle(KArr a)
     {
-        if (a is null) return;
-        for (var i = a.Count - 1; i > 0; i--)
-        {
-            var j = Rng.Next(i + 1);
-            (a.Items[i], a.Items[j]) = (a.Items[j], a.Items[i]);
-        }
+        if (a != null) ShuffleRng.Shuffle(a.Items);
     }
 
     // 兼容 IHost 的 SetOut

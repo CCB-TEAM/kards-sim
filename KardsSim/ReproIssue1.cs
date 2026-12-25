@@ -6,7 +6,7 @@ using KardsSim.Kismet;
 namespace KardsSim;
 
 /// <summary>
-/// 端到端复现 issue #1 的真实场景，而不是只查「函数能不能跑」。
+/// 根据 issue #1 的文字记录重建独立片段，没有导入完整客户端回放。
 ///
 /// <para>
 /// 场景来自真实回放 <c>310284</c> 第 10 回合：
@@ -29,12 +29,86 @@ public static class ReproIssue1
         _pass = _fail = 0;
         Console.WriteLine("=== issue #1 复现：7. SCHÜTZEN 击杀 → 变老兵 → 打 HQ 3 ===\n");
 
+        foreach (var frame in Replay())
+            Check(frame.Action + " " + frame.Description, frame.Passed,
+                $"位置={frame.Location} 老兵={frame.Veteran} 左方 HQ={frame.Hq} 调用缺口={frame.Missing}");
         ScenarioA();
         ScenarioB();
+        ScenarioMutualKill();
 
         Console.WriteLine();
         Console.WriteLine($"通过 {_pass} / 失败 {_fail}");
         return _fail == 0 ? 0 : 1;
+    }
+
+    public sealed record Frame(string Scene, string Action, string Description, string Location,
+        int BeforeHq, int Hq, int Kredits, bool Veteran, bool TargetDestroyed,
+        string[] Calls, int Missing, bool Passed);
+
+    // 三组片段各自建局。A26 的目标未在 issue 中披露，用暴露的 HQ 验证同回合可攻击。
+    public static List<Frame> Replay()
+    {
+        var frames = new List<Frame>();
+        RunScene("7. SCHÜTZEN", "card_unit_7_schutzen", 34);
+        RunScene("M20 SCOUT CAR", "card_unit_m20_scout_car", 24);
+        RunScene("Sd.Kfz. 10/38", "card_unit_sd_kfz_10_38", 70);
+        return frames;
+
+        void RunScene(string scene, string id, int first)
+        {
+            var g = new GameEngine(310284);
+            var host = g.Host = new EngineHost(g);
+            g.S.Current = Side.Right;
+            g.S.Right.Kredits = g.S.Right.KreditSlots = 10;
+            Card target = null;
+            if (first == 34)
+            {
+                g.S.Turn = 10;
+                g.S.Left.Hq = 18;
+                target = g.S.NewCard(CardDb.Get("card_unit_m16_halftrack"), Side.Left);
+                if (!g.TryPlaceOnFrontlinePublic(target)) throw new InvalidOperationException("无法布置前线目标");
+            }
+            var unit = g.SpawnByName(Side.Right, id);
+            int number = first;
+            void Step(ActionType type, int targetId, string description, Func<bool> expected)
+            {
+                var before = g.S.Left.Hq;
+                var action = g.LegalActions().FirstOrDefault(a => a.Type == type &&
+                    (type == ActionType.EndTurn || a.SourceId == unit.InstanceId) &&
+                    (type != ActionType.Attack || a.TargetId == targetId));
+                var calls = new List<string>();
+                host.CallTrace = name =>
+                {
+                    if (name is "OnOtherCardDestroyed" or "MakeVeteran" or "MakeCardVeteran"
+                        or "OnBecomingVeteran" or "DamageCard" or "DamageHQ" or "OnMoveToFrontline")
+                        calls.Add(name);
+                };
+                bool passed = action != null && g.Apply(action) && expected();
+                host.CallTrace = null;
+                int missing = host.Unhandled.Values.Sum() + g.Unhandled.Count;
+                frames.Add(new Frame(scene, $"A{number++}", description, unit.Loc.ToString(),
+                    before, g.S.Left.Hq, g.S.Right.Kredits, unit.Veteran, target?.Destroyed == true,
+                    calls.ToArray(), missing, passed && missing == 0));
+            }
+            Step(ActionType.PlayCard, -1, $"从手牌打出 {scene}，部署到支援线",
+                () => g.S.Right.Board.Contains(unit) && !unit.OnFrontline && !unit.Veteran);
+            if (first == 34)
+            {
+                Step(ActionType.Attack, target.InstanceId, "闪击摧毁 M16 HALFTRACK，升为老兵，左方 HQ 18 → 15",
+                    () => target.Destroyed && unit.Veteran && g.S.Left.Hq == 15);
+                Step(ActionType.EndTurn, -1, "回合结束，左方 HQ 仍为 15",
+                    () => g.S.Current == Side.Left && g.S.Left.Hq == 15);
+                return;
+            }
+            Step(ActionType.MoveToFrontline, -1, $"{scene} 出牌当回合进入前线",
+                () => unit.OnFrontline && g.S.Frontline.Contains(unit));
+            if (first == 24)
+            {
+                int hq = g.S.Left.Hq;
+                Step(ActionType.Attack, 0, "移动后同回合攻击（用 HQ 作测试目标）",
+                    () => g.S.Left.Hq < hq && unit.AttackedThisTurn);
+            }
+        }
     }
 
     /// <summary>
@@ -128,6 +202,8 @@ public static class ReproIssue1
             atk.Veteran,
             $"Veteran={atk.Veteran}  attack={atk.TotalAttack} defense={atk.TotalDefense}");
 
+        Check("摧毁事件保留支援线原位置", h.GetVar("K2Node_Event_destroyedLocation").AsInt() == 5,
+            $"位置={h.GetVar("K2Node_Event_destroyedLocation")}");
         var hqAfter = g.S.Player(Side.Left).Hq;
         Check("敌方 HQ 掉了 3 点（OnBecomingVeteran 的效果真的跑了）",
             hqBefore - hqAfter == 3,
@@ -179,6 +255,25 @@ public static class ReproIssue1
             $"Veteran={atk.Veteran}（不该变）");
         Check("场景B：敌方 HQ 未掉血", g.S.Player(Side.Left).Hq == hqBefore,
             $"HQ {hqBefore} -> {g.S.Player(Side.Left).Hq}");
+    }
+
+    private static void ScenarioMutualKill()
+    {
+        var g = new GameEngine(310286);
+        var h = g.Host = new EngineHost(g);
+        g.S.Left.Kredits = 12;
+        var target = g.S.NewCard(CardDb.Get("card_unit_m16_halftrack"), Side.Right);
+        target.Attack = 8;
+        g.TryPlaceOnFrontlinePublic(target);
+        var unit = g.SpawnByName(Side.Left, "card_unit_7_schutzen");
+        var play = g.LegalActions().First(a => a.SourceId == unit.InstanceId);
+        Check("闪击步兵从手牌打出", g.Apply(play), unit.Id);
+        var attack = new GameAction { Type = ActionType.Attack, SourceId = unit.InstanceId, TargetId = target.InstanceId };
+        Check("闪击步兵同回合攻击敌方前线，双方同归于尽", g.Apply(attack) && unit.Destroyed && target.Destroyed,
+            $"攻击方={unit.TotalDefense} 防守方={target.TotalDefense}");
+        Check("同归于尽不升老兵，不对敌方 HQ 造成伤害", !unit.Veteran && g.S.Right.Hq == Rules.HqDefense, $"HQ={g.S.Right.Hq}");
+        Check("摧毁时收到前线位置和同时阵亡标志", h.GetVar("K2Node_Event_destroyedLocation").AsInt() == 7
+            && h.GetVar("K2Node_Event_selfIsAlsoGettingDestroyed").AsBool(), "缺少对应载荷");
     }
 
     private static void Check(string what, bool ok, string detail)

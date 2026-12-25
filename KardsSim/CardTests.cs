@@ -27,6 +27,8 @@ public static class CardTests
         EventPayloadReachesEffect();
         VeteranUpgradeIsReachable();
         BlitzCanActOnSummonTurn();
+        PlayerViewHidesPrivateCards();
+        ChoiceShuffleIsPerGame();
         DataTableRowsMatchExport();
         ChooseOneIsAnActionDimension();
         CdoFlagsAreSeeded();
@@ -169,13 +171,9 @@ public static class CardTests
 
         // sign 2：持久帧读取必须走 GetVar。若发射器回退成 GetLocal，
         // 这个文件里就会重新出现 GetLocal(L, "K2Node_Event_...")。
-        var f = Path.Combine(AppContext.BaseDirectory, "Generated", "Germany", "BrothersInArms",
+        var relative = Path.Combine("Generated", "Germany", "BrothersInArms",
             "units", "card_unit_7_schutzen.g.cs");
-        if (!File.Exists(f))
-        {
-            // 生成物可能没拷到输出目录，退而查源码树
-            f = Path.Combine("Generated", "Germany", "BrothersInArms", "units", "card_unit_7_schutzen.g.cs");
-        }
+        var f = DataFiles.Find(relative) ?? relative;
         if (!File.Exists(f))
         {
             Check("能找到 card_unit_7_schutzen 的生成代码", false, $"路径不存在: {f}");
@@ -246,46 +244,71 @@ public static class CardTests
     /// 召唤失调的 Blitz 例外：Blitz 单位出牌当回合就能移动/攻击。
     ///
     /// <para>
-    /// 出牌处已经有 <c>if (!c.Has(Kw.Blitz)) c.AttackedThisTurn = true;</c>，
-    /// 但 CanAttack / CanMoveAtAll 无条件挡 SummonedThisTurn 的话，
-    /// 那个豁免就是死逻辑。真实回放里同回合「出牌→行动」6 例全部是 Blitz 卡。
+    /// 检查实际的出牌和行动链，不能用预先摆到前线的单位代替。
     /// </para>
     /// </summary>
     private static void BlitzCanActOnSummonTurn()
     {
-        // 卡池里真的找一张带 Blitz 的单位，避免测试自己造数据掩盖问题
-        var blitzDef = CardDb.All.FirstOrDefault(d => d.IsUnit && d.Has(Kw.Blitz) && d.Attack > 0);
-        if (blitzDef is null) { Check("卡池里有带 Blitz 的单位", false, "一张都没有"); return; }
-
-        var plainDef = CardDb.All.FirstOrDefault(d => d.IsUnit && !d.Has(Kw.Blitz) && d.Attack > 0);
-        if (plainDef is null) { Check("卡池里有不带 Blitz 的单位", false, "一张都没有"); return; }
-
-        var g = new Engine.GameEngine(5, null, null, false);
-        var h = new Bridge.EngineHost(g);
-        g.Host = h;
-
-        // 造一个「刚出牌」的单位：模拟 Actions 里的落场状态
-        Card Summon(CardDef def)
+        foreach (var id in new[] { "card_unit_m20_scout_car", "card_unit_sd_kfz_10_38", "card_unit_m16_halftrack" })
         {
-            var c = g.S.NewCard(def, Side.Left);
-            c.Loc = Loc.Board;
-            c.SummonedThisTurn = true;
-            c.OnFrontline = true;
-            g.S.Frontline.Add(c);
-            if (g.S.FrontlineOwner == Side.None) g.S.FrontlineOwner = Side.Left;
-            if (!def.Has(Kw.Blitz)) c.AttackedThisTurn = true;   // 与出牌处一致
-            return c;
+            var g = new GameEngine(310284);
+            g.Host = new EngineHost(g);
+            g.S.Left.Kredits = 12;
+            var u = PlaceInHand(g, Side.Left, CardDb.Get(id));
+            var play = g.LegalActions().FirstOrDefault(a => a.SourceId == u.InstanceId);
+            Check($"{id} 从手牌部署到支援线", play != null && g.Apply(play) && u.Loc == Loc.Board, $"loc={u.Loc}");
+            if (u.Range < Rules.SupportLineAttackRange)
+                Check($"{id} 在支援线时够不到敌方 HQ", !g.AttackTargetsFor(u).Contains(0), id);
+            var move = new GameAction { Type = ActionType.MoveToFrontline, SourceId = u.InstanceId };
+            if (id == "card_unit_m16_halftrack")
+            {
+                Check("未获得闪击时不可行动", !g.CanAttack(u) && !g.Apply(move), id);
+                u.Keywords |= Kw.Blitz;
+                Check("进场后获得闪击也能行动", g.CanMoveToFrontline(u), id);
+            }
+            Check($"{id} 同回合进军", g.Apply(move) && u.OnFrontline, id);
+            var attack = new GameAction { Type = ActionType.Attack, SourceId = u.InstanceId, TargetId = 0 };
+            var before = g.S.Right.Hq;
+            Check($"{id} 移动后可攻击一次", g.Apply(attack) && g.S.Right.Hq < before && !g.Apply(attack), id);
         }
 
-        var b = Summon(blitzDef);
-        var p = Summon(plainDef);
+    }
 
-        Check($"Blitz 单位({blitzDef.Id})当回合可移动", g.CanMoveToSupport(b) || g.CanMoveToFrontline(b) || b.OnFrontline,
-            "被召唤失调挡住");
-        Check($"Blitz 单位({blitzDef.Id})的 AttackedThisTurn 未被置位", !b.AttackedThisTurn,
-            "AttackedThisTurn 被错误置位（说明豁免没生效）");
-        Check($"无 Blitz 单位({plainDef.Id})当回合被标记已攻击", p.AttackedThisTurn,
-            "非 Blitz 单位当回合竟然没被标记");
+    private static void ChoiceShuffleIsPerGame()
+    {
+        static string Sequence(int seed)
+        {
+            var g = new GameEngine(seed);
+            var h = g.Host = new EngineHost(g);
+            var list = new KArr(Enumerable.Range(0, 16).Select(i => Val.Of(i)).ToArray());
+            h.Call("Array_ShuffleFromStream", new[] { Val.Ref("KismetArrayLibrary"), Val.Ref(list), Val.Nothing });
+            return string.Join(",", list.Items.Select(v => v.AsInt()));
+        }
+        string first = Sequence(149), other = Sequence(150);
+        Check("候选洗牌遵循对局种子，不受其他会话影响",
+            first != other && first == Sequence(149), first + " / " + other);
+    }
+
+    private static void PlayerViewHidesPrivateCards()
+    {
+        var g = new GameEngine(77);
+        g.Host = new EngineHost(g);
+        var enemy = g.S.NewCard(CardDb.Get("card_unit_m16_halftrack"), Side.Right);
+        enemy.Loc = Loc.Board;
+        enemy.Covert = true;
+        g.S.Right.Board.Add(enemy);
+        var before = Ai.Encoder.EncodeForPlayer(g, Side.Left);
+        var raw = Ai.Encoder.Encode(g);
+        g.S.Right.Hand[0].KreditCost += 7;
+        enemy.Attack += 5;
+        enemy.Defense += 8;
+        var after = Ai.Encoder.EncodeForPlayer(g, Side.Left);
+        Check("策略观测隐藏敌方手牌费用和潜伏单位属性", before.SequenceEqual(after)
+            && before[199] == 0 && before[120] == 1 && !raw.SequenceEqual(Ai.Encoder.Encode(g)),
+            $"敌手均费={after[199]}");
+        var right = Ai.Encoder.EncodeForPlayer(g, Side.Right);
+        Check("切换视角后可以看到自己手牌费用和支援线", right[198] > 0 && right[199] == 0
+            && right[62] == enemy.TotalAttack / 12f && right[192] == 0, $"攻击={right[62]}");
     }
 
     /// <summary>
@@ -661,9 +684,9 @@ public static class CardTests
         g.S.Current = Side.Left;
         g.S.Left.Kredits = 99;
 
-        // 前线先站两张己方单位（编号 0、1）；matilda 随后落在最右（编号 2）。
-        var left0 = PlaceInFrontline(g, Side.Left, sample);
-        var left1 = PlaceInFrontline(g, Side.Left, sample);
+        // 从手牌部署在支援线。左邻也必须在同一行。
+        var left0 = PlaceInSupport(g, Side.Left, sample);
+        var left1 = PlaceInSupport(g, Side.Left, sample);
         var base0 = left0.TotalAttack;
         var base1 = left1.TotalAttack;
 
@@ -674,8 +697,8 @@ public static class CardTests
             Type = ActionType.PlayCard, HandIndex = hi, SourceId = matilda.InstanceId, TargetId = -1,
         });
         Check($"flaming_matilda({def.Id})能打出", played, "Apply 返回 false");
-        Check("matilda 落在前线最右（左侧才有邻牌可加）",
-            matilda.OnFrontline && matilda.LocationNumber == 2,
+        Check("matilda 落在支援线最右（左侧才有邻牌可加）",
+            matilda.Loc == Loc.Board && matilda.LocationNumber == 2,
             $"onFrontline={matilda.OnFrontline} locationNumber={matilda.LocationNumber}");
 
         Check("左邻 1 拿到光环 +2", left0.TotalAttack == base0 + 2,

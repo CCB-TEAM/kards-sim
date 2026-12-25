@@ -79,14 +79,8 @@ public sealed partial class GameEngine
         return res;
     }
 
-    /// <summary>出这张牌是否有位置放。location 到支援线，单位到前线或支援线。</summary>
-    public bool HasRoomFor(Card c)
-    {
-        if (c.IsLocation) return SupportCount(c.Owner) < Rules.MaxCardsPerRow;
-        if (!c.IsUnit) return true;                       // order 不占格
-        if (CanEnterFrontline(c.Owner) && FrontlineCount(c.Owner) < Rules.MaxCardsPerRow) return true;
-        return SupportCount(c.Owner) < Rules.MaxCardsPerRow;
-    }
+    /// <summary>从手牌部署先放支援线。进军是独立的移动动作。</summary>
+    public bool HasRoomFor(Card c) => !c.Def.IsOnBoard || SupportCount(c.Owner) < Rules.MaxCardsPerRow;
 
     /// <summary>
     /// 出这张牌时需要几个「三选一」分支可选（1 = 不需要选）。
@@ -146,9 +140,7 @@ public sealed partial class GameEngine
         if (u.AttackedThisTurn) return false;
         // 移动与攻击默认二选一；坦克与带 CanMoveAndAttackInTheSameTurn 的单位例外。
         if (u.MovedThisTurn && !CanMoveAndAttackInTheSameTurn(u)) return false;
-        // 召唤失调：当回合刚进场不能攻击，但 Blitz 是明确的例外 ——
-        // 出牌时的 `if (!c.Has(Kw.Blitz)) c.AttackedThisTurn = true;` 就是给 Blitz
-        // 留口子的，这里要是无条件挡，那条豁免就变成死逻辑了。
+        // 召唤失调独立于攻击次数。进场后才获得闪击也能行动。
         if (u.SummonedThisTurn && !u.Has(Kw.Blitz)) return false;
         if (u.TotalAttack <= 0) return false;
         // 射程不在这里判。客户端的 not_enough_range 是
@@ -342,7 +334,8 @@ public sealed partial class GameEngine
     /// 真正的 HQ 掩护由 <see cref="HqIsGuarded"/> 补上。
     /// </para>
     /// </summary>
-    public bool ClientCanAttackHq(Card atk) => !HqIsGuarded(atk.Owner);
+    public bool ClientCanAttackHq(Card atk) =>
+        (atk.OnFrontline || atk.Range >= Rules.SupportLineAttackRange) && !HqIsGuarded(atk.Owner);
 
     /// <summary>
     /// 敌方 HQ 是否被 Guard 掩护。
@@ -368,7 +361,7 @@ public sealed partial class GameEngine
 
     public bool Apply(GameAction a)
     {
-        if (S.Done) return false;
+        if (S.Done || Pending != null && a.Type != ActionType.ChooseCard) return false;
         // 每次动作重置效果调用预算：卡牌逻辑里存在「重试直到成功」的循环，
         // 依赖的数据缺失时会死循环，预算把它变成一次可记账的中断而不是挂死。
         Host?.ResetBudget();
@@ -415,7 +408,6 @@ public sealed partial class GameEngine
     private int NewClientLocation(Card c)
     {
         if (c.IsOrder) return 8;
-        if (c.IsUnit && CanEnterFrontline(c.Owner) && FrontlineCount(c.Owner) < Rules.MaxCardsPerRow) return 7;
         return c.Owner == Side.Left ? 5 : 6;
     }
 
@@ -424,6 +416,7 @@ public sealed partial class GameEngine
         var p = S.Player(S.Current);
         if (a.HandIndex < 0 || a.HandIndex >= p.Hand.Count) return false;
         var c = p.Hand[a.HandIndex];
+        if (a.SourceId > 0 && a.SourceId != c.InstanceId) return false;
         if (c.KreditCost > p.Kredits || !HasRoomFor(c)) return false;
 
         // 需要目标的牌必须带一个合法目标：合法动作枚举与执行必须一致，
@@ -479,12 +472,9 @@ public sealed partial class GameEngine
             c.Loc = Loc.Board;
             c.SummonedThisTurn = true;
             c.EnterPlayTurn = S.Turn;   // 客户端规则库靠它判召唤失调
-            if (!c.Has(Kw.Blitz)) c.AttackedThisTurn = true;   // 非 Blitz 当回合不能打
-
-            // 单位优先上前线；前线不可用时放支援线
-            // （isDeploy：这不是「移动」，卡自己的移动事件不发，见 TryPlaceOnFrontline）
-            if (TryPlaceOnFrontline(c, isDeploy: true)) { }
-            else { c.OnFrontline = false; p.Board.Add(c); }
+            c.AttackedThisTurn = c.MovedThisTurn = false;
+            c.OnFrontline = false;
+            p.Board.Add(c);
             AfterBoardChange();
         }
 
@@ -527,24 +517,7 @@ public sealed partial class GameEngine
     /// <summary>
     /// 把一张单位放到前线。
     /// </summary>
-    /// <param name="isDeploy">
-    /// true = 这是<b>从手牌部署</b>到前线（DoPlayCard 的路径），不是移动。
-    ///
-    /// <para>
-    /// 为什么要区分：客户端的 <c>OnMoveToFrontline</c> 分派器
-    /// （<c>ExecuteOnMoveToFrontlineCardEffects</c>）**只有一个调用点**，
-    /// 在 <c>MoveUnitFromSupportToFrontLine</c> 里 —— 也就是「支援线 → 前线」这个
-    /// 移动动作。部署（含 Ambush 直接落前线）走的是 <c>OnEnterPlay</c>，不发移动事件。
-    /// </para>
-    ///
-    /// <para>
-    /// 引擎的部署流程会把单位直接放到前线（它没有客户端的「先落支援线再移动」两步），
-    /// 如果这里也发一次移动事件，同一件事就会先后触发两个入口。光环型卡的两个入口是
-    /// 「进入时加」「移动后先全撤再按新位置重加」—— 先撤后加是幂等的，但加完再进一次
-    /// 就变成双倍（flaming_matilda 实测 +2 变 +4）。
-    /// </para>
-    /// </param>
-    private bool TryPlaceOnFrontline(Card c, bool isDeploy = false)
+    private bool TryPlaceOnFrontline(Card c, bool forceMove = false, int moveCost = 0)
     {
         if (!c.IsUnit) return false;
         if (!CanEnterFrontline(c.Owner)) return false;
@@ -557,13 +530,13 @@ public sealed partial class GameEngine
         if (before != S.FrontlineOwner) S.Log.Line($"  frontline owner: {before} -> {S.FrontlineOwner}");
         // 只有归属真的变了才发归属变更：客户端也是在 UpdateFrontlineIfNeeded 里判断的，
         // 无脑发会让「前线归属改变」类卡牌反复触发。
-        if (before != S.FrontlineOwner) Fire(Trigger.OnFrontlineOwnershipChange, c);
+        if (before != S.FrontlineOwner) FireFrontlineChanged(c, before);
         // 编号先排好：事件体会按 locationNumber 找左右邻（光环 / 位置型卡），
         // 编号还停在上一条行里的话读到的是错的位置。
         RenumberRows();
-        if (!isDeploy && Host is not null) Host.InvokeOnMoveToFrontline(c);
-        Fire(Trigger.OnOtherCardMoveToFrontline, c);
-        FireLocationMovedTriggers(c);
+        Host?.InvokeOnMoveToFrontline(c, forceMove, moveCost);
+        FireMoveToFrontlineTriggers(c, forceMove, moveCost);
+        FireLocationMovedTriggers(c, c.Owner == Side.Left ? 5 : 6);
         AfterBoardChange();
         return true;
     }
@@ -587,15 +560,16 @@ public sealed partial class GameEngine
         var legalTargets = AttackTargetsFor(atk);
 
         atk.AttackedThisTurn = true;
-        FireTrigger(Trigger.OnBeforeOtherCardAttacks, atk);
+        FireAttackStartTriggers(atk, def);
         FireTargetConfirmTriggers(atk, def);
 
         if (a.TargetId == 0)
         {
             var foe = GameState.Foe(atk.Owner);
             S.Log.Line($"  {atk.Id} ({atk.TotalAttack}) attacks {foe} HQ");
-            DamageHq(foe, atk.TotalAttack);
-            FireAttackEndTriggers(atk, null);
+            var amount = atk.TotalAttack;
+            DamageHq(foe, amount, atk, inCombat: true);
+            FireAttackEndTriggers(atk, null, amount);
             return true;
         }
 
@@ -626,15 +600,16 @@ public sealed partial class GameEngine
         if (dmgToDef > 0) def.Defense -= dmgToDef;
         if (dmgToAtk > 0) atk.Defense -= dmgToAtk;
 
-        FireTrigger(Trigger.OnOtherCardDealDamage, atk);
+        FireDamageTakenTriggers(atk, def, dmgToDef, true);
+        FireDamageTakenTriggers(def, atk, dmgToAtk, true, counter: true);
         // 战斗击杀：killer 与 destroyedInCombat 必须传对。
         // 直译产物里 `if (!destroyedInCombat) return;` 和 `killer.cardID != self.cardID`
         // 是「攻击并摧毁单位后触发」这类效果（如 7. SCHÜTZEN 变老兵）的唯一入口条件。
-        if (defDies) DestroyCard(def, killer: atk, inCombat: true);
+        if (defDies) DestroyCard(def, killer: atk, inCombat: true, alsoDying: atkDies ? atk : null);
         if (atkDies) DestroyCard(atk, killer: def, inCombat: true);
         else if (dmgToAtk == 0 && dmgToDef == 0) { /* 双方都打不动 */ }
 
-        FireAttackEndTriggers(atk, def);
+        FireAttackEndTriggers(atk, def, dmgToDef);
         return true;
     }
 
@@ -767,10 +742,11 @@ public sealed partial class GameEngine
             RenumberRows();
             if (Host is not null) Host.InvokeOnMoveFromFrontline(u);
             FireMoveFromFrontlineTriggers(u);
+            if (hadOwner != S.FrontlineOwner) FireFrontlineChanged(u, hadOwner);
+            FireLocationMovedTriggers(u, 7);
             FireRetreatTriggers(u);
         }
         u.MovedThisTurn = true;
-        FireLocationMovedTriggers(u);
         AfterBoardChange();
         return true;
     }

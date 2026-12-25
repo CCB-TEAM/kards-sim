@@ -21,7 +21,7 @@ public sealed partial class GameEngine
     /// 带具名载荷的触发。调用方只写「这个触发点我知道哪些参数」，
     /// 填槽位由生成好的形参表负责 —— 见 <see cref="Bridge.TriggerPayload"/>。
     /// </summary>
-    public void FireTrigger(Trigger t, Card subject, Func<Bridge.TriggerPayload, Bridge.TriggerPayload> fill)
+    public void FireTrigger(Trigger t, Card subject, Func<Bridge.TriggerPayload, Bridge.TriggerPayload> fill, Card alsoDying = null)
     {
         if (S.Done) return;
         var payload = Bridge.TriggerPayload.Of(subject);
@@ -33,6 +33,8 @@ public sealed partial class GameEngine
             if (Host is not null)
             {
                 if (!Bridge.CardDispatch.Has(c, t)) continue;
+                if (t == Trigger.OnOtherCardDestroyed)
+                    payload.SetBool("selfIsAlsoGettingDestroyed", c == alsoDying);
                 Bridge.CardDispatch.Fire(Host, c, t, payload);
                 TriggerFireCount++;
                 if (S.Done) return;
@@ -51,39 +53,8 @@ public sealed partial class GameEngine
     /// 触发源 = 双方场上（与手牌）所有 CDO 里用了这个 trigger 的牌。
     /// 每张牌的同一次触发只跑一次；顺序按「当前方 → 对手」稳定排列，保证可复现。
     /// </summary>
-    public void FireTrigger(Trigger t, Card subject)
-    {
-        if (S.Done) return;
-        foreach (var c in TriggerOrder())
-        {
-            if (c.Destroyed) continue;
+    public void FireTrigger(Trigger t, Card subject) => FireTrigger(t, subject, null);
 
-            // 触发点归属有两种来源：
-            //  - 直译产物：卡牌自己的资产里有同名事件函数，这是权威。
-            //  - cards.json 的 CDO 标志位：用来在没接直译产物时兜底。
-            if (Host is not null)
-            {
-                if (!CardDispatch.Has(c, t)) continue;
-                CardDispatch.Fire(Host, c, t, subject);
-                TriggerFireCount++;
-                if (S.Done) return;
-                continue;
-            }
-
-            if (c.Def?.Triggers == null || !c.Def.Triggers.Contains(t)) continue;
-            RunCardEffectLegacy(c, t);
-            TriggerFireCount++;
-            if (S.Done) return;
-        }
-    }
-
-    /// <summary>
-    /// 触发点的响应者顺序：当前方 → 对手，每方先支援线再前线。
-    ///
-    /// 顺序必须稳定，否则同一 seed 跑不出同一局；这里的顺序也是客户端
-    /// <c>FetchAllCardsWithEventTrigger</c> 的顺序（它按 CardFunctionTriggers 里的
-    /// 登记序取，而登记序就是创建序，等价于按 instanceId）。
-    /// </summary>
     internal IEnumerable<Card> TriggerOrder()
     {
         var order = new List<Card>();
@@ -218,7 +189,7 @@ public sealed partial class GameEngine
         c.Loc = Loc.Hand;
         p.Hand.Add(c);
         S.Log.Line($"    {self.Owner} gains {c.Id}");
-        FireTrigger(Trigger.OnOtherCardSpawnedInHand, c);
+        FireSpawnedInHandTriggers(c);
         return c;
     }
 }

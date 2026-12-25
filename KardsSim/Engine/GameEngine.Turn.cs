@@ -25,7 +25,7 @@ public sealed partial class GameEngine
         S.Log.Line($"--- turn {S.Turn} ({S.Current}) kredits={p.Kredits}/{p.KreditSlots} ---");
 
         FireTurnStartTriggers();
-        DrawTo(p, 1);
+        DrawTo(p, 1, startOfTurn: true);
     }
 
     /// <summary>结束当前方回合并交给对手；连续两方都结束则回合数 +1。</summary>
@@ -104,7 +104,7 @@ public sealed partial class GameEngine
     /// 抽 n 张牌。牌库空时改为疲劳伤害（每次递增）。
     /// 手牌上限 9：超出则爆牌进弃牌堆（burn）。
     /// </summary>
-    public void DrawTo(PlayerState p, int n)
+    public void DrawTo(PlayerState p, int n, bool startOfTurn = false)
     {
         for (var i = 0; i < n; i++)
         {
@@ -131,7 +131,7 @@ public sealed partial class GameEngine
             }
             p.Hand.Add(c);
             S.Log.Line($"  {p.Side} draws {c.Id}");
-            FireDrawnTriggers(c);
+            FireDrawnTriggers(c, startOfTurn);
             if (S.Done) return;
         }
     }
@@ -139,13 +139,13 @@ public sealed partial class GameEngine
     /// <summary>
     /// 对 HQ 造成伤害。HQ 防御降到 0 即败北。
     /// </summary>
-    public void DamageHq(Side target, int amount)
+    public void DamageHq(Side target, int amount, Card source = null, bool inCombat = false, bool counter = false, bool redirected = false)
     {
         if (amount <= 0) return;
         var p = S.Player(target);
         p.Hq -= amount;
         S.Log.Line($"  {target} HQ takes {amount} -> {p.Hq}");
-        FireTrigger(Trigger.OnOtherCardReceiveDamage, null);
+        FireDamageTakenTriggers(source, null, amount, inCombat, counter, redirected, target);
         if (p.Hq <= 0)
         {
             p.Hq = 0;
@@ -164,25 +164,27 @@ public sealed partial class GameEngine
     /// 对一张场上牌造成伤害。伤害 >= TotalDefense 即摧毁。
     /// 已与客户端 CalculateDamageDealt 的语义对齐。
     /// </summary>
-    public void DamageCard(Card c, int amount, bool lethal = false, Card killer = null, bool inCombat = false)
+    public void DamageCard(Card c, int amount, bool lethal = false, Card killer = null, bool inCombat = false, bool counter = false, bool redirected = false)
     {
         if (c == null || c.Destroyed || amount <= 0 && !lethal) return;
-        FireDamageModifyTriggers(c);      // 结算前让卡牌改伤害
+        FireDamageModifyTriggers(killer, c, amount, inCombat, counter, redirected);      // 结算前让卡牌改伤害
         c.Defense -= amount;
         S.Log.Line($"    {c.Id} takes {amount} -> {c.Defense}");
-        FireDamageTakenTriggers(c);
+        FireDamageTakenTriggers(killer, c, amount, inCombat, counter, redirected);
         var dies = lethal && amount > 0 || c.TotalDefense <= 0;
         if (dies) DestroyCard(c, killer, inCombat);
     }
 
     /// <summary>摧毁一张牌：进弃牌堆，清空其占位并触发相关事件。</summary>
-    public void DestroyCard(Card c, Card killer = null, bool inCombat = false)
+    public void DestroyCard(Card c, Card killer = null, bool inCombat = false, Card alsoDying = null)
     {
         if (c == null || c.Destroyed) return;
 
         // 客户端销毁流程的第一步是 ExecuteOnBeforeLeaveBoardOrOwnerEvents，
         // 此时牌还在原位置。这一步必须在标 Destroyed / 移出行**之前**跑，
         // 否则卡自己的离场逻辑里 GetCardsToTheLeft(self) 恒空（详见该方法说明）。
+        var location = Bridge.EngineHost.ClientLocation(c);
+        var oldOwner = S.FrontlineOwner;
         FireBareLeaveBoardOrOwner(c);
 
         c.Destroyed = true;
@@ -205,7 +207,8 @@ public sealed partial class GameEngine
             S.Log.Line($"    {c.Id} destroyed");
         }
         if (S.Frontline.Count == 0) S.FrontlineOwner = Side.None;
-        FireDestroyTriggers(c, killer, inCombat);   // OtherCardDestroyed + DestructionEffect + LeaveBoard(before/after)
+        if (oldOwner != S.FrontlineOwner) FireFrontlineChanged(c, oldOwner);
+        FireDestroyTriggers(c, killer, inCombat, location, alsoDying);   // OtherCardDestroyed + DestructionEffect + LeaveBoard(before/after)
         AfterBoardChange();       // 有人离场 → 掩护范围变了
     }
 }

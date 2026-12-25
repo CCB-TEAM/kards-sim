@@ -123,6 +123,7 @@ public sealed class EngineHost : Host
     public EngineHost(GameEngine engine)
     {
         Engine = engine;
+        ShuffleRng = engine.S.Rng;
         Globals["GameStateRef"] = Val.Ref(GameStateRef);
 
         // 两个单例必须互相知道对方。蓝图里的转发壳就是这么写的：
@@ -619,7 +620,7 @@ public sealed class EngineHost : Host
     /// 所以引擎在真实时机直接补调。
     /// </para>
     /// </summary>
-    private void InvokeBareEvent(Card card, string name, params Val[] args)
+    internal void InvokeBareEvent(Card card, string name, params Val[] args)
     {
         if (card?.Id is null) return;
         var fn = FnIndex.Find(card.Id, name);
@@ -2066,7 +2067,7 @@ public sealed class EngineHost : Host
                 {
                     var hs = h.HqSideOf(hq);
                     var hqAmount = (int)a[2].AsInt();
-                    h.Engine.DamageHq(hs, hqAmount);
+                    h.Engine.DamageHq(hs, hqAmount, h.Card_(a[3]), a[5].AsBool(), a[6].AsBool(), a[4].AsBool());
                     hq.Set("defense", Val.Of(h.Engine.S.Player(hs).Hq));
                     Val.TrySetOut(a[^1], Val.Of(h.Engine.S.Player(hs).Hq <= 0));
                     return Val.Nothing;
@@ -2078,7 +2079,7 @@ public sealed class EngineHost : Host
                 // 效果（如 7. SCHÜTZEN 变老兵）的前置条件 —— 不能省。
                 var killer = h.Card_(a[3]);
                 h.Engine.DamageCard(c, amount, lethal: false,
-                    killer: killer, inCombat: a[5].AsBool());
+                    killer: killer, inCombat: a[5].AsBool(), counter: a[6].AsBool(), redirected: a[4].AsBool());
                 Val.TrySetOut(a[^1], Val.Of(c.Destroyed));
                 return Val.Nothing;
             },
