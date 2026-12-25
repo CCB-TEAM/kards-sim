@@ -70,7 +70,7 @@ public static Val ExecuteUbergraph_card_unit_panzer_iii_e(IHost H, Val self, Val
     L_0089:
         _ = H.Call("IsLocatedOnBoard", new Val[] { H.GetMember(self, "tempCard"), Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt_1"), __v => L["CallFunc_IsLocatedOnBoard_isIt_1"] = __v) });
     L_00B2:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "tempCard"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(self, "tempCard"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_00EE:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt_1")).AsBool() && (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool());
     L_0114:
@@ -114,7 +114,7 @@ public static Val ExecuteUbergraph_card_unit_panzer_iii_e(IHost H, Val self, Val
     L_0160:
         L["Temp_byte_Variable_2"] = Val.Of(6);
     L_0174:
-        _ = H.Call("Set_Add", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetMember(self, "Typecounts"), GetLocal(L, "Temp_byte_Variable_2") });
+        _ = H.Call("Set_Add", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetContainer(self, "Typecounts"), GetLocal(L, "Temp_byte_Variable_2") });
     L_01A6:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -134,7 +134,7 @@ public static Val ExecuteUbergraph_card_unit_panzer_iii_e(IHost H, Val self, Val
     L_01EC:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCards_cards") });
     L_0227:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_024D:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -174,7 +174,7 @@ public static Val ExecuteUbergraph_card_unit_panzer_iii_e(IHost H, Val self, Val
     L_02AA:
         L["Temp_byte_Variable_3"] = Val.Of(7);
     L_02BE:
-        _ = H.Call("Set_Add", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetMember(self, "Typecounts"), GetLocal(L, "Temp_byte_Variable_3") });
+        _ = H.Call("Set_Add", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetContainer(self, "Typecounts"), GetLocal(L, "Temp_byte_Variable_3") });
     L_02F0:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -207,7 +207,7 @@ public static Val ExecuteUbergraph_card_unit_panzer_iii_e(IHost H, Val self, Val
     L_0324:
         L["Temp_byte_Variable"] = Val.Of(4);
     L_0338:
-        _ = H.Call("Set_Add", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetMember(self, "Typecounts"), GetLocal(L, "Temp_byte_Variable") });
+        _ = H.Call("Set_Add", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetContainer(self, "Typecounts"), GetLocal(L, "Temp_byte_Variable") });
     L_036A:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -240,7 +240,7 @@ public static Val ExecuteUbergraph_card_unit_panzer_iii_e(IHost H, Val self, Val
     L_039E:
         L["Temp_byte_Variable_1"] = Val.Of(5);
     L_03B2:
-        _ = H.Call("Set_Add", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetMember(self, "Typecounts"), GetLocal(L, "Temp_byte_Variable_1") });
+        _ = H.Call("Set_Add", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetContainer(self, "Typecounts"), GetLocal(L, "Temp_byte_Variable_1") });
     L_03E4:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -277,7 +277,7 @@ public static Val ExecuteUbergraph_card_unit_panzer_iii_e(IHost H, Val self, Val
     L_041E:
         __ef.Push(1173);
     L_0423:
-        _ = H.Call("Set_Clear", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetMember(self, "Typecounts") });
+        _ = H.Call("Set_Clear", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetContainer(self, "Typecounts") });
     L_044C:
         _ = H.Call("GetAllCards", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(GetLocal(L, "CallFunc_GetAllCards_cards"), __v => L["CallFunc_GetAllCards_cards"] = __v) });
     L_0479:
@@ -293,7 +293,7 @@ public static Val ExecuteUbergraph_card_unit_panzer_iii_e(IHost H, Val self, Val
     L_051A:
         H.SetMember(self, "difference", GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue"));
     L_0535:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "difference"), Val.Of(0)) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(self, "difference")).AsInt().CompareTo((Val.Of(0)).AsInt()) == 0);
     L_0557:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_0566;
     L_0565:
@@ -389,9 +389,9 @@ public static Val OnAfterOtherCardLeaveBoardOrOwner(IHost H, Val self, Val[] arg
         L["cardLeaving"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["oldLocation"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardLeaving", GetLocal(L, "cardLeaving"));
+        H.SetVar(self, "K2Node_Event_cardLeaving", GetLocal(L, "cardLeaving"));
     L_0012:
-        H.SetVar("K2Node_Event_oldLocation", GetLocal(L, "oldLocation"));
+        H.SetVar(self, "K2Node_Event_oldLocation", GetLocal(L, "oldLocation"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_panzer_iii_e", new Val[] { self, Val.Of(1455) });
     L_0033:
@@ -411,7 +411,7 @@ public static Val OnEnterPlay(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["method"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_method", GetLocal(L, "method"));
+        H.SetVar(self, "K2Node_Event_method", GetLocal(L, "method"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_panzer_iii_e", new Val[] { self, Val.Of(1450) });
     L_0021:
@@ -432,9 +432,9 @@ public static Val OnLeaveBoardOrOwner(IHost H, Val self, Val[] args)
         L["goingToLocation"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["leavePlayMethod"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_goingToLocation", GetLocal(L, "goingToLocation"));
+        H.SetVar(self, "K2Node_Event_goingToLocation", GetLocal(L, "goingToLocation"));
     L_0012:
-        H.SetVar("K2Node_Event_leavePlayMethod", GetLocal(L, "leavePlayMethod"));
+        H.SetVar(self, "K2Node_Event_leavePlayMethod", GetLocal(L, "leavePlayMethod"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_panzer_iii_e", new Val[] { self, Val.Of(1460) });
     L_0033:
@@ -455,9 +455,9 @@ public static Val OnOtherCardEnterPlay(IHost H, Val self, Val[] args)
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["method"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
     L_0012:
-        H.SetVar("K2Node_Event_method_1", GetLocal(L, "method"));
+        H.SetVar(self, "K2Node_Event_method_1", GetLocal(L, "method"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_panzer_iii_e", new Val[] { self, Val.Of(1025) });
     L_0033:

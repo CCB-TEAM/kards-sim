@@ -59,7 +59,7 @@ public static Val OnOtherCardAttacks(IHost H, Val self, Val[] args)
     L_0195:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCardsOnBoardBySide_cards") });
     L_01D0:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_01F6:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_02D4;
     L_0204:
@@ -71,7 +71,7 @@ public static Val OnOtherCardAttacks(IHost H, Val self, Val[] args)
     L_025F:
         _ = H.Call("getTotalAttack", new Val[] { GetLocal(L, "CallFunc_Array_Get_Item"), Val.Out(GetLocal(L, "CallFunc_getTotalAttack_totalAttack"), __v => L["CallFunc_getTotalAttack_totalAttack"] = __v) });
     L_0288:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getTotalAttack_totalAttack"), Val.Of(0)) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_getTotalAttack_totalAttack")).AsInt().CompareTo((Val.Of(0)).AsInt()) == 0);
     L_02AA:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue_1")).AsBool()) goto L_0339;
     L_02B8:
@@ -105,7 +105,7 @@ public static Val OnOtherCardAttacks(IHost H, Val self, Val[] args)
     L_0374:
         _ = H.Call("getTotalAttack", new Val[] { GetLocal(L, "CallFunc_Array_Get_Item"), Val.Out(GetLocal(L, "CallFunc_getTotalAttack_totalAttack"), __v => L["CallFunc_getTotalAttack_totalAttack"] = __v) });
     L_039D:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getTotalAttack_totalAttack"), Val.Of(1)) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_getTotalAttack_totalAttack")).AsInt().CompareTo((Val.Of(1)).AsInt()) == 0);
     L_03BF:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_0444;
     L_03CD:

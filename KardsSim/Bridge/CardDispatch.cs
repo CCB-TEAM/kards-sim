@@ -8,8 +8,8 @@ namespace KardsSim.Bridge;
 /// 一次触发要传给卡牌逻辑的载荷，按<b>形参名</b>存。
 ///
 /// <para>
-/// 为什么要具名而不是位置：事件形参个数从 0 到 6 不等
-/// （<c>OnOtherCardDestroyed</c> 有 6 个），而引擎调用点各不相同。
+/// 为什么要具名而不是位置：事件形参个数从 0 到 7 不等
+/// （<c>OnOtherCardDestroyed</c> 有 7 个），而引擎调用点各不相同。
 /// 用具名载荷 + 生成好的形参表（<see cref="FnIndex.EventParams"/>），
 /// 就能保证「值落在正确的槽位」，而不是靠调用方记住顺序。
 /// </para>
@@ -79,6 +79,16 @@ public sealed class TriggerPayload
 /// </summary>
 public static class CardDispatch
 {
+    // 枚举的拼写和蓝图注册表（Ordinal）并不总是一致。
+    private static string EventName(Trigger t) => t switch
+    {
+        Trigger.OnOtherCardAblitiesChanged => "OnOtherCardAbilitiesChanged",
+        Trigger.OnOtherUnitUnPinned => "OnOtherUnitUnpinned",
+        Trigger.OnStartofTurn => "OnStartOfTurn",
+        Trigger.OnOtherCardOperationKreditSpent => "OnOtherCardOperationKreditsSpent",
+        _ => t.ToString(),
+    };
+
     /// <summary>
     /// 跑一张牌在某个触发点上的效果。返回 false 表示这张卡没注册这个触发点。
     /// </summary>
@@ -93,13 +103,13 @@ public static class CardDispatch
     {
         if (card?.Id is null || t == Trigger.NotAvailable) return false;
 
-        var fn = FnIndex.Find(card.Id, t.ToString());
+        var fn = FnIndex.Find(card.Id, EventName(t));
         if (fn is null) return false;
 
         var self = Val.Ref(host.Obj(card));
         payload ??= new TriggerPayload();
 
-        var args = BuildArgs(host, t, payload, self);
+        var args = BuildArgs(host, t, payload);
 
         host.ResetBudget();
         try
@@ -127,19 +137,13 @@ public static class CardDispatch
     /// </para>
     ///
     /// <para>
-    /// 表里查不到该事件时退化成旧的「self + 相关卡」两个参数 ——
-    /// 至少不比以前差，但会在 <c>Unhandled</c> 里留痕，避免又变成静默缺口。
+    /// self 已由委托单独接收，不能再次放入 args，否则所有形参都会错位。
     /// </para>
     /// </summary>
-    private static Val[] BuildArgs(EngineHost host, Trigger t, TriggerPayload payload, Val self)
+    private static Val[] BuildArgs(EngineHost host, Trigger t, TriggerPayload payload)
     {
-        var names = FnIndex.ParamsOf(t.ToString());
-        if (names.Length == 0)
-        {
-            return payload.Subject is null
-                ? new[] { self }
-                : new[] { self, Val.Ref(host.Obj(payload.Subject)) };
-        }
+        var names = FnIndex.ParamsOf(EventName(t));
+        if (names.Length == 0) return Array.Empty<Val>();
 
         var args = new Val[names.Length];
         for (var i = 0; i < names.Length; i++)
@@ -167,13 +171,11 @@ public static class CardDispatch
     {
         if (card?.Id is null || t == Trigger.NotAvailable) return false;
 
-        var fn = FnIndex.Find(card.Id, t.ToString());
+        var fn = FnIndex.Find(card.Id, EventName(t));
         if (fn is null) return false;
 
         var self = Val.Ref(host.Obj(card));
-        var args = new Val[1 + extra.Length];
-        args[0] = self;
-        Array.Copy(extra, 0, args, 1, extra.Length);
+        var args = extra;
 
         host.ResetBudget();
         try
@@ -187,8 +189,13 @@ public static class CardDispatch
     }
 
     /// <summary>这张卡是否注册了某个触发点（用于引擎侧裁剪，避免无谓调用）。</summary>
+    private static readonly Dictionary<string, Trigger> ByName = Enum.GetValues<Trigger>()
+        .Where(t => t != Trigger.NotAvailable).ToDictionary(EventName, t => t, StringComparer.OrdinalIgnoreCase);
+
+    internal static bool TryTrigger(string name, out Trigger t) => ByName.TryGetValue(name, out t);
+
     public static bool Has(Card card, Trigger t)
-        => card?.Id is not null && FnIndex.Find(card.Id, t.ToString()) is not null;
+        => card?.Id is not null && FnIndex.Find(card.Id, EventName(t)) is not null;
 
     /// <summary>一张卡在直译产物里注册的全部触发点。</summary>
     public static IEnumerable<Trigger> TriggersOf(Card card)
@@ -196,7 +203,7 @@ public static class CardDispatch
         if (card?.Id is null || !FnIndex.Assets.TryGetValue(card.Id, out var m)) yield break;
         foreach (var name in m.Keys)
         {
-            if (Enum.TryParse<Trigger>(name, out var t) && t != Trigger.NotAvailable)
+            if (TryTrigger(name, out var t) && t != Trigger.NotAvailable)
                 yield return t;
         }
     }

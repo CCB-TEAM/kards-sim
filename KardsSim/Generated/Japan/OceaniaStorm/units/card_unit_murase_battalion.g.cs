@@ -49,9 +49,9 @@ public static Val ExecuteUbergraph_card_unit_murase_battalion(IHost H, Val self,
     L_00CC:
         _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
     L_00DF:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_sideGaining"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_sideGaining")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_0105:
-        L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool() && (H.GetVar("K2Node_Event_isNegativeGain")).AsBool());
+        L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool() && (H.GetVar(self, "K2Node_Event_isNegativeGain")).AsBool());
     L_012B:
         L["CallFunc_BooleanAND_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool());
     L_0151:
@@ -107,11 +107,11 @@ public static Val OnAfterExtraKreditSlotGain(IHost H, Val self, Val[] args)
         L["sideGaining"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["isNegativeGain"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardGivingKredit", GetLocal(L, "cardGivingKredit"));
+        H.SetVar(self, "K2Node_Event_cardGivingKredit", GetLocal(L, "cardGivingKredit"));
     L_0012:
-        H.SetVar("K2Node_Event_sideGaining", GetLocal(L, "sideGaining"));
+        H.SetVar(self, "K2Node_Event_sideGaining", GetLocal(L, "sideGaining"));
     L_0024:
-        H.SetVar("K2Node_Event_isNegativeGain", GetLocal(L, "isNegativeGain"));
+        H.SetVar(self, "K2Node_Event_isNegativeGain", GetLocal(L, "isNegativeGain"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_unit_murase_battalion", new Val[] { self, Val.Of(204) });
     L_0045:
@@ -148,7 +148,7 @@ public static Val OnEndOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_murase_battalion", new Val[] { self, Val.Of(619) });
     L_0021:

@@ -75,15 +75,15 @@ public static Val ExecuteUbergraph_card_unit_2_marine_division(IHost H, Val self
     L_0132:
         if (!(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool()) goto L_0224;
     L_0140:
-        _ = H.Call("EnumCompareSide", new Val[] { self, H.GetMember(H.GetVar("K2Node_Event_cardPlayed"), "side"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_EnumCompareSide_Branches"), __v => L["CallFunc_EnumCompareSide_Branches"] = __v) });
+        _ = H.Call("EnumCompareSide", new Val[] { self, H.GetMember(H.GetVar(self, "K2Node_Event_cardPlayed"), "side"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_EnumCompareSide_Branches"), __v => L["CallFunc_EnumCompareSide_Branches"] = __v) });
     L_017B:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareSide_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareSide_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_019A:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_01AD;
     L_01A8:
         goto L_0224;
     L_01AD:
-        _ = H.Call("getHasGameplayTag", new Val[] { H.GetVar("K2Node_Event_cardPlayed"), H.MakeArray(new Val[] { Val.Name("subtype.navy") }), Val.Out(GetLocal(L, "CallFunc_GetHasGameplayTag_hasTag"), __v => L["CallFunc_GetHasGameplayTag_hasTag"] = __v) });
+        _ = H.Call("getHasGameplayTag", new Val[] { H.GetVar(self, "K2Node_Event_cardPlayed"), H.MakeArray(new Val[] { Val.Name("subtype.navy") }), Val.Out(GetLocal(L, "CallFunc_GetHasGameplayTag_hasTag"), __v => L["CallFunc_GetHasGameplayTag_hasTag"] = __v) });
     L_01F1:
         if (!(GetLocal(L, "CallFunc_GetHasGameplayTag_hasTag")).AsBool()) goto L_0224;
     L_01FF:
@@ -127,7 +127,7 @@ public static Val OnBeforeOtherCardPlayedFromHand(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_2_marine_division", new Val[] { self, Val.Of(527) });
     L_0021:
@@ -209,7 +209,7 @@ public static Val OnEndOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_2_marine_division", new Val[] { self, Val.Of(26) });
     L_0021:
@@ -229,7 +229,7 @@ public static Val OnOtherCardPlayedFromHand(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed_1", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed_1", GetLocal(L, "cardPlayed"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_2_marine_division", new Val[] { self, Val.Of(543) });
     L_0021:

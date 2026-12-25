@@ -49,7 +49,7 @@ public static Val ExecuteUbergraph_card_unit_pby_catalina(IHost H, Val self, Val
     L_00EE:
         goto L_0141;
     L_00F3:
-        _ = H.Call("MoveCardToTopOfOwnersDeck", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar("K2Node_Event_handTargetCardID"), H.GetMember(self, "cardID"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_MoveCardToTopOfOwnersDeck_qqq"), __v => L["CallFunc_MoveCardToTopOfOwnersDeck_qqq"] = __v) });
+        _ = H.Call("MoveCardToTopOfOwnersDeck", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar(self, "K2Node_Event_handTargetCardID"), H.GetMember(self, "cardID"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_MoveCardToTopOfOwnersDeck_qqq"), __v => L["CallFunc_MoveCardToTopOfOwnersDeck_qqq"] = __v) });
     L_0137:
         goto L_0141;
     L_013C:
@@ -82,9 +82,9 @@ public static Val OnHandTargetSelected(IHost H, Val self, Val[] args)
         L["handTargetCardID"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["instigatorID"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_handTargetCardID", GetLocal(L, "handTargetCardID"));
+        H.SetVar(self, "K2Node_Event_handTargetCardID", GetLocal(L, "handTargetCardID"));
     L_0012:
-        H.SetVar("K2Node_Event_instigatorID", GetLocal(L, "instigatorID"));
+        H.SetVar(self, "K2Node_Event_instigatorID", GetLocal(L, "instigatorID"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_pby_catalina", new Val[] { self, Val.Of(243) });
     L_0033:
@@ -104,7 +104,7 @@ public static Val OnStartOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_pby_catalina", new Val[] { self, Val.Of(316) });
     L_0021:

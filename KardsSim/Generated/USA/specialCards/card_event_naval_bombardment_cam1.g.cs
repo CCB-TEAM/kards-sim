@@ -134,7 +134,7 @@ public static Val ExecuteUbergraph_card_event_naval_bombardment_cam1(IHost H, Va
     L_00D2:
         H.SetMember(self, "count", GetLocal(L, "CallFunc_Array_Length_ReturnValue_2"));
     L_00ED:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "count"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((H.GetMember(self, "count")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_010F:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_01B2;
     L_011D:
@@ -203,27 +203,27 @@ public static Val ExecuteUbergraph_card_event_naval_bombardment_cam1(IHost H, Va
     L_02B6:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "activeUpgrades"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_02F1:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(1)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_0313:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_04BD;
     L_0321:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(2)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_0343:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0412;
     L_0351:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(3)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_0373:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0631;
     L_0381:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(4)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_03A3:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0651;
     L_03B1:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(5)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_03D3:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_06F9;
     L_03E1:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(6)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(6)).AsInt()) != 0);
     L_0403:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0951;
     L_0411:
@@ -268,7 +268,7 @@ public static Val ExecuteUbergraph_card_event_naval_bombardment_cam1(IHost H, Va
     L_05A6:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "activeUpgrades") });
     L_05E1:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable_1"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable_1")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_0607:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -418,7 +418,7 @@ public static Val ExecuteUbergraph_card_event_naval_bombardment_cam1(IHost H, Va
     L_0C24:
         _ = H.Call("EnumCompareCardLocation", new Val[] { self, H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item_1"), "location"), Val.Of(7), Val.Out(GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches"), __v => L["CallFunc_EnumCompareCardLocation_Branches"] = __v) });
     L_0C58:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_0C77:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0C86;
     L_0C85:
@@ -450,7 +450,7 @@ public static Val ExecuteUbergraph_card_event_naval_bombardment_cam1(IHost H, Va
     L_0D3D:
         L["CallFunc_Array_Length_ReturnValue_1"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllUnitsOnBoard_cards") });
     L_0D78:
-        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")).AsInt()) < 0);
     L_0D9E:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue_1")).AsBool())
         {
@@ -484,7 +484,7 @@ public static Val ExecuteUbergraph_card_event_naval_bombardment_cam1(IHost H, Va
     L_0E84:
         if (!(GetLocal(L, "CallFunc_HasCampaignUpgrade_doesIt_5")).AsBool()) goto L_0EED;
     L_0E92:
-        _ = H.Call("MoveCardToTopOfOwnersDeck", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(H.GetVar("K2Node_Event_targetCard"), "cardID"), H.GetMember(self, "cardID"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_MoveCardToTopOfOwnersDeck_qqq"), __v => L["CallFunc_MoveCardToTopOfOwnersDeck_qqq"] = __v) });
+        _ = H.Call("MoveCardToTopOfOwnersDeck", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(H.GetVar(self, "K2Node_Event_targetCard"), "cardID"), H.GetMember(self, "cardID"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_MoveCardToTopOfOwnersDeck_qqq"), __v => L["CallFunc_MoveCardToTopOfOwnersDeck_qqq"] = __v) });
     L_0EEC:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -503,7 +503,7 @@ public static Val ExecuteUbergraph_card_event_naval_bombardment_cam1(IHost H, Va
     L_0F41:
         goto L_0DC8;
     L_0F46:
-        _ = H.Call("MoveUnitFromBoardToOwnersHand", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar("K2Node_Event_targetCard"), H.GetMember(self, "cardID") });
+        _ = H.Call("MoveUnitFromBoardToOwnersHand", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar(self, "K2Node_Event_targetCard"), H.GetMember(self, "cardID") });
     L_0F7C:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -585,7 +585,7 @@ public static Val OnCardSpawnedInHand(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["spawnedSide"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_spawnedSide", GetLocal(L, "spawnedSide"));
+        H.SetVar(self, "K2Node_Event_spawnedSide", GetLocal(L, "spawnedSide"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_event_naval_bombardment_cam1", new Val[] { self, Val.Of(15) });
     L_0021:
@@ -624,11 +624,11 @@ public static Val OnFrontlineOwnershipChange(IHost H, Val self, Val[] args)
         L["oldSide"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["newSide"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_instigator", GetLocal(L, "instigator"));
+        H.SetVar(self, "K2Node_Event_instigator", GetLocal(L, "instigator"));
     L_0012:
-        H.SetVar("K2Node_Event_oldSide", GetLocal(L, "oldSide"));
+        H.SetVar(self, "K2Node_Event_oldSide", GetLocal(L, "oldSide"));
     L_0024:
-        H.SetVar("K2Node_Event_newSide", GetLocal(L, "newSide"));
+        H.SetVar(self, "K2Node_Event_newSide", GetLocal(L, "newSide"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_event_naval_bombardment_cam1", new Val[] { self, Val.Of(3965) });
     L_0045:
@@ -649,9 +649,9 @@ public static Val OnOtherCardEnterPlay(IHost H, Val self, Val[] args)
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["method"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
     L_0012:
-        H.SetVar("K2Node_Event_method_1", GetLocal(L, "method"));
+        H.SetVar(self, "K2Node_Event_method_1", GetLocal(L, "method"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_naval_bombardment_cam1", new Val[] { self, Val.Of(4071) });
     L_0033:
@@ -673,11 +673,11 @@ public static Val OnOtherCardLeaveBoardOrOwner(IHost H, Val self, Val[] args)
         L["goingToLocation"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["method"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardLeaving", GetLocal(L, "cardLeaving"));
+        H.SetVar(self, "K2Node_Event_cardLeaving", GetLocal(L, "cardLeaving"));
     L_0012:
-        H.SetVar("K2Node_Event_goingToLocation", GetLocal(L, "goingToLocation"));
+        H.SetVar(self, "K2Node_Event_goingToLocation", GetLocal(L, "goingToLocation"));
     L_0024:
-        H.SetVar("K2Node_Event_method", GetLocal(L, "method"));
+        H.SetVar(self, "K2Node_Event_method", GetLocal(L, "method"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_event_naval_bombardment_cam1", new Val[] { self, Val.Of(4076) });
     L_0045:
@@ -696,13 +696,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_naval_bombardment_cam1", new Val[] { self, Val.Of(3579) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

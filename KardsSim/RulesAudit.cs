@@ -137,7 +137,7 @@ public static class RulesAudit
         if (plainDef is null || atkDef is null) { Console.WriteLine("  找不到足够的普通单位，跳过"); return miss > 0 ? 1 : 0; }
 
         var g = new GameEngine(3, null, null, false);
-        var h = new EngineHost(g);
+        var h = g.Host;
         g.Host = h;
 
         // 攻方：前线，且射程 >= 2 —— 掩护只发生在支援线（客户端 UpdateGuarded

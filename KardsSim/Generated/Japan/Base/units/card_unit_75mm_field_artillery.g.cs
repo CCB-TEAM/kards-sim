@@ -59,7 +59,7 @@ public static Val ExecuteUbergraph_card_unit_75mm_field_artillery(IHost H, Val s
     L_00DC:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "adjacentCards") });
     L_0117:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_013D:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -82,7 +82,7 @@ public static Val ExecuteUbergraph_card_unit_75mm_field_artillery(IHost H, Val s
     L_0195:
         goto L_00DC;
     L_019A:
-        _ = H.Call("GetAdjacentCards", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar("K2Node_Event_defenderCard_1"), Val.False, Val.Out(GetLocal(L, "CallFunc_GetAdjacentCards_adjacentCards"), __v => L["CallFunc_GetAdjacentCards_adjacentCards"] = __v) });
+        _ = H.Call("GetAdjacentCards", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar(self, "K2Node_Event_defenderCard_1"), Val.False, Val.Out(GetLocal(L, "CallFunc_GetAdjacentCards_adjacentCards"), __v => L["CallFunc_GetAdjacentCards_adjacentCards"] = __v) });
     L_01D1:
         H.SetMember(self, "adjacentCards", GetLocal(L, "CallFunc_GetAdjacentCards_adjacentCards"));
     L_01EC:
@@ -124,11 +124,11 @@ public static Val OnAfterAttack(IHost H, Val self, Val[] args)
         L["wasShockAttack"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["attackCost"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
+        H.SetVar(self, "K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
     L_0012:
-        H.SetVar("K2Node_Event_wasShockAttack", GetLocal(L, "wasShockAttack"));
+        H.SetVar(self, "K2Node_Event_wasShockAttack", GetLocal(L, "wasShockAttack"));
     L_0024:
-        H.SetVar("K2Node_Event_attackCost", GetLocal(L, "attackCost"));
+        H.SetVar(self, "K2Node_Event_attackCost", GetLocal(L, "attackCost"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_unit_75mm_field_artillery", new Val[] { self, Val.Of(493) });
     L_0045:
@@ -148,7 +148,7 @@ public static Val OnBeforeAttack(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["defenderCard"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_defenderCard_1", GetLocal(L, "defenderCard"));
+        H.SetVar(self, "K2Node_Event_defenderCard_1", GetLocal(L, "defenderCard"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_75mm_field_artillery", new Val[] { self, Val.Of(410) });
     L_0021:

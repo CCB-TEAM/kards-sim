@@ -69,9 +69,9 @@ public static Val OnDestroyed(IHost H, Val self, Val[] args)
         L["killer"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["TriggerNotDestroyed"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_killer", GetLocal(L, "killer"));
+        H.SetVar(self, "K2Node_Event_killer", GetLocal(L, "killer"));
     L_0012:
-        H.SetVar("K2Node_Event_TriggerNotDestroyed", GetLocal(L, "TriggerNotDestroyed"));
+        H.SetVar(self, "K2Node_Event_TriggerNotDestroyed", GetLocal(L, "TriggerNotDestroyed"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_kofu_regiment", new Val[] { self, Val.Of(10) });
     L_0033:

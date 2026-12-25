@@ -41,12 +41,13 @@ public sealed class PendingChoice
 {
     /// <summary>发起选择的卡（回调要打在它身上）。</summary>
     public Card Source;
-    /// <summary>选择类型（目前只有 selectCardToDraw）。</summary>
+    /// <summary>选择类型，包括动员、开发和选手牌等。</summary>
     public string Kind;
     /// <summary>候选项。</summary>
     public List<ChoiceOption> Options = new();
     /// <summary>客户端传来的 isEffect 标志（是卡牌效果发起，还是别的流程）。</summary>
     public bool IsEffect;
+    internal Action<ChoiceOption> Resolve;
 
     public override string ToString()
         => $"{Kind}({Source?.Id}) 候选 {Options.Count} 个";
@@ -55,19 +56,29 @@ public sealed class PendingChoice
 public sealed partial class GameEngine
 {
     /// <summary>当前待决的选择；null 表示没有。有它时 <see cref="LegalActions"/> 只返回选项。</summary>
+    private readonly Queue<PendingChoice> _choices = new();
     public PendingChoice Pending { get; private set; }
 
     /// <summary>由宿主在卡牌逻辑请求「选一张牌」时调用（见 <see cref="PendingChoice"/>）。</summary>
-    public void RaiseChoice(Card source, string kind, IEnumerable<ChoiceOption> options, bool isEffect = false)
+    public void RaiseChoice(Card source, string kind, IEnumerable<ChoiceOption> options, bool isEffect = false,
+        Action<ChoiceOption> resolve = null)
     {
         var list = options.Where(o => o is not null).ToList();
         if (list.Count == 0) return;   // 没有候选就不该产生待决状态，否则会把对局卡住
-        Pending = new PendingChoice { Source = source, Kind = kind, IsEffect = isEffect };
-        Pending.Options.AddRange(list);
+        var choice = new PendingChoice
+        {
+            Source = source, Kind = kind, IsEffect = isEffect, Options = list, Resolve = resolve,
+        };
+        if (Pending == null) Pending = choice;
+        else _choices.Enqueue(choice);
         S.Log.Line($"    [抉择] {kind} 候选 {list.Count} 个：{string.Join(", ", list.Take(6).Select(o => o.Label))}");
     }
 
-    public void ClearChoice() => Pending = null;
+    public void ClearChoice()
+    {
+        Pending = null;
+        _choices.Clear();
+    }
 
     /// <summary>
     /// 结算一个选择：清掉待决状态，回调发起卡自己的 <c>OnHandTargetSelected</c>。
@@ -79,13 +90,14 @@ public sealed partial class GameEngine
         if (p is null) return false;
         if (a.HandIndex < 0 || a.HandIndex >= p.Options.Count) return false;
         var opt = p.Options[a.HandIndex];
-        if (opt.CardId != a.TargetId) return false;
-
-        Pending = null;
-        // 选择本身已经结算，动作就是合法的 —— 回调缺失是卡牌侧的已知偏差
-        //（客户端这类卡的 Develop 结果是 UI 直接做的），不能算成「非法动作」，
-        // 否则自对弈会把它记成引擎缺陷。
-        Host?.ResolveHandTargetSelected(p.Source, opt.CardId);
+        if (opt.CardId != a.TargetId || a.SourceId > 0 && a.SourceId != p.Source?.InstanceId) return false;
+        Pending = _choices.TryDequeue(out var next) ? next : null;
+        if (p.Resolve != null) p.Resolve(opt);
+        else if (Host != null)
+        {
+            Host.ResolveHandTargetSelected(p.Source, opt.CardId);
+            Host.CompletePlayAfterChoice(p.Source, opt.CardId);
+        }
         return true;
     }
 }

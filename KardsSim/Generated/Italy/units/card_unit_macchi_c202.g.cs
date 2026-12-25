@@ -52,7 +52,7 @@ public static Val ExecuteUbergraph_card_unit_macchi_c202(IHost H, Val self, Val[
     L_010F:
         _ = H.Call("getTotalDefense", new Val[] { GetLocal(L, "CallFunc_GetLocationCardBySide_card_1"), Val.Out(GetLocal(L, "CallFunc_getTotalDefense_totalDefense_1"), __v => L["CallFunc_getTotalDefense_totalDefense_1"] = __v) });
     L_0138:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getTotalDefense_totalDefense_1"), GetLocal(L, "CallFunc_getTotalDefense_totalDefense")) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_getTotalDefense_totalDefense_1")).AsInt().CompareTo((GetLocal(L, "CallFunc_getTotalDefense_totalDefense")).AsInt()) > 0);
     L_015E:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_01B5;
     L_016C:
@@ -86,7 +86,7 @@ public static Val OnEndOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_macchi_c202", new Val[] { self, Val.Of(432) });
     L_0021:

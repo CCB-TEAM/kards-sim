@@ -125,7 +125,7 @@ public static Val ExecuteUbergraph_card_event_naval_bombardment(IHost H, Val sel
     L_017A:
         goto L_01C4;
     L_017F:
-        _ = H.Call("MoveUnitFromBoardToOwnersHand", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar("K2Node_Event_targetCard"), H.GetMember(self, "cardID") });
+        _ = H.Call("MoveUnitFromBoardToOwnersHand", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar(self, "K2Node_Event_targetCard"), H.GetMember(self, "cardID") });
     L_01B5:
         goto L_01C4;
     L_01BA:
@@ -164,9 +164,9 @@ public static Val OnCardDrawnFromDeck(IHost H, Val self, Val[] args)
         L["StartOfTurnDraw"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["drawnSide"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_StartOfTurnDraw", GetLocal(L, "StartOfTurnDraw"));
+        H.SetVar(self, "K2Node_Event_StartOfTurnDraw", GetLocal(L, "StartOfTurnDraw"));
     L_0012:
-        H.SetVar("K2Node_Event_drawnSide", GetLocal(L, "drawnSide"));
+        H.SetVar(self, "K2Node_Event_drawnSide", GetLocal(L, "drawnSide"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_naval_bombardment", new Val[] { self, Val.Of(447) });
     L_0033:
@@ -186,7 +186,7 @@ public static Val OnCardSpawnedInHand(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["spawnedSide"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_spawnedSide", GetLocal(L, "spawnedSide"));
+        H.SetVar(self, "K2Node_Event_spawnedSide", GetLocal(L, "spawnedSide"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_event_naval_bombardment", new Val[] { self, Val.Of(10) });
     L_0021:
@@ -208,11 +208,11 @@ public static Val OnFrontlineOwnershipChange(IHost H, Val self, Val[] args)
         L["oldSide"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["newSide"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_instigator", GetLocal(L, "instigator"));
+        H.SetVar(self, "K2Node_Event_instigator", GetLocal(L, "instigator"));
     L_0012:
-        H.SetVar("K2Node_Event_oldSide", GetLocal(L, "oldSide"));
+        H.SetVar(self, "K2Node_Event_oldSide", GetLocal(L, "oldSide"));
     L_0024:
-        H.SetVar("K2Node_Event_newSide", GetLocal(L, "newSide"));
+        H.SetVar(self, "K2Node_Event_newSide", GetLocal(L, "newSide"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_event_naval_bombardment", new Val[] { self, Val.Of(442) });
     L_0045:
@@ -231,13 +231,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_naval_bombardment", new Val[] { self, Val.Of(383) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

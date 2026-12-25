@@ -28,63 +28,63 @@ public static Val ExecuteUbergraph_card_event_scouting_party(IHost H, Val self, 
         var __ret = Val.Nothing;
         L["EntryPoint"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        __ef.Push(268);
+        __ef.Push(269);
     L_0005:
         switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
         {
-            case 117: goto L_0075;
-            case 263: goto L_0107;
-            case 268: goto L_010C;
+            case 118: goto L_0076;
+            case 264: goto L_0108;
+            case 269: goto L_010D;
             default: goto __halt;
         }
     L_000F:
-        __ef.Push(117);
+        __ef.Push(118);
     L_0014:
-        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, Val.Name("card_unit_33rd_recon"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardOnBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardOnBattlefield_spawnedCardID"] = __v) });
-    L_0074:
+        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, Val.Name("card_unit_33rd_recon"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardOnBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardOnBattlefield_spawnedCardID"] = __v), Val.True });
+    L_0075:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
-            case 117: goto L_0075;
-            case 268: goto L_010C;
+            case 118: goto L_0076;
+            case 269: goto L_010D;
             default: goto __halt;
         }
-    L_0075:
+    L_0076:
         L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "Temp_int_Variable") + Val.Of(1));
-    L_009F:
+    L_00A0:
         L["Temp_int_Variable"] = GetLocal(L, "CallFunc_Add_IntInt_ReturnValue");
-    L_00BA:
-        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Variable"), Val.Of(1)) <= 0);
-    L_00DC:
+    L_00BB:
+        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Variable")).AsInt().CompareTo((Val.Of(1)).AsInt()) <= 0);
+    L_00DD:
         if (!(GetLocal(L, "CallFunc_LessEqual_IntInt_ReturnValue")).AsBool())
         {
             if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
             switch (__ef.Pop())
             {
-                case 117: goto L_0075;
-                case 268: goto L_010C;
+                case 118: goto L_0076;
+                case 269: goto L_010D;
                 default: goto __halt;
             }
         }
-    L_00E6:
+    L_00E7:
         goto L_000F;
-    L_00EB:
+    L_00EC:
         L["Temp_int_Variable"] = Val.Of(0);
-    L_0102:
-        goto L_00BA;
-    L_0107:
-        goto L_00EB;
-    L_010C:
+    L_0103:
+        goto L_00BB;
+    L_0108:
+        goto L_00EC;
+    L_010D:
         goto __halt;
-    L_010E:
+    L_010F:
         goto __halt;
     __halt:
         return __ret;
     __dispatch:
         switch ((int)L["EntryPoint"].AsInt())
         {
-            case 263: // OnPlayedFromHand
-                goto L_0107;
+            case 264: // OnPlayedFromHand
+                goto L_0108;
             default:
                 goto __halt;
         }
@@ -98,13 +98,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
-        _ = H.Call("ExecuteUbergraph_card_event_scouting_party", new Val[] { self, Val.Of(263) });
-    L_0021:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
+        _ = H.Call("ExecuteUbergraph_card_event_scouting_party", new Val[] { self, Val.Of(264) });
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

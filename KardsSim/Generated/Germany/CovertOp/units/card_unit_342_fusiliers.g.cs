@@ -59,7 +59,7 @@ public static Val ExecuteUbergraph_card_unit_342_fusiliers(IHost H, Val self, Va
     L_0089:
         _ = H.Call("EnumCompareCardLocation", new Val[] { self, H.GetMember(H.GetMember(self, "tempCard"), "location"), Val.Of(7), Val.Out(GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches"), __v => L["CallFunc_EnumCompareCardLocation_Branches"] = __v) });
     L_00BD:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_00DC:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_01BB;
     L_00EA:
@@ -77,7 +77,7 @@ public static Val ExecuteUbergraph_card_unit_342_fusiliers(IHost H, Val self, Va
     L_0130:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllUnitsOnBoard_cards") });
     L_016B:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_0191:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -141,9 +141,9 @@ public static Val OnMoveToFrontline(IHost H, Val self, Val[] args)
         L["ForceMove"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["moveCost"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_ForceMove", GetLocal(L, "ForceMove"));
+        H.SetVar(self, "K2Node_Event_ForceMove", GetLocal(L, "ForceMove"));
     L_0012:
-        H.SetVar("K2Node_Event_moveCost", GetLocal(L, "moveCost"));
+        H.SetVar(self, "K2Node_Event_moveCost", GetLocal(L, "moveCost"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_342_fusiliers", new Val[] { self, Val.Of(571) });
     L_0033:

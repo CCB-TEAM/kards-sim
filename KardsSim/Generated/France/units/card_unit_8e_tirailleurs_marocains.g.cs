@@ -36,9 +36,9 @@ public static Val ExecuteUbergraph_card_unit_8e_tirailleurs_marocains(IHost H, V
     L_000A:
         _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
     L_001D:
+        _ = H.Call("IsUnit", new Val[] { H.GetVar(self, "K2Node_Event_cardPlayed"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt"), __v => L["CallFunc_IsUnit_isIt"] = __v) });
+    L_0046:
         _ = H.Call("IsSideActive", new Val[] { self, H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_IsSideActive_active"), __v => L["CallFunc_IsSideActive_active"] = __v) });
-    L_0039:
-        _ = H.Call("IsUnit", new Val[] { H.GetVar("K2Node_Event_cardPlayed"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt"), __v => L["CallFunc_IsUnit_isIt"] = __v) });
     L_0062:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsUnit_isIt")).AsBool() && (GetLocal(L, "CallFunc_IsSideActive_active")).AsBool());
     L_0088:
@@ -46,7 +46,7 @@ public static Val ExecuteUbergraph_card_unit_8e_tirailleurs_marocains(IHost H, V
     L_00AE:
         if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue_1")).AsBool()) goto L_016F;
     L_00BC:
-        _ = H.Call("getTotalOperationCost", new Val[] { H.GetVar("K2Node_Event_cardPlayed"), Val.Out(GetLocal(L, "CallFunc_getTotalOperationCost_totalOperationCost"), __v => L["CallFunc_getTotalOperationCost_totalOperationCost"] = __v) });
+        _ = H.Call("getTotalOperationCost", new Val[] { H.GetVar(self, "K2Node_Event_cardPlayed"), Val.Out(GetLocal(L, "CallFunc_getTotalOperationCost_totalOperationCost"), __v => L["CallFunc_getTotalOperationCost_totalOperationCost"] = __v) });
     L_00E5:
         _ = H.Call("GetLocationCardBySide", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(GetLocal(L, "CallFunc_GetLocationCardBySide_card"), __v => L["CallFunc_GetLocationCardBySide_card"] = __v), Val.Out(GetLocal(L, "CallFunc_GetLocationCardBySide_locationCardID"), __v => L["CallFunc_GetLocationCardBySide_locationCardID"] = __v), H.GetMember(self, "side") });
     L_0124:
@@ -60,7 +60,7 @@ public static Val ExecuteUbergraph_card_unit_8e_tirailleurs_marocains(IHost H, V
     __dispatch:
         switch ((int)L["EntryPoint"].AsInt())
         {
-            case 10: // OnOtherCardPlayedFromHand
+            case 10: // OnBeforeOtherCardPlayedFromHand
                 goto L_000A;
             default:
                 goto __halt;
@@ -68,15 +68,15 @@ public static Val ExecuteUbergraph_card_unit_8e_tirailleurs_marocains(IHost H, V
 }
 
 
-// ---- OnOtherCardPlayedFromHand ----
-public static Val OnOtherCardPlayedFromHand(IHost H, Val self, Val[] args)
+// ---- OnBeforeOtherCardPlayedFromHand ----
+public static Val OnBeforeOtherCardPlayedFromHand(IHost H, Val self, Val[] args)
 {
         var L = new Dictionary<string, Val>(StringComparer.Ordinal);
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_8e_tirailleurs_marocains", new Val[] { self, Val.Of(10) });
     L_0021:
@@ -93,7 +93,7 @@ public static class Registry
     public static readonly Dictionary<string, Func<IHost, Val, Val[], Val>> Fns = new(StringComparer.Ordinal)
     {
         ["ExecuteUbergraph_card_unit_8e_tirailleurs_marocains"] = ExecuteUbergraph_card_unit_8e_tirailleurs_marocains,
-        ["OnOtherCardPlayedFromHand"] = OnOtherCardPlayedFromHand,
+        ["OnBeforeOtherCardPlayedFromHand"] = OnBeforeOtherCardPlayedFromHand,
     };
 }
 }

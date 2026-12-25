@@ -58,7 +58,7 @@ public static Val Get_Full_Campaign_for_Language(IHost H, Val self, Val[] args)
     L_036B:
         L["Temp_softobject_Variable_12"] = Val.Ref("EX_StringConst");
     L_03D5:
-        _ = H.Call("Get Language Enum From Culture String", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "CallFunc_GetCurrentCulture_ReturnValue"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Language_Enum_from_Culture_String_language"] = __v) });
+        _ = H.Call("Get Language Enum From Culture String", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "CallFunc_GetCurrentCulture_ReturnValue"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Language_Enum_from_Culture_String_language"), __v => L["CallFunc_Get_Language_Enum_from_Culture_String_language"] = __v) });
     L_0414:
         L["Temp_byte_Variable"] = GetLocal(L, "CallFunc_Get_Language_Enum_from_Culture_String_language");
     L_042F:
@@ -82,7 +82,7 @@ public static Val GetAllLanguages(IHost H, Val self, Val[] args)
         L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
         var __out_languages = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["languages"] = args.Length > 1 ? args[1].In : Val.Nothing;
-    L["langs"] = H.MakeArray(new Val[] { });
+        L["langs"] = H.MakeArray(new Val[] { });
     L_0000:
         __ef.Push(546);
     L_0005:
@@ -92,7 +92,7 @@ public static Val GetAllLanguages(IHost H, Val self, Val[] args)
     L_0033:
         L["CallFunc_MakeLiteralInt_ReturnValue"] = H.Call("MakeLiteralInt", new Val[] { Val.Ref("KismetSystemLibrary"), Val.Of(13) });
     L_0054:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Variable_1"), GetLocal(L, "CallFunc_MakeLiteralInt_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Variable_1")).AsInt().CompareTo((GetLocal(L, "CallFunc_MakeLiteralInt_ReturnValue")).AsInt()) < 0);
     L_007A:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_01B8;
     L_0088:
@@ -149,13 +149,13 @@ public static Val GetCurrentLanguageCode(IHost H, Val self, Val[] args)
         var __out_OutLanguageCode = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["OutLanguageCode"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("Load Language Settings From Save", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Load_Language_Settings_From_Save_cultureString"] = __v), Val.Out(__v => L["CallFunc_Load_Language_Settings_From_Save_hasSettings"] = __v) });
+        _ = H.Call("Load Language Settings From Save", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Load_Language_Settings_From_Save_cultureString"), __v => L["CallFunc_Load_Language_Settings_From_Save_cultureString"] = __v), Val.Out(GetLocal(L, "CallFunc_Load_Language_Settings_From_Save_hasSettings"), __v => L["CallFunc_Load_Language_Settings_From_Save_hasSettings"] = __v) });
     L_003F:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Load_Language_Settings_From_Save_cultureString"), Val.Of("zh-Hant") });
     L_0065:
         if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_00EE;
     L_0073:
-        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Load_Language_Settings_From_Save_cultureString"), Val.Of("-"), GetLocal(L, "CallFunc_Split_LeftS"), GetLocal(L, "CallFunc_Split_RightS"), Val.Of(1), Val.Of(0) });
+        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Load_Language_Settings_From_Save_cultureString"), Val.Of("-"), Val.Out(GetLocal(L, "CallFunc_Split_LeftS"), __v => L["CallFunc_Split_LeftS"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS"), __v => L["CallFunc_Split_RightS"] = __v), Val.Of(1), Val.Of(0) });
     L_00A9:
         L["CallFunc_Conv_StringToText_ReturnValue_1"] = H.Call("Conv_StringToText", new Val[] { Val.Ref("KismetTextLibrary"), GetLocal(L, "CallFunc_Split_LeftS") });
     L_00CE:
@@ -214,7 +214,7 @@ public static Val GetFullCampaignImageForLanguage(IHost H, Val self, Val[] args)
     L_03D4:
         L["Temp_softobject_Variable_12"] = Val.Ref("EX_StringConst");
     L_044D:
-        _ = H.Call("Get Language Enum From Culture String", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "CallFunc_GetCurrentCulture_ReturnValue"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Language_Enum_From_Culture_String_language"] = __v) });
+        _ = H.Call("Get Language Enum From Culture String", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "CallFunc_GetCurrentCulture_ReturnValue"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Language_Enum_From_Culture_String_language"), __v => L["CallFunc_Get_Language_Enum_From_Culture_String_language"] = __v) });
     L_048C:
         L["Temp_byte_Variable"] = GetLocal(L, "CallFunc_Get_Language_Enum_From_Culture_String_language");
     L_04A7:
@@ -238,7 +238,7 @@ public static Val GetLanguageTexts(IHost H, Val self, Val[] args)
         L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
         var __out_Languages = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["Languages"] = args.Length > 1 ? args[1].In : Val.Nothing;
-    L["LanguageTexts"] = H.MakeArray(new Val[] { });
+        L["LanguageTexts"] = H.MakeArray(new Val[] { });
     L_0000:
         __ef.Push(1147);
     L_0005:
@@ -248,7 +248,7 @@ public static Val GetLanguageTexts(IHost H, Val self, Val[] args)
     L_0033:
         L["CallFunc_MakeLiteralInt_ReturnValue"] = H.Call("MakeLiteralInt", new Val[] { Val.Ref("KismetSystemLibrary"), Val.Of(13) });
     L_0054:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Variable_1"), GetLocal(L, "CallFunc_MakeLiteralInt_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Variable_1")).AsInt().CompareTo((GetLocal(L, "CallFunc_MakeLiteralInt_ReturnValue")).AsInt()) < 0);
     L_007A:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_0411;
     L_0088:
@@ -266,11 +266,11 @@ public static Val GetLanguageTexts(IHost H, Val self, Val[] args)
     L_0145:
         L["CallFunc_GetValidValue_ReturnValue"] = H.Call("GetValidValue", new Val[] { Val.Ref("KismetNodeHelperLibrary"), Val.Ref("ELanguageEnum"), GetLocal(L, "CallFunc_Conv_IntToByte_ReturnValue") });
     L_0173:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetValidValue_ReturnValue"), Val.Of(12)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_GetValidValue_ReturnValue")).AsInt().CompareTo((Val.Of(12)).AsInt()) == 0);
     L_0192:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_01E0;
     L_01A0:
-        _ = H.Call("IsChinaISBN", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_IsChinaISBN_is_ISBN"] = __v) });
+        _ = H.Call("IsChinaISBN", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN"), __v => L["CallFunc_IsChinaISBN_is_ISBN"] = __v) });
     L_01D6:
         if (!(GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN")).AsBool())
         {
@@ -287,24 +287,31 @@ public static Val GetLanguageTexts(IHost H, Val self, Val[] args)
     L_0205:
         L["CallFunc_GetValidValue_ReturnValue"] = H.Call("GetValidValue", new Val[] { Val.Ref("KismetNodeHelperLibrary"), Val.Ref("ELanguageEnum"), GetLocal(L, "CallFunc_Conv_IntToByte_ReturnValue") });
     L_0233:
-        _ = H.Call("GetCultureStringForLanguage", new Val[] { self, GetLocal(L, "CallFunc_GetValidValue_ReturnValue"), Val.Out(__v => L["CallFunc_GetCultureStringForLanguage_cultureString"] = __v) });
+        _ = H.Call("GetCultureStringForLanguage", new Val[] { self, GetLocal(L, "CallFunc_GetValidValue_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_GetCultureStringForLanguage_cultureString"), __v => L["CallFunc_GetCultureStringForLanguage_cultureString"] = __v) });
     L_024F:
         L["CallFunc_GetCultureDisplayName_ReturnValue"] = H.Call("GetCultureDisplayName", new Val[] { self, GetLocal(L, "CallFunc_GetCultureStringForLanguage_cultureString"), Val.False });
     L_0275:
         L["CallFunc_Conv_StringToText_ReturnValue"] = H.Call("Conv_StringToText", new Val[] { Val.Ref("KismetTextLibrary"), GetLocal(L, "CallFunc_GetCultureDisplayName_ReturnValue") });
     L_029A:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentName", Val.Of("language"));
     L_02BF:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueType", Val.Of(4));
     L_02DC:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValue", GetLocal(L, "CallFunc_Conv_StringToText_ReturnValue"));
     L_0300:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueInt", Val.Of(0L));
     L_0324:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueFloat", Val.Of(0f));
     L_0344:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueDouble", Val.Of(0));
     L_0368:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueGender", Val.Of(0));
     L_0385:
         L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData") });
@@ -353,7 +360,7 @@ public static Val GetLocalizedCampaignArtText(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_GetCurrentCulture_ReturnValue"] = H.Call("GetCurrentCulture", new Val[] { self });
     L_001C:
-        _ = H.Call("Get Language Enum From Culture String", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "CallFunc_GetCurrentCulture_ReturnValue"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Language_Enum_From_Culture_String_language"] = __v) });
+        _ = H.Call("Get Language Enum From Culture String", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "CallFunc_GetCurrentCulture_ReturnValue"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Language_Enum_From_Culture_String_language"), __v => L["CallFunc_Get_Language_Enum_From_Culture_String_language"] = __v) });
     L_005B:
         L["language"] = GetLocal(L, "CallFunc_Get_Language_Enum_From_Culture_String_language");
     L_0076:
@@ -557,51 +564,51 @@ public static Val GetMonthNameByNumber(IHost H, Val self, Val[] args)
         var __out_month = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["month"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "number"), Val.Of(1)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "number")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_0022:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0245;
     L_0030:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "number"), Val.Of(2)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "number")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_0052:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_028B;
     L_0060:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "number"), Val.Of(3)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "number")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_0082:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_02D2;
     L_0090:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "number"), Val.Of(4)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "number")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_00B2:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0316;
     L_00C0:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "number"), Val.Of(5)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "number")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_00E2:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_035A;
     L_00F0:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "number"), Val.Of(6)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "number")).AsInt().CompareTo((Val.Of(6)).AsInt()) != 0);
     L_0112:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_039C;
     L_0120:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "number"), Val.Of(7)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "number")).AsInt().CompareTo((Val.Of(7)).AsInt()) != 0);
     L_0142:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_03DF;
     L_0150:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "number"), Val.Of(8)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "number")).AsInt().CompareTo((Val.Of(8)).AsInt()) != 0);
     L_0172:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0422;
     L_0180:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "number"), Val.Of(9)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "number")).AsInt().CompareTo((Val.Of(9)).AsInt()) != 0);
     L_01A2:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0467;
     L_01B0:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "number"), Val.Of(10)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "number")).AsInt().CompareTo((Val.Of(10)).AsInt()) != 0);
     L_01D2:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_04AF;
     L_01E0:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "number"), Val.Of(11)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "number")).AsInt().CompareTo((Val.Of(11)).AsInt()) != 0);
     L_0202:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_04F5;
     L_0210:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "number"), Val.Of(12)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "number")).AsInt().CompareTo((Val.Of(12)).AsInt()) != 0);
     L_0232:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_053C;
     L_0240:
@@ -677,7 +684,7 @@ public static Val getOfficerRankTitle(IHost H, Val self, Val[] args)
     L_0025:
         L["CallFunc_Conv_StringToName_ReturnValue"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Conv_IntToString_ReturnValue") });
     L_004A:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("OfficerRanks"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("OfficerRanks"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
     L_008F:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_00C1;
     L_009D:
@@ -730,7 +737,7 @@ public static Val GetSingleCampaignForLanguage(IHost H, Val self, Val[] args)
     L_036B:
         L["Temp_softobject_Variable_12"] = Val.Ref("EX_StringConst");
     L_03D5:
-        _ = H.Call("Get Language Enum From Culture String", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "CallFunc_GetCurrentCulture_ReturnValue"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Language_Enum_from_Culture_String_language"] = __v) });
+        _ = H.Call("Get Language Enum From Culture String", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "CallFunc_GetCurrentCulture_ReturnValue"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Language_Enum_from_Culture_String_language"), __v => L["CallFunc_Get_Language_Enum_from_Culture_String_language"] = __v) });
     L_0414:
         L["Temp_byte_Variable"] = GetLocal(L, "CallFunc_Get_Language_Enum_from_Culture_String_language");
     L_042F:

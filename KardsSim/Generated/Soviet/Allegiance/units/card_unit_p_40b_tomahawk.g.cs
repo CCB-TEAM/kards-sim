@@ -36,38 +36,46 @@ public static Val ExecuteUbergraph_card_unit_p_40b_tomahawk(IHost H, Val self, V
     L_000A:
         _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
     L_001D:
-        if (!(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool()) goto L_0211;
+        if (!(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool()) goto L_0283;
     L_002B:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_method"), Val.Of(5)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_method")).AsInt().CompareTo((Val.Of(5)).AsInt()) == 0);
     L_004A:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_005D;
     L_0058:
-        goto L_0211;
+        goto L_0283;
     L_005D:
-        H.SetMember(self, "tempCard", H.GetVar("K2Node_Event_cardPlayed"));
-    L_0070:
-        L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetMember(self, "tempCard") });
-    L_008D:
-        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_0211;
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of((H.GetVar(self, "K2Node_Event_method")).AsInt().CompareTo((Val.Of(1)).AsInt()) == 0);
+    L_007C:
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_2"] = Val.Of((H.GetVar(self, "K2Node_Event_method")).AsInt().CompareTo((Val.Of(6)).AsInt()) == 0);
     L_009B:
+        L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_1")).AsBool() || (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_2")).AsBool());
+    L_00C1:
+        if (!(GetLocal(L, "CallFunc_BooleanOR_ReturnValue")).AsBool()) goto L_0283;
+    L_00CF:
+        H.SetMember(self, "tempCard", H.GetVar(self, "K2Node_Event_cardPlayed"));
+    L_00E2:
+        L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetMember(self, "tempCard") });
+    L_00FF:
+        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_0283;
+    L_010D:
         _ = H.Call("IsInfantry", new Val[] { H.GetMember(self, "tempCard"), Val.Out(GetLocal(L, "CallFunc_IsInfantry_isIt"), __v => L["CallFunc_IsInfantry_isIt"] = __v) });
-    L_00C4:
+    L_0136:
         _ = H.Call("IsLocatedOnBoard", new Val[] { H.GetMember(self, "tempCard"), Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt_1"), __v => L["CallFunc_IsLocatedOnBoard_isIt_1"] = __v) });
-    L_00ED:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(self, "side"), H.GetMember(H.GetMember(self, "tempCard"), "side")) == 0);
-    L_0129:
-        L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_1")).AsBool() && (GetLocal(L, "CallFunc_IsInfantry_isIt")).AsBool());
-    L_014F:
+    L_015F:
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_3"] = Val.Of((H.GetMember(self, "side")).AsInt().CompareTo((H.GetMember(H.GetMember(self, "tempCard"), "side")).AsInt()) == 0);
+    L_019B:
+        L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_3")).AsBool() && (GetLocal(L, "CallFunc_IsInfantry_isIt")).AsBool());
+    L_01C1:
         L["CallFunc_BooleanAND_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt_1")).AsBool());
-    L_0175:
-        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue_1")).AsBool()) goto L_0211;
-    L_0183:
+    L_01E7:
+        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue_1")).AsBool()) goto L_0283;
+    L_01F5:
         _ = H.Call("ChangeAttack", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "tempCard"), H.GetMember(self, "cardID"), Val.Of(1), Val.Of(1), Val.False, Val.Out(GetLocal(L, "CallFunc_ChangeAttack_qqq"), __v => L["CallFunc_ChangeAttack_qqq"] = __v) });
-    L_01CA:
+    L_023C:
         _ = H.Call("ChangeDefense", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "tempCard"), H.GetMember(self, "cardID"), Val.Of(1), Val.Of(1), Val.False, Val.Out(GetLocal(L, "CallFunc_ChangeDefense_qqq"), __v => L["CallFunc_ChangeDefense_qqq"] = __v) });
-    L_0211:
+    L_0283:
         goto __halt;
-    L_0213:
+    L_0285:
         goto __halt;
     __halt:
         return __ret;
@@ -91,9 +99,9 @@ public static Val OnOtherCardEnterPlay(IHost H, Val self, Val[] args)
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["method"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
     L_0012:
-        H.SetVar("K2Node_Event_method", GetLocal(L, "method"));
+        H.SetVar(self, "K2Node_Event_method", GetLocal(L, "method"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_p_40b_tomahawk", new Val[] { self, Val.Of(10) });
     L_0033:

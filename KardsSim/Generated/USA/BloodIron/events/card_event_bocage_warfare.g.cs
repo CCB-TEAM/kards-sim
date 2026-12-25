@@ -47,7 +47,7 @@ public static Val CanPlayFromHand(IHost H, Val self, Val[] args)
     L_007C:
         _ = H.Call("GetSupportLineLocationBySide", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_GetSupportLineLocationBySide_location"), __v => L["CallFunc_GetSupportLineLocationBySide_location"] = __v) });
     L_00B2:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetSupportLineLocationBySide_location"), H.GetMember(GetLocal(L, "CallFunc_GetTargetedCard_card"), "location")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_GetSupportLineLocationBySide_location")).AsInt().CompareTo((H.GetMember(GetLocal(L, "CallFunc_GetTargetedCard_card"), "location")).AsInt()) == 0);
     L_00EE:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_016E;
     L_00FC:
@@ -103,7 +103,7 @@ public static Val ExecuteUbergraph_card_event_bocage_warfare(IHost H, Val self, 
             default: goto __halt;
         }
     L_000A:
-        _ = H.Call("CustomAbilityAdd", new Val[] { H.GetMember(self, "cardFunction"), Val.Of("trigger"), H.GetMember(H.GetVar("K2Node_Event_targetCard"), "cardID"), H.GetMember(self, "cardID"), Val.False, Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_CustomAbilityAdd_qqq"), __v => L["CallFunc_CustomAbilityAdd_qqq"] = __v) });
+        _ = H.Call("CustomAbilityAdd", new Val[] { H.GetMember(self, "cardFunction"), Val.Of("trigger"), H.GetMember(H.GetVar(self, "K2Node_Event_targetCard"), "cardID"), H.GetMember(self, "cardID"), Val.False, Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_CustomAbilityAdd_qqq"), __v => L["CallFunc_CustomAbilityAdd_qqq"] = __v) });
     L_006B:
         goto L_01BF;
     L_0070:
@@ -121,11 +121,11 @@ public static Val ExecuteUbergraph_card_event_bocage_warfare(IHost H, Val self, 
     L_0172:
         goto L_01BF;
     L_0177:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "enterPlayOnTurn"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((H.GetMember(self, "enterPlayOnTurn")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0199:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_01BF;
     L_01A7:
-        H.SetMember(self, "tempCard", H.GetVar("K2Node_Event_cardMoved"));
+        H.SetMember(self, "tempCard", H.GetVar(self, "K2Node_Event_cardMoved"));
     L_01BA:
         goto L_0070;
     L_01BF:
@@ -157,11 +157,11 @@ public static Val OnOtherCardMoveToFrontline(IHost H, Val self, Val[] args)
         L["ForceMove"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["moveCost"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardMoved", GetLocal(L, "cardMoved"));
+        H.SetVar(self, "K2Node_Event_cardMoved", GetLocal(L, "cardMoved"));
     L_0012:
-        H.SetVar("K2Node_Event_ForceMove", GetLocal(L, "ForceMove"));
+        H.SetVar(self, "K2Node_Event_ForceMove", GetLocal(L, "ForceMove"));
     L_0024:
-        H.SetVar("K2Node_Event_moveCost", GetLocal(L, "moveCost"));
+        H.SetVar(self, "K2Node_Event_moveCost", GetLocal(L, "moveCost"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_event_bocage_warfare", new Val[] { self, Val.Of(375) });
     L_0045:
@@ -180,13 +180,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_bocage_warfare", new Val[] { self, Val.Of(10) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

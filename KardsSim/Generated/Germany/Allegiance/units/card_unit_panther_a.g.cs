@@ -43,7 +43,7 @@ public static Val ExecuteUbergraph_card_unit_panther_a(IHost H, Val self, Val[] 
     L_0088:
         L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_JSON_GetInt_value") + Val.Of(1));
     L_00B2:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Add_IntInt_ReturnValue"), GetLocal(L, "CallFunc_GetTurnNumber_turnNumber_1")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Add_IntInt_ReturnValue")).AsInt().CompareTo((GetLocal(L, "CallFunc_GetTurnNumber_turnNumber_1")).AsInt()) == 0);
     L_00D8:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_0284;
     L_00E6:
@@ -98,9 +98,9 @@ public static Val OnMoveToFrontline(IHost H, Val self, Val[] args)
         L["ForceMove"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["moveCost"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_ForceMove", GetLocal(L, "ForceMove"));
+        H.SetVar(self, "K2Node_Event_ForceMove", GetLocal(L, "ForceMove"));
     L_0012:
-        H.SetVar("K2Node_Event_moveCost", GetLocal(L, "moveCost"));
+        H.SetVar(self, "K2Node_Event_moveCost", GetLocal(L, "moveCost"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_panther_a", new Val[] { self, Val.Of(559) });
     L_0033:
@@ -120,7 +120,7 @@ public static Val OnStartOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_panther_a", new Val[] { self, Val.Of(10) });
     L_0021:

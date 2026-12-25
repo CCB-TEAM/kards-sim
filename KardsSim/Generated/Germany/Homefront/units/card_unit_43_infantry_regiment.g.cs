@@ -54,7 +54,7 @@ public static Val ExecuteUbergraph_card_unit_43_infantry_regiment(IHost H, Val s
     L_011F:
         H.SetMember(self, "topCardId", H.ArrayGet(GetLocal(L, "CallFunc_GetDeckByside_deckCardIDs"), (int)(Val.Of(0)).AsInt()));
     L_0140:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "topCardId"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((H.GetMember(self, "topCardId")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0162:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0274;
     L_0170:
@@ -64,7 +64,7 @@ public static Val ExecuteUbergraph_card_unit_43_infantry_regiment(IHost H, Val s
     L_01CF:
         L["CallFunc_Percent_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit") % Val.Of(2));
     L_01F9:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Percent_IntInt_ReturnValue"), Val.Of(0)) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Percent_IntInt_ReturnValue")).AsInt().CompareTo((Val.Of(0)).AsInt()) == 0);
     L_021B:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_0274;
     L_0229:
@@ -94,7 +94,7 @@ public static Val OnEndOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_43_infantry_regiment", new Val[] { self, Val.Of(10) });
     L_0021:

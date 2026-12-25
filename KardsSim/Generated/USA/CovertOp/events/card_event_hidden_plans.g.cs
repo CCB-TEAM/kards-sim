@@ -39,11 +39,11 @@ public static Val CanPlayFromHand(IHost H, Val self, Val[] args)
     L_0000:
         _ = H.Call("WhichChooseOne", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_WhichChooseOne_Branches"), __v => L["CallFunc_WhichChooseOne_Branches"] = __v) });
     L_0013:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_WhichChooseOne_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_WhichChooseOne_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_0032:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0072;
     L_0040:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_WhichChooseOne_Branches"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_WhichChooseOne_Branches")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_005F:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_00C9;
     L_006D:
@@ -140,7 +140,7 @@ public static Val ExecuteUbergraph_card_event_hidden_plans(IHost H, Val self, Va
     L_005C:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetDeckByside_deckCardIDs") });
     L_0097:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00BD:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_02ED;
     L_00CB:
@@ -175,7 +175,7 @@ public static Val ExecuteUbergraph_card_event_hidden_plans(IHost H, Val self, Va
     L_0272:
         _ = H.Call("GetCardFromID", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "CallFunc_Array_Get_Item"), Val.Out(GetLocal(L, "CallFunc_GetCardFromID_card"), __v => L["CallFunc_GetCardFromID_card"] = __v) });
     L_02A8:
-        L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "Possible Targets"), GetLocal(L, "CallFunc_GetCardFromID_card") });
+        L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetContainer(self, "Possible Targets"), GetLocal(L, "CallFunc_GetCardFromID_card") });
     L_02EC:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -234,11 +234,11 @@ public static Val ExecuteUbergraph_card_event_hidden_plans(IHost H, Val self, Va
     L_04BB:
         _ = H.Call("WhichChooseOne", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_WhichChooseOne_Branches"), __v => L["CallFunc_WhichChooseOne_Branches"] = __v) });
     L_04CE:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_WhichChooseOne_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_WhichChooseOne_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_04ED:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0647;
     L_04FB:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_WhichChooseOne_Branches"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_WhichChooseOne_Branches")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_051A:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0529;
     L_0528:
@@ -250,7 +250,7 @@ public static Val ExecuteUbergraph_card_event_hidden_plans(IHost H, Val self, Va
             default: goto __halt;
         }
     L_0529:
-        H.SetMember(self, "tempCard", H.GetVar("K2Node_Event_targetCard"));
+        H.SetMember(self, "tempCard", H.GetVar(self, "K2Node_Event_targetCard"));
     L_053C:
         L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetMember(self, "tempCard") });
     L_0559:
@@ -279,7 +279,7 @@ public static Val ExecuteUbergraph_card_event_hidden_plans(IHost H, Val self, Va
             default: goto __halt;
         }
     L_0647:
-        _ = H.Call("Array_Clear", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "Possible Targets") });
+        _ = H.Call("Array_Clear", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetContainer(self, "Possible Targets") });
     L_0670:
         L["Temp_int_Loop_Counter_Variable"] = Val.Of(0);
     L_0687:
@@ -308,13 +308,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_hidden_plans", new Val[] { self, Val.Of(1211) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

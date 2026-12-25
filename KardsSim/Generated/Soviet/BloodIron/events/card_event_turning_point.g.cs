@@ -48,7 +48,7 @@ public static Val ExecuteUbergraph_card_event_turning_point(IHost H, Val self, V
     L_003D:
         L["CallFunc_Array_Length_ReturnValue_1"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCards_cards_1") });
     L_0078:
-        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")).AsInt()) < 0);
     L_009E:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue_1")).AsBool())
         {
@@ -74,7 +74,7 @@ public static Val ExecuteUbergraph_card_event_turning_point(IHost H, Val self, V
     L_015A:
         _ = H.Call("IsLocatedOnBoard", new Val[] { H.GetMember(self, "tmpCard"), Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt_1"), __v => L["CallFunc_IsLocatedOnBoard_isIt_1"] = __v) });
     L_0183:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "tmpCard"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of((H.GetMember(H.GetMember(self, "tmpCard"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_01BF:
         L["CallFunc_BooleanAND_ReturnValue_3"] = Val.Of((GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt_1")).AsBool() && (GetLocal(L, "CallFunc_getHasGameplayTag_hasTag_1")).AsBool());
     L_01E5:
@@ -133,7 +133,7 @@ public static Val ExecuteUbergraph_card_event_turning_point(IHost H, Val self, V
     L_0395:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCards_cards") });
     L_03D0:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable_1"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable_1")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_03F6:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -159,7 +159,7 @@ public static Val ExecuteUbergraph_card_event_turning_point(IHost H, Val self, V
     L_04B2:
         _ = H.Call("IsLocatedOnBoard", new Val[] { H.GetMember(self, "tmpCard"), Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
     L_04DB:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "tmpCard"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(self, "tmpCard"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_0517:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool() && (GetLocal(L, "CallFunc_getHasGameplayTag_hasTag")).AsBool());
     L_053D:
@@ -200,9 +200,9 @@ public static Val ExecuteUbergraph_card_event_turning_point(IHost H, Val self, V
     L_06AA:
         goto L_0395;
     L_06AF:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_turnnumber"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_turnnumber")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_06D1:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_turnnumber"), H.GetMember(self, "enterPlayOnTurn")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_turnnumber")).AsInt().CompareTo((H.GetMember(self, "enterPlayOnTurn")).AsInt()) == 0);
     L_06F7:
         L["CallFunc_BooleanAND_ReturnValue_2"] = Val.Of((GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool());
     L_071D:
@@ -222,7 +222,7 @@ public static Val ExecuteUbergraph_card_event_turning_point(IHost H, Val self, V
     L_0754:
         goto L_000F;
     L_0759:
-        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(self, "enterPlayOnTurn"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of((H.GetMember(self, "enterPlayOnTurn")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_077B:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue_1")).AsBool())
         {
@@ -236,7 +236,7 @@ public static Val ExecuteUbergraph_card_event_turning_point(IHost H, Val self, V
             }
         }
     L_0785:
-        H.SetMember(self, "tmpCard", H.GetVar("K2Node_Event_card"));
+        H.SetMember(self, "tmpCard", H.GetVar(self, "K2Node_Event_card"));
     L_0798:
         _ = H.Call("HasCustomAbilityFromCard", new Val[] { H.GetMember(self, "tmpCard"), Val.Of("excess"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_HasCustomAbilityFromCard_doesIt"), __v => L["CallFunc_HasCustomAbilityFromCard_doesIt"] = __v) });
     L_07D2:
@@ -263,11 +263,11 @@ public static Val ExecuteUbergraph_card_event_turning_point(IHost H, Val self, V
             default: goto __halt;
         }
     L_083B:
-        L["CallFunc_Greater_IntInt_ReturnValue_2"] = Val.Of(Val.Cmp(H.GetMember(self, "enterPlayOnTurn"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_2"] = Val.Of((H.GetMember(self, "enterPlayOnTurn")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_085D:
         _ = H.Call("GetTurnNumber", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(GetLocal(L, "CallFunc_GetTurnNumber_turnNumber"), __v => L["CallFunc_GetTurnNumber_turnNumber"] = __v) });
     L_088A:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(self, "enterPlayOnTurn"), GetLocal(L, "CallFunc_GetTurnNumber_turnNumber")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue_1"] = Val.Of((H.GetMember(self, "enterPlayOnTurn")).AsInt().CompareTo((GetLocal(L, "CallFunc_GetTurnNumber_turnNumber")).AsInt()) == 0);
     L_08B0:
         L["CallFunc_BooleanAND_ReturnValue_5"] = Val.Of((GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue_2")).AsBool() && (GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue_1")).AsBool());
     L_08D6:
@@ -283,11 +283,11 @@ public static Val ExecuteUbergraph_card_event_turning_point(IHost H, Val self, V
             }
         }
     L_08E0:
-        H.SetMember(self, "tmpCard", H.GetVar("K2Node_Event_cardPlayed"));
+        H.SetMember(self, "tmpCard", H.GetVar(self, "K2Node_Event_cardPlayed"));
     L_08F3:
         _ = H.Call("IsLocatedOnBoard", new Val[] { H.GetMember(self, "tmpCard"), Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt_2"), __v => L["CallFunc_IsLocatedOnBoard_isIt_2"] = __v) });
     L_091C:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_2"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "tmpCard"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_2"] = Val.Of((H.GetMember(H.GetMember(self, "tmpCard"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_0958:
         _ = H.Call("getHasGameplayTag", new Val[] { H.GetMember(self, "tmpCard"), H.MakeArray(new Val[] { Val.Name("subtype.t34") }), Val.Out(GetLocal(L, "CallFunc_getHasGameplayTag_hasTag_2"), __v => L["CallFunc_getHasGameplayTag_hasTag_2"] = __v) });
     L_099C:
@@ -354,7 +354,7 @@ public static Val OnEndOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_event_turning_point", new Val[] { self, Val.Of(1711) });
     L_0021:
@@ -375,9 +375,9 @@ public static Val OnOtherCardEnterPlay(IHost H, Val self, Val[] args)
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["method"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
     L_0012:
-        H.SetVar("K2Node_Event_method", GetLocal(L, "method"));
+        H.SetVar(self, "K2Node_Event_method", GetLocal(L, "method"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_turning_point", new Val[] { self, Val.Of(2107) });
     L_0033:
@@ -397,7 +397,7 @@ public static Val OnOtherCardSuppressed(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["card"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_card", GetLocal(L, "card"));
+        H.SetVar(self, "K2Node_Event_card", GetLocal(L, "card"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_event_turning_point", new Val[] { self, Val.Of(1881) });
     L_0021:
@@ -416,13 +416,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_turning_point", new Val[] { self, Val.Of(826) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

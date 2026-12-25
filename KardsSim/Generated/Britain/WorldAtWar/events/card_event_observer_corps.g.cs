@@ -39,11 +39,11 @@ public static Val ExecuteUbergraph_card_event_observer_corps(IHost H, Val self, 
     L_0040:
         goto L_00F2;
     L_0045:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_handTargetCardID"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_handTargetCardID")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0067:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_00F2;
     L_0075:
-        _ = H.Call("GetCardFromID", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar("K2Node_Event_handTargetCardID"), Val.Out(GetLocal(L, "CallFunc_GetCardFromID_card"), __v => L["CallFunc_GetCardFromID_card"] = __v) });
+        _ = H.Call("GetCardFromID", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar(self, "K2Node_Event_handTargetCardID"), Val.Out(GetLocal(L, "CallFunc_GetCardFromID_card"), __v => L["CallFunc_GetCardFromID_card"] = __v) });
     L_00AB:
         _ = H.Call("ChangeKreditCost", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "CallFunc_GetCardFromID_card"), H.GetMember(self, "cardID"), Val.Of(-2), Val.Of(1), Val.False, Val.Out(GetLocal(L, "CallFunc_ChangeKreditCost_qqq"), __v => L["CallFunc_ChangeKreditCost_qqq"] = __v) });
     L_00F2:
@@ -79,7 +79,7 @@ public static Val IsValidHandTarget(IHost H, Val self, Val[] args)
     L_0000:
         _ = H.Call("getTotalKreditCost", new Val[] { GetLocal(L, "targetedCard"), Val.Out(GetLocal(L, "CallFunc_getTotalKreditCost_totalKreditCost"), __v => L["CallFunc_getTotalKreditCost_totalKreditCost"] = __v) });
     L_0029:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getTotalKreditCost_totalKreditCost"), Val.Of(5)) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_getTotalKreditCost_totalKreditCost")).AsInt().CompareTo((Val.Of(5)).AsInt()) >= 0);
     L_004B:
         if (!(GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue")).AsBool()) goto L_007D;
     L_0059:
@@ -112,9 +112,9 @@ public static Val OnHandTargetSelected(IHost H, Val self, Val[] args)
         L["handTargetCardID"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["instigatorID"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_handTargetCardID", GetLocal(L, "handTargetCardID"));
+        H.SetVar(self, "K2Node_Event_handTargetCardID", GetLocal(L, "handTargetCardID"));
     L_0012:
-        H.SetVar("K2Node_Event_instigatorID", GetLocal(L, "instigatorID"));
+        H.SetVar(self, "K2Node_Event_instigatorID", GetLocal(L, "instigatorID"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_observer_corps", new Val[] { self, Val.Of(69) });
     L_0033:
@@ -133,13 +133,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_observer_corps", new Val[] { self, Val.Of(10) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

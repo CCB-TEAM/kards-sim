@@ -38,7 +38,7 @@ public static Val ExecuteUbergraph_card_unit_sherman_firefly_pl(IHost H, Val sel
     L_001D:
         if (!(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool()) goto L_0190;
     L_002B:
-        H.SetMember(self, "tempCard", H.GetVar("K2Node_Event_defenderCard"));
+        H.SetMember(self, "tempCard", H.GetVar(self, "K2Node_Event_defenderCard"));
     L_003E:
         L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetMember(self, "tempCard") });
     L_005B:
@@ -46,7 +46,7 @@ public static Val ExecuteUbergraph_card_unit_sherman_firefly_pl(IHost H, Val sel
     L_0069:
         _ = H.Call("IsUnit", new Val[] { H.GetMember(self, "tempCard"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt"), __v => L["CallFunc_IsUnit_isIt"] = __v) });
     L_0092:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "tempCard"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(self, "tempCard"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_00CE:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsUnit_isIt")).AsBool() && (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool());
     L_00F4:
@@ -81,9 +81,9 @@ public static Val OnBeforeOtherCardAttacks(IHost H, Val self, Val[] args)
         L["cardAttacking"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["defenderCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardAttacking", GetLocal(L, "cardAttacking"));
+        H.SetVar(self, "K2Node_Event_cardAttacking", GetLocal(L, "cardAttacking"));
     L_0012:
-        H.SetVar("K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
+        H.SetVar(self, "K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_sherman_firefly_pl", new Val[] { self, Val.Of(10) });
     L_0033:

@@ -40,13 +40,13 @@ public class Host : IHost
     /// 逐个去问 <see cref="Builtin"/> 认不认。手写名单一定会和 switch 里的 case 漂移，
     /// 那样审计就会把「其实有实现」的函数误报成缺口。
     /// </summary>
-    public static IReadOnlyCollection<string> BuiltinNames { get; } = ProbeBuiltins();
+    private static readonly Lazy<List<string>> BuiltinCache = new(ProbeBuiltins);
+    public static IReadOnlyCollection<string> BuiltinNames => BuiltinCache.Value;
 
     private static List<string> ProbeBuiltins()
     {
         var names = new List<string>();
-        var genDir = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "Generated");
-        if (!Directory.Exists(genDir)) genDir = "Generated";
+        var genDir = Path.Combine(TriggerAudit.SourceRoot ?? ".", "Generated");
         if (!Directory.Exists(genDir)) return names;
 
         var seen = new HashSet<string>(StringComparer.Ordinal);
@@ -103,6 +103,16 @@ public class Host : IHost
     private readonly Dictionary<string, Val> _vars = new(StringComparer.Ordinal);
     public Val GetVar(string name) => _vars.TryGetValue(name, out var v) ? v : Val.Nothing;
     public void SetVar(string name, Val v) => _vars[name] = v;
+
+    public Val GetVar(Val self, string name) => self.O is KObj obj
+        ? obj.Frame?.GetValueOrDefault(name) ?? Val.Nothing : GetVar(name);
+
+    public void SetVar(Val self, string name, Val value)
+    {
+        if (self.O is KObj obj)
+            (obj.Frame ??= new(StringComparer.Ordinal))[name] = value;
+        else SetVar(name, value);
+    }
 
     // ===================== 成员 =====================
 
@@ -166,6 +176,9 @@ public class Host : IHost
     public Val MakeArray(IEnumerable<Val> items) => Val.Ref(new KArr(items));
 
     public static KArr AsArr(Val v) => v.O as KArr;
+
+    // FGameplayTag 在直译调用中可能是一个仅含 Name 字段的结构。
+    protected static string TagName(Val v) => v.O is KArr { Count: 1 } tag ? tag[0].AsStr() : v.AsStr();
 
     // ===================== 时序 =====================
 
@@ -239,7 +252,21 @@ public class Host : IHost
             case "Array_IsValidIndex":
                 { var n = AsArr(a[1])?.Count ?? 0; var i = (int)a[2].AsInt(); return Hit(Val.Of(i >= 0 && i < n)); }
             case "Array_LastIndex": return Hit(Val.Of((AsArr(a[1])?.Count ?? 0) - 1));
-            case "Array_Add": AsArr(a[1])?.Items.Add(a[2]); return Hit(Val.Nothing);
+            case "Array_Add":
+                {
+                    var items = AsArr(a[1])?.Items;
+                    if (items == null) return Hit(Val.Of(-1));
+                    // MakeStruct 的临时寄存器可在下一轮循环重用。UE 数组保存结构体值，卡牌仍按引用传递。
+                    var value = a[2];
+                    if (value.O is KObj { ClassName: "Struct" } source)
+                    {
+                        var copy = new KObj("Struct");
+                        foreach (var (key, field) in source.Fields) copy.Set(key, field);
+                        value = Val.Ref(copy);
+                    }
+                    items.Add(value);
+                    return Hit(Val.Of(items.Count - 1));
+                }
             case "Array_AddUnique":
                 {
                     var arr = AsArr(a[1]);
@@ -252,9 +279,15 @@ public class Host : IHost
                     if (dst is not null && src is not null) dst.Items.AddRange(src.Items);
                     return Hit(Val.Nothing);
                 }
-            case "Array_Insert": AsArr(a[1])?.Items.Insert(Math.Clamp((int)a[2].AsInt(), 0, AsArr(a[1])!.Count), a[3]); return Hit(Val.Nothing);
-            case "Array_Remove": AsArr(a[1])?.Items.RemoveAt((int)a[2].AsInt()); return Hit(Val.Nothing);
-            case "Array_RemoveItem": AsArr(a[1])?.Items.RemoveAll(x => Val.Cmp(x, a[2]) == 0); return Hit(Val.Nothing);
+            case "Array_Insert":
+                if (AsArr(a[1]) is { } insert)
+                    insert.Items.Insert(Math.Clamp((int)a[3].AsInt(), 0, insert.Count), a[2]);
+                return Hit(Val.Nothing);
+            case "Array_Remove":
+                if (AsArr(a[1]) is { } remove && (uint)a[2].AsInt() < (uint)remove.Count)
+                    remove.Items.RemoveAt((int)a[2].AsInt());
+                return Hit(Val.Nothing);
+            case "Array_RemoveItem": return Hit(Val.Of(AsArr(a[1])?.Items.RemoveAll(x => Val.Cmp(x, a[2]) == 0) > 0));
             case "Array_Clear": AsArr(a[1])?.Items.Clear(); return Hit(Val.Nothing);
             case "Array_Resize":
                 {
@@ -262,6 +295,7 @@ public class Host : IHost
                     if (arr is not null) { var n = (int)a[2].AsInt(); while (arr.Count > n) arr.Items.RemoveAt(arr.Count - 1); while (arr.Count < n) arr.Items.Add(Val.Nothing); }
                     return Hit(Val.Nothing);
                 }
+            case "Array_Find": return Hit(Val.Of(AsArr(a[1])?.Items.FindIndex(x => Val.Cmp(x, a[2]) == 0) ?? -1));
             case "Array_Contains": return Hit(Val.Of(AsArr(a[1])?.Items.Any(x => Val.Cmp(x, a[2]) == 0) ?? false));
             case "Array_Reverse": AsArr(a[1])?.Items.Reverse(); return Hit(Val.Nothing);
             case "Array_ShuffleFromStream": Shuffle(AsArr(a[1])); return Hit(Val.Nothing);
@@ -275,8 +309,13 @@ public class Host : IHost
             case "MinOfIntArray":
                 {
                     var arr = AsArr(a[1]);
-                    if (arr is null || arr.Count == 0) return Hit(Val.Of(0));
-                    return Hit(Val.Of(arr.Items.Min(x => x.AsInt())));
+                    int index = -1;
+                    if (arr != null)
+                        for (int i = 0; i < arr.Count; i++)
+                            if (index < 0 || arr[i].AsInt() < arr[index].AsInt()) index = i;
+                    Val.TrySetOut(a[2], Val.Of(index));
+                    Val.TrySetOut(a[3], index < 0 ? Val.Zero : arr[index]);
+                    return Hit(Val.Nothing);
                 }
 
             // ---------- Set ----------
@@ -289,9 +328,11 @@ public class Host : IHost
             // （SetRightLeftMostWhenPlayed 的 validNewLocations 就是这种。）
             case "Set_Add":
                 {
-                    var x = a[2].AsInt();
-                    if (a[1].O is KArr ka) { if (!ka.Items.Any(i => i.AsInt() == x)) ka.Items.Add(Val.Of((int)x)); }
-                    else SetOf(a[1])?.Add(x);
+                    if (a[1].O is KArr ka)
+                    {
+                        if (!ka.Items.Contains(a[2])) ka.Items.Add(a[2]);
+                    }
+                    else SetOf(a[1])?.Add(a[2].AsInt());
                     return Hit(Val.Nothing);
                 }
             case "Set_Clear":
@@ -316,15 +357,17 @@ public class Host : IHost
                 }
             case "Set_Contains":
                 {
-                    var x = a[2].AsInt();
-                    var has = a[1].O is KArr kq ? kq.Items.Any(i => i.AsInt() == x) : SetOf(a[1])?.Contains(x) ?? false;
+                    // Set literals include names (notably the three weather markers
+                    // in CardPlayedFromHand). Converting a name to an integer yields 0.
+                    var has = a[1].O is KArr kq ? kq.Items.Contains(a[2]) :
+                        SetOf(a[1])?.Contains(a[2].AsInt()) ?? false;
                     return Hit(Val.Of(has));
                 }
             case "Set_RemoveItems":
                 {
-                    var xs = (AsArr(a[2])?.Items ?? new List<Val>()).Select(v => v.AsInt()).ToHashSet();
-                    if (a[1].O is KArr kr) kr.Items.RemoveAll(i => xs.Contains(i.AsInt()));
-                    else { var s = SetOf(a[1]); if (s is not null) foreach (var x in xs) s.Remove(x); }
+                    var xs = AsArr(a[2])?.Items ?? [];
+                    if (a[1].O is KArr kr) kr.Items.RemoveAll(xs.Contains);
+                    else { var s = SetOf(a[1]); if (s is not null) foreach (var x in xs) s.Remove(x.AsInt()); }
                     return Hit(Val.Nothing);
                 }
             case "Set_ToArray":
@@ -337,22 +380,32 @@ public class Host : IHost
                 }
 
             // ---------- Map ----------
-            case "Map_Add": MapOf(a[1])?[a[2].AsStr()] = a[3]; return Hit(Val.Nothing);
-            case "Map_Remove": MapOf(a[1])?.Remove(a[2].AsStr()); return Hit(Val.Nothing);
+            case "Greater_ByteByte": return Hit(Val.Of(a[1].AsInt() > a[2].AsInt()));
+            case "Map_Add":
+                MapOf(a[1])[a[2].AsStr()] = (a[2], a[3]);
+                (a[1].O as KArr)?.OnMapChanged?.Invoke();
+                return Hit(Val.Nothing);
+            case "Map_Remove":
+                var removed = MapOf(a[1]).Remove(a[2].AsStr());
+                if (removed) (a[1].O as KArr)?.OnMapChanged?.Invoke();
+                return Hit(Val.Of(removed));
+            case "Map_Clear":
+                MapOf(a[1]).Clear();
+                (a[1].O as KArr)?.OnMapChanged?.Invoke();
+                return Hit(Val.Nothing);
             case "Map_Length": return Hit(Val.Of(MapOf(a[1])?.Count ?? 0));
             case "Map_IsNotEmpty": return Hit(Val.Of((MapOf(a[1])?.Count ?? 0) != 0));
             case "Map_Contains": return Hit(Val.Of(MapOf(a[1])?.ContainsKey(a[2].AsStr()) ?? false));
             case "Map_Find":
                 {
                     var m = MapOf(a[1]);
-                    Val got = Val.Nothing;
-                    var found = m is not null && m.TryGetValue(a[2].AsStr(), out got);
-                    Val.TrySetOut(a[3], found ? got : Val.Nothing);
+                var found = m.TryGetValue(a[2].AsStr(), out var got);
+                Val.TrySetOut(a[3], found ? got.Value : Val.Nothing);
                     return Hit(Val.Of(found));
                 }
             case "Map_Keys":
                 {
-                    var ks = new KArr((MapOf(a[1])?.Keys ?? Enumerable.Empty<string>()).Select(x => Val.Of(x)));
+                var ks = new KArr(MapOf(a[1]).Values.Select(x => x.Key));
                     Val.TrySetOut(a[2], Val.Ref(ks));
                     return Hit(Val.Nothing);
                 }
@@ -417,8 +470,14 @@ public class Host : IHost
             case "Concat_StrStr": return Hit(Val.Of(a[1].AsStr() + a[2].AsStr()));
             case "Split":
                 {
-                    var parts = a[1].AsStr().Split(a[2].AsStr());
-                    return Hit(Val.Ref(new KArr(parts.Select(x => Val.Of(x)))));
+                    var input = a[1].AsStr();
+                    var delimiter = a[2].AsStr();
+                    var comparison = a[5].AsInt() == 0 ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase;
+                    int index = a[6].AsInt() == 0 ? input.IndexOf(delimiter, comparison) : input.LastIndexOf(delimiter, comparison);
+                    if (index < 0 || delimiter.Length == 0) return Hit(Val.False);
+                    Val.TrySetOut(a[3], input[..index]);
+                    Val.TrySetOut(a[4], input[(index + delimiter.Length)..]);
+                    return Hit(Val.True);
                 }
             // AppendText(text, out text, out ...)：第一个 out 是「追加后的文本」，
             // 后面若干个 out 是把同一结果再回写一遍（蓝图的多重赋值）。
@@ -441,9 +500,13 @@ public class Host : IHost
             case "Format": return Hit(a[1]);
 
             // ---------- 枚举比较（游戏自定义，纯比较无语义） ----------
-            case "EnumCompareFaction": return Hit(Val.Of(a[1].AsInt() == a[2].AsInt()));
-            case "EnumCompareSide": return Hit(Val.Of(a[1].AsInt() == a[2].AsInt()));
-            case "EnumCompareCardLocation": return Hit(Val.Of(a[1].AsInt() == a[2].AsInt()));
+            case "EnumCompareSide":
+            case "EnumCompareCardLocation":
+            case "EnumCompareFaction":
+                // 蓝图比较节点的输出分支 0 表示相同，1 表示不同。
+                var equal = a[1].AsInt() == a[2].AsInt();
+                if (a.Length >= 4) Val.TrySetOut(a[3], Val.Of(equal ? 0 : 1));
+                return Hit(Val.Of(equal));
 
             // ---------- 文本比较（StriStri = 大小写不敏感） ----------
             case "EqualEqual_StriStri": return Hit(Val.Of(string.Equals(a[1].AsStr(), a[2].AsStr(), StringComparison.OrdinalIgnoreCase)));
@@ -477,10 +540,10 @@ public class Host : IHost
                 return Hit(a.Length > 1 ? a[1] : Val.Nothing);
 
             // ---------- GameplayTag ----------
-            // 完整语义要 GameplayTags 子系统；无头模拟里退化成「非空即有效」。
-            // 这是简化，不是等价实现 —— 但它只影响「加自定义 tag 前的那道门」。
+            case "GetTagName":
+                return Hit(Val.Name(a.Length > 1 ? TagName(a[1]) : ""));
             case "IsGameplayTagValid":
-                return Hit(Val.Of(a.Length > 1 && !string.IsNullOrEmpty(a[1].AsStr())));
+                return Hit(Val.Of(a.Length > 1 && !string.IsNullOrEmpty(TagName(a[1]))));
 
             // ---------- 多播委托：无头模拟里全部 no-op ----------
             // 转译器把这五个节点发射成 H.Call("__delegate*")，引擎侧一个都没实现过。
@@ -514,26 +577,22 @@ public class Host : IHost
         return made;
     }
 
-    private static Dictionary<string, Val> MapOf(Val v)
+    protected static Dictionary<string, (Val Key, Val Value)> MapOf(Val v)
     {
-        if (v.O is Dictionary<string, Val> m) return m;
-        var k = v.O as KObj;
-        var inner = k?.Get("__map").O as Dictionary<string, Val>;
-        if (inner is not null) return inner;
-        var made = new Dictionary<string, Val>(StringComparer.Ordinal);
-        k?.Set("__map", Val.Ref(made));
-        return made;
+        if (v.O is KArr arr) return arr.Map ??= new(StringComparer.Ordinal);
+        if (v.O is Dictionary<string, (Val, Val)> dict) return dict;
+        var obj = v.O as KObj;
+        if (obj?.Get("__map").O is Dictionary<string, (Val, Val)> map) return map;
+        var created = new Dictionary<string, (Val, Val)>(StringComparer.Ordinal);
+        obj?.Set("__map", Val.Ref(created));
+        return created;
     }
 
-    private static readonly Random Rng = new(12345);
-    private static void Shuffle(KArr a)
+    // 每局使用自己的随机源。单独运行的宿主也不跨局共享状态。
+    protected Core.Rng ShuffleRng { get; set; } = new(12345);
+    private void Shuffle(KArr a)
     {
-        if (a is null) return;
-        for (var i = a.Count - 1; i > 0; i--)
-        {
-            var j = Rng.Next(i + 1);
-            (a.Items[i], a.Items[j]) = (a.Items[j], a.Items[i]);
-        }
+        if (a != null) ShuffleRng.Shuffle(a.Items);
     }
 
     // 兼容 IHost 的 SetOut

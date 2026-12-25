@@ -9,6 +9,16 @@ public sealed class Card
     public int InstanceId;
     public CardDef Def;
     public Side Owner;
+    public Side OriginalOwner;
+    public int OperationCost, BuffOperationCost;
+    public int AuraOperation, AuraAttack;
+    public int WeatherAttack, WeatherDiscount;
+    public Kw AuraKeywords, GrantedKeywords;
+    public int TotalOperationCost => FreeOperation ? 0 : Math.Max(0, OperationCost + BuffOperationCost + AuraOperation - WeatherDiscount);
+    public bool FreeOperation, Immobile, DiscardAtEnd, FromStartingDeck;
+    public int AttackCount, Operations, AdvanceDamage, AdvanceGuards;
+    public int GiveSpitfire, EnemyDraws, Monuments, Patriotic, Sabotage;
+    public bool UsedOnce;
     public Loc Loc = Loc.Deck;
 
     public int Attack;
@@ -21,6 +31,7 @@ public sealed class Card
 
     /// <summary>本回合是否已攻击过。</summary>
     public bool AttackedThisTurn;
+    public bool DefendedThisTurn;
     /// <summary>召唤失调：本回合刚进场，不能攻击（Blitz 除外）。</summary>
     public bool SummonedThisTurn;
 
@@ -37,11 +48,37 @@ public sealed class Card
     public int EnterPlayTurn;
     /// <summary>本回合是否已移动过（每张牌每回合只能移动一次）。</summary>
     public bool MovedThisTurn;
+    // Additional visible move/attack permission granted by effects. Intrinsic
+    // permissions from the unit definition still come from the original CDO.
+    public bool GrantedMoveAttack;
 
     public bool Pinned;
+    public int PinnedTurns;
+    public bool CanOperateWhilePinned;
+    // Kismet keeps remaining operations independent of factual attack history.
+    // Moving can consume all attacks, and ResetUnitOperations can restore them.
+    internal int? ClientAttackLeft, ClientMovementLeft;
+    public int AttacksLeft => ClientAttackLeft ?? Math.Max(0, (Has(Kw.Fury) ? 2 : 1) - Math.Max(AttackCount, AttackedThisTurn ? 1 : 0));
+    public int MovesLeft => ClientMovementLeft ?? (MovedThisTurn ? 0 : 1);
+    internal void ResetOperationsForTurn()
+    {
+        AttackedThisTurn = MovedThisTurn = false;
+        AttackCount = 0;
+        ClientAttackLeft = ClientMovementLeft = null;
+    }
     public bool Suppressed;
     public bool Veteran;
-    public bool Covert;
+    // RevealCard 同时写入 isRevealed 和 hasCovert。情报 CardSeen 只控制手牌可见性。
+    public bool IsRevealed;
+    public bool Covert
+    {
+        get => !IsRevealed && Has(Kw.Covert);
+        set
+        {
+            if (value) { Keywords |= Kw.Covert; IsRevealed = false; }
+            else Keywords &= ~Kw.Covert;
+        }
+    }
     public bool Destroyed;
     /// <summary>单位所处行：true = 前线（共享格），false = 支援线。</summary>
     public bool OnFrontline;
@@ -70,10 +107,10 @@ public sealed class Card
     public bool IsLocation => Def?.IsLocation ?? false;
     public bool IsOrder => Def?.IsOrder ?? false;
 
-    public bool Has(Kw k) => (Keywords & k) != 0;
+    public bool Has(Kw k) => ((Keywords | AuraKeywords | GrantedKeywords) & k) != 0;
 
-    /// <summary>有效攻击力：被压制/钉住时为 0。</summary>
-    public int TotalAttack => (Pinned || Suppressed) ? 0 : Math.Max(0, Attack + BuffAttack);
+    /// <summary>被压制时只有获得行动许可的单位能保留攻击力。</summary>
+    public int TotalAttack => CanAct ? Math.Max(0, Attack + BuffAttack + AuraAttack + WeatherAttack) : 0;
 
     /// <summary>有效防御力。</summary>
     public int TotalDefense => Math.Max(0, Defense + BuffDefense);
@@ -82,35 +119,16 @@ public sealed class Card
     public int BuffAttack;
     public int BuffDefense;
 
-    /// <summary>
-    /// 攻击力加成<b>按来源记账</b>：来源卡的 InstanceId → 它加了多少攻击。
-    ///
-    /// <para>
-    /// 客户端把这份账存在卡上的 <c>buffsFromCards</c> 映射里（键就是 instigatorID），
-    /// <c>ChangeBuffsFromCards</c> 全靠它做增减，<c>isBuffedByCard(card, instigatorID)</c>
-    /// 也是查这张表。引擎以前只记 <see cref="BuffAttack"/> 总额，于是：
-    /// </para>
-    /// <list type="bullet">
-    ///   <item>「撤销某个来源的加成」只能粗暴地把总额清零 —— 两个光环叠加时先走的那张
-    ///         会把另一张的加成一起抹掉；</item>
-    ///   <item><c>isBuffedByCard</c> 只能用「总额非零」近似 —— 一张已经被别的来源
-    ///         buff 过的卡，不会再被新光环加成（<c>!isBuffedByCard(...)</c> 守卫提前退出）。</item>
-    /// </list>
-    /// <para>
-    /// 归类为「无来源」（instigatorID ≤ 0）的加成记在 <see cref="BuffAttackFromNoSource"/>。
-    /// </para>
-    /// </summary>
-    public Dictionary<int, int> AttackBuffBySource = new();
-
-    /// <summary>instigatorID ≤ 0（匿名加成）累计出来的攻击加成。</summary>
-    public int BuffAttackFromNoSource;
-
+    /// <summary>Readout of the Blueprint's temporary attack modifiers by source instance ID.</summary>
+    public Dictionary<int, int> AttackBuffBySource => _attackBuffBySource ??= new();
+    private Dictionary<int, int> _attackBuffBySource;
     /// <summary>
     /// Intel（情报）值：打出本卡时随机翻开对手手牌的张数。
     /// 客户端存在 <c>cipher</c> 字段里（AddIntelToCard 会把它 clamp 到 0..9），
     /// 所以这里沿用同一个名字，语义才能和直译产物对齐。
     /// </summary>
     public int Cipher;
+    public bool CardSeen;
 
     /// <summary>
     /// 费用上的临时增减（蓝图里的 kreditBuff）。客户端把它加密存着防内存修改，
@@ -131,12 +149,35 @@ public sealed class Card
     /// </summary>
     public int GotchaActivated;
 
-    public bool CanAct => !Pinned && !Suppressed && !Destroyed;
+    public bool CanAct => (!Pinned || CanOperateWhilePinned) && !Destroyed;
+
+    internal void ResetAttributesFromDefinition()
+    {
+        Attack = Def.Attack;
+        Defense = MaxDefense = Def.Defense;
+        OperationCost = Def.OperationCost;
+        KreditCost = Def.Kredits;
+        Range = Def.Range;
+        Keywords = Def.Keywords;
+        HeavyArmor = Def.HeavyArmor;
+        Cipher = Def.Cipher;
+        PinnedTurns = BuffAttack = BuffDefense = BuffOperationCost = BuffCost = 0;
+        AuraAttack = AuraOperation = WeatherAttack = WeatherDiscount = 0;
+        GrantedKeywords = AuraKeywords = Kw.None;
+        _attackBuffBySource?.Clear();
+        FreeOperation = Immobile = Pinned = Suppressed = Veteran = IsRevealed = false;
+        GrantedMoveAttack = CanOperateWhilePinned = IsBeingGuarded = false;
+        DefendedThisTurn = SummonedThisTurn = CardSeen = UsedOnce = DiscardAtEnd = false;
+        ChosenTargetId = -1;
+        Operations = EnterPlayTurn = AdvanceDamage = AdvanceGuards = 0;
+        ResetOperationsForTurn();
+    }
 
     public Card Clone()
     {
         var c = (Card)MemberwiseClone();
-        c.AttackBuffBySource = new Dictionary<int, int>(AttackBuffBySource);
+        if (_attackBuffBySource != null)
+            c._attackBuffBySource = new Dictionary<int, int>(_attackBuffBySource);
         return c;
     }
 

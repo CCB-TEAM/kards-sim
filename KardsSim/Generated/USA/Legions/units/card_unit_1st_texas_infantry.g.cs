@@ -38,9 +38,9 @@ public static Val ExecuteUbergraph_card_unit_1st_texas_infantry(IHost H, Val sel
     L_001D:
         if (!(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool()) goto L_0158;
     L_002B:
-        L["CallFunc_Not_PreBool_ReturnValue"] = H.Call("Not_PreBool", new Val[] { Val.Ref("KismetMathLibrary"), H.GetVar("K2Node_Event_isNegativeGain") });
+        L["CallFunc_Not_PreBool_ReturnValue"] = H.Call("Not_PreBool", new Val[] { Val.Ref("KismetMathLibrary"), H.GetVar(self, "K2Node_Event_isNegativeGain") });
     L_0048:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_sideGaining"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_sideGaining")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_006E:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_Not_PreBool_ReturnValue")).AsBool());
     L_0094:
@@ -84,11 +84,11 @@ public static Val OnAfterExtraKreditSlotGain(IHost H, Val self, Val[] args)
         L["sideGaining"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["isNegativeGain"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardGivingKredit", GetLocal(L, "cardGivingKredit"));
+        H.SetVar(self, "K2Node_Event_cardGivingKredit", GetLocal(L, "cardGivingKredit"));
     L_0012:
-        H.SetVar("K2Node_Event_sideGaining", GetLocal(L, "sideGaining"));
+        H.SetVar(self, "K2Node_Event_sideGaining", GetLocal(L, "sideGaining"));
     L_0024:
-        H.SetVar("K2Node_Event_isNegativeGain", GetLocal(L, "isNegativeGain"));
+        H.SetVar(self, "K2Node_Event_isNegativeGain", GetLocal(L, "isNegativeGain"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_unit_1st_texas_infantry", new Val[] { self, Val.Of(339) });
     L_0045:

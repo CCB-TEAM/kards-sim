@@ -43,7 +43,7 @@ public static Val ExecuteUbergraph_card_unit_matilda_mk_iv(IHost H, Val self, Va
     L_0014:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCardsOnBoardBySide_cards"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_004F:
-        L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "possibleTargets"), GetLocal(L, "CallFunc_Array_Get_Item") });
+        L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetContainer(self, "possibleTargets"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_0093:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -59,7 +59,7 @@ public static Val ExecuteUbergraph_card_unit_matilda_mk_iv(IHost H, Val self, Va
     L_00D9:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCardsOnBoardBySide_cards") });
     L_0114:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_013A:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_0168;
     L_0148:
@@ -87,7 +87,7 @@ public static Val ExecuteUbergraph_card_unit_matilda_mk_iv(IHost H, Val self, Va
     L_021F:
         goto L_01EC;
     L_0224:
-        if (!(H.GetVar("K2Node_Event_wasShockAttack")).AsBool())
+        if (!(H.GetVar(self, "K2Node_Event_wasShockAttack")).AsBool())
         {
             if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
             switch (__ef.Pop())
@@ -129,7 +129,7 @@ public static Val ExecuteUbergraph_card_unit_matilda_mk_iv(IHost H, Val self, Va
             }
         }
     L_02F6:
-        _ = H.Call("Array_Clear", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "possibleTargets") });
+        _ = H.Call("Array_Clear", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetContainer(self, "possibleTargets") });
     L_031F:
         _ = H.Call("GetOppositeSide", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide"), __v => L["CallFunc_GetOppositeSide_oppositeSide"] = __v) });
     L_0332:
@@ -165,11 +165,11 @@ public static Val OnAfterAttack(IHost H, Val self, Val[] args)
         L["wasShockAttack"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["attackCost"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
+        H.SetVar(self, "K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
     L_0012:
-        H.SetVar("K2Node_Event_wasShockAttack", GetLocal(L, "wasShockAttack"));
+        H.SetVar(self, "K2Node_Event_wasShockAttack", GetLocal(L, "wasShockAttack"));
     L_0024:
-        H.SetVar("K2Node_Event_attackCost", GetLocal(L, "attackCost"));
+        H.SetVar(self, "K2Node_Event_attackCost", GetLocal(L, "attackCost"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_unit_matilda_mk_iv", new Val[] { self, Val.Of(548) });
     L_0045:
@@ -189,7 +189,7 @@ public static Val OnStartOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_matilda_mk_iv", new Val[] { self, Val.Of(605) });
     L_0021:

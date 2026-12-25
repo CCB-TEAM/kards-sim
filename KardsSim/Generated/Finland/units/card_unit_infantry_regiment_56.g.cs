@@ -28,13 +28,13 @@ public static Val ExecuteUbergraph_card_unit_infantry_regiment_56(IHost H, Val s
         var __ret = Val.Nothing;
         L["EntryPoint"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        __ef.Push(775);
+        __ef.Push(776);
     L_0005:
         switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
         {
             case 354: goto L_0162;
             case 618: goto L_026A;
-            case 775: goto L_0307;
+            case 776: goto L_0308;
             default: goto __halt;
         }
     L_000F:
@@ -52,7 +52,7 @@ public static Val ExecuteUbergraph_card_unit_infantry_regiment_56(IHost H, Val s
             switch (__ef.Pop())
             {
                 case 354: goto L_0162;
-                case 775: goto L_0307;
+                case 776: goto L_0308;
                 default: goto __halt;
             }
         }
@@ -65,7 +65,7 @@ public static Val ExecuteUbergraph_card_unit_infantry_regiment_56(IHost H, Val s
             switch (__ef.Pop())
             {
                 case 354: goto L_0162;
-                case 775: goto L_0307;
+                case 776: goto L_0308;
                 default: goto __halt;
             }
         }
@@ -78,7 +78,7 @@ public static Val ExecuteUbergraph_card_unit_infantry_regiment_56(IHost H, Val s
         switch (__ef.Pop())
         {
             case 354: goto L_0162;
-            case 775: goto L_0307;
+            case 776: goto L_0308;
             default: goto __halt;
         }
     L_0162:
@@ -88,7 +88,7 @@ public static Val ExecuteUbergraph_card_unit_infantry_regiment_56(IHost H, Val s
     L_01A7:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCardsOnBoardBySide_cards") });
     L_01E2:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_0208:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -96,7 +96,7 @@ public static Val ExecuteUbergraph_card_unit_infantry_regiment_56(IHost H, Val s
             switch (__ef.Pop())
             {
                 case 354: goto L_0162;
-                case 775: goto L_0307;
+                case 776: goto L_0308;
                 default: goto __halt;
             }
         }
@@ -113,14 +113,14 @@ public static Val ExecuteUbergraph_card_unit_infantry_regiment_56(IHost H, Val s
     L_0265:
         goto L_0232;
     L_026A:
-        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, Val.Name("card_unit_sissi"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID"] = __v) });
-    L_02CA:
+        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, Val.Name("card_unit_sissi"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID"] = __v), Val.True });
+    L_02CB:
         _ = H.Call("GetCardsOnBoardBySide", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.True, Val.False, Val.Out(GetLocal(L, "CallFunc_GetCardsOnBoardBySide_cards"), __v => L["CallFunc_GetCardsOnBoardBySide_cards"] = __v) });
-    L_0302:
+    L_0303:
         goto L_024E;
-    L_0307:
+    L_0308:
         goto __halt;
-    L_0309:
+    L_030A:
         goto __halt;
     __halt:
         return __ret;
@@ -142,13 +142,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_infantry_regiment_56", new Val[] { self, Val.Of(618) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

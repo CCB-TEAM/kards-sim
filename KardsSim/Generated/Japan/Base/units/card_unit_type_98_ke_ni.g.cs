@@ -61,7 +61,7 @@ public static Val ExecuteUbergraph_card_unit_type_98_ke_ni(IHost H, Val self, Va
             }
         }
     L_00A8:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "tempCard"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(self, "tempCard"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_00E4:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool())
         {
@@ -74,7 +74,7 @@ public static Val ExecuteUbergraph_card_unit_type_98_ke_ni(IHost H, Val self, Va
             }
         }
     L_00EE:
-        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "tempCard"), "cardID"), H.GetMember(self, "cardID")) != 0);
+        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(self, "tempCard"), "cardID")).AsInt().CompareTo((H.GetMember(self, "cardID")).AsInt()) != 0);
     L_012A:
         if (!(GetLocal(L, "CallFunc_NotEqual_IntInt_ReturnValue")).AsBool())
         {
@@ -122,7 +122,7 @@ public static Val ExecuteUbergraph_card_unit_type_98_ke_ni(IHost H, Val self, Va
     L_025A:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCards_cards") });
     L_0295:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_02BB:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Not_PreBool_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool());
     L_02E1:
@@ -266,13 +266,13 @@ public static Val OnAfterOtherCardAttacks(IHost H, Val self, Val[] args)
         L["damageToDefender"] = args.Length > 2 ? args[2] : Val.Nothing;
         L["attackCost"] = args.Length > 3 ? args[3] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_defenderCard_1", GetLocal(L, "defenderCard"));
+        H.SetVar(self, "K2Node_Event_defenderCard_1", GetLocal(L, "defenderCard"));
     L_0012:
-        H.SetVar("K2Node_Event_attackerCard", GetLocal(L, "attackerCard"));
+        H.SetVar(self, "K2Node_Event_attackerCard", GetLocal(L, "attackerCard"));
     L_0024:
-        H.SetVar("K2Node_Event_damageToDefender", GetLocal(L, "damageToDefender"));
+        H.SetVar(self, "K2Node_Event_damageToDefender", GetLocal(L, "damageToDefender"));
     L_0036:
-        H.SetVar("K2Node_Event_attackCost", GetLocal(L, "attackCost"));
+        H.SetVar(self, "K2Node_Event_attackCost", GetLocal(L, "attackCost"));
     L_0048:
         _ = H.Call("ExecuteUbergraph_card_unit_type_98_ke_ni", new Val[] { self, Val.Of(1076) });
     L_0057:
@@ -293,9 +293,9 @@ public static Val OnBeforeOtherCardAttacks(IHost H, Val self, Val[] args)
         L["cardAttacking"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["defenderCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardAttacking", GetLocal(L, "cardAttacking"));
+        H.SetVar(self, "K2Node_Event_cardAttacking", GetLocal(L, "cardAttacking"));
     L_0012:
-        H.SetVar("K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
+        H.SetVar(self, "K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_type_98_ke_ni", new Val[] { self, Val.Of(1197) });
     L_0033:
@@ -332,7 +332,7 @@ public static Val OnEndOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_type_98_ke_ni", new Val[] { self, Val.Of(1077) });
     L_0021:
@@ -352,7 +352,7 @@ public static Val OnEnterPlay(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["method"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_method", GetLocal(L, "method"));
+        H.SetVar(self, "K2Node_Event_method", GetLocal(L, "method"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_type_98_ke_ni", new Val[] { self, Val.Of(846) });
     L_0021:
@@ -377,7 +377,7 @@ public static Val OnOtherCardAttacks(IHost H, Val self, Val[] args)
         var __out_AttackedAndStopped = args.Length > 3 ? args[3].As<Action<Val>>() : null;
         L["AttackedAndStopped"] = args.Length > 3 ? args[3].In : Val.Nothing;
     L_0000:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "cardAttacking"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "cardAttacking"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_003C:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_0194;
     L_004A:

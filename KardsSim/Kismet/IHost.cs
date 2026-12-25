@@ -13,9 +13,20 @@ public interface IHost
     // ---- 变量槽：局部变量 / 实例属性统一按名字存取 ----
     Val GetVar(string name);
     void SetVar(string name, Val v);
+    Val GetVar(Val self, string name);
+    void SetVar(Val self, string name, Val v);
 
     /// <summary>实例属性按 (对象, 属性名) 存取；obj 为 null 表示 self。</summary>
     Val GetMember(Val obj, string property);
+    // UE 的实例容器为默认构造的空集合。只在字节码明确使用容器写操作时创建。
+    Val GetContainer(Val obj, string property)
+    {
+        var value = GetMember(obj, property);
+        if (!value.IsNothing) return value;
+        value = MakeArray([]);
+        SetMember(obj, property, value);
+        return value;
+    }
     void SetMember(Val obj, string property, Val v);
 
     /// <summary>调用函数。args 已按 Kismet 的实参顺序排好（含 out 实参）。</summary>

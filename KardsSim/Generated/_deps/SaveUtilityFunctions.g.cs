@@ -74,13 +74,13 @@ public static Val GetFPSFromSave(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_01AB:
-        _ = H.Call("BranchOnPlatformType", new Val[] { self, Val.Out(__v => L["CallFunc_BranchOnPlatformType_Branches"] = __v) });
+        _ = H.Call("BranchOnPlatformType", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_BranchOnPlatformType_Branches"), __v => L["CallFunc_BranchOnPlatformType_Branches"] = __v) });
     L_01BE:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BranchOnPlatformType_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnPlatformType_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_01DD:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0219;
     L_01EB:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BranchOnPlatformType_Branches"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnPlatformType_Branches")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_020A:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_051D;
     L_0218:
@@ -103,7 +103,7 @@ public static Val GetFPSFromSave(IHost H, Val self, Val[] args)
     L_026F:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CustomGraphicsSettings") });
     L_02AA:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_02D0:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Not_PreBool_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool());
     L_02F6:
@@ -113,7 +113,7 @@ public static Val GetFPSFromSave(IHost H, Val self, Val[] args)
     L_031F:
         __ef.Push(1020);
     L_0324:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CustomGraphicsSettings"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CustomGraphicsSettings"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_035F:
         L["CallFunc_EqualEqual_StrStr_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "FromScalabilityLevel"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "QualityLevelLabel_15_F0BB456249AB6669EE5C72A5D4400125")) == 0);
     L_038E:
@@ -129,7 +129,7 @@ public static Val GetFPSFromSave(IHost H, Val self, Val[] args)
             }
         }
     L_0398:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CustomGraphicsSettings"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CustomGraphicsSettings"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_03D3:
         L["FPS"] = H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "FPSCap_19_CBEB27DF4CCA5321ADE5BB8F01C7DB20");
     L_03F7:
@@ -158,7 +158,7 @@ public static Val GetFPSFromSave(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_051D:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "GraphicsSettingsSaveGame"), "CustomFPS"), Val.Of(0)) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "GraphicsSettingsSaveGame"), "CustomFPS")).AsInt().CompareTo((Val.Of(0)).AsInt()) == 0);
     L_0555:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_05C6;
     L_0563:
@@ -191,7 +191,7 @@ public static Val IsStreamerMode(IHost H, Val self, Val[] args)
         var __out_OutIsStreamerMode = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["OutIsStreamerMode"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("LoadOtherSettings", new Val[] { self, Val.Out(__v => L["CallFunc_LoadOtherSettings_IsStreamerMode"] = __v), Val.Out(__v => L["CallFunc_LoadOtherSettings_SaveFileValid"] = __v) });
+        _ = H.Call("LoadOtherSettings", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_LoadOtherSettings_IsStreamerMode"), __v => L["CallFunc_LoadOtherSettings_IsStreamerMode"] = __v), Val.Out(GetLocal(L, "CallFunc_LoadOtherSettings_SaveFileValid"), __v => L["CallFunc_LoadOtherSettings_SaveFileValid"] = __v) });
     L_001C:
         if (!(GetLocal(L, "CallFunc_LoadOtherSettings_SaveFileValid")).AsBool()) goto L_0042;
     L_002A:
@@ -218,7 +218,7 @@ public static Val Load_Mobile_App_Review(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
         var __out_Mobile_App_Review = args.Length > 1 ? args[1].As<Action<Val>>() : null;
-        L["Mobile App Review"] = Val.Nothing;
+        L["Mobile App Review"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
         L["CallFunc_DoesSaveGameExist_ReturnValue"] = H.Call("DoesSaveGameExist", new Val[] { Val.Ref("GameplayStatics"), Val.Of("MobileAppReview"), Val.Of(0) });
     L_002A:
@@ -259,7 +259,7 @@ public static Val LoadDevChinaISBN(IHost H, Val self, Val[] args)
         var __out_isISBN = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["isISBN"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
+        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), __v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
     L_0020:
         L["isISBN"] = H.GetMember(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), "IsChinaISBNEnabled");
     L_0049:
@@ -284,36 +284,52 @@ public static Val LoadDeveloperSettings(IHost H, Val self, Val[] args)
     L_0000:
         L["SaveSlot"] = Val.Of(0);
     L_0014:
-        L["CallFunc_GetEnumeratorUserFriendlyName_ReturnValue_2"] = H.Call("GetEnumeratorUserFriendlyName", new Val[] { Val.Ref("KismetNodeHelperLibrary"), Val.Ref("E_SaveSlot"), GetLocal(L, "SaveSlot") });
-    L_0042:
-        L["CallFunc_DoesSaveGameExist_ReturnValue"] = H.Call("DoesSaveGameExist", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue_2"), Val.Of(0) });
-    L_0064:
-        if (!(GetLocal(L, "CallFunc_DoesSaveGameExist_ReturnValue")).AsBool()) goto L_0129;
-    L_0072:
-        L["CallFunc_GetEnumeratorUserFriendlyName_ReturnValue_1"] = H.Call("GetEnumeratorUserFriendlyName", new Val[] { Val.Ref("KismetNodeHelperLibrary"), Val.Ref("E_SaveSlot"), GetLocal(L, "SaveSlot") });
-    L_00A0:
-        L["CallFunc_LoadGameFromSlot_ReturnValue"] = H.Call("LoadGameFromSlot", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue_1"), Val.Of(0) });
-    L_00C2:
-        L["K2Node_DynamicCast_AsBP_Save_Developer_Settings"] = GetLocal(L, "CallFunc_LoadGameFromSlot_ReturnValue");
-    L_00E6:
-        L["K2Node_DynamicCast_bSuccess"] = GetLocal(L, "K2Node_DynamicCast_AsBP_Save_Developer_Settings");
-    L_0103:
-        if (!(GetLocal(L, "K2Node_DynamicCast_bSuccess")).AsBool()) goto L_0129;
-    L_0111:
-        L["DeveloperSettings"] = GetLocal(L, "K2Node_DynamicCast_AsBP_Save_Developer_Settings");
-    L_0124:
-        goto L_01B2;
-    L_0129:
+        L["CallFunc_isConsole_ReturnValue"] = H.Call("isConsole", new Val[] { self });
+    L_0028:
+        L["CallFunc_GetBuildConfiguration_ReturnValue"] = H.Call("GetBuildConfiguration", new Val[] { Val.Ref("KismetSystemLibrary") });
+    L_0044:
+        L["CallFunc_Contains_ReturnValue"] = H.Call("Contains", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_GetBuildConfiguration_ReturnValue"), Val.Of("shipping"), Val.False, Val.False });
+    L_006D:
+        L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Contains_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_isConsole_ReturnValue")).AsBool());
+    L_0093:
+        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool()) goto L_00D6;
+    L_00A1:
         L["CallFunc_CreateSaveGameObject_ReturnValue"] = H.Call("CreateSaveGameObject", new Val[] { Val.Ref("GameplayStatics"), Val.Ref("BP_SaveDeveloperSettings") });
-    L_0146:
-        L["CallFunc_GetEnumeratorUserFriendlyName_ReturnValue"] = H.Call("GetEnumeratorUserFriendlyName", new Val[] { Val.Ref("KismetNodeHelperLibrary"), Val.Ref("E_SaveSlot"), GetLocal(L, "SaveSlot") });
-    L_0174:
-        L["CallFunc_SaveGameToSlot_ReturnValue"] = H.Call("SaveGameToSlot", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "CallFunc_CreateSaveGameObject_ReturnValue"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue"), Val.Of(0) });
-    L_019F:
+    L_00BE:
         L["DeveloperSettings"] = GetLocal(L, "CallFunc_CreateSaveGameObject_ReturnValue");
-    L_01B2:
+    L_00D1:
+        goto L_0274;
+    L_00D6:
+        L["CallFunc_GetEnumeratorUserFriendlyName_ReturnValue_2"] = H.Call("GetEnumeratorUserFriendlyName", new Val[] { Val.Ref("KismetNodeHelperLibrary"), Val.Ref("E_SaveSlot"), GetLocal(L, "SaveSlot") });
+    L_0104:
+        L["CallFunc_DoesSaveGameExist_ReturnValue"] = H.Call("DoesSaveGameExist", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue_2"), Val.Of(0) });
+    L_0126:
+        if (!(GetLocal(L, "CallFunc_DoesSaveGameExist_ReturnValue")).AsBool()) goto L_01EB;
+    L_0134:
+        L["CallFunc_GetEnumeratorUserFriendlyName_ReturnValue_1"] = H.Call("GetEnumeratorUserFriendlyName", new Val[] { Val.Ref("KismetNodeHelperLibrary"), Val.Ref("E_SaveSlot"), GetLocal(L, "SaveSlot") });
+    L_0162:
+        L["CallFunc_LoadGameFromSlot_ReturnValue"] = H.Call("LoadGameFromSlot", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue_1"), Val.Of(0) });
+    L_0184:
+        L["K2Node_DynamicCast_AsBP_Save_Developer_Settings"] = GetLocal(L, "CallFunc_LoadGameFromSlot_ReturnValue");
+    L_01A8:
+        L["K2Node_DynamicCast_bSuccess"] = GetLocal(L, "K2Node_DynamicCast_AsBP_Save_Developer_Settings");
+    L_01C5:
+        if (!(GetLocal(L, "K2Node_DynamicCast_bSuccess")).AsBool()) goto L_01EB;
+    L_01D3:
+        L["DeveloperSettings"] = GetLocal(L, "K2Node_DynamicCast_AsBP_Save_Developer_Settings");
+    L_01E6:
+        goto L_0274;
+    L_01EB:
+        L["CallFunc_CreateSaveGameObject_ReturnValue_1"] = H.Call("CreateSaveGameObject", new Val[] { Val.Ref("GameplayStatics"), Val.Ref("BP_SaveDeveloperSettings") });
+    L_0208:
+        L["CallFunc_GetEnumeratorUserFriendlyName_ReturnValue"] = H.Call("GetEnumeratorUserFriendlyName", new Val[] { Val.Ref("KismetNodeHelperLibrary"), Val.Ref("E_SaveSlot"), GetLocal(L, "SaveSlot") });
+    L_0236:
+        L["CallFunc_SaveGameToSlot_ReturnValue"] = H.Call("SaveGameToSlot", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "CallFunc_CreateSaveGameObject_ReturnValue_1"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue"), Val.Of(0) });
+    L_0261:
+        L["DeveloperSettings"] = GetLocal(L, "CallFunc_CreateSaveGameObject_ReturnValue_1");
+    L_0274:
         goto __halt;
-    L_01B4:
+    L_0276:
         goto __halt;
     __halt:
         __out_DeveloperSettings?.Invoke(L["DeveloperSettings"]);
@@ -364,7 +380,7 @@ public static Val LoadLocalNotificationTest(IHost H, Val self, Val[] args)
         var __out_NotificationTest = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["NotificationTest"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
+        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), __v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
     L_0020:
         L["NotificationTest"] = H.GetMember(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), "LocalNotificationTest");
     L_0049:
@@ -446,13 +462,13 @@ public static Val LoadOrCreateMobileContentScaleFactorFromSave(IHost H, Val self
     L_0164:
         L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
     L_0181:
-        L["CallFunc_GetInt_ReturnValue"] = H.Call("GetInt", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of("android_default_mobilecontentscale"), GetLocal(L, "CallFunc_GetInt_Value") });
+        L["CallFunc_GetInt_ReturnValue"] = H.Call("GetInt", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of("android_default_mobilecontentscale"), Val.Out(GetLocal(L, "CallFunc_GetInt_Value"), __v => L["CallFunc_GetInt_Value"] = __v) });
     L_01D8:
         if (!(GetLocal(L, "CallFunc_GetInt_ReturnValue")).AsBool()) goto L_0337;
     L_01E6:
         L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
     L_0203:
-        L["CallFunc_GetInt_ReturnValue"] = H.Call("GetInt", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of("android_default_mobilecontentscale"), GetLocal(L, "CallFunc_GetInt_Value") });
+        L["CallFunc_GetInt_ReturnValue"] = H.Call("GetInt", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of("android_default_mobilecontentscale"), Val.Out(GetLocal(L, "CallFunc_GetInt_Value"), __v => L["CallFunc_GetInt_Value"] = __v) });
     L_025A:
         L["CallFunc_Conv_IntToDouble_ReturnValue"] = H.Call("Conv_IntToDouble", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetInt_Value") });
     L_027F:
@@ -530,7 +546,7 @@ public static Val LoadShowDevUI(IHost H, Val self, Val[] args)
         var __out_ShowDevUI = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["ShowDevUI"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
+        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), __v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
     L_0020:
         L["ShowDevUI"] = H.GetMember(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), "ShowDevUI");
     L_0049:
@@ -553,7 +569,7 @@ public static Val LoadShowFPS(IHost H, Val self, Val[] args)
         var __out_ShowFPS = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["ShowFPS"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
+        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), __v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
     L_0020:
         L["ShowFPS"] = H.GetMember(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), "ShowFPS");
     L_0049:
@@ -576,7 +592,7 @@ public static Val LoadShowMoveNumbers(IHost H, Val self, Val[] args)
         var __out_ShowMoveNumbers = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["ShowMoveNumbers"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
+        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), __v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
     L_0020:
         L["ShowMoveNumbers"] = H.GetMember(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), "ShowMoveNumbers");
     L_0049:
@@ -599,7 +615,7 @@ public static Val LoadShowScreenMessages(IHost H, Val self, Val[] args)
         var __out_ShowScreenMessages = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["ShowScreenMessages"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
+        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), __v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
     L_0020:
         L["ShowScreenMessages"] = H.GetMember(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), "ShowScreenMessages");
     L_0049:
@@ -665,7 +681,7 @@ public static Val LoadSubscribeTest(IHost H, Val self, Val[] args)
         var __out_SubscribeTest = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["SubscribeTest"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
+        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), __v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
     L_0020:
         L["SubscribeTest"] = H.GetMember(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), "SubcsribeTest");
     L_0049:
@@ -687,7 +703,7 @@ public static Val SaveDevChinaISBN(IHost H, Val self, Val[] args)
         L["isISBN"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
+        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), __v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
     L_0020:
         H.SetMember(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), "IsChinaISBNEnabled", GetLocal(L, "isISBN"));
     L_0049:
@@ -754,7 +770,7 @@ public static Val SaveLocalNotificationTest(IHost H, Val self, Val[] args)
         L["NotificationTest"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
+        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), __v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
     L_0020:
         H.SetMember(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), "LocalNotificationTest", GetLocal(L, "NotificationTest"));
     L_0049:
@@ -836,14 +852,15 @@ public static Val SaveSentFTUEEvent(IHost H, Val self, Val[] args)
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
         var __out_alreadyExists = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["alreadyExists"] = args.Length > 2 ? args[2].In : Val.Nothing;
+        L["sentFTUEEvents"] = H.MakeArray(new Val[] { });
     L_0000:
-        _ = H.Call("LoadSentFTUEEvents", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_LoadSentFTUEEvents_sentFTUEEvents"] = __v) });
+        _ = H.Call("LoadSentFTUEEvents", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_LoadSentFTUEEvents_sentFTUEEvents"), __v => L["CallFunc_LoadSentFTUEEvents_sentFTUEEvents"] = __v) });
     L_0020:
         L["sentFTUEEvents"] = GetLocal(L, "CallFunc_LoadSentFTUEEvents_sentFTUEEvents");
     L_003B:
         L["CallFunc_Array_AddUnique_ReturnValue"] = H.Call("Array_AddUnique", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "sentFTUEEvents"), GetLocal(L, "newFTUEEvent") });
     L_007F:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_AddUnique_ReturnValue"), Val.Of(-1)) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Array_AddUnique_ReturnValue")).AsInt().CompareTo((Val.Of(-1)).AsInt()) == 0);
     L_00A1:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_00BF;
     L_00AF:
@@ -877,7 +894,7 @@ public static Val SaveShowDevUI(IHost H, Val self, Val[] args)
         L["ShowDevUI"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
+        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), __v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
     L_0020:
         H.SetMember(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), "ShowDevUI", GetLocal(L, "ShowDevUI"));
     L_0049:
@@ -900,7 +917,7 @@ public static Val SaveShowFPS(IHost H, Val self, Val[] args)
         L["ShowFPS"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
+        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), __v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
     L_0020:
         H.SetMember(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), "ShowFPS", GetLocal(L, "ShowFPS"));
     L_0049:
@@ -923,7 +940,7 @@ public static Val SaveShowMoveNumbers(IHost H, Val self, Val[] args)
         L["ShowMoveNumbers"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
+        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), __v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
     L_0020:
         H.SetMember(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), "ShowMoveNumbers", GetLocal(L, "ShowMoveNumbers"));
     L_0049:
@@ -946,7 +963,7 @@ public static Val SaveShowScreenMessages(IHost H, Val self, Val[] args)
         L["ShowScreenMessages"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
+        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), __v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
     L_0020:
         H.SetMember(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), "ShowScreenMessages", GetLocal(L, "ShowScreenMessages"));
     L_0049:
@@ -1000,7 +1017,7 @@ public static Val SaveSubscribeTest(IHost H, Val self, Val[] args)
         L["SubcsribeTest"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
+        _ = H.Call("LoadDeveloperSettings", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), __v => L["CallFunc_LoadDeveloperSettings_DeveloperSettings"] = __v) });
     L_0020:
         H.SetMember(GetLocal(L, "CallFunc_LoadDeveloperSettings_DeveloperSettings"), "SubcsribeTest", GetLocal(L, "SubcsribeTest"));
     L_0049:

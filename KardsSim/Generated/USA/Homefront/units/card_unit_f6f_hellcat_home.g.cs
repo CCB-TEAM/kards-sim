@@ -28,13 +28,13 @@ public static Val ExecuteUbergraph_card_unit_f6f_hellcat_home(IHost H, Val self,
         var __ret = Val.Nothing;
         L["EntryPoint"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        __ef.Push(1100);
+        __ef.Push(1215);
     L_0005:
         switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
         {
             case 895: goto L_037F;
             case 969: goto L_03C9;
-            case 1100: goto L_044C;
+            case 1215: goto L_04BF;
             default: goto __halt;
         }
     L_000F:
@@ -50,7 +50,7 @@ public static Val ExecuteUbergraph_card_unit_f6f_hellcat_home(IHost H, Val self,
     L_009B:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetDeckByside_deckCardIDs") });
     L_00D6:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00FC:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Not_PreBool_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool());
     L_0122:
@@ -74,7 +74,7 @@ public static Val ExecuteUbergraph_card_unit_f6f_hellcat_home(IHost H, Val self,
             switch (__ef.Pop())
             {
                 case 895: goto L_037F;
-                case 1100: goto L_044C;
+                case 1215: goto L_04BF;
                 default: goto __halt;
             }
         }
@@ -93,7 +93,7 @@ public static Val ExecuteUbergraph_card_unit_f6f_hellcat_home(IHost H, Val self,
         switch (__ef.Pop())
         {
             case 895: goto L_037F;
-            case 1100: goto L_044C;
+            case 1215: goto L_04BF;
             default: goto __halt;
         }
     L_02F0:
@@ -105,7 +105,7 @@ public static Val ExecuteUbergraph_card_unit_f6f_hellcat_home(IHost H, Val self,
         switch (__ef.Pop())
         {
             case 895: goto L_037F;
-            case 1100: goto L_044C;
+            case 1215: goto L_04BF;
             default: goto __halt;
         }
     L_037F:
@@ -119,10 +119,25 @@ public static Val ExecuteUbergraph_card_unit_f6f_hellcat_home(IHost H, Val self,
     L_0408:
         _ = H.Call("ChangeDefense", new Val[] { H.GetMember(self, "cardFunction"), self, H.GetMember(self, "cardID"), Val.Of(1), Val.Of(1), Val.False, Val.Out(GetLocal(L, "CallFunc_ChangeDefense_qqq_1"), __v => L["CallFunc_ChangeDefense_qqq_1"] = __v) });
     L_0447:
+        _ = H.Call("GetDeckByside", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_GetDeckByside_deckCardIDs"), __v => L["CallFunc_GetDeckByside_deckCardIDs"] = __v) });
+    L_047D:
+        L["CallFunc_Array_IsNotEmpty_ReturnValue"] = H.Call("Array_IsNotEmpty", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetDeckByside_deckCardIDs") });
+    L_04B0:
+        if (!(GetLocal(L, "CallFunc_Array_IsNotEmpty_ReturnValue")).AsBool())
+        {
+            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+            switch (__ef.Pop())
+            {
+                case 895: goto L_037F;
+                case 1215: goto L_04BF;
+                default: goto __halt;
+            }
+        }
+    L_04BA:
         goto L_000F;
-    L_044C:
+    L_04BF:
         goto __halt;
-    L_044E:
+    L_04C1:
         goto __halt;
     __halt:
         return __ret;
@@ -203,7 +218,7 @@ public static Val OnBeforeAttack(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["defenderCard"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
+        H.SetVar(self, "K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_f6f_hellcat_home", new Val[] { self, Val.Of(969) });
     L_0021:

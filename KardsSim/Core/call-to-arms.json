@@ -1,0 +1,787 @@
+{
+  "Expansion": "CallToArms",
+  "Date": "2026-12-08",
+  "New": [
+    {
+      "Code": "DF",
+      "Id": "card_unit_7th_brigade_anzac_vet",
+      "Set": "Special"
+    },
+    {
+      "Code": "DG",
+      "Id": "card_unit_7th_brigade_anzac",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "DH",
+      "Id": "card_unit_4th_brigade_nz",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "DI",
+      "Id": "card_unit_3_7_inch_mountain_howitzer",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "DJ",
+      "Id": "card_event_repel_the_attack",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "DK",
+      "Id": "card_event_forward_base_anzac",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "DL",
+      "Id": "card_event_corps_command",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "DM",
+      "Id": "card_event_parachute_assault",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "DN",
+      "Id": "card_event_usaaf",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "DO",
+      "Id": "card_unit_1st_infantry_regiment_us",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "DQ",
+      "Id": "card_unit_the_holy_boys",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "DR",
+      "Id": "card_unit_2nd_west_africa",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "DS",
+      "Id": "card_event_the_rock_of_gibraltar",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "DT",
+      "Id": "card_event_pams",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "DU",
+      "Id": "card_event_ski_troops",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "DV",
+      "Id": "card_event_rally_caledonia",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "DW",
+      "Id": "card_event_rasputitsa",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "DX",
+      "Id": "card_unit_102_rifles",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "DY",
+      "Id": "card_unit_102_rifles_vet",
+      "Set": "Special"
+    },
+    {
+      "Code": "DZ",
+      "Id": "card_unit_75th_rifle_regiment",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "E0",
+      "Id": "card_unit_stz_5_katyusha",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "E1",
+      "Id": "card_unit_panther_a_zimm",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "E2",
+      "Id": "card_unit_14_panzergrenadier_vet",
+      "Set": "Special"
+    },
+    {
+      "Code": "E3",
+      "Id": "card_unit_14_panzergrenadier",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "E4",
+      "Id": "card_event_tank_wedge",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "E5",
+      "Id": "card_unit_28th_infantry_regiment",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "E6",
+      "Id": "card_unit_4th_alpini_regiment",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "E7",
+      "Id": "card_event_ferocious_assault",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "E8",
+      "Id": "card_event_last_ditch_force",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "E9",
+      "Id": "card_unit_1st_recon",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "EA",
+      "Id": "card_event_metaxas_line",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "EB",
+      "Id": "card_event_shadow_scheme",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "EC",
+      "Id": "card_event_war_guarantees",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "ED",
+      "Id": "card_event_y_service",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "EE",
+      "Id": "card_unit_1st_transvaal",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "EF",
+      "Id": "card_unit_6th_gurkha_rifles",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "EG",
+      "Id": "card_unit_essex_regiment",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "EI",
+      "Id": "card_unit_saucy_sixth",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "EK",
+      "Id": "card_unit_t17e1_staghound",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "EL",
+      "Id": "card_unit_the_steelbacks",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "EM",
+      "Id": "card_event_go_time",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "EN",
+      "Id": "card_unit_blenheim_mk_iv_fin",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "EO",
+      "Id": "card_unit_infantry_regiment_23",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "EP",
+      "Id": "card_event_defense_council",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "EQ",
+      "Id": "card_unit_13e_dble",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "ES",
+      "Id": "card_unit_tuvan_people_army",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "ET",
+      "Id": "card_unit_panfilov_division",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "EU",
+      "Id": "card_unit_ob_2_armored_train",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "EV",
+      "Id": "card_unit_52nd_rifle_regiment",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "EW",
+      "Id": "card_unit_51st_voroshilov",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "EX",
+      "Id": "card_unit_211th_basargino_inv",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "EY",
+      "Id": "card_unit_172nd_rifle_regiment",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "EZ",
+      "Id": "card_unit_163rd_rifles",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Ea",
+      "Id": "card_unit_j2m_raiden",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "Eb",
+      "Id": "card_unit_116th_infantry_regiment",
+      "Set": "OceaniaStorm"
+    },
+    {
+      "Code": "Ed",
+      "Id": "card_event_whispering_death",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Ee",
+      "Id": "card_unit_beaufighter_mk_21_anz",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Ef",
+      "Id": "card_unit_the_adelaide_rifles",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Eg",
+      "Id": "card_unit_usaaf_spitfire_v",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Eh",
+      "Id": "card_unit_thunderbird_inv",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Ei",
+      "Id": "card_unit_the_lost_battalion",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Ej",
+      "Id": "card_unit_sampaio_regiment",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Ek",
+      "Id": "card_unit_rock_of_the_marne",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "El",
+      "Id": "card_unit_merril_marauder",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Em",
+      "Id": "card_unit_m3a1_satan",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "En",
+      "Id": "card_unit_casu_inv",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Eo",
+      "Id": "card_unit_16th_infantry_regiment",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Ep",
+      "Id": "card_event_napalm_inv",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Eq",
+      "Id": "card_event_flying_tigers_inv",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Er",
+      "Id": "card_event_counter_battery",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Es",
+      "Id": "card_event_code_talkers",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Et",
+      "Id": "card_event_brotherhood_of_the_fbi",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Eu",
+      "Id": "card_event_aztec_eagles",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Ev",
+      "Id": "card_event_alamo_scouts",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Ew",
+      "Id": "card_event_dawn_and_dusk",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Ex",
+      "Id": "card_event_defend_the_pass",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Ey",
+      "Id": "card_event_disastrous_victory",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Ez",
+      "Id": "card_event_intervention",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "F0",
+      "Id": "card_event_strike_at_the_rear",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "F1",
+      "Id": "card_event_reactivation",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "F2",
+      "Id": "card_event_raging_battle",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "F3",
+      "Id": "card_event_planned_offensive_sov",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "F4",
+      "Id": "card_event_patriotic_appeal",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "F6",
+      "Id": "card_event_chance_encounter",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "F7",
+      "Id": "card_unit_debrecen_division",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "F8",
+      "Id": "card_event_brandenburgers",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "F9",
+      "Id": "card_event_command_and_conquer",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "FB",
+      "Id": "card_unit_giretsu",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "FC",
+      "Id": "card_unit_demons_of_tanba",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "FD",
+      "Id": "card_unit_asahikawa_regiment",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "FG",
+      "Id": "card_event_victory_monument",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "FH",
+      "Id": "card_event_road_to_rangoon",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "FI",
+      "Id": "card_event_raiding_group",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "FJ",
+      "Id": "card_event_battleship_row",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "FK",
+      "Id": "card_unit_23rd_infantry_brigade",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "FL",
+      "Id": "card_event_final_attack",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "FM",
+      "Id": "card_event_air_raid",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "FN",
+      "Id": "card_event_abcd_encirclement",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "FO",
+      "Id": "card_unit_sd_kfz_232_6_rad",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "FP",
+      "Id": "card_unit_125_border_defense",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "FQ",
+      "Id": "card_unit_7th_ascari",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "FR",
+      "Id": "card_event_line_of_fire_inv",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "FS",
+      "Id": "card_unit_154th_regiment",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "FT",
+      "Id": "card_unit_okayama_regiment_inv",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "FU",
+      "Id": "card_unit_1st_canadian_parachute",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "FV",
+      "Id": "card_unit_1er_spahis_marocains",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "FW",
+      "Id": "card_unit_polish_m3_stuart",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "FX",
+      "Id": "card_unit_28th_infantry_detachment",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "FY",
+      "Id": "card_unit_niigata_regiment",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Fa",
+      "Id": "card_event_humble",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Fb",
+      "Id": "card_event_invasion",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Fc",
+      "Id": "card_event_set_up_to_fall",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Fd",
+      "Id": "card_event_tactical_maneuvers_ger",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Fe",
+      "Id": "card_event_the_pact_expands",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Ff",
+      "Id": "card_unit_115_panzergrenadier",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Fh",
+      "Id": "card_unit_159_infantry_regiment",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Fi",
+      "Id": "card_unit_580_infantry_regiment",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Fj",
+      "Id": "card_unit_90_grenadier",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Fk",
+      "Id": "card_unit_croatian_legion",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Fl",
+      "Id": "card_unit_oldenburg_regiment",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Fm",
+      "Id": "card_unit_panzer_token",
+      "Set": "OnlySpawnable"
+    },
+    {
+      "Code": "Fo",
+      "Id": "card_unit_tatra_division",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Fp",
+      "Id": "card_unit_7th_infantry_regiment",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Fr",
+      "Id": "card_event_westerplatte",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Fs",
+      "Id": "card_event_red_sea_flotilla",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Fu",
+      "Id": "card_unit_l3_35",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Fv",
+      "Id": "card_unit_neutral_guard",
+      "Set": "OnlySpawnable"
+    },
+    {
+      "Code": "Fw",
+      "Id": "card_unit_neutral_force",
+      "Set": "OnlySpawnable"
+    },
+    {
+      "Code": "Fx",
+      "Id": "card_unit_neutral_battalion",
+      "Set": "OnlySpawnable"
+    },
+    {
+      "Code": "Fy",
+      "Id": "card_unit_ki_48_lily",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "Gd",
+      "Id": "card_unit_seafire_xv",
+      "Set": "CallToArms"
+    },
+    {
+      "Code": "xp",
+      "Id": "card_unit_30_infantry_regiment",
+      "Set": "OceaniaStorm"
+    }
+  ],
+  "Permanent": [
+    "04 06 07 08 09 0B 0F 0G 0Z 0b 0c 0d 0f 0g 0h 0i 0l 0m 0o 0p 0q 0t 15 17",
+    "18 19 1A 1C 1D 1H 1L 1M 1O 1S 1T 1V 1W 1a 1c 1d 1f 1g 1h 1i 1k 1n 1o 1q",
+    "1r 1t 1u 1v 1w 1x 2A 2B 2D 2E 2H 2O 2Q 2R 2S 2U 2V 2W 2X 2Y 2Z 2i 2l 2p",
+    "2y 2z 30 31 39 3L 3M 3N 3P 3Q 3V 3X 3b 3e 3g 3h 3j 3m 42 43 44 45 4B 4E",
+    "4G 4H 4J 4d 4f 4g 4i 4j 4m 4n 4p 4q 4r 4s 4t 4v 4w 4z 57 5B 5F 5G 5H 5M",
+    "5N 5Q 5Z 5a 5e 5h 5i 5j 5k 5m 5o 5s 5t 5u 5w 5y 61 62 63 64 67 6B 6C 6D",
+    "6H 6K 6L 6Q 6R 6U 6Y 6x 6y 70 71 72 75 79 7E 7H 7J 7M 7N 7O 7P 7S 7h 7i",
+    "7j 7l 7m 7o 7q 7s 7t 82 84 88 89 8C 8F 8I 8L 8M 8N 8P 8Q 8S 8U 8V 8X 8c",
+    "8e 8g 91 94 96 97 98 99 9A 9a 9b 9e 9i 9k 9l 9m 9n 9p 9s 9t 9v 9x DG DI",
+    "DL bB bC bE bI bJ bK bL bN bO bP bQ bR bi bk bn bp bq br bu cB cD cG cH",
+    "cK cN cP cQ cW cZ cp cr ct cu cx d2 d3 d4 d6 d7 d8 da db dd de df dh di",
+    "dk eY eZ fG fK fX fr g2 g3 gC gL gQ gU gV gb gd gi gs gv h3 h4 h5 h8 hG",
+    "hR hV hW hY hZ ha i5 i7 iD iI iJ iL iM iV iX iZ id ih ij il im in io it",
+    "iw iz j4 j9 jJ jK jM jQ jS jZ jj jn jo jp jq jy k5 lF lI lU lV lk m6 m8",
+    "mP mT mX ma me mk ml mt n3 n8 nL nV nb nc ne ng nj nl nm no nv o1 o4 o7",
+    "o9 ob oh ot p9 pM pq q2 q3 qh qk r9 rL rM rN rZ rc rf rh s0 s1 s7 sX sY",
+    "sj sl vU w2 wG wX wi wy x5 xU xV xW xX xj xz y0 y1 y3 y4 y7 y8 yX ya yc",
+    "yd zn"
+  ],
+  "Active": [
+    "05 0e 0r 10 1G 1b 1y 2h 33 34 3c 3i 3n 4A 4F 5I 5P 5U 5l 5v 5x 66 6I 6W",
+    "6X 6Z 7F 7K 7Y 7Z 7b 7e 8h 8r 9j By DB DC DD DH DJ DK DM DN DO DQ DR DS",
+    "DT DU DV DW DX DZ Dw Dy E0 E1 E3 E4 E5 E6 E7 E8 E9 EA EB EC ED EE EF EG",
+    "EI EK EL EM EN EO EP EQ ES ET EU EV EW EX EY EZ Ea Eb Ed Ee Ef Eg Eh Ei",
+    "Ej Ek El Em En Eo Ep Eq Er Es Et Eu Ev Ew Ex Ey Ez F0 F1 F2 F3 F4 F6 F7",
+    "F8 F9 FB FC FD FG FH FI FJ FK FL FM FN FO FP FQ FR FS FT FU FV FW FX FY",
+    "Fa Fb Fc Fd Fe Ff Fh Fi Fj Fk Fl Fo Fp Fr Fs Fu Fy Gd bl bm cJ cT cV cY",
+    "cq cv dn dv eF eL f5 fL fN fT fU fY fl g6 g9 gE gH gP gg gl hH hS hX i8",
+    "iQ iR iS iT ia j8 jA jD jF jH jN jW jb jg k0 kH lK lW ld lg mS mp n7 nU",
+    "nt qY sC sD sG sH sI sJ sK sO sP sQ sR sS sT sU sV sW sZ st su sv sx sy",
+    "t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 tC tD tE tF tG tH tJ tK tL tM tO tQ tT tU",
+    "tV tW tX tY ta tc td tf tg th tj tk tl tm to tp tq tr ts tt tu tv tx ty",
+    "tz u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 uD uE ux uy uz v5 v6 v7 v8 v9 vK vL vM",
+    "vN vO vP vQ vR vS vT vV vW vX vY va vb vc vd ve vf vg vh vi vj vk vl vm",
+    "vn w0 w1 w3 w4 w5 w6 w7 w8 w9 wA wB wC wD wE wF wH wI wJ wK wL wM wN wO",
+    "wP wQ wR wS wT wU wV wW wY wZ wa wb wc wd we wf wg wh wj wl wm wn wo wp",
+    "wq wr ws wt wu wv ww wx wz x0 x1 x2 x3 x4 x6 x7 x8 x9 xA xB xS xY xb xc",
+    "xe xf xg xi xk xl xm xn xo xp xq xr xt xu xv xx xy y2 y5 y6 y9 yB yD yE",
+    "yF yG yH yJ yL yM yN yO yP yQ yR yS yT yU yV yW yZ yb ys yt yu yv yw yx",
+    "yz z0 z1 z2 z4 z5 z6 z7 z8 z9 zB zC za zb zc zd ze zf zg zh zi zj zk zl",
+    "zm zo zp zq zs zt zu zv zw zx"
+  ],
+  "Reserve": [
+    "01 02 03 0A 0C 0D 0E 0Y 0a 0j 0k 0n 0s 0u 0v 0w 0x 0y 0z 11 12 13 14 16",
+    "1B 1E 1F 1J 1K 1N 1Q 1R 1U 1e 1j 1l 1m 1s 1z 2C 2F 2L 2N 2P 2T 2j 2k 2n",
+    "2o 2v 2w 2x 32 35 36 37 38 3O 3R 3S 3T 3U 3W 3Y 3Z 3a 3d 3f 3k 3l 40 41",
+    "46 47 48 49 4C 4D 4I 4M 4a 4b 4c 4e 4h 4k 4l 4o 4u 4x 4y 54 55 56 58 59",
+    "5A 5C 5D 5E 5K 5O 5R 5S 5V 5W 5X 5Y 5d 5f 5g 5n 5p 5z 60 65 68 6A 6E 6F",
+    "6G 6J 6M 6N 6O 6P 6S 6T 6V 6w 6z 73 74 76 77 78 7G 7I 7L 7Q 7R 7T 7U 7V",
+    "7W 7X 7a 7c 7d 7f 7g 7k 7n 7p 7r 7x 80 81 83 85 86 87 8B 8D 8E 8G 8H 8J",
+    "8K 8O 8R 8T 8W 8Y 8Z 8a 8b 8d 8f 8i 8j 90 92 93 95 9c 9d 9g 9h 9r 9w 9y",
+    "9z aX bA bD bF bG bH bM bS bT bU bV bj bo bs bt bv bw bx by bz cA cC cE",
+    "cF cI cL cM cO cR cS cU cX cs cw cy cz d1 d5 d9 dc dg dj dl dm dt eB eG",
+    "eH eW eX f4 f7 fA fJ fO fP fQ fR fS fV fW fZ fb fc fm fo fq ft fu fx g0",
+    "g1 g5 g7 g8 gA gB gD gF gI gJ gK gM gS gT gW gY gZ ga gc ge gj gk gm gn",
+    "gp gr gw gz h7 h9 hD hE hF hI hJ hK hL hM hN hO hP hQ hT hU i0 i1 i2 i3",
+    "i4 i6 i9 iA iB iC iE iF iH iK iO iP iU iW iY ic ie if ig ii ik ip iq ir",
+    "is iu iv j0 j1 j2 j3 j5 j6 j7 jB jC jE jG jI jL jO jP jR jT jU jV jX jY",
+    "ja jd je jf jh ji jk jl jm jr js jt ju jv jx jz k1 k3 k4 k6 k7 k8 kA kF",
+    "kK kp kx lA lB lC lD lE lG lH lJ lL lM lN lO lP lQ lR lS lT lX lY lZ le",
+    "lf lh li lj ll lm ln lo lp lq lr ls lt lu lv lw lx ly lz m0 m1 m2 m3 m4",
+    "m5 m7 m9 mA mB mC mD mE mF mG mH mI mJ mK mL mM mN mO mQ mR mU mV mW mY",
+    "mZ mb mc md mf mg mh mi mj mm mn mo mq mr ms mu mv mw mx my mz n0 n1 n2",
+    "n4 n5 n6 n9 nA nB nC nD nE nF nG nH nI nJ nK nM nN nO nP nQ nR nS nT nW",
+    "nX nY nZ na nd nf nh ni nk nn np nq nr ns nu nw nx ny nz o0 o2 o3 o5 o6",
+    "o8 oA oB oC oD oE oF oG oH oI oJ oK oL oM oN oO oP oQ oR oS oT oU oV oW",
+    "oX oY oZ oa oc od oe of og on oo op oq or os ou ov ow ox oy oz p0 p1 p2",
+    "p3 p4 p5 p6 p7 p8 pA pB pC pD pE pF pG pH pI pJ pK pL pN pO pP pQ pR pS",
+    "pU pV pW pZ pa pb pc pd pe pf pg ph pi pj pk pl pm pn po pp pr ps pt pu",
+    "pv pw px py pz q0 q1 q4 q5 q6 q7 q8 q9 qA qB qC qD qE qF qG qH qI qJ qK",
+    "qL qM qR qS qT qU qV qW qZ qa qb qc qd qe qf qg qi qj ql qm qn qo qp qq",
+    "qr qs qt qu qv qx qy qz r0 r1 r3 r4 r5 r6 r7 r8 rK rP rQ rR rS rT rU rV",
+    "rW rX rY ra rb rd re rg ri rj rk rn s2 s3 s4 s5"
+  ],
+  "Derived": [
+    "1p 5J 5L 5T 9f 9q 9u A0 A1 AS AT Af Ag Ah Ai Aj Ak Al Am An Ao B7 B8 B9",
+    "BN BO BP Ba Bb Bc Bd Be Bg Bh Bi Bj Bk Bl Bm Bn Bo Bp Bq Br Bs Bt Bu Bv",
+    "Bw Bx CA CB CC CD CE CF CG CH CI CJ CK CL CM CN CO CP CQ CR CS CT Ci Cj",
+    "Ck Cl Cm Cn Co Cp Cq Cr Cs Ct Cu Cv Cw Cx Cy Cz DA DF DY Dz E2 Fm Fv Fw",
+    "Fx eP eR f0 f1 f2 f3 fB fC fE fy fz gf gh go gq gt gu gx gy iG jc kt z",
+    "zG zH zI zJ zR zS zT zU zV zW zX zY zZ"
+  ],
+  "Returning": [
+    "10 3n 5l 5v 6I 6X 7Z 7b cY dn fN gH gP hS iQ jF jb jg kH lW mS mp n7 nU",
+    "nt"
+  ],
+  "Disabled": [
+    "7k g7"
+  ],
+  "Aliases": {
+    "card_unit_blenheim_mk_iv_fi": "card_unit_blenheim_mk_iv_fin",
+    "card_event_empire_defense_council": "card_event_defense_council",
+    "card_unit_tuvan_peoples_army": "card_unit_tuvan_people_army",
+    "card_unit_panfilovs_division": "card_unit_panfilov_division",
+    "card_unit_ob3_armored_train": "card_unit_ob_2_armored_train",
+    "card_unit_raaf_beaufighter_mk_21": "card_unit_beaufighter_mk_21_anz",
+    "card_unit_usaaf_spitfire_mk_v": "card_unit_usaaf_spitfire_v",
+    "card_unit_thunderbird": "card_unit_thunderbird_inv",
+    "card_unit_merrils_marauders": "card_unit_merril_marauder",
+    "card_unit_casu": "card_unit_casu_inv",
+    "card_event_napalm": "card_event_napalm_inv",
+    "card_event_flying_tigers": "card_event_flying_tigers_inv",
+    "card_event_counterbattery": "card_event_counter_battery",
+    "card_event_planned_offensive": "card_event_planned_offensive_sov",
+    "card_unit_giretsu_kuteitai": "card_unit_giretsu",
+    "card_unit_sd_kfz_2326_rad": "card_unit_sd_kfz_232_6_rad",
+    "card_unit_7th_prestinari": "card_unit_7th_ascari",
+    "card_event_line_of_fire": "card_event_line_of_fire_inv",
+    "card_unit_okayama_regiment_cta": "card_unit_okayama_regiment_inv",
+    "card_unit_m3a1_stuart_pl": "card_unit_polish_m3_stuart",
+    "card_event_tactical_maneuvers": "card_event_tactical_maneuvers_ger",
+    "card_unit_panzer": "card_unit_panzer_token",
+    "card_unit_l335": "card_unit_l3_35",
+    "card_unit_ki48_lily": "card_unit_ki_48_lily",
+    "card_unit_seafire_mk_xv": "card_unit_seafire_xv"
+  },
+  "Headquarters": {
+    "Gb": "card_location_crete_neutral",
+    "Gc": "card_location_reykjavik_neutral"
+  }
+}

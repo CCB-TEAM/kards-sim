@@ -85,7 +85,7 @@ public static Val GetRandomKreditCombo(IHost H, Val self, Val[] args)
     L_0034:
         L["localKreditSlot"] = GetLocal(L, "CallFunc_Clamp_ReturnValue");
     L_004F:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "localKreditSlot"), Val.Of(3)) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "localKreditSlot")).AsInt().CompareTo((Val.Of(3)).AsInt()) >= 0);
     L_0071:
         if (!(GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue")).AsBool()) goto L_0457;
     L_007F:
@@ -115,7 +115,7 @@ public static Val GetRandomKreditCombo(IHost H, Val self, Val[] args)
     L_014B:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "combos_4_561CC77D4BB75053570144B4E1CA91A4") });
     L_018F:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_01B5:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_0492;
     L_01C3:
@@ -251,7 +251,7 @@ public static Val GetUSAUnitsAndKredits(IHost H, Val self, Val[] args)
     L_00A0:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActiveStaticCards_cards") });
     L_00DB:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_0101:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_0212;
     L_010F:
@@ -278,7 +278,7 @@ public static Val GetUSAUnitsAndKredits(IHost H, Val self, Val[] args)
     L_01B0:
         _ = H.Call("EnumCompareFaction", new Val[] { self, H.GetMember(GetLocal(L, "localTempCard"), "faction"), Val.Of(5), Val.Out(GetLocal(L, "CallFunc_EnumCompareFaction_Branches"), __v => L["CallFunc_EnumCompareFaction_Branches"] = __v) });
     L_01E4:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareFaction_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareFaction_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_0203:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0297;
     L_0211:
@@ -333,13 +333,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_mass_deployment", new Val[] { self, Val.Of(197) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;
@@ -360,7 +363,7 @@ public static Val SpawnUnitsWithKreditCombo(IHost H, Val self, Val[] args)
         L["NumberZUnits"] = H.MakeArray(new Val[] { });
         L["UnitsToSpawn"] = H.MakeArray(new Val[] { });
     L_0000:
-        __ef.Push(2583);
+        __ef.Push(2584);
     L_0005:
         L["localUnitKredit"] = Val.Of(0);
     L_0020:
@@ -374,7 +377,7 @@ public static Val SpawnUnitsWithKreditCombo(IHost H, Val self, Val[] args)
     L_0058:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "InAllUSAUnits") });
     L_0093:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00B9:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -383,16 +386,16 @@ public static Val SpawnUnitsWithKreditCombo(IHost H, Val self, Val[] args)
             {
                 case 550: goto L_0226;
                 case 1244: goto L_04DC;
-                case 1603: goto L_0643;
-                case 1677: goto L_068D;
-                case 2583: goto L_0A17;
+                case 1604: goto L_0644;
+                case 1678: goto L_068E;
+                case 2584: goto L_0A18;
                 default: goto __halt;
             }
         }
     L_00C3:
         L["Temp_int_Array_Index_Variable"] = GetLocal(L, "Temp_int_Loop_Counter_Variable");
     L_00DE:
-        __ef.Push(1677);
+        __ef.Push(1678);
     L_00E3:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "InAllUSAUnits"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_011E:
@@ -404,9 +407,9 @@ public static Val SpawnUnitsWithKreditCombo(IHost H, Val self, Val[] args)
     L_017F:
         _ = H.Call("BreakVector", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "InCombo"), Val.Out(GetLocal(L, "CallFunc_BreakVector_X_3"), __v => L["CallFunc_BreakVector_X_3"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector_Y_3"), __v => L["CallFunc_BreakVector_Y_3"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector_Z_3"), __v => L["CallFunc_BreakVector_Z_3"] = __v) });
     L_01AD:
-        L["CallFunc_EqualEqual_DoubleDouble_ReturnValue_5"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Conv_IntToDouble_ReturnValue_2"), GetLocal(L, "CallFunc_BreakVector_X_3")) == 0);
+        L["CallFunc_EqualEqual_DoubleDouble_ReturnValue_5"] = Val.Of((GetLocal(L, "CallFunc_Conv_IntToDouble_ReturnValue_2")).AsFloat().CompareTo((GetLocal(L, "CallFunc_BreakVector_X_3")).AsFloat()) == 0);
     L_01D3:
-        if (!(GetLocal(L, "CallFunc_EqualEqual_DoubleDouble_ReturnValue_5")).AsBool()) goto L_06D7;
+        if (!(GetLocal(L, "CallFunc_EqualEqual_DoubleDouble_ReturnValue_5")).AsBool()) goto L_06D8;
     L_01E1:
         L["CallFunc_Array_Add_ReturnValue_7"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "NumberXUnits"), GetLocal(L, "localUnit") });
     L_0225:
@@ -415,9 +418,9 @@ public static Val SpawnUnitsWithKreditCombo(IHost H, Val self, Val[] args)
         {
             case 550: goto L_0226;
             case 1244: goto L_04DC;
-            case 1603: goto L_0643;
-            case 1677: goto L_068D;
-            case 2583: goto L_0A17;
+            case 1604: goto L_0644;
+            case 1678: goto L_068E;
+            case 2584: goto L_0A18;
             default: goto __halt;
         }
     L_0226:
@@ -427,7 +430,7 @@ public static Val SpawnUnitsWithKreditCombo(IHost H, Val self, Val[] args)
     L_02A1:
         _ = H.Call("BreakVector", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "InCombo"), Val.Out(GetLocal(L, "CallFunc_BreakVector_X_2"), __v => L["CallFunc_BreakVector_X_2"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector_Y_2"), __v => L["CallFunc_BreakVector_Y_2"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector_Z_2"), __v => L["CallFunc_BreakVector_Z_2"] = __v) });
     L_02CF:
-        L["CallFunc_EqualEqual_DoubleDouble_ReturnValue_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BreakVector_X_2"), GetLocal(L, "CallFunc_BreakVector_Y_2")) == 0);
+        L["CallFunc_EqualEqual_DoubleDouble_ReturnValue_2"] = Val.Of((GetLocal(L, "CallFunc_BreakVector_X_2")).AsFloat().CompareTo((GetLocal(L, "CallFunc_BreakVector_Y_2")).AsFloat()) == 0);
     L_02F5:
         if (!(GetLocal(L, "CallFunc_EqualEqual_DoubleDouble_ReturnValue_2")).AsBool()) goto L_045C;
     L_0303:
@@ -437,9 +440,9 @@ public static Val SpawnUnitsWithKreditCombo(IHost H, Val self, Val[] args)
     L_037E:
         _ = H.Call("BreakVector", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "InCombo"), Val.Out(GetLocal(L, "CallFunc_BreakVector_X_1"), __v => L["CallFunc_BreakVector_X_1"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector_Y_1"), __v => L["CallFunc_BreakVector_Y_1"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector_Z_1"), __v => L["CallFunc_BreakVector_Z_1"] = __v) });
     L_03AC:
-        L["CallFunc_EqualEqual_DoubleDouble_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BreakVector_X_1"), GetLocal(L, "CallFunc_BreakVector_Z_1")) == 0);
+        L["CallFunc_EqualEqual_DoubleDouble_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_BreakVector_X_1")).AsFloat().CompareTo((GetLocal(L, "CallFunc_BreakVector_Z_1")).AsFloat()) == 0);
     L_03D2:
-        if (!(GetLocal(L, "CallFunc_EqualEqual_DoubleDouble_ReturnValue_1")).AsBool()) goto L_08BD;
+        if (!(GetLocal(L, "CallFunc_EqualEqual_DoubleDouble_ReturnValue_1")).AsBool()) goto L_08BE;
     L_03E0:
         _ = H.Call("GetRandomCard", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(GetLocal(L, "NumberXUnits"), __v => L["NumberXUnits"] = __v), Val.True, Val.Out(GetLocal(L, "CallFunc_GetRandomCard_randomCard_1"), __v => L["CallFunc_GetRandomCard_randomCard_1"] = __v) });
     L_0417:
@@ -450,9 +453,9 @@ public static Val SpawnUnitsWithKreditCombo(IHost H, Val self, Val[] args)
         {
             case 550: goto L_0226;
             case 1244: goto L_04DC;
-            case 1603: goto L_0643;
-            case 1677: goto L_068D;
-            case 2583: goto L_0A17;
+            case 1604: goto L_0644;
+            case 1678: goto L_068E;
+            case 2584: goto L_0A18;
             default: goto __halt;
         }
     L_045C:
@@ -468,7 +471,7 @@ public static Val SpawnUnitsWithKreditCombo(IHost H, Val self, Val[] args)
     L_050A:
         L["CallFunc_Array_Length_ReturnValue_1"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "UnitsToSpawn") });
     L_0545:
-        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable_1"), GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable_1")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")).AsInt()) < 0);
     L_056B:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue_1")).AsBool())
         {
@@ -477,75 +480,75 @@ public static Val SpawnUnitsWithKreditCombo(IHost H, Val self, Val[] args)
             {
                 case 550: goto L_0226;
                 case 1244: goto L_04DC;
-                case 1603: goto L_0643;
-                case 1677: goto L_068D;
-                case 2583: goto L_0A17;
+                case 1604: goto L_0644;
+                case 1678: goto L_068E;
+                case 2584: goto L_0A18;
                 default: goto __halt;
             }
         }
     L_0575:
         L["Temp_int_Array_Index_Variable_1"] = GetLocal(L, "Temp_int_Loop_Counter_Variable_1");
     L_0590:
-        __ef.Push(1603);
+        __ef.Push(1604);
     L_0595:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "UnitsToSpawn"), GetLocal(L, "Temp_int_Array_Index_Variable_1"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item_1"), __v => L["CallFunc_Array_Get_Item_1"] = __v) });
     L_05D0:
-        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item_1"), "name"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardOnBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardOnBattlefield_spawnedCardID"] = __v) });
-    L_0642:
-        if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
-        switch (__ef.Pop())
-        {
-            case 550: goto L_0226;
-            case 1244: goto L_04DC;
-            case 1603: goto L_0643;
-            case 1677: goto L_068D;
-            case 2583: goto L_0A17;
-            default: goto __halt;
-        }
+        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item_1"), "name"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardOnBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardOnBattlefield_spawnedCardID"] = __v), Val.True });
     L_0643:
-        L["CallFunc_Add_IntInt_ReturnValue_1"] = (GetLocal(L, "Temp_int_Loop_Counter_Variable_1") + Val.Of(1));
-    L_066D:
-        L["Temp_int_Loop_Counter_Variable_1"] = GetLocal(L, "CallFunc_Add_IntInt_ReturnValue_1");
-    L_0688:
-        goto L_050A;
-    L_068D:
-        L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "Temp_int_Loop_Counter_Variable") + Val.Of(1));
-    L_06B7:
-        L["Temp_int_Loop_Counter_Variable"] = GetLocal(L, "CallFunc_Add_IntInt_ReturnValue");
-    L_06D2:
-        goto L_0058;
-    L_06D7:
-        _ = H.Call("getAndDecryptKredit", new Val[] { GetLocal(L, "localUnit"), Val.Out(GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit"), __v => L["CallFunc_getAndDecryptKredit_decryptedKredit"] = __v) });
-    L_0700:
-        L["CallFunc_Conv_IntToDouble_ReturnValue_1"] = H.Call("Conv_IntToDouble", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit") });
-    L_0725:
-        _ = H.Call("BreakVector", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "InCombo"), Val.Out(GetLocal(L, "CallFunc_BreakVector_X_3"), __v => L["CallFunc_BreakVector_X_3"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector_Y_3"), __v => L["CallFunc_BreakVector_Y_3"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector_Z_3"), __v => L["CallFunc_BreakVector_Z_3"] = __v) });
-    L_0753:
-        L["CallFunc_EqualEqual_DoubleDouble_ReturnValue_4"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Conv_IntToDouble_ReturnValue_1"), GetLocal(L, "CallFunc_BreakVector_Y_3")) == 0);
-    L_0779:
-        if (!(GetLocal(L, "CallFunc_EqualEqual_DoubleDouble_ReturnValue_4")).AsBool()) goto L_07CC;
-    L_0787:
-        L["CallFunc_Array_Add_ReturnValue_6"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "NumberYUnits"), GetLocal(L, "localUnit") });
-    L_07CB:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
             case 550: goto L_0226;
             case 1244: goto L_04DC;
-            case 1603: goto L_0643;
-            case 1677: goto L_068D;
-            case 2583: goto L_0A17;
+            case 1604: goto L_0644;
+            case 1678: goto L_068E;
+            case 2584: goto L_0A18;
             default: goto __halt;
         }
-    L_07CC:
+    L_0644:
+        L["CallFunc_Add_IntInt_ReturnValue_1"] = (GetLocal(L, "Temp_int_Loop_Counter_Variable_1") + Val.Of(1));
+    L_066E:
+        L["Temp_int_Loop_Counter_Variable_1"] = GetLocal(L, "CallFunc_Add_IntInt_ReturnValue_1");
+    L_0689:
+        goto L_050A;
+    L_068E:
+        L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "Temp_int_Loop_Counter_Variable") + Val.Of(1));
+    L_06B8:
+        L["Temp_int_Loop_Counter_Variable"] = GetLocal(L, "CallFunc_Add_IntInt_ReturnValue");
+    L_06D3:
+        goto L_0058;
+    L_06D8:
         _ = H.Call("getAndDecryptKredit", new Val[] { GetLocal(L, "localUnit"), Val.Out(GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit"), __v => L["CallFunc_getAndDecryptKredit_decryptedKredit"] = __v) });
-    L_07F5:
-        L["CallFunc_Conv_IntToDouble_ReturnValue"] = H.Call("Conv_IntToDouble", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit") });
-    L_081A:
+    L_0701:
+        L["CallFunc_Conv_IntToDouble_ReturnValue_1"] = H.Call("Conv_IntToDouble", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit") });
+    L_0726:
         _ = H.Call("BreakVector", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "InCombo"), Val.Out(GetLocal(L, "CallFunc_BreakVector_X_3"), __v => L["CallFunc_BreakVector_X_3"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector_Y_3"), __v => L["CallFunc_BreakVector_Y_3"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector_Z_3"), __v => L["CallFunc_BreakVector_Z_3"] = __v) });
-    L_0848:
-        L["CallFunc_EqualEqual_DoubleDouble_ReturnValue_3"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Conv_IntToDouble_ReturnValue"), GetLocal(L, "CallFunc_BreakVector_Z_3")) == 0);
-    L_086E:
+    L_0754:
+        L["CallFunc_EqualEqual_DoubleDouble_ReturnValue_4"] = Val.Of((GetLocal(L, "CallFunc_Conv_IntToDouble_ReturnValue_1")).AsFloat().CompareTo((GetLocal(L, "CallFunc_BreakVector_Y_3")).AsFloat()) == 0);
+    L_077A:
+        if (!(GetLocal(L, "CallFunc_EqualEqual_DoubleDouble_ReturnValue_4")).AsBool()) goto L_07CD;
+    L_0788:
+        L["CallFunc_Array_Add_ReturnValue_6"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "NumberYUnits"), GetLocal(L, "localUnit") });
+    L_07CC:
+        if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+        switch (__ef.Pop())
+        {
+            case 550: goto L_0226;
+            case 1244: goto L_04DC;
+            case 1604: goto L_0644;
+            case 1678: goto L_068E;
+            case 2584: goto L_0A18;
+            default: goto __halt;
+        }
+    L_07CD:
+        _ = H.Call("getAndDecryptKredit", new Val[] { GetLocal(L, "localUnit"), Val.Out(GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit"), __v => L["CallFunc_getAndDecryptKredit_decryptedKredit"] = __v) });
+    L_07F6:
+        L["CallFunc_Conv_IntToDouble_ReturnValue"] = H.Call("Conv_IntToDouble", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit") });
+    L_081B:
+        _ = H.Call("BreakVector", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "InCombo"), Val.Out(GetLocal(L, "CallFunc_BreakVector_X_3"), __v => L["CallFunc_BreakVector_X_3"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector_Y_3"), __v => L["CallFunc_BreakVector_Y_3"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector_Z_3"), __v => L["CallFunc_BreakVector_Z_3"] = __v) });
+    L_0849:
+        L["CallFunc_EqualEqual_DoubleDouble_ReturnValue_3"] = Val.Of((GetLocal(L, "CallFunc_Conv_IntToDouble_ReturnValue")).AsFloat().CompareTo((GetLocal(L, "CallFunc_BreakVector_Z_3")).AsFloat()) == 0);
+    L_086F:
         if (!(GetLocal(L, "CallFunc_EqualEqual_DoubleDouble_ReturnValue_3")).AsBool())
         {
             if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
@@ -553,64 +556,64 @@ public static Val SpawnUnitsWithKreditCombo(IHost H, Val self, Val[] args)
             {
                 case 550: goto L_0226;
                 case 1244: goto L_04DC;
-                case 1603: goto L_0643;
-                case 1677: goto L_068D;
-                case 2583: goto L_0A17;
+                case 1604: goto L_0644;
+                case 1678: goto L_068E;
+                case 2584: goto L_0A18;
                 default: goto __halt;
             }
         }
-    L_0878:
+    L_0879:
         L["CallFunc_Array_Add_ReturnValue_5"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "NumberZUnits"), GetLocal(L, "localUnit") });
-    L_08BC:
-        if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
-        switch (__ef.Pop())
-        {
-            case 550: goto L_0226;
-            case 1244: goto L_04DC;
-            case 1603: goto L_0643;
-            case 1677: goto L_068D;
-            case 2583: goto L_0A17;
-            default: goto __halt;
-        }
     L_08BD:
+        if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+        switch (__ef.Pop())
+        {
+            case 550: goto L_0226;
+            case 1244: goto L_04DC;
+            case 1604: goto L_0644;
+            case 1678: goto L_068E;
+            case 2584: goto L_0A18;
+            default: goto __halt;
+        }
+    L_08BE:
         _ = H.Call("BreakVector", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "InCombo"), Val.Out(GetLocal(L, "CallFunc_BreakVector_X"), __v => L["CallFunc_BreakVector_X"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector_Y"), __v => L["CallFunc_BreakVector_Y"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector_Z"), __v => L["CallFunc_BreakVector_Z"] = __v) });
-    L_08EB:
-        L["CallFunc_EqualEqual_DoubleDouble_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BreakVector_Y"), GetLocal(L, "CallFunc_BreakVector_Z")) == 0);
-    L_0911:
-        if (!(GetLocal(L, "CallFunc_EqualEqual_DoubleDouble_ReturnValue")).AsBool()) goto L_099B;
-    L_091F:
+    L_08EC:
+        L["CallFunc_EqualEqual_DoubleDouble_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_BreakVector_Y")).AsFloat().CompareTo((GetLocal(L, "CallFunc_BreakVector_Z")).AsFloat()) == 0);
+    L_0912:
+        if (!(GetLocal(L, "CallFunc_EqualEqual_DoubleDouble_ReturnValue")).AsBool()) goto L_099C;
+    L_0920:
         _ = H.Call("GetRandomCard", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(GetLocal(L, "NumberYUnits"), __v => L["NumberYUnits"] = __v), Val.True, Val.Out(GetLocal(L, "CallFunc_GetRandomCard_randomCard"), __v => L["CallFunc_GetRandomCard_randomCard"] = __v) });
-    L_0956:
+    L_0957:
         L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "UnitsToSpawn"), GetLocal(L, "CallFunc_GetRandomCard_randomCard") });
-    L_099A:
-        if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
-        switch (__ef.Pop())
-        {
-            case 550: goto L_0226;
-            case 1244: goto L_04DC;
-            case 1603: goto L_0643;
-            case 1677: goto L_068D;
-            case 2583: goto L_0A17;
-            default: goto __halt;
-        }
     L_099B:
-        _ = H.Call("GetRandomCard", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(GetLocal(L, "NumberZUnits"), __v => L["NumberZUnits"] = __v), Val.True, Val.Out(GetLocal(L, "CallFunc_GetRandomCard_randomCard_3"), __v => L["CallFunc_GetRandomCard_randomCard_3"] = __v) });
-    L_09D2:
-        L["CallFunc_Array_Add_ReturnValue_3"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "UnitsToSpawn"), GetLocal(L, "CallFunc_GetRandomCard_randomCard_3") });
-    L_0A16:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
             case 550: goto L_0226;
             case 1244: goto L_04DC;
-            case 1603: goto L_0643;
-            case 1677: goto L_068D;
-            case 2583: goto L_0A17;
+            case 1604: goto L_0644;
+            case 1678: goto L_068E;
+            case 2584: goto L_0A18;
             default: goto __halt;
         }
+    L_099C:
+        _ = H.Call("GetRandomCard", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(GetLocal(L, "NumberZUnits"), __v => L["NumberZUnits"] = __v), Val.True, Val.Out(GetLocal(L, "CallFunc_GetRandomCard_randomCard_3"), __v => L["CallFunc_GetRandomCard_randomCard_3"] = __v) });
+    L_09D3:
+        L["CallFunc_Array_Add_ReturnValue_3"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "UnitsToSpawn"), GetLocal(L, "CallFunc_GetRandomCard_randomCard_3") });
     L_0A17:
+        if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+        switch (__ef.Pop())
+        {
+            case 550: goto L_0226;
+            case 1244: goto L_04DC;
+            case 1604: goto L_0644;
+            case 1678: goto L_068E;
+            case 2584: goto L_0A18;
+            default: goto __halt;
+        }
+    L_0A18:
         goto __halt;
-    L_0A19:
+    L_0A1A:
         goto __halt;
     __halt:
         __out_InAllUSAUnits?.Invoke(L["InAllUSAUnits"]);

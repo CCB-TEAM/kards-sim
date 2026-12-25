@@ -12,6 +12,8 @@ namespace KardsSim.Kismet;
 public sealed class KObj
 {
     public readonly Dictionary<string, Val> Fields = new(StringComparer.Ordinal);
+    // 同一实例的事件桩与 Ubergraph 共用持久帧，不同卡不能互相覆盖事件参数。
+    internal Dictionary<string, Val> Frame;
     public string ClassName;
     public int Id;
 
@@ -46,6 +48,10 @@ public sealed class Vec3
 /// </summary>
 public sealed class KArr : IEnumerable<Val>
 {
+    // Empty Blueprint map literals and arrays share the same emitted container.
+    // Keep the original key type when Map_Keys returns card IDs.
+    internal Dictionary<string, (Val Key, Val Value)> Map;
+    internal Action OnMapChanged;
     public readonly List<Val> Items = new();
     public KArr() { }
     public KArr(IEnumerable<Val> xs) { Items.AddRange(xs); }

@@ -30,92 +30,126 @@ public sealed partial class GameEngine
     internal void Fire(Trigger t, Card subject, Func<Bridge.TriggerPayload, Bridge.TriggerPayload> fill)
         => FireTrigger(t, subject, fill);
 
-    // ===================== 回合 =====================
-
-    /// <summary>配合 BeginTurn：回合开始的完整触发序列。</summary>
-    internal void FireTurnStartTriggers()
-    {
-        Fire(Trigger.OnBeforeStartOfTurn);
-        Fire(Trigger.OnStartofTurn);
-    }
-
-    internal void FireTurnEndTriggers()
-    {
-        Fire(Trigger.OnEndOfTurn);
-        Fire(Trigger.CampaignOnEndOfGame);
-    }
-
-    // ===================== 出牌 =====================
-
-    /// <summary>出牌相关的全部触发点。顺序照客户端 CardPlayedFromHand 的编排。</summary>
+    // ===================== 打出与入场 =====================
     internal void FirePlayTriggers(Card c)
     {
         Fire(Trigger.OnBeforeOtherCardPlayedFromHand, c);
+        if (StopFurtherActions) return;
         Fire(Trigger.OnOtherCardPlayedFromHand, c);
         // 隐蔽牌出牌是单独一个触发点
         if (c.Has(Kw.Covert)) Fire(Trigger.OnOtherCovertCardPlayedFromHand, c);
     }
 
-    internal void FireEnterPlayTriggers(Card c)
+    internal void FireEnterPlayTriggers(Card c, int method = 1)
     {
-        Fire(Trigger.OnOtherCardEnterPlay, c);
+        if (Host != null) Host.CardEvent("ExecuteOnEnterPlayEvents", CardRef(c), Val.Of(method));
+        else Fire(Trigger.OnOtherCardEnterPlay, c, p => p.SetInt("method", method));
+        if (method != 1) return;
         if (c.Has(Kw.Deployment)) Fire(Trigger.OnBeforeOtherCardDeploymentTrigger, c);
-        Fire(Trigger.OnDeploymentEffectTriggered, c);
         if (c.Has(Kw.Develop)) Fire(Trigger.OnOtherCardDeveloped, c);
     }
 
     // ===================== 攻击 =====================
 
-    internal void FireAttackStartTriggers(Card atk) => Fire(Trigger.OnBeforeOtherCardAttacks, atk);
+    // 蓝图的 self 由宿主单独传递。HQ 只有镜像，没有 Card 实例。
+    private Val CardRef(Card c, Side hq = Side.None) =>
+        Host is null ? Val.Nothing : c != null ? Val.Ref(Host.Obj(c)) :
+        hq == Side.None ? Val.Nothing : Val.Ref(Host.HqOf(hq));
 
-    internal void FireAttackEndTriggers(Card atk, Card def)
+    internal void FireAttackStartTriggers(Card atk, Card def)
     {
-        Fire(Trigger.OnOtherCardAttacks, atk);
-        Fire(Trigger.OnAfterOtherCardAttacks, atk);
-        if (def is not null && !def.Destroyed) Fire(Trigger.OnOtherCardSurvivedCombat, def);
-        if (def is not null && !def.Destroyed) Fire(Trigger.OnOtherCardSurvivedCombat, atk);
+        var target = CardRef(def, GameState.Foe(atk.Owner));
+        Host?.InvokeBareEvent(atk, "OnBeforeAttack", target);
+        Fire(Trigger.OnBeforeOtherCardAttacks, atk, p => p.Set("defenderCard", target));
+        Fire(Trigger.OnOtherCardAttacks, atk, p => p.Set("defenderCard", target)
+            .SetBool("stopAttack", false).SetBool("AttackedAndStopped", false));
+    }
+
+    internal void FireAttackEndTriggers(Card atk, Card def, int damage = 0, int cost = 0)
+    {
+        var target = CardRef(def, GameState.Foe(atk.Owner));
+        if (Host != null)
+        {
+            Host.CardEvent("ExecuteOnAfterAttackEvents", CardRef(atk), target, Val.Of(damage),
+                Val.Of(atk.Has(Kw.Shock)), Val.Of(cost));
+            if (def == null) return;
+            if (InPlay(def)) Host.CardEvent("ExecuteOnSurvivedCombatEvents", target, CardRef(atk));
+            if (InPlay(atk)) Host.CardEvent("ExecuteOnSurvivedCombatEvents", CardRef(atk), target);
+            return;
+        }
+        Fire(Trigger.OnAfterOtherCardAttacks, def, p => p.Set("defenderCard", target)
+            .SetCard("attackerCard", atk, Host).SetInt("damageToDefender", damage).SetInt("attackCost", cost));
+        if (def == null) return;
+        if (!def.Destroyed)
+        {
+            Fire(Trigger.OnOtherCardSurvivedCombat, def, p => p.SetCard("cardCombated", atk, Host));
+        }
+        if (!atk.Destroyed)
+        {
+            Fire(Trigger.OnOtherCardSurvivedCombat, atk, p => p.SetCard("cardCombated", def, Host));
+        }
     }
 
     // ===================== 伤害 =====================
 
-    /// <summary>伤害计算前的修正窗口（客户端在结算前让卡牌改伤害）。</summary>
-    internal void FireDamageModifyTriggers(Card target)
+    internal void FireDamageModifyTriggers(Card source, Card target, int amount, bool combat, bool counter, bool redirected)
     {
-        Fire(Trigger.OnOtherCardDealDamageAddDamage, target);
-        Fire(Trigger.OnOtherCardDealDamageAddDamageAfterCalc, target);
+        TriggerPayload Fill(TriggerPayload p) => p.SetCard("toCard", target, Host)
+            .SetInt("damage", amount).SetBool("fromAttack", combat)
+            .SetBool("isDefenderDamage", counter).SetBool("isRedirected", redirected);
+        Fire(Trigger.OnOtherCardDealDamageAddDamage, source, Fill);
+        Fire(Trigger.OnOtherCardDealDamageAddDamageAfterCalc, source, Fill);
     }
 
-    internal void FireDamageTakenTriggers(Card c)
+    internal void FireDamageTakenTriggers(Card source, Card target, int amount, bool combat,
+        bool counter = false, bool redirected = false, Side hq = Side.None)
     {
-        Fire(Trigger.OnOtherCardReceiveDamage, c);
-        Fire(Trigger.OnOtherCardDealDamage, c);
+        if (amount <= 0) return;
+        var to = CardRef(target, hq);
+        if (target != null) Host?.InvokeBareEvent(target, "OnReceiveDamage", CardRef(source), Val.Of(amount));
+        Fire(Trigger.OnOtherCardReceiveDamage, source, p => p.Set("toCard", to)
+            .SetBool("fromAttack", combat).SetInt("damage", amount));
+        if (source == null) return;
+        if (Host != null)
+        {
+            Host.CardEvent("ExecuteOnCardDealDamageEffects", to, CardRef(source), Val.Of(amount),
+                Val.Of(combat), Val.Of(counter), Val.Of(redirected));
+            return;
+        }
+        Fire(Trigger.OnOtherCardDealDamage, source, p => p.Set("toCard", to)
+            .SetInt("damage", amount).SetBool("isCombatDamage", combat)
+            .SetBool("CounterDamage", counter).SetBool("isRedirected", redirected));
     }
 
     // ===================== 摧毁 =====================
 
     internal void FireBeforeDestroyTriggers(Card c, Card killer = null, bool inCombat = false)
-        => Fire(Trigger.OnBeforeOtherCardDestroyed, c, p => p
-            .SetCard("killer", killer, Host)
-            .SetBool("destroyedInCombat", inCombat));
-
-    internal void FireDestroyTriggers(Card c, Card killer = null, bool inCombat = false)
     {
-        // 载荷必须带上 killer / destroyedInCombat：直译产物里
-        //   if (!destroyedInCombat) return;
-        //   if (killer.cardID != self.cardID) return;
-        // 这类前置守卫会读它们，缺了整段效果静默跳过（不报错、不进 Unhandled）。
-        var location = Host is null ? 0 : Bridge.EngineHost.ClientLocation(c);
-        Fire(Trigger.OnOtherCardDestroyed, c, p => p
+        if (Host != null)
+            Host.CardEvent("ExecuteOnBeforeOtherCardDestroyed", Val.Of(c.InstanceId), Val.Of(killer?.InstanceId ?? 0),
+                Val.False, Val.Of(inCombat));
+        else Fire(Trigger.OnBeforeOtherCardDestroyed, c);
+    }
+
+    internal void FireDestroyTriggers(Card c, Card killer, bool inCombat, int location, Card alsoDying, bool inFight = false)
+    {
+        if (Host != null)
+        {
+            var ids = new KArr([Val.Of(c.InstanceId)]);
+            if (alsoDying != null) ids.Items.Add(Val.Of(alsoDying.InstanceId));
+            Host.CardEvent("ExecuteOnCardDestroyedFunction", Val.Of(c.InstanceId), Val.Of(location),
+                Val.Of(killer?.InstanceId ?? 0), Val.Out(Val.Ref(ids), _ => { }), Val.Of(inCombat), Val.Of(inFight));
+            AfterLeaveBoard(c, 8, location);
+            return;
+        }
+        FireTrigger(Trigger.OnOtherCardDestroyed, c, p => p
             .SetCard("killer", killer, Host)
             .SetBool("TriggerNotDestroyed", false)
             .SetInt("destroyedLocation", location)
-            .SetBool("selfIsAlsoGettingDestroyed", false)
-            .SetBool("destroyedInCombat", inCombat));
+            .SetBool("destroyedInCombat", inCombat).SetBool("destroyedInFight", inFight), alsoDying);
 
         Fire(Trigger.OnDestructionEffectTriggered, c);
-        // 离场：客户端 before/after 两个触发点各有一个分派器
-        Fire(Trigger.OnOtherCardLeaveBoardOrOwner, c);
-        Fire(Trigger.OnAfterOtherCardLeaveBoardOrOwner, c);
+        AfterLeaveBoard(c, 8, location);
     }
 
     /// <summary>
@@ -146,28 +180,39 @@ public sealed partial class GameEngine
     {
         if (Host is null || c is null) return;
         if (!c.OnFrontline && c.Loc != Loc.Board) return;   // 不在场上 → 客户端也会提前退出
-        Host.InvokeOnLeaveBoardOrOwner(c, newLocation, leaveMethod);
+        Host.CardEvent("ExecuteOnBeforeLeaveBoardOrOwnerEvents", Val.Of(c.InstanceId), Val.Of(newLocation),
+            Val.Of(EngineHost.ClientLocation(c)), Val.Of(leaveMethod));
     }
 
-    // ===================== 移动 =====================
-
-    internal void FireMoveToFrontlineTriggers(Card c)
+    private void AfterLeaveBoard(Card c, int destination, int oldLocation)
     {
-        Fire(Trigger.OnOtherCardMoveToFrontline, c);
-        Fire(Trigger.OnFrontlineOwnershipChange, c);
+        Host?.CardEvent("ExecuteOnAfterLeaveBoardOrOwnerEvents", Val.Of(c.InstanceId),
+            Val.Of(destination), Val.Of(oldLocation));
+    }
+
+    internal void FireFrontlineChanged(Card c, Side before)
+        => Fire(Trigger.OnFrontlineOwnershipChange, c, p => p.SetInt("oldSide", (int)before)
+            .SetInt("newSide", (int)S.FrontlineOwner));
+
+    internal void FireMoveToFrontlineTriggers(Card c, bool forceMove, int cost)
+    {
+        if (Host != null) Host.CardEvent("ExecuteOnMoveToFrontlineCardEffects", CardRef(c), Val.Of(forceMove), Val.Of(cost));
+        else Fire(Trigger.OnOtherCardMoveToFrontline, c);
     }
 
     internal void FireMoveFromFrontlineTriggers(Card c)
     {
-        Fire(Trigger.OnOtherCardMoveFromFrontline, c);
-        Fire(Trigger.OnFrontlineOwnershipChange, c);
+        if (Host != null) Host.CardEvent("ExecuteOnCardMoveFromFrontline", CardRef(c));
+        else Fire(Trigger.OnOtherCardMoveFromFrontline, c);
     }
 
-    internal void FireLocationMovedTriggers(Card c) => Fire(Trigger.OnOtherCardLocationMoved, c);
+    internal void FireLocationMovedTriggers(Card c, int from)
+    {
+        if (Host != null) Host.CardEvent("ExecuteOnCardLocationMoved", Val.Of(c.InstanceId), Val.Of(from),
+            Val.Of(EngineHost.ClientLocation(c)), Val.False, Val.Of(0));
+        else Fire(Trigger.OnOtherCardLocationMoved, c);
+    }
 
-    // ===================== 数值变化 =====================
-
-    /// <summary>攻防变动后通知。客户端有专门的 before/after 分派器。</summary>
     internal void FireAttackChangedTriggers(Card c)
     {
         Fire(Trigger.OnAfterOtherCardChangeAttack, c);
@@ -241,37 +286,35 @@ public sealed partial class GameEngine
 
     internal void FireSalvageTriggers(Card c) => Fire(Trigger.OnOtherCardSalvaged, c);
 
-    internal void FireForecastTriggers(Card c) => Fire(Trigger.OnOtherCardForecasted, c);
-
     internal void FireDeckChangedTriggers()
     {
         Fire(Trigger.OnAfterDeckChanged);
         Fire(Trigger.OnDeckShuffled);
     }
 
-    /// <summary>
-    /// <c>OnIntelTriggered(intelCard, intelValue)</c> —— 响应者的形参是两元，
-    /// 第二个是这次翻了多少张牌。只发一个实参的话，卡的逻辑读 intelValue 会拿到零。
-    /// </summary>
-    internal void FireIntelTriggers(Card intelCard, int amount = 0)
-    {
-        if (Host is null) { Fire(Trigger.OnIntelTriggered, intelCard); return; }
-        foreach (var t in TriggerOrder())
-        {
-            if (t.Destroyed || !CardDispatch.Has(t, Trigger.OnIntelTriggered)) continue;
-            CardDispatch.FireWith(Host, t, Trigger.OnIntelTriggered,
-                intelCard is null ? Val.Nothing : Val.Ref(Host.Obj(intelCard)),
-                Val.Of(amount));
-            TriggerFireCount++;
-            if (S.Done) return;
-        }
-    }
-
     internal void FireCounterMeasureTriggers(Card c) => Fire(Trigger.OnCounterMeasureTriggered, c);
 
-    internal void FireSpawnedInHandTriggers(Card c) => Fire(Trigger.OnOtherCardSpawnedInHand, c);
+    internal void FireSpawnedInHandTriggers(Card c)
+    {
+        if (Host != null)
+        {
+            Host.CardEvent("ExecuteOnSpawnedInHandEvents", Val.Of((int)c.Owner), Val.Of(c.InstanceId));
+            return;
+        }
+        Fire(Trigger.OnOtherCardSpawnedInHand, c, p => p.SetInt("spawnedCardID", c.InstanceId).SetInt("spawnedSide", (int)c.Owner));
+    }
 
-    internal void FireDrawnTriggers(Card c) => Fire(Trigger.OnOtherCardDrawnFromDeck, c);
+    internal void FireDrawnTriggers(Card c, bool startOfTurn)
+    {
+        if (Host != null)
+        {
+            Host.CardEvent("ExecuteOnDrawnFromDeck", Val.Of(c.InstanceId), Val.Of((int)c.Owner),
+                Val.Of(startOfTurn), Val.Out(_ => { }));
+            return;
+        }
+        Fire(Trigger.OnOtherCardDrawnFromDeck, c, p => p.SetInt("drawnCardID", c.InstanceId)
+            .SetBool("StartOfTurnDraw", startOfTurn).SetInt("drawnSide", (int)c.Owner));
+    }
 
     internal void FireDiscardedTriggers(Card c) => Fire(Trigger.OnOtherCardDiscarded, c);
 
@@ -283,12 +326,12 @@ public sealed partial class GameEngine
 
     internal void FireFatigueTriggers() => Fire(Trigger.OnFatigueDamage);
 
-    internal void FireKreditSpentTriggers(int amount) => Fire(Trigger.OnOtherCardOperationKreditSpent);
+    internal void FireKreditSpentTriggers(Card unit, int amount)
+    {
+        if (Host != null) Host.CardEvent("ExecuteOnOperationKreditsSpent", CardRef(unit), Val.Of(amount));
+        else Fire(Trigger.OnOtherCardOperationKreditSpent, unit);
+    }
 
-    /// <summary>
-    /// 一次完整攻击里所有能换目标的时机（客户端在选定目标后会问一次）。
-    /// 引擎的攻击是一步到位的，所以这里在开打前发一次，语义上等于「确认目标」。
-    /// </summary>
     internal void FireTargetConfirmTriggers(Card atk, Card def)
     {
         FireAttackSwitchTargetTriggers(atk);

@@ -44,7 +44,7 @@ public static Val ExecuteUbergraph_card_unit_me_bf_109_fin(IHost H, Val self, Va
     L_0026:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_JSON_GetIntArray_values") });
     L_0061:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_0087:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_01AC;
     L_0095:
@@ -86,7 +86,7 @@ public static Val ExecuteUbergraph_card_unit_me_bf_109_fin(IHost H, Val self, Va
     L_025B:
         goto L_0026;
     L_0260:
-        _ = H.Call("IsLocation", new Val[] { H.GetVar("K2Node_Event_defenderCard"), Val.Out(GetLocal(L, "CallFunc_IsLocation_isIt"), __v => L["CallFunc_IsLocation_isIt"] = __v) });
+        _ = H.Call("IsLocation", new Val[] { H.GetVar(self, "K2Node_Event_defenderCard"), Val.Out(GetLocal(L, "CallFunc_IsLocation_isIt"), __v => L["CallFunc_IsLocation_isIt"] = __v) });
     L_0289:
         if (!(GetLocal(L, "CallFunc_IsLocation_isIt")).AsBool())
         {
@@ -109,7 +109,7 @@ public static Val ExecuteUbergraph_card_unit_me_bf_109_fin(IHost H, Val self, Va
     L_033F:
         H.SetMember(self, "opponentTopCard", GetLocal(L, "CallFunc_Array_Get_Item_1"));
     L_035A:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "opponentTopCard"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((H.GetMember(self, "opponentTopCard")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_037C:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool())
         {
@@ -166,7 +166,7 @@ public static Val ExecuteUbergraph_card_unit_me_bf_109_fin(IHost H, Val self, Va
     L_04BF:
         goto L_000F;
     L_04C4:
-        _ = H.Call("updateCustomJsonIfNeeded", new Val[] { self, H.GetVar("K2Node_Event_resetCardID") });
+        _ = H.Call("updateCustomJsonIfNeeded", new Val[] { self, H.GetVar(self, "K2Node_Event_resetCardID") });
     L_04DB:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -206,11 +206,11 @@ public static Val OnAfterAttack(IHost H, Val self, Val[] args)
         L["wasShockAttack"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["attackCost"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
+        H.SetVar(self, "K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
     L_0012:
-        H.SetVar("K2Node_Event_wasShockAttack", GetLocal(L, "wasShockAttack"));
+        H.SetVar(self, "K2Node_Event_wasShockAttack", GetLocal(L, "wasShockAttack"));
     L_0024:
-        H.SetVar("K2Node_Event_attackCost", GetLocal(L, "attackCost"));
+        H.SetVar(self, "K2Node_Event_attackCost", GetLocal(L, "attackCost"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_unit_me_bf_109_fin", new Val[] { self, Val.Of(608) });
     L_0045:
@@ -230,7 +230,7 @@ public static Val OnEndOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_me_bf_109_fin", new Val[] { self, Val.Of(1076) });
     L_0021:
@@ -251,9 +251,9 @@ public static Val OnOtherCardReset(IHost H, Val self, Val[] args)
         L["cardReset"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["resetCardID"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardReset", GetLocal(L, "cardReset"));
+        H.SetVar(self, "K2Node_Event_cardReset", GetLocal(L, "cardReset"));
     L_0012:
-        H.SetVar("K2Node_Event_resetCardID", GetLocal(L, "resetCardID"));
+        H.SetVar(self, "K2Node_Event_resetCardID", GetLocal(L, "resetCardID"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_me_bf_109_fin", new Val[] { self, Val.Of(1220) });
     L_0033:

@@ -40,11 +40,11 @@ public static Val ExecuteUbergraph_card_unit_cromwell_mk_iv(IHost H, Val self, V
     L_002B:
         _ = H.Call("GetOppositeSide", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide"), __v => L["CallFunc_GetOppositeSide_oppositeSide"] = __v) });
     L_003E:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetVar("K2Node_Event_cardBeingPinned"), "side"), GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetVar(self, "K2Node_Event_cardBeingPinned"), "side")).AsInt().CompareTo((GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide")).AsInt()) == 0);
     L_007A:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_00DD;
     L_0088:
-        _ = H.Call("SuppressUnit", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(H.GetVar("K2Node_Event_cardBeingPinned"), "cardID"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_SuppressUnit_qqq"), __v => L["CallFunc_SuppressUnit_qqq"] = __v) });
+        _ = H.Call("SuppressUnit", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(H.GetVar(self, "K2Node_Event_cardBeingPinned"), "cardID"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_SuppressUnit_qqq"), __v => L["CallFunc_SuppressUnit_qqq"] = __v) });
     L_00DD:
         goto __halt;
     L_00DF:
@@ -70,7 +70,7 @@ public static Val OnOtherUnitPinned(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardBeingPinned"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardBeingPinned", GetLocal(L, "cardBeingPinned"));
+        H.SetVar(self, "K2Node_Event_cardBeingPinned", GetLocal(L, "cardBeingPinned"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_cromwell_mk_iv", new Val[] { self, Val.Of(10) });
     L_0021:

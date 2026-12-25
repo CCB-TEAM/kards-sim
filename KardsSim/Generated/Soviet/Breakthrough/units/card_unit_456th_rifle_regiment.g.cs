@@ -37,7 +37,7 @@ public static Val ExecuteUbergraph_card_unit_456th_rifle_regiment(IHost H, Val s
     L_000A:
         _ = H.Call("getTotalDefense", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_getTotalDefense_totalDefense"), __v => L["CallFunc_getTotalDefense_totalDefense"] = __v) });
     L_001D:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getTotalDefense_totalDefense"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_getTotalDefense_totalDefense")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_003F:
         _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
     L_0052:
@@ -47,7 +47,7 @@ public static Val ExecuteUbergraph_card_unit_456th_rifle_regiment(IHost H, Val s
     L_0086:
         _ = H.Call("GetLocationCardBySide", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(GetLocal(L, "CallFunc_GetLocationCardBySide_card"), __v => L["CallFunc_GetLocationCardBySide_card"] = __v), Val.Out(GetLocal(L, "CallFunc_GetLocationCardBySide_locationCardID"), __v => L["CallFunc_GetLocationCardBySide_locationCardID"] = __v), H.GetMember(self, "side") });
     L_00C5:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetLocationCardBySide_locationCardID"), H.GetMember(H.GetVar("K2Node_Event_toCard"), "cardID")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_GetLocationCardBySide_locationCardID")).AsInt().CompareTo((H.GetMember(H.GetVar(self, "K2Node_Event_toCard"), "cardID")).AsInt()) == 0);
     L_0101:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_01C8;
     L_010F:
@@ -90,17 +90,17 @@ public static Val OnOtherCardDealDamage(IHost H, Val self, Val[] args)
         L["CounterDamage"] = args.Length > 4 ? args[4] : Val.Nothing;
         L["isRedirected"] = args.Length > 5 ? args[5] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardDealingDamage", GetLocal(L, "cardDealingDamage"));
+        H.SetVar(self, "K2Node_Event_cardDealingDamage", GetLocal(L, "cardDealingDamage"));
     L_0012:
-        H.SetVar("K2Node_Event_toCard", GetLocal(L, "toCard"));
+        H.SetVar(self, "K2Node_Event_toCard", GetLocal(L, "toCard"));
     L_0024:
-        H.SetVar("K2Node_Event_damage", GetLocal(L, "damage"));
+        H.SetVar(self, "K2Node_Event_damage", GetLocal(L, "damage"));
     L_0036:
-        H.SetVar("K2Node_Event_isCombatDamage", GetLocal(L, "isCombatDamage"));
+        H.SetVar(self, "K2Node_Event_isCombatDamage", GetLocal(L, "isCombatDamage"));
     L_0048:
-        H.SetVar("K2Node_Event_CounterDamage", GetLocal(L, "CounterDamage"));
+        H.SetVar(self, "K2Node_Event_CounterDamage", GetLocal(L, "CounterDamage"));
     L_005A:
-        H.SetVar("K2Node_Event_isRedirected", GetLocal(L, "isRedirected"));
+        H.SetVar(self, "K2Node_Event_isRedirected", GetLocal(L, "isRedirected"));
     L_006C:
         _ = H.Call("ExecuteUbergraph_card_unit_456th_rifle_regiment", new Val[] { self, Val.Of(10) });
     L_007B:
@@ -123,13 +123,13 @@ public static Val OnOtherCardReceiveDamage(IHost H, Val self, Val[] args)
         L["fromAttack"] = args.Length > 2 ? args[2] : Val.Nothing;
         L["damage"] = args.Length > 3 ? args[3] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_fromCard", GetLocal(L, "fromCard"));
+        H.SetVar(self, "K2Node_Event_fromCard", GetLocal(L, "fromCard"));
     L_0012:
-        H.SetVar("K2Node_Event_toCard_1", GetLocal(L, "toCard"));
+        H.SetVar(self, "K2Node_Event_toCard_1", GetLocal(L, "toCard"));
     L_0024:
-        H.SetVar("K2Node_Event_fromAttack", GetLocal(L, "fromAttack"));
+        H.SetVar(self, "K2Node_Event_fromAttack", GetLocal(L, "fromAttack"));
     L_0036:
-        H.SetVar("K2Node_Event_damage_1", GetLocal(L, "damage"));
+        H.SetVar(self, "K2Node_Event_damage_1", GetLocal(L, "damage"));
     L_0048:
         _ = H.Call("ExecuteUbergraph_card_unit_456th_rifle_regiment", new Val[] { self, Val.Of(456) });
     L_0057:

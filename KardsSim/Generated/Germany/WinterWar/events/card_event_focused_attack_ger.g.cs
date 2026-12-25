@@ -108,7 +108,7 @@ public static Val ExecuteUbergraph_card_event_focused_attack_ger(IHost H, Val se
     L_01DC:
         L["CallFunc_Array_Length_ReturnValue_1"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCardsOnBoardBySide_cards") });
     L_0217:
-        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable_1"), GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable_1")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")).AsInt()) < 0);
     L_023D:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue_1")).AsBool()) goto L_0334;
     L_024B:
@@ -146,7 +146,7 @@ public static Val ExecuteUbergraph_card_event_focused_attack_ger(IHost H, Val se
     L_02ED:
         L["Temp_byte_Variable_4"] = Val.Of(3);
     L_0301:
-        _ = H.Call("Set_Add", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetMember(self, "typecounts"), GetLocal(L, "Temp_byte_Variable_4") });
+        _ = H.Call("Set_Add", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetContainer(self, "typecounts"), GetLocal(L, "Temp_byte_Variable_4") });
     L_0333:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -169,7 +169,7 @@ public static Val ExecuteUbergraph_card_event_focused_attack_ger(IHost H, Val se
     L_039A:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCardsOnBoardBySide_cards_1") });
     L_03D5:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_03FB:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -231,7 +231,7 @@ public static Val ExecuteUbergraph_card_event_focused_attack_ger(IHost H, Val se
     L_057A:
         L["Temp_byte_Variable_3"] = Val.Of(6);
     L_058E:
-        _ = H.Call("Set_Add", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetMember(self, "typecounts"), GetLocal(L, "Temp_byte_Variable_3") });
+        _ = H.Call("Set_Add", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetContainer(self, "typecounts"), GetLocal(L, "Temp_byte_Variable_3") });
     L_05C0:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -268,7 +268,7 @@ public static Val ExecuteUbergraph_card_event_focused_attack_ger(IHost H, Val se
     L_062F:
         L["Temp_byte_Variable_2"] = Val.Of(4);
     L_0643:
-        _ = H.Call("Set_Add", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetMember(self, "typecounts"), GetLocal(L, "Temp_byte_Variable_2") });
+        _ = H.Call("Set_Add", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetContainer(self, "typecounts"), GetLocal(L, "Temp_byte_Variable_2") });
     L_0675:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -305,7 +305,7 @@ public static Val ExecuteUbergraph_card_event_focused_attack_ger(IHost H, Val se
     L_06E4:
         L["Temp_byte_Variable_1"] = Val.Of(5);
     L_06F8:
-        _ = H.Call("Set_Add", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetMember(self, "typecounts"), GetLocal(L, "Temp_byte_Variable_1") });
+        _ = H.Call("Set_Add", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetContainer(self, "typecounts"), GetLocal(L, "Temp_byte_Variable_1") });
     L_072A:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -342,7 +342,7 @@ public static Val ExecuteUbergraph_card_event_focused_attack_ger(IHost H, Val se
     L_0799:
         L["Temp_byte_Variable"] = Val.Of(7);
     L_07AD:
-        _ = H.Call("Set_Add", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetMember(self, "typecounts"), GetLocal(L, "Temp_byte_Variable") });
+        _ = H.Call("Set_Add", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetContainer(self, "typecounts"), GetLocal(L, "Temp_byte_Variable") });
     L_07DF:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -386,13 +386,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_focused_attack_ger", new Val[] { self, Val.Of(2016) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

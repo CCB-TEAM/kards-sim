@@ -57,7 +57,7 @@ public static Val ExecuteUbergraph_card_unit_ii_rmt(IHost H, Val self, Val[] arg
             }
         }
     L_0089:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "side"), H.GetMember(H.GetMember(self, "tempCard"), "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(self, "side")).AsInt().CompareTo((H.GetMember(H.GetMember(self, "tempCard"), "side")).AsInt()) == 0);
     L_00C5:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool())
         {
@@ -70,7 +70,7 @@ public static Val ExecuteUbergraph_card_unit_ii_rmt(IHost H, Val self, Val[] arg
             }
         }
     L_00CF:
-        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(Val.Of(6), H.GetMember(H.GetMember(self, "tempCard"), "faction")) != 0);
+        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of((Val.Of(6)).AsInt().CompareTo((H.GetMember(H.GetMember(self, "tempCard"), "faction")).AsInt()) != 0);
     L_0104:
         if (!(GetLocal(L, "CallFunc_NotEqual_ByteByte_ReturnValue")).AsBool())
         {
@@ -114,7 +114,7 @@ public static Val ExecuteUbergraph_card_unit_ii_rmt(IHost H, Val self, Val[] arg
     L_0215:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCardsOnBoard_cards") });
     L_0250:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_0276:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -186,7 +186,7 @@ public static Val OnStartOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_ii_rmt", new Val[] { self, Val.Of(874) });
     L_0021:

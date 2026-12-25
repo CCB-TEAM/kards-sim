@@ -32,52 +32,73 @@ public static Val Debug_Print_Tournament_By_Id(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_Conv_StringToText_ReturnValue"] = H.Call("Conv_StringToText", new Val[] { Val.Ref("KismetTextLibrary"), GetLocal(L, "InString") });
     L_0025:
-        _ = H.Call("GetTournamentByID", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "InID"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetTournamentByID_tournament"] = __v) });
+        _ = H.Call("GetTournamentByID", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "InID"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetTournamentByID_tournament"), __v => L["CallFunc_GetTournamentByID_tournament"] = __v) });
     L_0064:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentName", Val.Of("string"));
     L_0087:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueType", Val.Of(4));
     L_00A4:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValue", GetLocal(L, "CallFunc_Conv_StringToText_ReturnValue"));
     L_00C8:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueInt", Val.Of(0L));
     L_00EC:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueFloat", Val.Of(0f));
     L_010C:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueDouble", Val.Of(0));
     L_0130:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueGender", Val.Of(0));
     L_014D:
         L["CallFunc_Conv_IntToInt64_ReturnValue"] = H.Call("Conv_IntToInt64", new Val[] { Val.Ref("KismetMathLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetTournamentByID_tournament"), "id") });
     L_017B:
         L["CallFunc_Conv_StringToText_ReturnValue_1"] = H.Call("Conv_StringToText", new Val[] { Val.Ref("KismetTextLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetTournamentByID_tournament"), "name") });
     L_01A9:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentName", Val.Of("id"));
     L_01C8:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueType", Val.Of(0));
     L_01E5:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValue", Val.Of(""));
     L_0202:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueInt", GetLocal(L, "CallFunc_Conv_IntToInt64_ReturnValue"));
     L_0226:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueFloat", Val.Of(0f));
     L_0246:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueDouble", Val.Of(0));
     L_026A:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueGender", Val.Of(0));
     L_0287:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentName", Val.Of("name"));
     L_02A8:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueType", Val.Of(4));
     L_02C5:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValue", GetLocal(L, "CallFunc_Conv_StringToText_ReturnValue_1"));
     L_02E9:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueInt", Val.Of(0L));
     L_030D:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueFloat", Val.Of(0f));
     L_032D:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueDouble", Val.Of(0));
     L_0351:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueGender", Val.Of(0));
     L_036E:
         L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2") });
@@ -110,48 +131,69 @@ public static Val Debug_Print_Tournament_by_Mini(IHost H, Val self, Val[] args)
     L_0025:
         L["CallFunc_Conv_StringToText_ReturnValue_1"] = H.Call("Conv_StringToText", new Val[] { Val.Ref("KismetTextLibrary"), H.GetMember(GetLocal(L, "InMini"), "name") });
     L_0053:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentName", Val.Of("string"));
     L_0076:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueType", Val.Of(4));
     L_0093:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValue", GetLocal(L, "CallFunc_Conv_StringToText_ReturnValue"));
     L_00B7:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueInt", Val.Of(0L));
     L_00DB:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueFloat", Val.Of(0f));
     L_00FB:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueDouble", Val.Of(0));
     L_011F:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueGender", Val.Of(0));
     L_013C:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentName", Val.Of("name"));
     L_015D:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueType", Val.Of(4));
     L_017A:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValue", GetLocal(L, "CallFunc_Conv_StringToText_ReturnValue_1"));
     L_019E:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueInt", Val.Of(0L));
     L_01C2:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueFloat", Val.Of(0f));
     L_01E2:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueDouble", Val.Of(0));
     L_0206:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueGender", Val.Of(0));
     L_0223:
         L["CallFunc_Conv_IntToInt64_ReturnValue"] = H.Call("Conv_IntToInt64", new Val[] { Val.Ref("KismetMathLibrary"), H.GetMember(GetLocal(L, "InMini"), "id") });
     L_0251:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentName", Val.Of("id"));
     L_0270:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueType", Val.Of(0));
     L_028D:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValue", Val.Of(""));
     L_02AA:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueInt", GetLocal(L, "CallFunc_Conv_IntToInt64_ReturnValue"));
     L_02CE:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueFloat", Val.Of(0f));
     L_02EE:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueDouble", Val.Of(0));
     L_0312:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueGender", Val.Of(0));
     L_032F:
         L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1") });
@@ -191,15 +233,15 @@ public static Val Get_Next_Tournament_Date_Time(IHost H, Val self, Val[] args)
     L_004A:
         L["dayDiff"] = Val.Of(99999);
     L_0061:
-        _ = H.Call("Get Tournament Schedule", new Val[] { self, GetLocal(L, "InMiniSitnGo"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Tournament_Schedule_OutDays"] = __v), Val.Out(__v => L["CallFunc_Get_Tournament_Schedule_OutHourStart"] = __v), Val.Out(__v => L["CallFunc_Get_Tournament_Schedule_OutHourEnd"] = __v), Val.Out(__v => L["CallFunc_Get_Tournament_Schedule_OutText"] = __v) });
+        _ = H.Call("Get Tournament Schedule", new Val[] { self, GetLocal(L, "InMiniSitnGo"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutDays"), __v => L["CallFunc_Get_Tournament_Schedule_OutDays"] = __v), Val.Out(GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutHourStart"), __v => L["CallFunc_Get_Tournament_Schedule_OutHourStart"] = __v), Val.Out(GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutHourEnd"), __v => L["CallFunc_Get_Tournament_Schedule_OutHourEnd"] = __v), Val.Out(GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutText"), __v => L["CallFunc_Get_Tournament_Schedule_OutText"] = __v) });
     L_00A5:
         L["days"] = GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutDays");
     L_00C0:
-        _ = H.Call("Get Tournament Schedule", new Val[] { self, GetLocal(L, "InMiniSitnGo"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Tournament_Schedule_OutDays"] = __v), Val.Out(__v => L["CallFunc_Get_Tournament_Schedule_OutHourStart"] = __v), Val.Out(__v => L["CallFunc_Get_Tournament_Schedule_OutHourEnd"] = __v), Val.Out(__v => L["CallFunc_Get_Tournament_Schedule_OutText"] = __v) });
+        _ = H.Call("Get Tournament Schedule", new Val[] { self, GetLocal(L, "InMiniSitnGo"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutDays"), __v => L["CallFunc_Get_Tournament_Schedule_OutDays"] = __v), Val.Out(GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutHourStart"), __v => L["CallFunc_Get_Tournament_Schedule_OutHourStart"] = __v), Val.Out(GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutHourEnd"), __v => L["CallFunc_Get_Tournament_Schedule_OutHourEnd"] = __v), Val.Out(GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutText"), __v => L["CallFunc_Get_Tournament_Schedule_OutText"] = __v) });
     L_0104:
         L["startHour"] = GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutHourStart");
     L_011F:
-        _ = H.Call("Get Tournament Schedule", new Val[] { self, GetLocal(L, "InMiniSitnGo"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Tournament_Schedule_OutDays"] = __v), Val.Out(__v => L["CallFunc_Get_Tournament_Schedule_OutHourStart"] = __v), Val.Out(__v => L["CallFunc_Get_Tournament_Schedule_OutHourEnd"] = __v), Val.Out(__v => L["CallFunc_Get_Tournament_Schedule_OutText"] = __v) });
+        _ = H.Call("Get Tournament Schedule", new Val[] { self, GetLocal(L, "InMiniSitnGo"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutDays"), __v => L["CallFunc_Get_Tournament_Schedule_OutDays"] = __v), Val.Out(GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutHourStart"), __v => L["CallFunc_Get_Tournament_Schedule_OutHourStart"] = __v), Val.Out(GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutHourEnd"), __v => L["CallFunc_Get_Tournament_Schedule_OutHourEnd"] = __v), Val.Out(GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutText"), __v => L["CallFunc_Get_Tournament_Schedule_OutText"] = __v) });
     L_0163:
         L["endHour"] = GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutHourEnd");
     L_017E:
@@ -209,7 +251,7 @@ public static Val Get_Next_Tournament_Date_Time(IHost H, Val self, Val[] args)
     L_01AC:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "days") });
     L_01E7:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_020D:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_050F;
     L_021B:
@@ -217,13 +259,13 @@ public static Val Get_Next_Tournament_Date_Time(IHost H, Val self, Val[] args)
     L_0236:
         __ef.Push(1645);
     L_023B:
-        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Server_UTC_serverUTC_3"] = __v) });
+        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_3"), __v => L["CallFunc_Get_Server_UTC_serverUTC_3"] = __v) });
     L_0271:
-        L["CallFunc_GetDayOfWeek_ReturnValue"] = H.Call("GetDayOfWeek", new Val[] { self, GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_3"), GetLocal(L, "CallFunc_GetDayOfWeek_weekDayNumber") });
+        L["CallFunc_GetDayOfWeek_ReturnValue"] = H.Call("GetDayOfWeek", new Val[] { self, GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_3"), Val.Out(GetLocal(L, "CallFunc_GetDayOfWeek_weekDayNumber"), __v => L["CallFunc_GetDayOfWeek_weekDayNumber"] = __v) });
     L_029F:
         L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_GetDayOfWeek_weekDayNumber") + Val.Of(7));
     L_02C9:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "days"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "days"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0304:
         L["CallFunc_Subtract_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_Array_Get_Item") - GetLocal(L, "CallFunc_Add_IntInt_ReturnValue"));
     L_0332:
@@ -231,15 +273,15 @@ public static Val Get_Next_Tournament_Date_Time(IHost H, Val self, Val[] args)
     L_035C:
         L["CallFunc_Add_IntInt_ReturnValue_2"] = (GetLocal(L, "CallFunc_Percent_IntInt_ReturnValue") + Val.Of(7));
     L_0386:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Add_IntInt_ReturnValue_2"), Val.Of(7)) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Add_IntInt_ReturnValue_2")).AsInt().CompareTo((Val.Of(7)).AsInt()) == 0);
     L_03A8:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_06B7;
     L_03B6:
-        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Server_UTC_serverUTC"] = __v) });
+        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC"), __v => L["CallFunc_Get_Server_UTC_serverUTC"] = __v) });
     L_03EC:
-        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Server_UTC_serverUTC_1"] = __v) });
+        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_1"), __v => L["CallFunc_Get_Server_UTC_serverUTC_1"] = __v) });
     L_0422:
-        _ = H.Call("BreakDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_1"), Val.Out(__v => L["CallFunc_BreakDateTime_Year"] = __v), Val.Out(__v => L["CallFunc_BreakDateTime_Month"] = __v), Val.Out(__v => L["CallFunc_BreakDateTime_Day"] = __v), Val.Out(__v => L["CallFunc_BreakDateTime_Hour"] = __v), Val.Out(__v => L["CallFunc_BreakDateTime_Minute"] = __v), Val.Out(__v => L["CallFunc_BreakDateTime_Second"] = __v), Val.Out(__v => L["CallFunc_BreakDateTime_Millisecond"] = __v) });
+        _ = H.Call("BreakDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_1"), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Year"), __v => L["CallFunc_BreakDateTime_Year"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Month"), __v => L["CallFunc_BreakDateTime_Month"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Day"), __v => L["CallFunc_BreakDateTime_Day"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Hour"), __v => L["CallFunc_BreakDateTime_Hour"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Minute"), __v => L["CallFunc_BreakDateTime_Minute"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Second"), __v => L["CallFunc_BreakDateTime_Second"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Millisecond"), __v => L["CallFunc_BreakDateTime_Millisecond"] = __v) });
     L_0474:
         L["CallFunc_MakeDateTime_ReturnValue"] = H.Call("MakeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_BreakDateTime_Year"), GetLocal(L, "CallFunc_BreakDateTime_Month"), GetLocal(L, "CallFunc_BreakDateTime_Day"), GetLocal(L, "endHour"), Val.Of(0), Val.Of(0), Val.Of(0) });
     L_04C3:
@@ -257,13 +299,13 @@ public static Val Get_Next_Tournament_Date_Time(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_050F:
-        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Server_UTC_serverUTC_2"] = __v) });
+        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_2"), __v => L["CallFunc_Get_Server_UTC_serverUTC_2"] = __v) });
     L_0545:
         L["CallFunc_MakeTimespan_ReturnValue"] = H.Call("MakeTimespan", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "dayDiff"), Val.Of(0), Val.Of(0), Val.Of(0), Val.Of(0) });
     L_057E:
         L["CallFunc_AddTimespanToDateTime_ReturnValue"] = H.Call("AddTimespanToDateTime", new Val[] { self, GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_2"), GetLocal(L, "CallFunc_MakeTimespan_ReturnValue") });
     L_05AC:
-        _ = H.Call("BreakDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_AddTimespanToDateTime_ReturnValue"), Val.Out(__v => L["CallFunc_BreakDateTime_Year_1"] = __v), Val.Out(__v => L["CallFunc_BreakDateTime_Month_1"] = __v), Val.Out(__v => L["CallFunc_BreakDateTime_Day_1"] = __v), Val.Out(__v => L["CallFunc_BreakDateTime_Hour_1"] = __v), Val.Out(__v => L["CallFunc_BreakDateTime_Minute_1"] = __v), Val.Out(__v => L["CallFunc_BreakDateTime_Second_1"] = __v), Val.Out(__v => L["CallFunc_BreakDateTime_Millisecond_1"] = __v) });
+        _ = H.Call("BreakDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_AddTimespanToDateTime_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Year_1"), __v => L["CallFunc_BreakDateTime_Year_1"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Month_1"), __v => L["CallFunc_BreakDateTime_Month_1"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Day_1"), __v => L["CallFunc_BreakDateTime_Day_1"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Hour_1"), __v => L["CallFunc_BreakDateTime_Hour_1"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Minute_1"), __v => L["CallFunc_BreakDateTime_Minute_1"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Second_1"), __v => L["CallFunc_BreakDateTime_Second_1"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Millisecond_1"), __v => L["CallFunc_BreakDateTime_Millisecond_1"] = __v) });
     L_05FE:
         L["CallFunc_MakeDateTime_ReturnValue_1"] = H.Call("MakeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_BreakDateTime_Year_1"), GetLocal(L, "CallFunc_BreakDateTime_Month_1"), GetLocal(L, "CallFunc_BreakDateTime_Day_1"), GetLocal(L, "startHour"), Val.Of(0), Val.Of(0), Val.Of(0) });
     L_064D:
@@ -277,13 +319,13 @@ public static Val Get_Next_Tournament_Date_Time(IHost H, Val self, Val[] args)
     L_06B2:
         goto L_01AC;
     L_06B7:
-        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Server_UTC_serverUTC_3"] = __v) });
+        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_3"), __v => L["CallFunc_Get_Server_UTC_serverUTC_3"] = __v) });
     L_06ED:
-        L["CallFunc_GetDayOfWeek_ReturnValue"] = H.Call("GetDayOfWeek", new Val[] { self, GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_3"), GetLocal(L, "CallFunc_GetDayOfWeek_weekDayNumber") });
+        L["CallFunc_GetDayOfWeek_ReturnValue"] = H.Call("GetDayOfWeek", new Val[] { self, GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_3"), Val.Out(GetLocal(L, "CallFunc_GetDayOfWeek_weekDayNumber"), __v => L["CallFunc_GetDayOfWeek_weekDayNumber"] = __v) });
     L_071B:
         L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_GetDayOfWeek_weekDayNumber") + Val.Of(7));
     L_0745:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "days"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "days"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0780:
         L["CallFunc_Subtract_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_Array_Get_Item") - GetLocal(L, "CallFunc_Add_IntInt_ReturnValue"));
     L_07AE:
@@ -291,7 +333,7 @@ public static Val Get_Next_Tournament_Date_Time(IHost H, Val self, Val[] args)
     L_07D8:
         L["CallFunc_Add_IntInt_ReturnValue_2"] = (GetLocal(L, "CallFunc_Percent_IntInt_ReturnValue") + Val.Of(7));
     L_0802:
-        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Add_IntInt_ReturnValue_2"), GetLocal(L, "dayDiff")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_Add_IntInt_ReturnValue_2")).AsInt().CompareTo((GetLocal(L, "dayDiff")).AsInt()) < 0);
     L_0828:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue_1")).AsBool())
         {
@@ -304,13 +346,13 @@ public static Val Get_Next_Tournament_Date_Time(IHost H, Val self, Val[] args)
             }
         }
     L_0832:
-        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Server_UTC_serverUTC_3"] = __v) });
+        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_3"), __v => L["CallFunc_Get_Server_UTC_serverUTC_3"] = __v) });
     L_0868:
-        L["CallFunc_GetDayOfWeek_ReturnValue"] = H.Call("GetDayOfWeek", new Val[] { self, GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_3"), GetLocal(L, "CallFunc_GetDayOfWeek_weekDayNumber") });
+        L["CallFunc_GetDayOfWeek_ReturnValue"] = H.Call("GetDayOfWeek", new Val[] { self, GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_3"), Val.Out(GetLocal(L, "CallFunc_GetDayOfWeek_weekDayNumber"), __v => L["CallFunc_GetDayOfWeek_weekDayNumber"] = __v) });
     L_0896:
         L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_GetDayOfWeek_weekDayNumber") + Val.Of(7));
     L_08C0:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "days"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "days"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_08FB:
         L["CallFunc_Subtract_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_Array_Get_Item") - GetLocal(L, "CallFunc_Add_IntInt_ReturnValue"));
     L_0929:
@@ -363,7 +405,7 @@ public static Val Get_Tournament_Schedule(IHost H, Val self, Val[] args)
         L["OutHourEnd"] = args.Length > 4 ? args[4].In : Val.Nothing;
         var __out_OutText = args.Length > 5 ? args[5].As<Action<Val>>() : null;
         L["OutText"] = args.Length > 5 ? args[5].In : Val.Nothing;
-    L["LocalDays"] = H.MakeArray(new Val[] { });
+        L["LocalDays"] = H.MakeArray(new Val[] { });
     L_0000:
         __ef.Push(4163);
     L_0005:
@@ -417,7 +459,7 @@ public static Val Get_Tournament_Schedule(IHost H, Val self, Val[] args)
     L_038B:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_Conv_JsonValueToArray_ReturnValue") });
     L_03C6:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_03EC:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -444,7 +486,7 @@ public static Val Get_Tournament_Schedule(IHost H, Val self, Val[] args)
     L_04A3:
         L["CallFunc_Conv_JsonValueToArray_ReturnValue"] = H.Call("Conv_JsonValueToArray", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_JsonObjectToJsonValue_ReturnValue_2") });
     L_04C8:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_Conv_JsonValueToArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_Conv_JsonValueToArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0503:
         L["CallFunc_Conv_JsonValueToInteger_ReturnValue_2"] = H.Call("Conv_JsonValueToInteger", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_0528:
@@ -496,41 +538,55 @@ public static Val Get_Tournament_Schedule(IHost H, Val self, Val[] args)
     L_0751:
         L["CallFunc_Conv_IntToInt64_ReturnValue_1"] = H.Call("Conv_IntToInt64", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "LocalHourEnd") });
     L_0776:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_3"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3"), "ArgumentName", Val.Of("h2"));
     L_0795:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_3"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3"), "ArgumentValueType", Val.Of(0));
     L_07B2:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_3"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3"), "ArgumentValue", Val.Of(""));
     L_07CF:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_3"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3"), "ArgumentValueInt", GetLocal(L, "CallFunc_Conv_IntToInt64_ReturnValue_1"));
     L_07F3:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_3"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3"), "ArgumentValueFloat", Val.Of(0f));
     L_0813:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_3"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3"), "ArgumentValueDouble", Val.Of(0));
     L_0837:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_3"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3"), "ArgumentValueGender", Val.Of(0));
     L_0854:
         L["CallFunc_Conv_IntToInt64_ReturnValue_2"] = H.Call("Conv_IntToInt64", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "LocalHourStart") });
     L_0879:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_4"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4"), "ArgumentName", Val.Of("h1"));
     L_0898:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_4"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4"), "ArgumentValueType", Val.Of(0));
     L_08B5:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_4"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4"), "ArgumentValue", Val.Of(""));
     L_08D2:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_4"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4"), "ArgumentValueInt", GetLocal(L, "CallFunc_Conv_IntToInt64_ReturnValue_2"));
     L_08F6:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_4"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4"), "ArgumentValueFloat", Val.Of(0f));
     L_0916:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_4"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4"), "ArgumentValueDouble", Val.Of(0));
     L_093A:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_4"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4"), "ArgumentValueGender", Val.Of(0));
     L_0957:
         L["K2Node_MakeArray_Array_1"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4"), GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3") });
     L_0974:
         L["CallFunc_GetCurrentCulture_ReturnValue"] = H.Call("GetCurrentCulture", new Val[] { self });
     L_0990:
-        _ = H.Call("Get Language Enum From Culture String", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "CallFunc_GetCurrentCulture_ReturnValue"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Language_Enum_From_Culture_String_language"] = __v) });
+        _ = H.Call("Get Language Enum From Culture String", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "CallFunc_GetCurrentCulture_ReturnValue"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Language_Enum_From_Culture_String_language"), __v => L["CallFunc_Get_Language_Enum_From_Culture_String_language"] = __v) });
     L_09CF:
         L["Temp_byte_Variable"] = GetLocal(L, "CallFunc_Get_Language_Enum_From_Culture_String_language");
     L_09EA:
@@ -556,50 +612,71 @@ public static Val Get_Tournament_Schedule(IHost H, Val self, Val[] args)
     L_0B7F:
         if (!(GetLocal(L, "debug")).AsBool()) goto L_0F88;
     L_0B8D:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentName", Val.Of("text"));
     L_0BAE:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueType", Val.Of(4));
     L_0BCB:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValue", GetLocal(L, "LocalText"));
     L_0BEF:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueInt", Val.Of(0L));
     L_0C13:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueFloat", Val.Of(0f));
     L_0C33:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueDouble", Val.Of(0));
     L_0C57:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueGender", Val.Of(0));
     L_0C74:
         L["CallFunc_Conv_StringToText_ReturnValue"] = H.Call("Conv_StringToText", new Val[] { Val.Ref("KismetTextLibrary"), H.GetMember(GetLocal(L, "InMiniSitNGo"), "name") });
     L_0CA2:
         L["CallFunc_Conv_IntToInt64_ReturnValue"] = H.Call("Conv_IntToInt64", new Val[] { Val.Ref("KismetMathLibrary"), H.GetMember(GetLocal(L, "InMiniSitNGo"), "id") });
     L_0CD0:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentName", Val.Of("name"));
     L_0CF1:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueType", Val.Of(4));
     L_0D0E:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValue", GetLocal(L, "CallFunc_Conv_StringToText_ReturnValue"));
     L_0D32:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueInt", Val.Of(0L));
     L_0D56:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueFloat", Val.Of(0f));
     L_0D76:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueDouble", Val.Of(0));
     L_0D9A:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueGender", Val.Of(0));
     L_0DB7:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentName", Val.Of("id"));
     L_0DD6:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueType", Val.Of(0));
     L_0DF3:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValue", Val.Of(""));
     L_0E10:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueInt", GetLocal(L, "CallFunc_Conv_IntToInt64_ReturnValue"));
     L_0E34:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueFloat", Val.Of(0f));
     L_0E54:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueDouble", Val.Of(0));
     L_0E78:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueGender", Val.Of(0));
     L_0E95:
         L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), GetLocal(L, "K2Node_MakeStruct_FormatArgumentData") });
@@ -658,9 +735,9 @@ public static Val Get_Tournament_State(IHost H, Val self, Val[] args)
     L_000F:
         __ef.Push(178);
     L_0014:
-        _ = H.Call("GetDSession", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_004A:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "InID"), H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "KnockoutStatus"), "currentTournamentID_27_F837C8A44A3BCF85D8E259BD72AA5168")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "InID")).AsInt().CompareTo((H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "KnockoutStatus"), "currentTournamentID_27_F837C8A44A3BCF85D8E259BD72AA5168")).AsInt()) == 0);
     L_008F:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool())
         {
@@ -679,7 +756,7 @@ public static Val Get_Tournament_State(IHost H, Val self, Val[] args)
     L_00AD:
         goto L_058C;
     L_00B2:
-        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Server_UTC_serverUTC_3"] = __v) });
+        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_3"), __v => L["CallFunc_Get_Server_UTC_serverUTC_3"] = __v) });
     L_00E8:
         L["CallFunc_Less_DateTimeDateTime_ReturnValue"] = H.Call("Less_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_3"), H.GetMember(GetLocal(L, "InMiniSitNGo"), "end_date") });
     L_0117:
@@ -699,7 +776,7 @@ public static Val Get_Tournament_State(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_017B:
-        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Server_UTC_serverUTC"] = __v) });
+        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC"), __v => L["CallFunc_Get_Server_UTC_serverUTC"] = __v) });
     L_01B1:
         L["CallFunc_Less_DateTimeDateTime_ReturnValue_3"] = H.Call("Less_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC"), H.GetMember(GetLocal(L, "InMiniSitNGo"), "start_date") });
     L_01E0:
@@ -709,7 +786,7 @@ public static Val Get_Tournament_State(IHost H, Val self, Val[] args)
     L_0202:
         goto L_058C;
     L_0207:
-        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Server_UTC_serverUTC"] = __v) });
+        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC"), __v => L["CallFunc_Get_Server_UTC_serverUTC"] = __v) });
     L_023D:
         L["CallFunc_Less_DateTimeDateTime_ReturnValue_2"] = H.Call("Less_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), H.GetMember(GetLocal(L, "InMiniSitNGo"), "end_date"), GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC") });
     L_026C:
@@ -730,25 +807,25 @@ public static Val Get_Tournament_State(IHost H, Val self, Val[] args)
     L_028A:
         goto L_058C;
     L_028F:
-        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Server_UTC_serverUTC_1"] = __v) });
+        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_1"), __v => L["CallFunc_Get_Server_UTC_serverUTC_1"] = __v) });
     L_02C5:
-        L["CallFunc_GetDayOfWeek_ReturnValue"] = H.Call("GetDayOfWeek", new Val[] { self, GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_1"), GetLocal(L, "CallFunc_GetDayOfWeek_weekDayNumber") });
+        L["CallFunc_GetDayOfWeek_ReturnValue"] = H.Call("GetDayOfWeek", new Val[] { self, GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_1"), Val.Out(GetLocal(L, "CallFunc_GetDayOfWeek_weekDayNumber"), __v => L["CallFunc_GetDayOfWeek_weekDayNumber"] = __v) });
     L_02F3:
-        _ = H.Call("Get Tournament Schedule", new Val[] { self, GetLocal(L, "InMiniSitNGo"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Tournament_Schedule_OutDays_1"] = __v), Val.Out(__v => L["CallFunc_Get_Tournament_Schedule_OutHourStart_1"] = __v), Val.Out(__v => L["CallFunc_Get_Tournament_Schedule_OutHourEnd_1"] = __v), Val.Out(__v => L["CallFunc_Get_Tournament_Schedule_OutText_1"] = __v) });
+        _ = H.Call("Get Tournament Schedule", new Val[] { self, GetLocal(L, "InMiniSitNGo"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutDays_1"), __v => L["CallFunc_Get_Tournament_Schedule_OutDays_1"] = __v), Val.Out(GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutHourStart_1"), __v => L["CallFunc_Get_Tournament_Schedule_OutHourStart_1"] = __v), Val.Out(GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutHourEnd_1"), __v => L["CallFunc_Get_Tournament_Schedule_OutHourEnd_1"] = __v), Val.Out(GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutText_1"), __v => L["CallFunc_Get_Tournament_Schedule_OutText_1"] = __v) });
     L_0337:
         L["CallFunc_Array_Contains_ReturnValue"] = H.Call("Array_Contains", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutDays_1"), GetLocal(L, "CallFunc_GetDayOfWeek_weekDayNumber") });
     L_0373:
         if (!(GetLocal(L, "CallFunc_Array_Contains_ReturnValue")).AsBool()) goto L_04FF;
     L_0381:
-        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Server_UTC_serverUTC_2"] = __v) });
+        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_2"), __v => L["CallFunc_Get_Server_UTC_serverUTC_2"] = __v) });
     L_03B7:
-        _ = H.Call("BreakDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_2"), Val.Out(__v => L["CallFunc_BreakDateTime_Year"] = __v), Val.Out(__v => L["CallFunc_BreakDateTime_Month"] = __v), Val.Out(__v => L["CallFunc_BreakDateTime_Day"] = __v), Val.Out(__v => L["CallFunc_BreakDateTime_Hour"] = __v), Val.Out(__v => L["CallFunc_BreakDateTime_Minute"] = __v), Val.Out(__v => L["CallFunc_BreakDateTime_Second"] = __v), Val.Out(__v => L["CallFunc_BreakDateTime_Millisecond"] = __v) });
+        _ = H.Call("BreakDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_2"), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Year"), __v => L["CallFunc_BreakDateTime_Year"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Month"), __v => L["CallFunc_BreakDateTime_Month"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Day"), __v => L["CallFunc_BreakDateTime_Day"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Hour"), __v => L["CallFunc_BreakDateTime_Hour"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Minute"), __v => L["CallFunc_BreakDateTime_Minute"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Second"), __v => L["CallFunc_BreakDateTime_Second"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Millisecond"), __v => L["CallFunc_BreakDateTime_Millisecond"] = __v) });
     L_0409:
-        _ = H.Call("Get Tournament Schedule", new Val[] { self, GetLocal(L, "InMiniSitNGo"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Tournament_Schedule_OutDays"] = __v), Val.Out(__v => L["CallFunc_Get_Tournament_Schedule_OutHourStart"] = __v), Val.Out(__v => L["CallFunc_Get_Tournament_Schedule_OutHourEnd"] = __v), Val.Out(__v => L["CallFunc_Get_Tournament_Schedule_OutText"] = __v) });
+        _ = H.Call("Get Tournament Schedule", new Val[] { self, GetLocal(L, "InMiniSitNGo"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutDays"), __v => L["CallFunc_Get_Tournament_Schedule_OutDays"] = __v), Val.Out(GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutHourStart"), __v => L["CallFunc_Get_Tournament_Schedule_OutHourStart"] = __v), Val.Out(GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutHourEnd"), __v => L["CallFunc_Get_Tournament_Schedule_OutHourEnd"] = __v), Val.Out(GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutText"), __v => L["CallFunc_Get_Tournament_Schedule_OutText"] = __v) });
     L_044D:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BreakDateTime_Hour"), GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutHourEnd")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_BreakDateTime_Hour")).AsInt().CompareTo((GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutHourEnd")).AsInt()) < 0);
     L_0473:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BreakDateTime_Hour"), GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutHourStart")) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_BreakDateTime_Hour")).AsInt().CompareTo((GetLocal(L, "CallFunc_Get_Tournament_Schedule_OutHourStart")).AsInt()) >= 0);
     L_0499:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool());
     L_04BF:
@@ -792,18 +869,25 @@ public static Val GetScheduleEndDateTime(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_AsTime_DateTime_ReturnValue"] = H.Call("AsTime_DateTime", new Val[] { Val.Ref("KismetTextLibrary"), H.GetMember(GetLocal(L, "InMini"), "end_date"), Val.Of(0) });
     L_0030:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentName", Val.Of("hhmmss"));
     L_0053:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueType", Val.Of(4));
     L_0070:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValue", GetLocal(L, "CallFunc_AsTime_DateTime_ReturnValue"));
     L_0094:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueInt", Val.Of(0L));
     L_00B8:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueFloat", Val.Of(0f));
     L_00D8:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueDouble", Val.Of(0));
     L_00FC:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueGender", Val.Of(0));
     L_0119:
         L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData") });

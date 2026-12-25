@@ -34,7 +34,7 @@ public static Val ExecuteUbergraph_card_unit_sally(IHost H, Val self, Val[] args
             default: goto __halt;
         }
     L_000A:
-        _ = H.Call("GetCardFromID", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar("K2Node_Event_discarderID"), Val.Out(GetLocal(L, "CallFunc_GetCardFromID_card"), __v => L["CallFunc_GetCardFromID_card"] = __v) });
+        _ = H.Call("GetCardFromID", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar(self, "K2Node_Event_discarderID"), Val.Out(GetLocal(L, "CallFunc_GetCardFromID_card"), __v => L["CallFunc_GetCardFromID_card"] = __v) });
     L_0040:
         L["CallFunc_EqualEqual_NameName_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_GetCardFromID_card"), "name"), Val.Name("card_unit_sendai_regiment")) == 0);
     L_0080:
@@ -76,7 +76,7 @@ public static Val OnSuccesfulDiscard(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["discarderID"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_discarderID", GetLocal(L, "discarderID"));
+        H.SetVar(self, "K2Node_Event_discarderID", GetLocal(L, "discarderID"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_sally", new Val[] { self, Val.Of(10) });
     L_0021:

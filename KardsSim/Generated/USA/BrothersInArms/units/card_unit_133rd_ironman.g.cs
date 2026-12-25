@@ -63,7 +63,7 @@ public static Val ExecuteUbergraph_card_unit_133rd_ironman(IHost H, Val self, Va
     L_020E:
         L["CallFunc_Multiply_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_Divide_IntInt_ReturnValue") * Val.Of(3));
     L_0238:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Multiply_IntInt_ReturnValue"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Multiply_IntInt_ReturnValue")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_025A:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_072A;
     L_0268:
@@ -89,7 +89,7 @@ public static Val ExecuteUbergraph_card_unit_133rd_ironman(IHost H, Val self, Va
     L_0427:
         if (!(GetLocal(L, "CallFunc_JSON_GetInt_found_1")).AsBool()) goto L_072A;
     L_0435:
-        L["CallFunc_Subtract_IntInt_ReturnValue_2"] = (H.GetVar("K2Node_Event_turnnumber") - GetLocal(L, "CallFunc_JSON_GetInt_value_1"));
+        L["CallFunc_Subtract_IntInt_ReturnValue_2"] = (H.GetVar(self, "K2Node_Event_turnnumber") - GetLocal(L, "CallFunc_JSON_GetInt_value_1"));
     L_0463:
         L["CallFunc_Divide_IntInt_ReturnValue_1"] = (GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue_2") / Val.Of(2));
     L_048D:
@@ -129,9 +129,9 @@ public static Val ExecuteUbergraph_card_unit_133rd_ironman(IHost H, Val self, Va
     L_067A:
         _ = H.Call("IsUnrevealedCovertCard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsUnrevealedCovertCard_isIt"), __v => L["CallFunc_IsUnrevealedCovertCard_isIt"] = __v) });
     L_068D:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_newLocation"), Val.Of(7)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_newLocation")).AsInt().CompareTo((Val.Of(7)).AsInt()) == 0);
     L_06AC:
-        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_oldLocation"), Val.Of(7)) != 0);
+        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_oldLocation")).AsInt().CompareTo((Val.Of(7)).AsInt()) != 0);
     L_06CB:
         L["CallFunc_BooleanAND_ReturnValue_2"] = Val.Of((GetLocal(L, "CallFunc_NotEqual_ByteByte_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool());
     L_06F1:
@@ -174,13 +174,13 @@ public static Val OnCardLocationMoved(IHost H, Val self, Val[] args)
         L["ChangeOwner"] = args.Length > 2 ? args[2] : Val.Nothing;
         L["MoveReason"] = args.Length > 3 ? args[3] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_oldLocation", GetLocal(L, "oldLocation"));
+        H.SetVar(self, "K2Node_Event_oldLocation", GetLocal(L, "oldLocation"));
     L_0012:
-        H.SetVar("K2Node_Event_newLocation", GetLocal(L, "newLocation"));
+        H.SetVar(self, "K2Node_Event_newLocation", GetLocal(L, "newLocation"));
     L_0024:
-        H.SetVar("K2Node_Event_ChangeOwner", GetLocal(L, "ChangeOwner"));
+        H.SetVar(self, "K2Node_Event_ChangeOwner", GetLocal(L, "ChangeOwner"));
     L_0036:
-        H.SetVar("K2Node_Event_MoveReason", GetLocal(L, "MoveReason"));
+        H.SetVar(self, "K2Node_Event_MoveReason", GetLocal(L, "MoveReason"));
     L_0048:
         _ = H.Call("ExecuteUbergraph_card_unit_133rd_ironman", new Val[] { self, Val.Of(1658) });
     L_0057:
@@ -234,7 +234,7 @@ public static Val OnEndOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_133rd_ironman", new Val[] { self, Val.Of(1529) });
     L_0021:

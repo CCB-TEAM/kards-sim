@@ -31,38 +31,50 @@ public static Val ExecuteUbergraph_card_unit_36_kradschutzen(IHost H, Val self, 
         switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
         {
             case 10: goto L_000A;
-            case 359: goto L_0167;
+            case 577: goto L_0241;
             default: goto __halt;
         }
     L_000A:
         _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
     L_001D:
-        if (!(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool()) goto L_01DE;
+        if (!(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool()) goto L_0246;
     L_002B:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetVar("K2Node_Event_cardMoved"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetVar(self, "K2Node_Event_cardMoved"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_0067:
-        if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_01DE;
+        if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_0246;
     L_0075:
-        _ = H.Call("EnumCompareFaction", new Val[] { self, H.GetMember(H.GetVar("K2Node_Event_cardMoved"), "faction"), Val.Of(1), Val.Out(GetLocal(L, "CallFunc_EnumCompareFaction_Branches"), __v => L["CallFunc_EnumCompareFaction_Branches"] = __v) });
+        _ = H.Call("EnumCompareFaction", new Val[] { self, H.GetMember(H.GetVar(self, "K2Node_Event_cardMoved"), "faction"), Val.Of(1), Val.Out(GetLocal(L, "CallFunc_EnumCompareFaction_Branches_1"), __v => L["CallFunc_EnumCompareFaction_Branches_1"] = __v) });
     L_00A9:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareFaction_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareFaction_Branches_1")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_00C8:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_00DB;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_1")).AsBool()) goto L_00DB;
     L_00D6:
-        goto L_01DE;
+        goto L_0246;
     L_00DB:
-        _ = H.Call("ChangeAttack", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar("K2Node_Event_cardMoved"), H.GetMember(self, "cardID"), Val.Of(1), Val.Of(1), Val.False, Val.Out(GetLocal(L, "CallFunc_ChangeAttack_qqq"), __v => L["CallFunc_ChangeAttack_qqq"] = __v) });
+        _ = H.Call("ChangeAttack", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar(self, "K2Node_Event_cardMoved"), H.GetMember(self, "cardID"), Val.Of(1), Val.Of(1), Val.False, Val.Out(GetLocal(L, "CallFunc_ChangeAttack_qqq"), __v => L["CallFunc_ChangeAttack_qqq"] = __v) });
     L_0122:
-        _ = H.Call("ChangeOperationCost", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar("K2Node_Event_cardMoved"), H.GetMember(self, "cardID"), Val.Of(-1), Val.Of(1), Val.False, Val.False, Val.False });
+        _ = H.Call("ChangeOperationCost", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar(self, "K2Node_Event_cardMoved"), H.GetMember(self, "cardID"), Val.Of(-1), Val.Of(1), Val.False, Val.False, Val.False });
     L_0162:
-        goto L_01DE;
+        goto L_0246;
     L_0167:
+        _ = H.Call("EnumCompareFaction", new Val[] { self, H.GetMember(self, "faction"), Val.Of(1), Val.Out(GetLocal(L, "CallFunc_EnumCompareFaction_Branches"), __v => L["CallFunc_EnumCompareFaction_Branches"] = __v) });
+    L_0193:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareFaction_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
+    L_01B2:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_01C5;
+    L_01C0:
+        goto L_0246;
+    L_01C5:
         _ = H.Call("ChangeAttack", new Val[] { H.GetMember(self, "cardFunction"), self, H.GetMember(self, "cardID"), Val.Of(1), Val.Of(1), Val.False, Val.Out(GetLocal(L, "CallFunc_ChangeAttack_qqq_1"), __v => L["CallFunc_ChangeAttack_qqq_1"] = __v) });
-    L_01A6:
+    L_0204:
         _ = H.Call("ChangeOperationCost", new Val[] { H.GetMember(self, "cardFunction"), self, H.GetMember(self, "cardID"), Val.Of(-1), Val.Of(1), Val.False, Val.False, Val.False });
-    L_01DE:
+    L_023C:
+        goto L_0246;
+    L_0241:
+        goto L_0167;
+    L_0246:
         goto __halt;
-    L_01E0:
+    L_0248:
         goto __halt;
     __halt:
         return __ret;
@@ -71,8 +83,8 @@ public static Val ExecuteUbergraph_card_unit_36_kradschutzen(IHost H, Val self, 
         {
             case 10: // OnOtherCardMoveToFrontline
                 goto L_000A;
-            case 359: // OnMoveToFrontline
-                goto L_0167;
+            case 577: // OnMoveToFrontline
+                goto L_0241;
             default:
                 goto __halt;
         }
@@ -88,11 +100,11 @@ public static Val OnMoveToFrontline(IHost H, Val self, Val[] args)
         L["ForceMove"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["moveCost"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_ForceMove", GetLocal(L, "ForceMove"));
+        H.SetVar(self, "K2Node_Event_ForceMove", GetLocal(L, "ForceMove"));
     L_0012:
-        H.SetVar("K2Node_Event_moveCost", GetLocal(L, "moveCost"));
+        H.SetVar(self, "K2Node_Event_moveCost", GetLocal(L, "moveCost"));
     L_0024:
-        _ = H.Call("ExecuteUbergraph_card_unit_36_kradschutzen", new Val[] { self, Val.Of(359) });
+        _ = H.Call("ExecuteUbergraph_card_unit_36_kradschutzen", new Val[] { self, Val.Of(577) });
     L_0033:
         goto __halt;
     L_0035:
@@ -112,11 +124,11 @@ public static Val OnOtherCardMoveToFrontline(IHost H, Val self, Val[] args)
         L["ForceMove"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["moveCost"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardMoved", GetLocal(L, "cardMoved"));
+        H.SetVar(self, "K2Node_Event_cardMoved", GetLocal(L, "cardMoved"));
     L_0012:
-        H.SetVar("K2Node_Event_ForceMove_1", GetLocal(L, "ForceMove"));
+        H.SetVar(self, "K2Node_Event_ForceMove_1", GetLocal(L, "ForceMove"));
     L_0024:
-        H.SetVar("K2Node_Event_moveCost_1", GetLocal(L, "moveCost"));
+        H.SetVar(self, "K2Node_Event_moveCost_1", GetLocal(L, "moveCost"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_unit_36_kradschutzen", new Val[] { self, Val.Of(10) });
     L_0045:

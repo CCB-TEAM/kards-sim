@@ -30,7 +30,7 @@ public static Val ExecuteUbergraph_card_unit_sonia(IHost H, Val self, Val[] args
     L_0000:
         switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
         {
-            case 172: goto L_00AC;
+            case 173: goto L_00AD;
             default: goto __halt;
         }
     L_000A:
@@ -38,24 +38,24 @@ public static Val ExecuteUbergraph_card_unit_sonia(IHost H, Val self, Val[] args
     L_001D:
         _ = H.Call("IsSideActive", new Val[] { self, GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide"), Val.Out(GetLocal(L, "CallFunc_IsSideActive_active"), __v => L["CallFunc_IsSideActive_active"] = __v) });
     L_0039:
-        if (!(GetLocal(L, "CallFunc_IsSideActive_active")).AsBool()) goto L_00B1;
+        if (!(GetLocal(L, "CallFunc_IsSideActive_active")).AsBool()) goto L_00B2;
     L_0047:
-        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, Val.Name("card_unit_aichi_d3a"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID"] = __v) });
-    L_00A7:
-        goto L_00B1;
-    L_00AC:
+        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, Val.Name("card_unit_aichi_d3a"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID"] = __v), Val.True });
+    L_00A8:
+        goto L_00B2;
+    L_00AD:
         goto L_000A;
-    L_00B1:
+    L_00B2:
         goto __halt;
-    L_00B3:
+    L_00B4:
         goto __halt;
     __halt:
         return __ret;
     __dispatch:
         switch ((int)L["EntryPoint"].AsInt())
         {
-            case 172: // OnDestroyed
-                goto L_00AC;
+            case 173: // OnDestroyed
+                goto L_00AD;
             default:
                 goto __halt;
         }
@@ -71,11 +71,11 @@ public static Val OnDestroyed(IHost H, Val self, Val[] args)
         L["killer"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["TriggerNotDestroyed"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_killer", GetLocal(L, "killer"));
+        H.SetVar(self, "K2Node_Event_killer", GetLocal(L, "killer"));
     L_0012:
-        H.SetVar("K2Node_Event_TriggerNotDestroyed", GetLocal(L, "TriggerNotDestroyed"));
+        H.SetVar(self, "K2Node_Event_TriggerNotDestroyed", GetLocal(L, "TriggerNotDestroyed"));
     L_0024:
-        _ = H.Call("ExecuteUbergraph_card_unit_sonia", new Val[] { self, Val.Of(172) });
+        _ = H.Call("ExecuteUbergraph_card_unit_sonia", new Val[] { self, Val.Of(173) });
     L_0033:
         goto __halt;
     L_0035:

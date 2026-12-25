@@ -82,7 +82,15 @@ public static class DeckAudit
                 var name = m.Split('=')[1].Split('（')[0].Split('/')[0];
                 missingUnion[name] = missingUnion.GetValueOrDefault(name) + 1;
             }
-            if (build) Build(deck);
+            if (build)
+            {
+                try { Build(deck); }
+                catch (ArgumentException ex)
+                {
+                    Console.Error.WriteLine($"    建局失败：{ex.Message}");
+                    failed++;
+                }
+            }
         }
 
         Console.WriteLine();
@@ -100,7 +108,7 @@ public static class DeckAudit
 
         if (failed > 0)
         {
-            Console.Error.WriteLine($"有 {failed} 个卡组码解析失败");
+            Console.Error.WriteLine($"有 {failed} 个卡组解析或建局失败");
             return 1;
         }
         return strict && incomplete > 0 ? 1 : 0;
@@ -127,6 +135,7 @@ public static class DeckAudit
         Console.WriteLine($"{label,-22} {d.Main}+{d.Ally}  HQ {hq}（{d.HqSource}）");
         Console.WriteLine($"    {d.Total,2}/{Rules.StandardDeckSize} 张，唯一 {d.UniqueCount,2} 张" +
                           (d.Complete && d.Legal ? "  ✅ 完整" : ""));
+        if (d.OutOfPool.Count > 0) Console.WriteLine($"    现役卡池外：{string.Join("，", d.OutOfPool)}");
         if (d.Ambiguous.Count > 0) Console.WriteLine($"    一码多卡：{string.Join("；", d.Ambiguous)}");
         if (d.Fallbacks.Count > 0) Console.WriteLine($"    _bal 回退：{string.Join("；", d.Fallbacks)}");
         if (d.IllegalFaction.Count > 0) Console.WriteLine($"    阵营不合法：{string.Join("；", d.IllegalFaction)}");
@@ -138,7 +147,7 @@ public static class DeckAudit
 
     private static void Build(ParsedDeck d)
     {
-        // 只建左方，右方随机：确认引擎真的按解析结果发牌（39 张 -> 手牌 4 + 牌库 35）。
+        // 只建左方，右方随机：确认引擎真的按解析结果发牌（39 张，先手起手 4 张并在回合开始抽 1 张）。
         var g = new GameEngine(20260215, d.Code, null, false);
         Console.WriteLine($"    引擎发牌：牌库 {g.S.Left.Deck.Count} 张、手牌 {g.S.Left.Hand.Count} 张");
     }

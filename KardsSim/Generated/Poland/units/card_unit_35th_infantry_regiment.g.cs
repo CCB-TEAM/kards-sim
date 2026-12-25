@@ -75,7 +75,7 @@ public static Val ExecuteUbergraph_card_unit_35th_infantry_regiment(IHost H, Val
     L_015D:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCardsOnBoardBySide_cards") });
     L_0198:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_01BE:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -113,7 +113,7 @@ public static Val ExecuteUbergraph_card_unit_35th_infantry_regiment(IHost H, Val
             }
         }
     L_023D:
-        _ = H.Call("getMoveReason", new Val[] { self, H.GetVar("K2Node_Event_MoveReason"), Val.Out(GetLocal(L, "CallFunc_getMoveReason_moveReason"), __v => L["CallFunc_getMoveReason_moveReason"] = __v) });
+        _ = H.Call("getMoveReason", new Val[] { self, H.GetVar(self, "K2Node_Event_MoveReason"), Val.Out(GetLocal(L, "CallFunc_getMoveReason_moveReason"), __v => L["CallFunc_getMoveReason_moveReason"] = __v) });
     L_025D:
         L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { Val.Of(0), Val.Of(1) });
     L_026C:
@@ -130,7 +130,7 @@ public static Val ExecuteUbergraph_card_unit_35th_infantry_regiment(IHost H, Val
             }
         }
     L_02B2:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetVar("K2Node_Event_cardMoved"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetVar(self, "K2Node_Event_cardMoved"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_02EE:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_02FD;
     L_02FC:
@@ -180,7 +180,7 @@ public static Val getMoveReason(IHost H, Val self, Val[] args)
     L_0033:
         L["CallFunc_MakeLiteralInt_ReturnValue"] = H.Call("MakeLiteralInt", new Val[] { Val.Ref("KismetSystemLibrary"), Val.Of(14) });
     L_0054:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Variable_1"), GetLocal(L, "CallFunc_MakeLiteralInt_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Variable_1")).AsInt().CompareTo((GetLocal(L, "CallFunc_MakeLiteralInt_ReturnValue")).AsInt()) < 0);
     L_007A:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_0244;
     L_0088:
@@ -252,15 +252,15 @@ public static Val OnOtherCardLocationMoved(IHost H, Val self, Val[] args)
         L["ChangeOwner"] = args.Length > 3 ? args[3] : Val.Nothing;
         L["MoveReason"] = args.Length > 4 ? args[4] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardMoved", GetLocal(L, "cardMoved"));
+        H.SetVar(self, "K2Node_Event_cardMoved", GetLocal(L, "cardMoved"));
     L_0012:
-        H.SetVar("K2Node_Event_oldLocation", GetLocal(L, "oldLocation"));
+        H.SetVar(self, "K2Node_Event_oldLocation", GetLocal(L, "oldLocation"));
     L_0024:
-        H.SetVar("K2Node_Event_newLocation", GetLocal(L, "newLocation"));
+        H.SetVar(self, "K2Node_Event_newLocation", GetLocal(L, "newLocation"));
     L_0036:
-        H.SetVar("K2Node_Event_ChangeOwner", GetLocal(L, "ChangeOwner"));
+        H.SetVar(self, "K2Node_Event_ChangeOwner", GetLocal(L, "ChangeOwner"));
     L_0048:
-        H.SetVar("K2Node_Event_MoveReason", GetLocal(L, "MoveReason"));
+        H.SetVar(self, "K2Node_Event_MoveReason", GetLocal(L, "MoveReason"));
     L_005A:
         _ = H.Call("ExecuteUbergraph_card_unit_35th_infantry_regiment", new Val[] { self, Val.Of(544) });
     L_0069:

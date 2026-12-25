@@ -25,6 +25,16 @@ public sealed class BlueprintSignatures
     /// <summary>函数名 → 所在资产（诊断用）。</summary>
     public readonly Dictionary<string, string> Origin = new(StringComparer.Ordinal);
 
+    // 不同类允许同名同参数个数而 out 位置不同，优先按导入的声明类查找。
+    private readonly Dictionary<(string Owner, string Function), string[]> _byOwner = new();
+
+    public string[] Mods(string owner, string name, int count)
+    {
+        if (string.IsNullOrEmpty(owner)) return null;
+        if (owner.EndsWith("_C", StringComparison.Ordinal)) owner = owner[..^2];
+        return _byOwner.TryGetValue((owner, name), out var mods) && mods.Length == count ? mods : null;
+    }
+
     public int Count => ByFunc.Count;
 
     /// <summary>加载一批蓝图资产，收集其中所有函数的参数修饰。</summary>
@@ -72,6 +82,7 @@ public sealed class BlueprintSignatures
                          && !p.PropertyFlags.HasFlag(EPropertyFlags.CPF_ConstParm) ? "out" : "");
                 names.Add(p.Name.ToString());
             }
+            _byOwner[(origin, name)] = mods.ToArray();
             // 先加载的优先：BP_CardFunctions 先于别处加载时，同名以它为准
             if (!ByFunc.ContainsKey(name))
             {

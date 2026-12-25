@@ -39,7 +39,7 @@ public static Val ExecuteUbergraph_card_unit_infantry_regiment_25(IHost H, Val s
     L_0015:
         _ = H.Call("GetCombatKeywords", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_GetCombatKeywords_keywords"), __v => L["CallFunc_GetCombatKeywords_keywords"] = __v), Val.Out(GetLocal(L, "CallFunc_GetCombatKeywords_numberOfKeywords"), __v => L["CallFunc_GetCombatKeywords_numberOfKeywords"] = __v) });
     L_0031:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetCombatKeywords_numberOfKeywords"), Val.Of(1)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_GetCombatKeywords_numberOfKeywords")).AsInt().CompareTo((Val.Of(1)).AsInt()) > 0);
     L_0053:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0248;
     L_0061:
@@ -53,13 +53,13 @@ public static Val ExecuteUbergraph_card_unit_infantry_regiment_25(IHost H, Val s
     L_00FF:
         L["CallFunc_GetCombatKeywords_keywords_1"] = H.MakeArray(new Val[] {  });
     L_010A:
-        _ = H.Call("GetCombatKeywords", new Val[] { H.GetVar("K2Node_Event_cardAttacking"), Val.Out(GetLocal(L, "CallFunc_GetCombatKeywords_keywords_1"), __v => L["CallFunc_GetCombatKeywords_keywords_1"] = __v), Val.Out(GetLocal(L, "CallFunc_GetCombatKeywords_numberOfKeywords_1"), __v => L["CallFunc_GetCombatKeywords_numberOfKeywords_1"] = __v) });
+        _ = H.Call("GetCombatKeywords", new Val[] { H.GetVar(self, "K2Node_Event_cardAttacking"), Val.Out(GetLocal(L, "CallFunc_GetCombatKeywords_keywords_1"), __v => L["CallFunc_GetCombatKeywords_keywords_1"] = __v), Val.Out(GetLocal(L, "CallFunc_GetCombatKeywords_numberOfKeywords_1"), __v => L["CallFunc_GetCombatKeywords_numberOfKeywords_1"] = __v) });
     L_013C:
-        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetCombatKeywords_numberOfKeywords_1"), Val.Of(1)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_GetCombatKeywords_numberOfKeywords_1")).AsInt().CompareTo((Val.Of(1)).AsInt()) > 0);
     L_015E:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetVar("K2Node_Event_cardAttacking"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetVar(self, "K2Node_Event_cardAttacking"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_019A:
-        _ = H.Call("IsUnit", new Val[] { H.GetVar("K2Node_Event_cardAttacking"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt"), __v => L["CallFunc_IsUnit_isIt"] = __v) });
+        _ = H.Call("IsUnit", new Val[] { H.GetVar(self, "K2Node_Event_cardAttacking"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt"), __v => L["CallFunc_IsUnit_isIt"] = __v) });
     L_01C3:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsUnit_isIt")).AsBool() && (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool());
     L_01E9:
@@ -97,7 +97,7 @@ public static Val OnBeforeAttack(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["defenderCard"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
+        H.SetVar(self, "K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_infantry_regiment_25", new Val[] { self, Val.Of(10) });
     L_0021:
@@ -118,9 +118,9 @@ public static Val OnBeforeOtherCardAttacks(IHost H, Val self, Val[] args)
         L["cardAttacking"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["defenderCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardAttacking", GetLocal(L, "cardAttacking"));
+        H.SetVar(self, "K2Node_Event_cardAttacking", GetLocal(L, "cardAttacking"));
     L_0012:
-        H.SetVar("K2Node_Event_defenderCard_1", GetLocal(L, "defenderCard"));
+        H.SetVar(self, "K2Node_Event_defenderCard_1", GetLocal(L, "defenderCard"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_infantry_regiment_25", new Val[] { self, Val.Of(236) });
     L_0033:

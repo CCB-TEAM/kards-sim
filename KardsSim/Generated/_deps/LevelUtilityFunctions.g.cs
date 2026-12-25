@@ -28,9 +28,9 @@ public static Val GetCurrentStreamingLevelName(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
         var __out_Current_Level = args.Length > 1 ? args[1].As<Action<Val>>() : null;
-        L["Current Level"] = Val.Nothing;
+        L["Current Level"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetLevelManager", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetLevelManager_levelManager"] = __v) });
+        _ = H.Call("GetLevelManager", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetLevelManager_levelManager"), __v => L["CallFunc_GetLevelManager_levelManager"] = __v) });
     L_0036:
         L["CallFunc_Conv_NameToString_ReturnValue"] = H.Call("Conv_NameToString", new Val[] { Val.Ref("KismetStringLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetLevelManager_levelManager"), "currentLevel") });
     L_0071:
@@ -38,7 +38,7 @@ public static Val GetCurrentStreamingLevelName(IHost H, Val self, Val[] args)
     L_00AF:
         _ = H.Call("PrintString", new Val[] { Val.Ref("KismetSystemLibrary"), Val.Nothing, GetLocal(L, "CallFunc_Concat_StrStr_ReturnValue"), Val.True, Val.True, H.MakeArray(new Val[] { Val.Of(0f), Val.Of(0.66f), Val.Of(1f), Val.Of(1f) }), Val.Of(2f), Val.Name("None") });
     L_00F9:
-        _ = H.Call("GetLevelManager", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetLevelManager_levelManager"] = __v) });
+        _ = H.Call("GetLevelManager", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetLevelManager_levelManager"), __v => L["CallFunc_GetLevelManager_levelManager"] = __v) });
     L_012F:
         L["Current Level"] = H.GetMember(GetLocal(L, "CallFunc_GetLevelManager_levelManager"), "currentLevel");
     L_0160:
@@ -62,7 +62,7 @@ public static Val IsCurrentLevel(IHost H, Val self, Val[] args)
         var __out_IsCurrentLevel = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["IsCurrentLevel"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetCurrentStreamingLevelName", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetCurrentStreamingLevelName_Current_Level"] = __v) });
+        _ = H.Call("GetCurrentStreamingLevelName", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetCurrentStreamingLevelName_Current_Level"), __v => L["CallFunc_GetCurrentStreamingLevelName_Current_Level"] = __v) });
     L_0020:
         L["CallFunc_EqualEqual_NameName_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetCurrentStreamingLevelName_Current_Level"), GetLocal(L, "LevelName")) == 0);
     L_0046:

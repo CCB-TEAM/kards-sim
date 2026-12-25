@@ -49,9 +49,9 @@ public static Val ExecuteUbergraph_card_unit_55th_rifles(IHost H, Val self, Val[
     L_0095:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_JSON_GetIntArray_values"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_00D0:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue"), GetLocal(L, "CallFunc_Array_Get_Item")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt()) == 0);
     L_00F6:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue_1"), GetLocal(L, "CallFunc_Array_Get_Item")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue_1")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt()) == 0);
     L_011C:
         L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool() || (GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue_1")).AsBool());
     L_0142:
@@ -84,7 +84,7 @@ public static Val ExecuteUbergraph_card_unit_55th_rifles(IHost H, Val self, Val[
     L_020E:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_JSON_GetIntArray_values") });
     L_0249:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_026F:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -145,9 +145,9 @@ public static Val ExecuteUbergraph_card_unit_55th_rifles(IHost H, Val self, Val[
     L_0404:
         L["CallFunc_Subtract_IntInt_ReturnValue_3"] = (GetLocal(L, "CallFunc_GetTurnNumber_turnNumber_2") - Val.Of(2));
     L_042E:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue_2"), GetLocal(L, "CallFunc_JSON_GetInt_value")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue_2"] = Val.Of((GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue_2")).AsInt().CompareTo((GetLocal(L, "CallFunc_JSON_GetInt_value")).AsInt()) == 0);
     L_0454:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue_3"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue_3"), GetLocal(L, "CallFunc_JSON_GetInt_value")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue_3"] = Val.Of((GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue_3")).AsInt().CompareTo((GetLocal(L, "CallFunc_JSON_GetInt_value")).AsInt()) == 0);
     L_047A:
         L["CallFunc_BooleanOR_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue_2")).AsBool() || (GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue_3")).AsBool());
     L_04A0:
@@ -223,9 +223,9 @@ public static Val OnDestroyed(IHost H, Val self, Val[] args)
         L["killer"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["TriggerNotDestroyed"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_killer", GetLocal(L, "killer"));
+        H.SetVar(self, "K2Node_Event_killer", GetLocal(L, "killer"));
     L_0012:
-        H.SetVar("K2Node_Event_TriggerNotDestroyed", GetLocal(L, "TriggerNotDestroyed"));
+        H.SetVar(self, "K2Node_Event_TriggerNotDestroyed", GetLocal(L, "TriggerNotDestroyed"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_55th_rifles", new Val[] { self, Val.Of(1467) });
     L_0033:
@@ -245,7 +245,7 @@ public static Val OnStartOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_55th_rifles", new Val[] { self, Val.Of(716) });
     L_0021:

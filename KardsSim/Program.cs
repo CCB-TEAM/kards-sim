@@ -30,7 +30,7 @@ public static class Program
             return 2;
         }
         CardDb.Load(cardsPath);
-        Console.WriteLine($"卡牌库: {CardDb.All.Count} 张  ({cardsPath})");
+        Console.WriteLine($"卡牌库: {CardDb.All.Count} 张  ({cardsPath} + {Expansion.Current.Name} {Expansion.Current.Date})");
 
         var mode = Arg(args, "--mode");
         if (mode == null || mode is "serve" or "http") return Serve(args);
@@ -47,9 +47,9 @@ public static class Program
             "apicheck" => ApiAudit.Run(args),
             "rules" => RulesAudit.Run(args),
             "tests" => CardTests.Run(args),
-        "repro1" => ReproIssue1.Run(args),
-        "paramaudit" => ParamAudit.Run(args),
-        "byref" => ByRefAudit.Run(args),
+            "repro1" => ReproIssue1.Run(args),
+            "paramaudit" => ParamAudit.Run(args),
+            "byref" => ByRefAudit.Run(args),
             // 未知 mode 必须报错而不是回落到 Serve：写错一个字母就会静默起一个 HTTP 服务，
             // 看起来「跑起来了」，实际什么都没测。
             _ => UnknownMode(mode),
@@ -80,13 +80,19 @@ public static class Program
     private static int SelfPlay(string[] args)
     {
         var games = Int(args, "--games") ?? 100;
+        var startSeed = Int(args, "--seed") ?? 1000;
+        var verbose = args.Contains("--verbose");
         var maxSteps = Int(args, "--max-steps") ?? 2000;
         // 默认接直译产物。加 --legacy 才退回旧的文本解析效果表。
         var useHost = !args.Contains("--legacy");
+        var training = args.Contains("--training");
+        var strict = args.Contains("--strict");
+        var missingTables = new HashSet<string>();
+        var capped = 0;
         var (leftDeck, rightDeck) = Decks(args);
         // 给了卡组就每局交换左右：同一套卡组只打左方会带位置偏差。
         var swap = args.Contains("--swap-sides") && (leftDeck != null || rightDeck != null);
-        Console.WriteLine($"自对弈 {games} 局  效果来源: {(useHost ? "Kismet 直译产物" : "旧文本解析表")}");
+        Console.WriteLine($"自对弈 {games} 局  效果来源: {(useHost ? "Kismet 直译产物 + 版本规则" : "旧文本解析表 + 版本规则")}");
         Console.WriteLine($"  卡组: 左={leftDeck ?? "random"} 右={rightDeck ?? "random"}{(swap ? "（每局交换）" : "")}");
 
         var illegal = 0; var stuck = 0; var exceptions = 0;
@@ -98,52 +104,71 @@ public static class Program
         // 所有局的宿主未实现调用汇总：跨局看才是「还缺哪些 API」的真实清单，
         // 单局看到的只是这张卡碰到的子集。
         var missTotal = new Dictionary<string, int>(StringComparer.Ordinal);
-        var hosts = new List<EngineHost>();
+        long calls = 0;
+        int progress = Int(args, "--progress") ?? 0;
 
         for (var i = 0; i < games; i++)
         {
             try
             {
+                if (progress > 0 && i % progress == 0)
+                    Console.WriteLine($"  game={i + 1}/{games} seed={startSeed + i}");
                 var flip = swap && i % 2 == 1;
-                var g = new GameEngine(1000 + i, flip ? rightDeck : leftDeck, flip ? leftDeck : rightDeck, false);
-                if (useHost)
-                {
-                    var h = new EngineHost(g);
-                    g.Host = h;
-                    hosts.Add(h);
-                }
+                var g = new GameEngine(startSeed + i, flip ? rightDeck : leftDeck, flip ? leftDeck : rightDeck, false, enableMulligan: training, useBlueprints: useHost)
+                { OfferPlacement = training };
+                var policy = training ? new Rng((startSeed + i) ^ 0x143b) : g.S.Rng;
                 var n = 0;
                 while (!g.IsDone && n < maxSteps)
                 {
                     var legal = g.LegalActions();
                     if (legal.Count == 0) { stuck++; break; }
-                    var pick = legal[g.S.Rng.Next(legal.Count)];
-                    if (!g.Apply(pick)) illegal++;
+                    if (strict) g.ValidateState(legal);
+                    var pick = legal[policy.Next(legal.Count)];
+                    if (!g.Apply(pick))
+                    {
+                        illegal++;
+                        if (verbose) Console.WriteLine($"  seed={startSeed + i} step={n} 非法动作 {pick}");
+                    }
                     n++;
                 }
+                if (!g.IsDone && n >= maxSteps) capped++;
+                if (strict) g.ValidateState(g.LegalActions());
                 steps += n; turns += g.S.Turn;
                 triggers += g.TriggerFireCount;
                 unhandled += g.Unhandled.Count;
+                // 每局结束即汇总，避免长批次保留每场对局的静态卡镜像。
+                if (g.Host is { } host)
+                {
+                    calls += host.CallCount;
+                    missingTables.UnionWith(host.MissingTables);
+                    if (verbose && (host.MissingTables.Count > 0 || host.Unhandled.Count != 0))
+                        Console.WriteLine($"  seed={startSeed + i} missing={string.Join(",", host.Unhandled.Keys)} tables={string.Join(",", host.MissingTables)}");
+                    foreach (var kv in host.Unhandled)
+                        missTotal[kv.Key] = missTotal.GetValueOrDefault(kv.Key) + kv.Value;
+                }
+                if (verbose)
+                {
+                    if (!g.IsDone && n >= maxSteps) Console.WriteLine($"  seed={startSeed + i} 达到步数上限 {n}");
+                    foreach (var message in g.Unhandled)
+                        Console.WriteLine($"  seed={startSeed + i} {message}");
+                }
                 wins[g.S.Winner == Side.None ? "Draw" : (g.S.Winner == Side.Left ? "LeftWins" : "RightWins")]++;
             }
             catch (Exception ex)
             {
                 exceptions++;
-                if (exceptions <= 3) Console.Error.WriteLine($"  异常: {ex.GetType().Name}: {ex.Message}\n{ex.StackTrace}");
+                if (exceptions <= 3) Console.Error.WriteLine($"  seed={startSeed + i} 异常: {ex.GetType().Name}: {ex.Message}\n{ex.StackTrace}");
             }
         }
         sw.Stop();
 
-        foreach (var h in hosts)
-            foreach (var kv in h.Unhandled)
-                missTotal[kv.Key] = missTotal.TryGetValue(kv.Key, out var c) ? c + kv.Value : kv.Value;
-
-        var calls = hosts.Sum(x => x.CallCount);
         var missCalls = missTotal.Values.Sum();
 
         Console.WriteLine($"  平均步数 : {(games > 0 ? Math.Round((double)steps / games, 1) : 0)}");
         Console.WriteLine($"  平均回合 : {(games > 0 ? Math.Round((double)turns / games, 1) : 0)}");
         Console.WriteLine($"  总耗时   : {sw.ElapsedMilliseconds} ms  ({(games > 0 ? Math.Round((double)sw.ElapsedMilliseconds / games, 2) : 0)} ms/局)");
+        Console.WriteLine($"  达到上限 : {capped}");
+        Console.WriteLine($"  缺失数据表 : {missingTables.Count} {string.Join(", ", missingTables)}");
         Console.WriteLine($"  非法动作 : {illegal}");
         Console.WriteLine($"  卡死     : {stuck}");
         Console.WriteLine($"  异常     : {exceptions}");
@@ -164,18 +189,21 @@ public static class Program
 
         // 没检查触发点的自对弈等于没跑：一张牌的逻辑全对，
         // 但如果引擎从不发它注册的那个触发点，它在模拟里就是白板 —— 而这是静默的。
-        if (useHost && !args.Contains("--no-trigger-check"))
+        if (useHost && !args.Contains("--no-trigger-check") && !TriggerAudit.Available)
+            Console.WriteLine("  未找到引擎源码，跳过触发点静态审计。");
+        else if (useHost && !args.Contains("--no-trigger-check"))
         {
             var (registered, cardCount) = TriggerAudit.RegisteredStats();
             var missed = TriggerAudit.UnfiredButRegistered();
             Console.WriteLine();
             Console.WriteLine($"  卡牌注册触发点 : {registered.Count} 个 / {cardCount} 张卡");
-            Console.WriteLine($"  引擎从不触发   : {missed.Count} 个 ({(missed.Count == 0 ? "完整" : "缺口")})");
+            Console.WriteLine($"  未找到分派入口 : {missed.Count} 个 ({(missed.Count == 0 ? "完整" : "缺口")})");
             foreach (var t in missed.Take(10))
                 Console.WriteLine($"      {t}");
         }
 
-        return illegal == 0 && stuck == 0 && exceptions == 0 ? 0 : 1;
+        return illegal == 0 && stuck == 0 && exceptions == 0 && capped == 0 &&
+            (!strict || (missCalls == 0 && unhandled == 0 && missingTables.Count == 0)) ? 0 : 1;
     }
 
     private static int Fuzz(string[] args)
@@ -190,7 +218,7 @@ public static class Program
         {
             try
             {
-                var g = new GameEngine(i * 7919, leftDeck, rightDeck, false);
+                var g = new GameEngine(i * 7919, leftDeck, rightDeck, false, useBlueprints: !args.Contains("--legacy"));
                 var n = 0;
                 while (!g.IsDone && n < 3000)
                 {
@@ -216,7 +244,7 @@ public static class Program
         var seed = Int(args, "--seed") ?? 42;
         var maxSteps = Int(args, "--max-steps") ?? 60;
         var (leftDeck, rightDeck) = Decks(args);
-        var g = new GameEngine(seed, leftDeck, rightDeck, true);
+        var g = new GameEngine(seed, leftDeck, rightDeck, true, useBlueprints: !args.Contains("--legacy"));
         var n = 0;
         while (!g.IsDone && n < maxSteps)
         {

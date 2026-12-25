@@ -88,108 +88,258 @@ public static Val ExecuteUbergraph_card_event_decoy_tactics(IHost H, Val self, V
         var __ret = Val.Nothing;
         L["EntryPoint"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
+        __ef.Push(1468);
+    L_0005:
         switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
         {
-            case 26: goto L_001A;
-            case 502: goto L_01F6;
-            case 518: goto L_0206;
-            case 691: goto L_02B3;
-            case 954: goto L_03BA;
+            case 27: goto L_001B;
+            case 495: goto L_01EF;
+            case 785: goto L_0311;
+            case 801: goto L_0321;
+            case 966: goto L_03C6;
+            case 1209: goto L_04B9;
+            case 1468: goto L_05BC;
             default: goto __halt;
         }
-    L_000A:
-        H.SetMember(self, "TargetedUnitRetreated", Val.False);
-    L_0015:
-        goto L_04B9;
-    L_001A:
-        if (!(H.GetMember(self, "ShouldDiscard")).AsBool()) goto L_000A;
-    L_0028:
-        _ = H.Call("DiscardRandomCardFromHand", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(H.GetVar("K2Node_Event_cardPlayed_1"), "side"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_DiscardRandomCardFromHand_discardedCardID"), __v => L["CallFunc_DiscardRandomCardFromHand_discardedCardID"] = __v) });
-    L_007D:
-        H.SetMember(self, "ShouldDiscard", Val.False);
-    L_0088:
-        goto L_000A;
-    L_008D:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "enterPlayOnTurn"), Val.Of(0)) > 0);
-    L_00AF:
-        if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_04B9;
-    L_00BD:
-        L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetMember(H.GetVar("K2Node_Event_cardPlayed"), "currentTarget") });
-    L_00F0:
-        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_04B9;
-    L_00FE:
-        _ = H.Call("HasCustomAbilityFromCard", new Val[] { H.GetMember(H.GetVar("K2Node_Event_cardPlayed"), "currentTarget"), Val.Of("trigger"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_HasCustomAbilityFromCard_doesIt"), __v => L["CallFunc_HasCustomAbilityFromCard_doesIt"] = __v) });
-    L_014F:
-        if (!(GetLocal(L, "CallFunc_HasCustomAbilityFromCard_doesIt")).AsBool()) goto L_04B9;
-    L_015D:
-        _ = H.Call("GetOppositeSide", new Val[] { H.GetMember(H.GetVar("K2Node_Event_cardPlayed"), "currentTarget"), Val.Out(GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide"), __v => L["CallFunc_GetOppositeSide_oppositeSide"] = __v) });
-    L_019C:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide"), H.GetMember(H.GetVar("K2Node_Event_cardPlayed"), "side")) == 0);
-    L_01D8:
-        if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_04B9;
-    L_01E6:
+    L_000F:
         H.SetMember(self, "ShouldDiscard", Val.True);
-    L_01F1:
-        goto L_04B9;
-    L_01F6:
+    L_001A:
+        if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+        switch (__ef.Pop())
+        {
+            case 495: goto L_01EF;
+            case 1468: goto L_05BC;
+            default: goto __halt;
+        }
+    L_001B:
+        if (!(H.GetMember(self, "ShouldDiscard")).AsBool()) goto L_0089;
+    L_0029:
+        _ = H.Call("DiscardRandomCardFromHand", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(H.GetVar(self, "K2Node_Event_cardPlayed_1"), "side"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_DiscardRandomCardFromHand_discardedCardID"), __v => L["CallFunc_DiscardRandomCardFromHand_discardedCardID"] = __v) });
+    L_007E:
         H.SetMember(self, "ShouldDiscard", Val.False);
-    L_0201:
-        goto L_008D;
-    L_0206:
-        _ = H.Call("HasCustomAbilityFromCard", new Val[] { H.GetVar("K2Node_Event_card"), Val.Of("trigger"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_HasCustomAbilityFromCard_doesIt_1"), __v => L["CallFunc_HasCustomAbilityFromCard_doesIt_1"] = __v) });
-    L_0241:
-        if (!(GetLocal(L, "CallFunc_HasCustomAbilityFromCard_doesIt_1")).AsBool()) goto L_04B9;
-    L_024F:
-        _ = H.Call("CustomAbilityRemove", new Val[] { H.GetMember(self, "cardFunction"), Val.Of("trigger"), H.GetMember(H.GetVar("K2Node_Event_card"), "cardID"), H.GetMember(self, "cardID"), Val.False, Val.Out(GetLocal(L, "CallFunc_CustomAbilityRemove_qqq"), __v => L["CallFunc_CustomAbilityRemove_qqq"] = __v) });
-    L_02AE:
-        goto L_04B9;
-    L_02B3:
-        _ = H.Call("GiveAmbush", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(H.GetVar("K2Node_Event_targetCard"), "cardID"), H.GetMember(self, "cardID") });
-    L_02FF:
-        _ = H.Call("GiveShock", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(H.GetVar("K2Node_Event_targetCard"), "cardID"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_GiveShock_qqq"), __v => L["CallFunc_GiveShock_qqq"] = __v) });
-    L_0354:
-        _ = H.Call("CustomAbilityAdd", new Val[] { H.GetMember(self, "cardFunction"), Val.Of("trigger"), H.GetMember(H.GetVar("K2Node_Event_targetCard"), "cardID"), H.GetMember(self, "cardID"), Val.False, Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_CustomAbilityAdd_qqq"), __v => L["CallFunc_CustomAbilityAdd_qqq"] = __v) });
-    L_03B5:
-        goto L_04B9;
-    L_03BA:
-        L["CallFunc_IsValid_ReturnValue_1"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetVar("K2Node_Event_defenderCard") });
-    L_03D7:
-        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue_1")).AsBool()) goto L_04B9;
-    L_03E5:
-        _ = H.Call("HasCustomAbilityFromCard", new Val[] { H.GetVar("K2Node_Event_defenderCard"), Val.Of("trigger"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_HasCustomAbilityFromCard_doesIt_2"), __v => L["CallFunc_HasCustomAbilityFromCard_doesIt_2"] = __v) });
-    L_0420:
-        if (!(GetLocal(L, "CallFunc_HasCustomAbilityFromCard_doesIt_2")).AsBool()) goto L_049B;
-    L_042E:
-        _ = H.Call("GetOppositeSide", new Val[] { H.GetVar("K2Node_Event_defenderCard"), Val.Out(GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide_1"), __v => L["CallFunc_GetOppositeSide_oppositeSide_1"] = __v) });
-    L_0457:
-        _ = H.Call("DiscardRandomCardFromHand", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide_1"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_DiscardRandomCardFromHand_discardedCardID_1"), __v => L["CallFunc_DiscardRandomCardFromHand_discardedCardID_1"] = __v) });
-    L_0496:
-        goto L_04B9;
-    L_049B:
-        if (!(H.GetMember(self, "TargetedUnitRetreated")).AsBool()) goto L_04B9;
+    L_0089:
+        H.SetMember(self, "TargetedUnitRetreated", Val.False);
+    L_0094:
+        if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+        switch (__ef.Pop())
+        {
+            case 495: goto L_01EF;
+            case 1468: goto L_05BC;
+            default: goto __halt;
+        }
+    L_0095:
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((H.GetMember(self, "enterPlayOnTurn")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
+    L_00B7:
+        if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool())
+        {
+            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+            switch (__ef.Pop())
+            {
+                case 495: goto L_01EF;
+                case 1468: goto L_05BC;
+                default: goto __halt;
+            }
+        }
+    L_00C1:
+        __ef.Push(495);
+    L_00C6:
+        L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetMember(H.GetVar(self, "K2Node_Event_cardPlayed"), "currentTarget") });
+    L_00F9:
+        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool())
+        {
+            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+            switch (__ef.Pop())
+            {
+                case 495: goto L_01EF;
+                case 1468: goto L_05BC;
+                default: goto __halt;
+            }
+        }
+    L_0103:
+        _ = H.Call("HasCustomAbilityFromCard", new Val[] { H.GetMember(H.GetVar(self, "K2Node_Event_cardPlayed"), "currentTarget"), Val.Of("trigger"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_HasCustomAbilityFromCard_doesIt"), __v => L["CallFunc_HasCustomAbilityFromCard_doesIt"] = __v) });
+    L_0154:
+        if (!(GetLocal(L, "CallFunc_HasCustomAbilityFromCard_doesIt")).AsBool())
+        {
+            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+            switch (__ef.Pop())
+            {
+                case 495: goto L_01EF;
+                case 1468: goto L_05BC;
+                default: goto __halt;
+            }
+        }
+    L_015E:
+        _ = H.Call("GetOppositeSide", new Val[] { H.GetMember(H.GetVar(self, "K2Node_Event_cardPlayed"), "currentTarget"), Val.Out(GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide"), __v => L["CallFunc_GetOppositeSide_oppositeSide"] = __v) });
+    L_019D:
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide")).AsInt().CompareTo((H.GetMember(H.GetVar(self, "K2Node_Event_cardPlayed"), "side")).AsInt()) == 0);
+    L_01D9:
+        if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool())
+        {
+            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+            switch (__ef.Pop())
+            {
+                case 495: goto L_01EF;
+                case 1468: goto L_05BC;
+                default: goto __halt;
+            }
+        }
+    L_01E3:
+        H.SetMember(self, "ShouldDiscard", Val.True);
+    L_01EE:
+        if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+        switch (__ef.Pop())
+        {
+            case 495: goto L_01EF;
+            case 1468: goto L_05BC;
+            default: goto __halt;
+        }
+    L_01EF:
+        L["CallFunc_IsValid_ReturnValue_1"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetMember(H.GetVar(self, "K2Node_Event_cardPlayed"), "secondTarget") });
+    L_0222:
+        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue_1")).AsBool())
+        {
+            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+            switch (__ef.Pop())
+            {
+                case 495: goto L_01EF;
+                case 1468: goto L_05BC;
+                default: goto __halt;
+            }
+        }
+    L_022C:
+        _ = H.Call("HasCustomAbilityFromCard", new Val[] { H.GetMember(H.GetVar(self, "K2Node_Event_cardPlayed"), "secondTarget"), Val.Of("trigger"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_HasCustomAbilityFromCard_doesIt_3"), __v => L["CallFunc_HasCustomAbilityFromCard_doesIt_3"] = __v) });
+    L_027D:
+        if (!(GetLocal(L, "CallFunc_HasCustomAbilityFromCard_doesIt_3")).AsBool())
+        {
+            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+            switch (__ef.Pop())
+            {
+                case 495: goto L_01EF;
+                case 1468: goto L_05BC;
+                default: goto __halt;
+            }
+        }
+    L_0287:
+        _ = H.Call("GetOppositeSide", new Val[] { H.GetMember(H.GetVar(self, "K2Node_Event_cardPlayed"), "secondTarget"), Val.Out(GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide_1"), __v => L["CallFunc_GetOppositeSide_oppositeSide_1"] = __v) });
+    L_02C6:
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide_1")).AsInt().CompareTo((H.GetMember(H.GetVar(self, "K2Node_Event_cardPlayed"), "side")).AsInt()) == 0);
+    L_0302:
+        if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_1")).AsBool())
+        {
+            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+            switch (__ef.Pop())
+            {
+                case 495: goto L_01EF;
+                case 1468: goto L_05BC;
+                default: goto __halt;
+            }
+        }
+    L_030C:
+        goto L_000F;
+    L_0311:
+        H.SetMember(self, "ShouldDiscard", Val.False);
+    L_031C:
+        goto L_0095;
+    L_0321:
+        _ = H.Call("HasCustomAbilityFromCard", new Val[] { H.GetVar(self, "K2Node_Event_card"), Val.Of("trigger"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_HasCustomAbilityFromCard_doesIt_1"), __v => L["CallFunc_HasCustomAbilityFromCard_doesIt_1"] = __v) });
+    L_035C:
+        if (!(GetLocal(L, "CallFunc_HasCustomAbilityFromCard_doesIt_1")).AsBool())
+        {
+            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+            switch (__ef.Pop())
+            {
+                case 495: goto L_01EF;
+                case 1468: goto L_05BC;
+                default: goto __halt;
+            }
+        }
+    L_0366:
+        _ = H.Call("CustomAbilityRemove", new Val[] { H.GetMember(self, "cardFunction"), Val.Of("trigger"), H.GetMember(H.GetVar(self, "K2Node_Event_card"), "cardID"), H.GetMember(self, "cardID"), Val.False, Val.Out(GetLocal(L, "CallFunc_CustomAbilityRemove_qqq"), __v => L["CallFunc_CustomAbilityRemove_qqq"] = __v) });
+    L_03C5:
+        if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+        switch (__ef.Pop())
+        {
+            case 495: goto L_01EF;
+            case 1468: goto L_05BC;
+            default: goto __halt;
+        }
+    L_03C6:
+        L["CallFunc_IsValid_ReturnValue_2"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetVar(self, "K2Node_Event_defenderCard") });
+    L_03E3:
+        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue_2")).AsBool())
+        {
+            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+            switch (__ef.Pop())
+            {
+                case 495: goto L_01EF;
+                case 1468: goto L_05BC;
+                default: goto __halt;
+            }
+        }
+    L_03ED:
+        _ = H.Call("HasCustomAbilityFromCard", new Val[] { H.GetVar(self, "K2Node_Event_defenderCard"), Val.Of("trigger"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_HasCustomAbilityFromCard_doesIt_2"), __v => L["CallFunc_HasCustomAbilityFromCard_doesIt_2"] = __v) });
+    L_0428:
+        if (!(GetLocal(L, "CallFunc_HasCustomAbilityFromCard_doesIt_2")).AsBool()) goto L_049F;
+    L_0436:
+        _ = H.Call("GetOppositeSide", new Val[] { H.GetVar(self, "K2Node_Event_defenderCard"), Val.Out(GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide_2"), __v => L["CallFunc_GetOppositeSide_oppositeSide_2"] = __v) });
+    L_045F:
+        _ = H.Call("DiscardRandomCardFromHand", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide_2"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_DiscardRandomCardFromHand_discardedCardID_1"), __v => L["CallFunc_DiscardRandomCardFromHand_discardedCardID_1"] = __v) });
+    L_049E:
+        if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+        switch (__ef.Pop())
+        {
+            case 495: goto L_01EF;
+            case 1468: goto L_05BC;
+            default: goto __halt;
+        }
+    L_049F:
+        if (!(H.GetMember(self, "TargetedUnitRetreated")).AsBool())
+        {
+            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+            switch (__ef.Pop())
+            {
+                case 495: goto L_01EF;
+                case 1468: goto L_05BC;
+                default: goto __halt;
+            }
+        }
     L_04A9:
         H.SetMember(self, "TargetedUnitRetreated", Val.False);
     L_04B4:
-        goto L_042E;
+        goto L_0436;
     L_04B9:
+        _ = H.Call("GiveAmbush", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(H.GetVar(self, "K2Node_Event_targetCard"), "cardID"), H.GetMember(self, "cardID") });
+    L_0505:
+        _ = H.Call("GiveShock", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(H.GetVar(self, "K2Node_Event_targetCard"), "cardID"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_GiveShock_qqq"), __v => L["CallFunc_GiveShock_qqq"] = __v) });
+    L_055A:
+        _ = H.Call("CustomAbilityAdd", new Val[] { H.GetMember(self, "cardFunction"), Val.Of("trigger"), H.GetMember(H.GetVar(self, "K2Node_Event_targetCard"), "cardID"), H.GetMember(self, "cardID"), Val.False, Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_CustomAbilityAdd_qqq"), __v => L["CallFunc_CustomAbilityAdd_qqq"] = __v) });
+    L_05BB:
+        if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+        switch (__ef.Pop())
+        {
+            case 495: goto L_01EF;
+            case 1468: goto L_05BC;
+            default: goto __halt;
+        }
+    L_05BC:
         goto __halt;
-    L_04BB:
+    L_05BE:
         goto __halt;
     __halt:
         return __ret;
     __dispatch:
         switch ((int)L["EntryPoint"].AsInt())
         {
-            case 26: // OnOtherCardPlayedFromHand
-                goto L_001A;
-            case 502: // OnBeforeOtherCardPlayedFromHand
-                goto L_01F6;
-            case 518: // OnOtherCardSuppressed
-                goto L_0206;
-            case 691: // OnPlayedFromHand
-                goto L_02B3;
-            case 954: // OnBeforeOtherCardAttacks
-                goto L_03BA;
+            case 27: // OnOtherCardPlayedFromHand
+                goto L_001B;
+            case 785: // OnBeforeOtherCardPlayedFromHand
+                goto L_0311;
+            case 801: // OnOtherCardSuppressed
+                goto L_0321;
+            case 966: // OnBeforeOtherCardAttacks
+                goto L_03C6;
+            case 1209: // OnPlayedFromHand
+                goto L_04B9;
             default:
                 goto __halt;
         }
@@ -205,11 +355,11 @@ public static Val OnBeforeOtherCardAttacks(IHost H, Val self, Val[] args)
         L["cardAttacking"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["defenderCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardAttacking", GetLocal(L, "cardAttacking"));
+        H.SetVar(self, "K2Node_Event_cardAttacking", GetLocal(L, "cardAttacking"));
     L_0012:
-        H.SetVar("K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
+        H.SetVar(self, "K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
     L_0024:
-        _ = H.Call("ExecuteUbergraph_card_event_decoy_tactics", new Val[] { self, Val.Of(954) });
+        _ = H.Call("ExecuteUbergraph_card_event_decoy_tactics", new Val[] { self, Val.Of(966) });
     L_0033:
         goto __halt;
     L_0035:
@@ -227,9 +377,9 @@ public static Val OnBeforeOtherCardPlayedFromHand(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
     L_0012:
-        _ = H.Call("ExecuteUbergraph_card_event_decoy_tactics", new Val[] { self, Val.Of(502) });
+        _ = H.Call("ExecuteUbergraph_card_event_decoy_tactics", new Val[] { self, Val.Of(785) });
     L_0021:
         goto __halt;
     L_0023:
@@ -247,9 +397,9 @@ public static Val OnOtherCardPlayedFromHand(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed_1", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed_1", GetLocal(L, "cardPlayed"));
     L_0012:
-        _ = H.Call("ExecuteUbergraph_card_event_decoy_tactics", new Val[] { self, Val.Of(26) });
+        _ = H.Call("ExecuteUbergraph_card_event_decoy_tactics", new Val[] { self, Val.Of(27) });
     L_0021:
         goto __halt;
     L_0023:
@@ -294,9 +444,9 @@ public static Val OnOtherCardSuppressed(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["card"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_card", GetLocal(L, "card"));
+        H.SetVar(self, "K2Node_Event_card", GetLocal(L, "card"));
     L_0012:
-        _ = H.Call("ExecuteUbergraph_card_event_decoy_tactics", new Val[] { self, Val.Of(518) });
+        _ = H.Call("ExecuteUbergraph_card_event_decoy_tactics", new Val[] { self, Val.Of(801) });
     L_0021:
         goto __halt;
     L_0023:
@@ -313,13 +463,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
-        _ = H.Call("ExecuteUbergraph_card_event_decoy_tactics", new Val[] { self, Val.Of(691) });
-    L_0021:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
+        _ = H.Call("ExecuteUbergraph_card_event_decoy_tactics", new Val[] { self, Val.Of(1209) });
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

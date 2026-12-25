@@ -51,15 +51,15 @@ public static Val ExecuteUbergraph_card_unit_115th_separate_btn(IHost H, Val sel
     L_0137:
         L["CallFunc_Percent_IntInt_ReturnValue_2"] = (GetLocal(L, "CallFunc_GetTurnNumber_turnNumber_2") % Val.Of(2));
     L_0161:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Percent_IntInt_ReturnValue"), GetLocal(L, "CallFunc_Percent_IntInt_ReturnValue_2")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Percent_IntInt_ReturnValue")).AsInt().CompareTo((GetLocal(L, "CallFunc_Percent_IntInt_ReturnValue_2")).AsInt()) == 0);
     L_0187:
-        L["CallFunc_EqualEqual_BoolBool_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue"), GetLocal(L, "CallFunc_IsSideActive_active")) == 0);
+        L["CallFunc_EqualEqual_BoolBool_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool().CompareTo((GetLocal(L, "CallFunc_IsSideActive_active")).AsBool()) == 0);
     L_01AD:
         L["CallFunc_SelectInt_ReturnValue"] = H.Call("SelectInt", new Val[] { Val.Ref("KismetMathLibrary"), Val.Of(0), Val.Of(1), GetLocal(L, "CallFunc_EqualEqual_BoolBool_ReturnValue") });
     L_01DC:
         L["CallFunc_Subtract_IntInt_ReturnValue_3"] = (GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue") - GetLocal(L, "CallFunc_SelectInt_ReturnValue"));
     L_020A:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue_3"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue_3")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_022C:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0B3B;
     L_023A:
@@ -75,9 +75,9 @@ public static Val ExecuteUbergraph_card_unit_115th_separate_btn(IHost H, Val sel
     L_0308:
         L["CallFunc_Percent_IntInt_ReturnValue_2"] = (GetLocal(L, "CallFunc_GetTurnNumber_turnNumber_2") % Val.Of(2));
     L_0332:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Percent_IntInt_ReturnValue"), GetLocal(L, "CallFunc_Percent_IntInt_ReturnValue_2")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Percent_IntInt_ReturnValue")).AsInt().CompareTo((GetLocal(L, "CallFunc_Percent_IntInt_ReturnValue_2")).AsInt()) == 0);
     L_0358:
-        L["CallFunc_EqualEqual_BoolBool_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue"), GetLocal(L, "CallFunc_IsSideActive_active")) == 0);
+        L["CallFunc_EqualEqual_BoolBool_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool().CompareTo((GetLocal(L, "CallFunc_IsSideActive_active")).AsBool()) == 0);
     L_037E:
         L["CallFunc_SelectInt_ReturnValue"] = H.Call("SelectInt", new Val[] { Val.Ref("KismetMathLibrary"), Val.Of(0), Val.Of(1), GetLocal(L, "CallFunc_EqualEqual_BoolBool_ReturnValue") });
     L_03AD:
@@ -101,9 +101,9 @@ public static Val ExecuteUbergraph_card_unit_115th_separate_btn(IHost H, Val sel
     L_0544:
         L["CallFunc_Percent_IntInt_ReturnValue_2"] = (GetLocal(L, "CallFunc_GetTurnNumber_turnNumber_2") % Val.Of(2));
     L_056E:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Percent_IntInt_ReturnValue"), GetLocal(L, "CallFunc_Percent_IntInt_ReturnValue_2")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Percent_IntInt_ReturnValue")).AsInt().CompareTo((GetLocal(L, "CallFunc_Percent_IntInt_ReturnValue_2")).AsInt()) == 0);
     L_0594:
-        L["CallFunc_EqualEqual_BoolBool_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue"), GetLocal(L, "CallFunc_IsSideActive_active")) == 0);
+        L["CallFunc_EqualEqual_BoolBool_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool().CompareTo((GetLocal(L, "CallFunc_IsSideActive_active")).AsBool()) == 0);
     L_05BA:
         L["CallFunc_SelectInt_ReturnValue"] = H.Call("SelectInt", new Val[] { Val.Ref("KismetMathLibrary"), Val.Of(0), Val.Of(1), GetLocal(L, "CallFunc_EqualEqual_BoolBool_ReturnValue") });
     L_05E9:
@@ -143,36 +143,50 @@ public static Val ExecuteUbergraph_card_unit_115th_separate_btn(IHost H, Val sel
     L_085A:
         L["CallFunc_Conv_IntToInt64_ReturnValue"] = H.Call("Conv_IntToInt64", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Add_IntInt_ReturnValue") });
     L_087F:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentName", Val.Of("x"));
     L_089D:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueType", Val.Of(0));
     L_08BA:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValue", Val.Of(""));
     L_08D7:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueInt", GetLocal(L, "CallFunc_Conv_IntToInt64_ReturnValue"));
     L_08FB:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueFloat", Val.Of(0f));
     L_091B:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueDouble", Val.Of(0));
     L_093F:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueGender", Val.Of(0));
     L_095C:
         L["CallFunc_Divide_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_Add_IntInt_ReturnValue") / Val.Of(2));
     L_0986:
         L["CallFunc_Conv_IntToInt64_ReturnValue_1"] = H.Call("Conv_IntToInt64", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Divide_IntInt_ReturnValue") });
     L_09AB:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentName", Val.Of("y"));
     L_09C9:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueType", Val.Of(0));
     L_09E6:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValue", Val.Of(""));
     L_0A03:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueInt", GetLocal(L, "CallFunc_Conv_IntToInt64_ReturnValue_1"));
     L_0A27:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueFloat", Val.Of(0f));
     L_0A47:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueDouble", Val.Of(0));
     L_0A6B:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueGender", Val.Of(0));
     L_0A88:
         L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1") });
@@ -224,7 +238,7 @@ public static Val OnEndOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_115th_separate_btn", new Val[] { self, Val.Of(1761) });
     L_0021:

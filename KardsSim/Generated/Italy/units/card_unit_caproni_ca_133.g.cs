@@ -31,51 +31,59 @@ public static Val ExecuteUbergraph_card_unit_caproni_ca_133(IHost H, Val self, V
         switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
         {
             case 10: goto L_000A;
-            case 354: goto L_0162;
-            case 497: goto L_01F1;
+            case 492: goto L_01EC;
+            case 635: goto L_027B;
             default: goto __halt;
         }
     L_000A:
-        H.SetMember(self, "CardPlayed", H.GetVar("K2Node_Event_cardSpawned"));
+        H.SetMember(self, "CardPlayed", H.GetVar(self, "K2Node_Event_cardSpawned"));
     L_001D:
         _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
     L_0030:
-        if (!(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool()) goto L_0209;
+        if (!(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool()) goto L_0293;
     L_003E:
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_2"] = Val.Of((H.GetVar(self, "K2Node_Event_method")).AsInt().CompareTo((Val.Of(1)).AsInt()) == 0);
+    L_005D:
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_3"] = Val.Of((H.GetVar(self, "K2Node_Event_method")).AsInt().CompareTo((Val.Of(6)).AsInt()) == 0);
+    L_007C:
+        L["CallFunc_BooleanOR_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_2")).AsBool() || (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_3")).AsBool());
+    L_00A2:
         _ = H.Call("IsUnit", new Val[] { H.GetMember(self, "CardPlayed"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt"), __v => L["CallFunc_IsUnit_isIt"] = __v) });
-    L_0067:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_2"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "CardPlayed"), "side"), H.GetMember(self, "side")) == 0);
-    L_00A3:
-        L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsUnit_isIt")).AsBool() && (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_2")).AsBool());
-    L_00C9:
-        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool()) goto L_0209;
-    L_00D7:
+    L_00CB:
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_4"] = Val.Of((H.GetMember(H.GetMember(self, "CardPlayed"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
+    L_0107:
+        L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsUnit_isIt")).AsBool() && (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_4")).AsBool());
+    L_012D:
+        L["CallFunc_BooleanAND_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_BooleanOR_ReturnValue_1")).AsBool());
+    L_0153:
+        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue_1")).AsBool()) goto L_0293;
+    L_0161:
         _ = H.Call("GetLocationCardBySide", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(GetLocal(L, "CallFunc_GetLocationCardBySide_card"), __v => L["CallFunc_GetLocationCardBySide_card"] = __v), Val.Out(GetLocal(L, "CallFunc_GetLocationCardBySide_locationCardID"), __v => L["CallFunc_GetLocationCardBySide_locationCardID"] = __v), H.GetMember(self, "side") });
-    L_0116:
-        _ = H.Call("ChangeDefense", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "CallFunc_GetLocationCardBySide_card"), H.GetMember(self, "cardID"), Val.Of(2), Val.Of(1), Val.False, Val.Out(GetLocal(L, "CallFunc_ChangeDefense_qqq"), __v => L["CallFunc_ChangeDefense_qqq"] = __v) });
-    L_015D:
-        goto L_0209;
-    L_0162:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_method"), Val.Of(4)) == 0);
-    L_0181:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_method"), Val.Of(5)) == 0);
     L_01A0:
-        L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_1")).AsBool() || (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool());
-    L_01C6:
-        if (!(GetLocal(L, "CallFunc_BooleanOR_ReturnValue")).AsBool()) goto L_01D9;
-    L_01D4:
-        goto L_0209;
-    L_01D9:
-        H.SetMember(self, "CardPlayed", H.GetVar("K2Node_Event_cardPlayed_1"));
+        _ = H.Call("ChangeDefense", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "CallFunc_GetLocationCardBySide_card"), H.GetMember(self, "cardID"), Val.Of(2), Val.Of(1), Val.False, Val.Out(GetLocal(L, "CallFunc_ChangeDefense_qqq"), __v => L["CallFunc_ChangeDefense_qqq"] = __v) });
+    L_01E7:
+        goto L_0293;
     L_01EC:
-        goto L_001D;
-    L_01F1:
-        H.SetMember(self, "CardPlayed", H.GetVar("K2Node_Event_cardPlayed"));
-    L_0204:
-        goto L_001D;
-    L_0209:
-        goto __halt;
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_method")).AsInt().CompareTo((Val.Of(4)).AsInt()) == 0);
     L_020B:
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of((H.GetVar(self, "K2Node_Event_method")).AsInt().CompareTo((Val.Of(5)).AsInt()) == 0);
+    L_022A:
+        L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_1")).AsBool() || (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool());
+    L_0250:
+        if (!(GetLocal(L, "CallFunc_BooleanOR_ReturnValue")).AsBool()) goto L_0263;
+    L_025E:
+        goto L_0293;
+    L_0263:
+        H.SetMember(self, "CardPlayed", H.GetVar(self, "K2Node_Event_cardPlayed_1"));
+    L_0276:
+        goto L_001D;
+    L_027B:
+        H.SetMember(self, "CardPlayed", H.GetVar(self, "K2Node_Event_cardPlayed"));
+    L_028E:
+        goto L_001D;
+    L_0293:
+        goto __halt;
+    L_0295:
         goto __halt;
     __halt:
         return __ret;
@@ -84,10 +92,10 @@ public static Val ExecuteUbergraph_card_unit_caproni_ca_133(IHost H, Val self, V
         {
             case 10: // OnOtherCovertCardSpawned
                 goto L_000A;
-            case 354: // OnOtherCardEnterPlay
-                goto L_0162;
-            case 497: // OnOtherCovertCardPlayedFromHand
-                goto L_01F1;
+            case 492: // OnOtherCardEnterPlay
+                goto L_01EC;
+            case 635: // OnOtherCovertCardPlayedFromHand
+                goto L_027B;
             default:
                 goto __halt;
         }
@@ -103,11 +111,11 @@ public static Val OnOtherCardEnterPlay(IHost H, Val self, Val[] args)
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["method"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed_1", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed_1", GetLocal(L, "cardPlayed"));
     L_0012:
-        H.SetVar("K2Node_Event_method", GetLocal(L, "method"));
+        H.SetVar(self, "K2Node_Event_method", GetLocal(L, "method"));
     L_0024:
-        _ = H.Call("ExecuteUbergraph_card_unit_caproni_ca_133", new Val[] { self, Val.Of(354) });
+        _ = H.Call("ExecuteUbergraph_card_unit_caproni_ca_133", new Val[] { self, Val.Of(492) });
     L_0033:
         goto __halt;
     L_0035:
@@ -125,9 +133,9 @@ public static Val OnOtherCovertCardPlayedFromHand(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
     L_0012:
-        _ = H.Call("ExecuteUbergraph_card_unit_caproni_ca_133", new Val[] { self, Val.Of(497) });
+        _ = H.Call("ExecuteUbergraph_card_unit_caproni_ca_133", new Val[] { self, Val.Of(635) });
     L_0021:
         goto __halt;
     L_0023:
@@ -145,7 +153,7 @@ public static Val OnOtherCovertCardSpawned(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardSpawned"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardSpawned", GetLocal(L, "cardSpawned"));
+        H.SetVar(self, "K2Node_Event_cardSpawned", GetLocal(L, "cardSpawned"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_caproni_ca_133", new Val[] { self, Val.Of(10) });
     L_0021:

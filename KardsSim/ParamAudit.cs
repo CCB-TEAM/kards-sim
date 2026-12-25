@@ -18,8 +18,7 @@ public static class ParamAudit
 
     public static int Run(string[] args)
     {
-        // 头文件目录：取 --uht <dir>，默认 H:\kards\Source
-        var headerDir = @"H:\kards\Source";
+        var headerDir = Environment.GetEnvironmentVariable("KARDS_UHT") ?? "uht";
         for (var i = 0; i < args.Length - 1; i++)
             if (args[i] == "--uht") headerDir = args[i + 1];
 
@@ -40,17 +39,24 @@ public static class ParamAudit
                 var ret = m.Groups[1].Value;
                 var name = m.Groups[2].Value;
                 var ps = m.Groups[3].Value;
-                var outs = Regex.Matches(ps, @"&").Count;
-                var ins = string.IsNullOrWhiteSpace(ps)
-                    ? 0
-                    : ps.Split(',').Length - outs;
+                // Only non-const references are writable. Split at top-level commas.
+                int outs = 0, ins = 0;
+                foreach (var param in Regex.Split(ps, @",(?![^<]*>)"))
+                {
+                    if (string.IsNullOrWhiteSpace(param)) continue;
+                    if (param.Contains('&') && !param.TrimStart().StartsWith("const ", StringComparison.Ordinal)) outs++;
+                    else ins++;
+                }
                 uht[name] = new Sig(name, ret != "void", outs, ins);
             }
         }
         Console.WriteLine($"UHT 签名: {uht.Count} 个");
 
         // 2. 读原语表：抓出每个 [\"名字\"] = (h, a) => <实现> 的首行
-        var src = File.ReadAllLines(Path.Combine("Bridge", "EngineHost.cs"));
+        var source = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "Bridge", "EngineHost.cs");
+        if (!File.Exists(source)) source = Path.Combine("Bridge", "EngineHost.cs");
+        if (!File.Exists(source)) { Console.Error.WriteLine("缺少模拟器 Bridge 源码"); return 2; }
+        var src = File.ReadAllLines(source);
         var suspects = new List<string>();
         var okCount = 0;
         var noSig = 0;
@@ -68,10 +74,12 @@ public static class ParamAudit
 
             // 看实现体有没有写 out 槽。窗口要够大 —— 多行 lambda 函数体很常见，
             // 窗口太小会把「其实写了」的报成可疑（ChangeDefense 就这样被误报过）。
-            var body = string.Join("\n", src.Skip(i).Take(40));
+            var body = string.Join("\n", src.Skip(i).TakeWhile((line, index) =>
+                index == 0 || !Regex.IsMatch(line, @"^\s*\[""\w+""\]\s*=")));
             var writesOut = body.Contains("Out(a") || body.Contains("TrySetOut")
                             || Regex.IsMatch(body, @"Out\(a\[");
-            if (!writesOut) suspects.Add($"{name}   UHT=({sig.InCount} in, {sig.OutCount} out, void)");
+            if (writesOut) okCount++;
+            else suspects.Add($"{name}   UHT=({sig.InCount} in, {sig.OutCount} out, void)");
         }
 
         Console.WriteLine($"比对: 一致 {okCount} / 无 UHT 签名 {noSig} / 可疑 {suspects.Count}");

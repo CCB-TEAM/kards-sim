@@ -8,6 +8,7 @@ public static class Rules
 {
     public const int MaxCardsOnHand = 9;
     public const int MaxCardsPerRow = 5;
+    public const int MaxSupportUnits = MaxCardsPerRow - 1; // 总部占一格，前线仍有五格。
     /// <summary>每回合自然增长的上限（BP_Logic 的 MaxKreditsConst）。</summary>
     public const int MaxKredits = 12;
     /// <summary>
@@ -53,11 +54,33 @@ public sealed class PlayerState
     /// <summary>本回合已花掉的克redit（用于 OnOtherCardOperationKreditSpent 之类）。</summary>
     public int KreditsSpentThisTurn;
     public int Fatigue;
+    public int StartHq, LossesSinceEnd;
+    public bool OrdersBlocked, PlayedSunny;
+    public string PlayedWeather; // 已打出的牌公开，仍在预报中的选项私有。
+    public readonly List<Card> Counters = new();
 
     public readonly List<Card> Deck = new();
     public readonly List<Card> Hand = new();
-    public readonly List<Card> Board = new();      // 支援线
+    public readonly List<Card> Board = new();      // 仅存单位，HqIndex 记录总部左侧的单位数
+    public int HqIndex;
+    public int SupportPosition(int index) => index < HqIndex ? index : index + 1;
+    public void InsertSupport(Card card, int placement)
+    {
+        if (placement < 0) { Board.Add(card); return; }
+        if (placement <= HqIndex) Board.Insert(placement, card);
+        else Board.Insert(placement - 1, card);
+        if (placement <= HqIndex) HqIndex++;
+    }
+    public bool RemoveSupport(Card card)
+    {
+        int i = Board.IndexOf(card);
+        if (i < 0) return false;
+        Board.RemoveAt(i);
+        if (i < HqIndex) HqIndex--;
+        return true;
+    }
     public readonly List<Card> Discard = new();
+    public readonly List<Card> Removed = new();
 
     public PlayerState Opponent;
 
@@ -70,6 +93,8 @@ public sealed class GameState
     public Rng Rng;
     public int Seed;
     public int Turn;
+    // HTTP 的 Turn 是轮数。蓝图每次交接行动方都递增一次。
+    public int ClientTurn => Turn <= 0 ? 0 : (Turn - 1) * 2 + (Current == Side.Right ? 2 : 1);
     public Side Current;
     public Side Winner = Side.None;
     public bool Done;
@@ -90,17 +115,44 @@ public sealed class GameState
 
     public readonly GameLog Log = new();
 
-    private int _nextId = 1;
+    // The client reserves 1 and 2 for the HQs. Several 1.61 graphs use cardID > 99
+    // to tell cards created during play apart from the two original decks.
+    private int _nextId = 3;
+    internal int NextCardId => _nextId;
+    internal Action<Card> CardCreated;
 
-    public GameState(int seed, string leftDeck, string rightDeck, bool log = false)
+    private GameState(int seed, bool log)
     {
         Seed = seed;
         Rng = new Rng(seed);
         Log.Enabled = log;
         Left.Opponent = Right;
         Right.Opponent = Left;
+    }
+
+    // The local search reconstructs an observation into a fresh state. Reserve
+    // the same two IDs as the former single-card stub decks, without parsing
+    // deck codes, constructing stubs, or consuming random draws.
+    internal bool IsObservation { get; private set; }
+    public static GameState ForObservation(int seed) => new(seed, false) { _nextId = 3, IsObservation = true };
+
+    // Only synthetic states constructed from a player observation may branch.
+    internal GameState ObservationShell()
+    {
+        if (!IsObservation) throw new InvalidOperationException("Expected an observation, never a live game.");
+        return new GameState(Seed, false)
+        {
+            _nextId = _nextId, IsObservation = true, Rng = Rng.Branch(), Current = Current,
+            Turn = Turn, FrontlineOwner = FrontlineOwner, NextGotchaOrder = NextGotchaOrder,
+            Winner = Winner, Done = Done
+        };
+    }
+
+    public GameState(int seed, string leftDeck, string rightDeck, bool log = false) : this(seed, log)
+    {
         BuildDeck(Left, leftDeck);
         BuildDeck(Right, rightDeck);
+        _nextId = 100;
     }
 
     public Card NewCard(CardDef def, Side owner)
@@ -110,6 +162,8 @@ public sealed class GameState
             InstanceId = _nextId++,
             Def = def,
             Owner = owner,
+            OriginalOwner = owner,
+            OperationCost = def.OperationCost,
             Attack = def.Attack,
             Defense = def.Defense,
             MaxDefense = def.Defense,
@@ -119,6 +173,7 @@ public sealed class GameState
             HeavyArmor = def.HeavyArmor,
             Cipher = def.Cipher,
         };
+        CardCreated?.Invoke(c);
         return c;
     }
 
@@ -132,8 +187,10 @@ public sealed class GameState
         var ids = DeckLists.Resolve(deckSpec, p.Side, Rng);
         foreach (var id in ids.Take(Rules.StandardDeckSize))
         {
-            var def = CardDb.Get(id) ?? CardDb.All[Rng.Next(CardDb.All.Count)];
+            var def = CardDb.Get(id) ?? throw new ArgumentException($"未知卡牌 {id}");
+            if (def.Disabled) throw new ArgumentException($"当前版本暂时禁用 {id}");
             var c = NewCard(def, p.Side);
+            c.FromStartingDeck = true;
             c.Loc = Loc.Deck;
             p.Deck.Add(c);
         }
@@ -173,9 +230,11 @@ public sealed class GameState
         foreach (var c in AllOnBoard()) yield return c;
         foreach (var p in new[] { Left, Right })
         {
+            foreach (var c in p.Counters) yield return c;
             foreach (var c in p.Hand) yield return c;
             foreach (var c in p.Deck) yield return c;
             foreach (var c in p.Discard) yield return c;
+            foreach (var c in p.Removed) yield return c;
         }
     }
 
@@ -195,9 +254,11 @@ public sealed class GameState
         foreach (var c in AllOnBoard()) if (c.InstanceId == instanceId) return c;
         foreach (var p in new[] { Left, Right })
         {
+            foreach (var c in p.Counters) if (c.InstanceId == instanceId) return c;
             foreach (var c in p.Hand) if (c.InstanceId == instanceId) return c;
             foreach (var c in p.Deck) if (c.InstanceId == instanceId) return c;
             foreach (var c in p.Discard) if (c.InstanceId == instanceId) return c;
+            foreach (var c in p.Removed) if (c.InstanceId == instanceId) return c;
         }
         return null;
     }
@@ -241,8 +302,8 @@ public static class DeckLists
             if (ids.Count > 0) return ids;
         }
 
-        // 没有指定卡组时随机：优先与所属阵营匹配的牌，凑够 30 张
-        var pool = CardDb.All.Where(c => c.Type != CardType.Gotcha).ToList();
+        // 随机对战只从本版本可用的现役卡抽样，指定卡组仍可测试历史牌。
+        var pool = CardDb.All.Where(c => c.StandardPool).ToList();
         var pick = new List<string>();
         for (var i = 0; i < Rules.DeckSize; i++) pick.Add(pool[rng.Next(pool.Count)].Id);
         return pick;

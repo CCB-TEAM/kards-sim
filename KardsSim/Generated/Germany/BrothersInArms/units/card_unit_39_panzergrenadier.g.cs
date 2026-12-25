@@ -100,15 +100,15 @@ public static Val ExecuteUbergraph_card_unit_39_panzergrenadier(IHost H, Val sel
     L_001D:
         if (!(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool()) goto L_0317;
     L_002B:
-        H.SetMember(self, "oldLocation", H.GetVar("K2Node_Event_oldLocation"));
+        H.SetMember(self, "oldLocation", H.GetVar(self, "K2Node_Event_oldLocation"));
     L_0046:
-        H.SetMember(self, "newLocation", H.GetVar("K2Node_Event_newLocation"));
+        H.SetMember(self, "newLocation", H.GetVar(self, "K2Node_Event_newLocation"));
     L_0061:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "oldLocation"), Val.Of(7)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(self, "oldLocation")).AsInt().CompareTo((Val.Of(7)).AsInt()) == 0);
     L_0080:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_0120;
     L_008E:
-        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "newLocation"), Val.Of(7)) != 0);
+        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(self, "newLocation")).AsInt().CompareTo((Val.Of(7)).AsInt()) != 0);
     L_00AD:
         if (!(GetLocal(L, "CallFunc_NotEqual_ByteByte_ReturnValue")).AsBool()) goto L_0317;
     L_00BB:
@@ -120,7 +120,7 @@ public static Val ExecuteUbergraph_card_unit_39_panzergrenadier(IHost H, Val sel
     L_011B:
         goto L_0317;
     L_0120:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(self, "newLocation"), Val.Of(7)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of((H.GetMember(self, "newLocation")).AsInt().CompareTo((Val.Of(7)).AsInt()) == 0);
     L_013F:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_1")).AsBool()) goto L_0317;
     L_014D:
@@ -128,7 +128,7 @@ public static Val ExecuteUbergraph_card_unit_39_panzergrenadier(IHost H, Val sel
     L_018C:
         goto L_0317;
     L_0191:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_2"] = Val.Of(Val.Cmp(H.GetMember(self, "location"), Val.Of(7)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_2"] = Val.Of((H.GetMember(self, "location")).AsInt().CompareTo((Val.Of(7)).AsInt()) == 0);
     L_01B0:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_2")).AsBool()) goto L_0317;
     L_01BE:
@@ -136,11 +136,11 @@ public static Val ExecuteUbergraph_card_unit_39_panzergrenadier(IHost H, Val sel
     L_01FD:
         goto L_0317;
     L_0202:
-        L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetVar("K2Node_Event_targetCard") });
+        L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetVar(self, "K2Node_Event_targetCard") });
     L_021F:
         if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_0317;
     L_022D:
-        _ = H.Call("ForceCardChangeLocation", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(H.GetVar("K2Node_Event_targetCard"), "cardID"), H.GetMember(self, "cardID"), H.GetMember(self, "location"), H.GetMember(self, "locationNumber"), Val.Out(GetLocal(L, "CallFunc_ForceCardChangeLocation_moved"), __v => L["CallFunc_ForceCardChangeLocation_moved"] = __v), Val.Out(GetLocal(L, "CallFunc_ForceCardChangeLocation_oldLocation"), __v => L["CallFunc_ForceCardChangeLocation_oldLocation"] = __v), Val.Out(GetLocal(L, "CallFunc_ForceCardChangeLocation_oldLocationNumber"), __v => L["CallFunc_ForceCardChangeLocation_oldLocationNumber"] = __v) });
+        _ = H.Call("ForceCardChangeLocation", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(H.GetVar(self, "K2Node_Event_targetCard"), "cardID"), H.GetMember(self, "cardID"), H.GetMember(self, "location"), H.GetMember(self, "locationNumber"), Val.Out(GetLocal(L, "CallFunc_ForceCardChangeLocation_moved"), __v => L["CallFunc_ForceCardChangeLocation_moved"] = __v), Val.Out(GetLocal(L, "CallFunc_ForceCardChangeLocation_oldLocation"), __v => L["CallFunc_ForceCardChangeLocation_oldLocation"] = __v), Val.Out(GetLocal(L, "CallFunc_ForceCardChangeLocation_oldLocationNumber"), __v => L["CallFunc_ForceCardChangeLocation_oldLocationNumber"] = __v) });
     L_02A6:
         if (!(GetLocal(L, "CallFunc_ForceCardChangeLocation_moved")).AsBool()) goto L_0317;
     L_02B4:
@@ -177,13 +177,13 @@ public static Val OnCardLocationMoved(IHost H, Val self, Val[] args)
         L["ChangeOwner"] = args.Length > 2 ? args[2] : Val.Nothing;
         L["MoveReason"] = args.Length > 3 ? args[3] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_oldLocation", GetLocal(L, "oldLocation"));
+        H.SetVar(self, "K2Node_Event_oldLocation", GetLocal(L, "oldLocation"));
     L_0012:
-        H.SetVar("K2Node_Event_newLocation", GetLocal(L, "newLocation"));
+        H.SetVar(self, "K2Node_Event_newLocation", GetLocal(L, "newLocation"));
     L_0024:
-        H.SetVar("K2Node_Event_ChangeOwner", GetLocal(L, "ChangeOwner"));
+        H.SetVar(self, "K2Node_Event_ChangeOwner", GetLocal(L, "ChangeOwner"));
     L_0036:
-        H.SetVar("K2Node_Event_MoveReason", GetLocal(L, "MoveReason"));
+        H.SetVar(self, "K2Node_Event_MoveReason", GetLocal(L, "MoveReason"));
     L_0048:
         _ = H.Call("ExecuteUbergraph_card_unit_39_panzergrenadier", new Val[] { self, Val.Of(10) });
     L_0057:
@@ -202,13 +202,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_39_panzergrenadier", new Val[] { self, Val.Of(514) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

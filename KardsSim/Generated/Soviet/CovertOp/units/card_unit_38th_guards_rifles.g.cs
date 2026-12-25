@@ -31,7 +31,7 @@ public static Val ExecuteUbergraph_card_unit_38th_guards_rifles(IHost H, Val sel
         switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
         {
             case 10: goto L_000A;
-            case 920: goto L_0398;
+            case 921: goto L_0399;
             default: goto __halt;
         }
     L_000A:
@@ -45,48 +45,48 @@ public static Val ExecuteUbergraph_card_unit_38th_guards_rifles(IHost H, Val sel
     L_00DA:
         L["CallFunc_Subtract_IntInt_ReturnValue_1"] = (GetLocal(L, "CallFunc_GetTurnNumber_turnNumber") - H.GetMember(self, "enterPlayOnTurn"));
     L_0108:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue_1"), Val.Of(6)) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue_1")).AsInt().CompareTo((Val.Of(6)).AsInt()) >= 0);
     L_012A:
-        if (!(GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue_1")).AsBool()) goto L_039D;
+        if (!(GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue_1")).AsBool()) goto L_039E;
     L_0138:
-        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, Val.Name("card_unit_t_34"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID"] = __v) });
-    L_0198:
-        goto L_039D;
-    L_019D:
+        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, Val.Name("card_unit_t_34"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID"] = __v), Val.True });
+    L_0199:
+        goto L_039E;
+    L_019E:
         _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
-    L_01B0:
+    L_01B1:
         _ = H.Call("IsSideActive", new Val[] { self, H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_IsSideActive_active"), __v => L["CallFunc_IsSideActive_active"] = __v) });
-    L_01CC:
+    L_01CD:
         _ = H.Call("IsUnrevealedCovertCard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsUnrevealedCovertCard_isIt"), __v => L["CallFunc_IsUnrevealedCovertCard_isIt"] = __v) });
-    L_01DF:
+    L_01E0:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsSideActive_active")).AsBool() && (GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool());
-    L_0205:
+    L_0206:
         L["CallFunc_BooleanAND_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_IsUnrevealedCovertCard_isIt")).AsBool());
-    L_022B:
-        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue_1")).AsBool()) goto L_039D;
-    L_0239:
+    L_022C:
+        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue_1")).AsBool()) goto L_039E;
+    L_023A:
         L["Temp_byte_Variable"] = Val.Of(1);
-    L_024D:
+    L_024E:
         L["Temp_byte_Variable_1"] = Val.Of(0);
-    L_0261:
-        L["CallFunc_Subtract_IntInt_ReturnValue"] = (H.GetVar("K2Node_Event_turnnumber") - H.GetMember(self, "enterPlayOnTurn"));
-    L_028F:
+    L_0262:
+        L["CallFunc_Subtract_IntInt_ReturnValue"] = (H.GetVar(self, "K2Node_Event_turnnumber") - H.GetMember(self, "enterPlayOnTurn"));
+    L_0290:
         L["CallFunc_Divide_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue") / Val.Of(2));
-    L_02B9:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Divide_IntInt_ReturnValue"), Val.Of(3)) >= 0);
-    L_02DB:
+    L_02BA:
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Divide_IntInt_ReturnValue")).AsInt().CompareTo((Val.Of(3)).AsInt()) >= 0);
+    L_02DC:
         L["CallFunc_Conv_IntToText_ReturnValue"] = H.Call("Conv_IntToText", new Val[] { Val.Ref("KismetTextLibrary"), GetLocal(L, "CallFunc_Divide_IntInt_ReturnValue"), Val.False, Val.True, Val.Of(1), Val.Of(324) });
-    L_030C:
+    L_030D:
         L["Temp_bool_Variable"] = GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue");
-    L_031F:
+    L_0320:
         _ = H.Call("AddNumberToText", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_Conv_IntToText_ReturnValue"), __v => L["CallFunc_Conv_IntToText_ReturnValue"] = __v), Val.Switch(GetLocal(L, "Temp_bool_Variable"), new[] { ValueTuple.Create(Val.False, GetLocal(L, "Temp_byte_Variable_1")), ValueTuple.Create(Val.True, GetLocal(L, "Temp_byte_Variable")) }, GetLocal(L, "K2Node_Select_Default")), Val.Out(GetLocal(L, "CallFunc_AddNumberToText_qqq"), __v => L["CallFunc_AddNumberToText_qqq"] = __v) });
-    L_0393:
-        goto L_039D;
-    L_0398:
-        goto L_019D;
-    L_039D:
+    L_0394:
+        goto L_039E;
+    L_0399:
+        goto L_019E;
+    L_039E:
         goto __halt;
-    L_039F:
+    L_03A0:
         goto __halt;
     __halt:
         return __ret;
@@ -95,8 +95,8 @@ public static Val ExecuteUbergraph_card_unit_38th_guards_rifles(IHost H, Val sel
         {
             case 10: // OnCardRevealed
                 goto L_000A;
-            case 920: // OnStartOfTurn
-                goto L_0398;
+            case 921: // OnStartOfTurn
+                goto L_0399;
             default:
                 goto __halt;
         }
@@ -128,9 +128,9 @@ public static Val OnStartOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
-        _ = H.Call("ExecuteUbergraph_card_unit_38th_guards_rifles", new Val[] { self, Val.Of(920) });
+        _ = H.Call("ExecuteUbergraph_card_unit_38th_guards_rifles", new Val[] { self, Val.Of(921) });
     L_0021:
         goto __halt;
     L_0023:

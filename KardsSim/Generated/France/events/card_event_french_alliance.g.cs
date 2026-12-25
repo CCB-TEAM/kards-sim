@@ -28,13 +28,13 @@ public static Val ExecuteUbergraph_card_event_french_alliance(IHost H, Val self,
         var __ret = Val.Nothing;
         L["EntryPoint"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        __ef.Push(1646);
+        __ef.Push(1647);
     L_0005:
         switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
         {
             case 761: goto L_02F9;
-            case 1641: goto L_0669;
-            case 1646: goto L_066E;
+            case 1642: goto L_066A;
+            case 1647: goto L_066F;
             default: goto __halt;
         }
     L_000F:
@@ -50,7 +50,7 @@ public static Val ExecuteUbergraph_card_event_french_alliance(IHost H, Val self,
     L_009B:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetDeckByside_deckCardIDs") });
     L_00D6:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00FC:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Not_PreBool_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool());
     L_0122:
@@ -68,7 +68,7 @@ public static Val ExecuteUbergraph_card_event_french_alliance(IHost H, Val self,
     L_01F7:
         _ = H.Call("EnumCompareFaction", new Val[] { self, H.GetMember(GetLocal(L, "CallFunc_GetCardFromID_card"), "faction"), Val.Of(6), Val.Out(GetLocal(L, "CallFunc_EnumCompareFaction_Branches"), __v => L["CallFunc_EnumCompareFaction_Branches"] = __v) });
     L_022B:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareFaction_Branches"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareFaction_Branches")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_024A:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0343;
     L_0258:
@@ -76,7 +76,7 @@ public static Val ExecuteUbergraph_card_event_french_alliance(IHost H, Val self,
         switch (__ef.Pop())
         {
             case 761: goto L_02F9;
-            case 1646: goto L_066E;
+            case 1647: goto L_066F;
             default: goto __halt;
         }
     L_0259:
@@ -86,7 +86,7 @@ public static Val ExecuteUbergraph_card_event_french_alliance(IHost H, Val self,
         switch (__ef.Pop())
         {
             case 761: goto L_02F9;
-            case 1646: goto L_066E;
+            case 1647: goto L_066F;
             default: goto __halt;
         }
     L_0268:
@@ -98,7 +98,7 @@ public static Val ExecuteUbergraph_card_event_french_alliance(IHost H, Val self,
         switch (__ef.Pop())
         {
             case 761: goto L_02F9;
-            case 1646: goto L_066E;
+            case 1647: goto L_066F;
             default: goto __halt;
         }
     L_02F9:
@@ -122,7 +122,7 @@ public static Val ExecuteUbergraph_card_event_french_alliance(IHost H, Val self,
             switch (__ef.Pop())
             {
                 case 761: goto L_02F9;
-                case 1646: goto L_066E;
+                case 1647: goto L_066F;
                 default: goto __halt;
             }
         }
@@ -133,40 +133,40 @@ public static Val ExecuteUbergraph_card_event_french_alliance(IHost H, Val self,
     L_048E:
         _ = H.Call("GetCardFromID", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "CallFunc_Array_Get_Item"), Val.Out(GetLocal(L, "CallFunc_GetCardFromID_card"), __v => L["CallFunc_GetCardFromID_card"] = __v) });
     L_04C4:
-        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, H.GetMember(GetLocal(L, "CallFunc_GetCardFromID_card"), "name"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardOnBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardOnBattlefield_spawnedCardID"] = __v) });
-    L_0536:
+        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, H.GetMember(GetLocal(L, "CallFunc_GetCardFromID_card"), "name"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardOnBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardOnBattlefield_spawnedCardID"] = __v), Val.False });
+    L_0537:
         _ = H.Call("GetDeckByside", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_GetDeckByside_deckCardIDs"), __v => L["CallFunc_GetDeckByside_deckCardIDs"] = __v) });
-    L_056C:
+    L_056D:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetDeckByside_deckCardIDs"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
-    L_05A7:
+    L_05A8:
         _ = H.Call("GetCardFromID", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "CallFunc_Array_Get_Item"), Val.Out(GetLocal(L, "CallFunc_GetCardFromID_card"), __v => L["CallFunc_GetCardFromID_card"] = __v) });
-    L_05DD:
+    L_05DE:
         _ = H.Call("DiscardCardFromDeck", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(GetLocal(L, "CallFunc_GetCardFromID_card"), "cardID"), H.GetMember(self, "cardID"), Val.True, H.GetMember(GetLocal(L, "CallFunc_GetCardFromID_card"), "hasCovert"), Val.Out(GetLocal(L, "CallFunc_DiscardCardFromDeck_success"), __v => L["CallFunc_DiscardCardFromDeck_success"] = __v) });
-    L_0652:
+    L_0653:
         H.SetMember(self, "unitFound", Val.True);
-    L_065D:
+    L_065E:
         L["Temp_bool_True_if_break_was_hit_Variable"] = Val.True;
-    L_0668:
+    L_0669:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
             case 761: goto L_02F9;
-            case 1646: goto L_066E;
+            case 1647: goto L_066F;
             default: goto __halt;
         }
-    L_0669:
+    L_066A:
         goto L_000F;
-    L_066E:
+    L_066F:
         goto __halt;
-    L_0670:
+    L_0671:
         goto __halt;
     __halt:
         return __ret;
     __dispatch:
         switch ((int)L["EntryPoint"].AsInt())
         {
-            case 1641: // OnPlayedFromHand
-                goto L_0669;
+            case 1642: // OnPlayedFromHand
+                goto L_066A;
             default:
                 goto __halt;
         }
@@ -180,13 +180,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
-        _ = H.Call("ExecuteUbergraph_card_event_french_alliance", new Val[] { self, Val.Of(1641) });
-    L_0021:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
+        _ = H.Call("ExecuteUbergraph_card_event_french_alliance", new Val[] { self, Val.Of(1642) });
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

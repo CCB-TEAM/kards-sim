@@ -41,7 +41,7 @@ public static Val GetDefenseBuffFromAdjacentUnits(IHost H, Val self, Val[] args)
     L_0079:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAdjacentCards_adjacentCards") });
     L_00B4:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00DA:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_01D7;
     L_00E8:
@@ -105,8 +105,9 @@ public static Val GetPassiveDefenseBuff(IHost H, Val self, Val[] args)
         var L = new Dictionary<string, Val>(StringComparer.Ordinal);
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
-        var __out_amount = args.Length > 0 ? args[0].As<Action<Val>>() : null;
-        L["amount"] = args.Length > 0 ? args[0].In : Val.Nothing;
+        L["incomingDamage"] = args.Length > 0 ? args[0] : Val.Nothing;
+        var __out_amount = args.Length > 1 ? args[1].As<Action<Val>>() : null;
+        L["amount"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
         _ = H.Call("GetDefenseBuffFromAdjacentUnits", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_GetDefenseBuffFromAdjacentUnits_amount"), __v => L["CallFunc_GetDefenseBuffFromAdjacentUnits_amount"] = __v) });
     L_0017:
@@ -137,7 +138,7 @@ public static Val OnOtherCardDealDamageAddDamageAfterCalc(IHost H, Val self, Val
         var __out_stopAdding = args.Length > 6 ? args[6].As<Action<Val>>() : null;
         L["stopAdding"] = args.Length > 6 ? args[6].In : Val.Nothing;
     L_0000:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "toCard"), "cardID"), H.GetMember(self, "cardID")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "toCard"), "cardID")).AsInt().CompareTo((H.GetMember(self, "cardID")).AsInt()) == 0);
     L_003C:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_00B6;
     L_004A:

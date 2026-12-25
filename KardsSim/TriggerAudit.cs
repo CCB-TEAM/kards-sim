@@ -32,7 +32,7 @@ public static class TriggerAudit
         new(@"FetchAllCardsWithEventTrigger"",\s*new Val\[\]\s*\{\s*[^,]+,\s*Val\.Of\((\d+)\)", RegexOptions.Compiled);
 
     private static readonly Regex FnHeaderRe =
-        new(@"^public static Val (\w+)\(IHost H, Val self, Val\[\] args\)", RegexOptions.Compiled);
+        new(@"^\s*public static Val (\w+)\(IHost H, Val self, Val\[\] args\)", RegexOptions.Compiled);
 
     /// <summary>卡牌注册的触发点统计（给自对弈做完整性检查用）。</summary>
     public static (Dictionary<Trigger, List<string>> ByTrigger, int CardCount) RegisteredStats()
@@ -47,8 +47,28 @@ public static class TriggerAudit
                              .OrderByDescending(t => byTrigger[t].Count).ToList();
     }
 
+    private static string FindSourceRoot([System.Runtime.CompilerServices.CallerFilePath] string sourceFile = "")
+    {
+        foreach (var path in new[] { Path.Combine(AppContext.BaseDirectory, "..", "..", ".."),
+            Path.GetDirectoryName(sourceFile), Environment.CurrentDirectory })
+        {
+            if (path != null && File.Exists(Path.Combine(path, "KardsSim.csproj")) &&
+                Directory.Exists(Path.Combine(path, "Generated")) && Directory.Exists(Path.Combine(path, "Engine")))
+                return Path.GetFullPath(path);
+        }
+        return null;
+    }
+
+    internal static readonly string SourceRoot = FindSourceRoot();
+    public static bool Available => SourceRoot != null;
+
     public static int Run(string[] args)
     {
+        if (!Available)
+        {
+            Console.Error.WriteLine("触发点静态审计需要 KardsSim 源码及 Generated 目录，请从源码目录运行。");
+            return 2;
+        }
         var (byTrigger, cardCount) = RegisteredByCards();
         var fired = ScanEngineFired();
         var gameMap = ScanGameExecutors();
@@ -56,13 +76,13 @@ public static class TriggerAudit
         Console.WriteLine("=== 触发点覆盖 ===");
         Console.WriteLine($"卡牌资产: {cardCount} 张");
         Console.WriteLine($"卡牌注册的触发点: {byTrigger.Count}");
-        Console.WriteLine($"引擎手写 FireTrigger 发的: {fired.Count}");
+        Console.WriteLine($"本地代码与接入的蓝图分派器覆盖: {fired.Count}");
         Console.WriteLine($"游戏自己的 Execute*Events: {gameMap.Count}");
         Console.WriteLine();
 
         var dead = byTrigger.Keys.Where(t => !fired.Contains(t))
                                  .OrderByDescending(t => byTrigger[t].Count).ToList();
-        Console.WriteLine($"--- 卡牌注册了、但引擎从不 fire（{dead.Count} 个，{dead.Sum(t => byTrigger[t].Count)} 处注册）---");
+        Console.WriteLine($"--- 卡牌注册了、但未找到分派入口（{dead.Count} 个，{dead.Sum(t => byTrigger[t].Count)} 处注册）---");
         foreach (var t in dead.Take(20))
         {
             var g = gameMap.TryGetValue(t, out var ex) ? ex : "<游戏里也没有>";
@@ -110,7 +130,7 @@ public static class TriggerAudit
             n++;
             foreach (var fn in kv.Value.Keys)
             {
-                if (!Enum.TryParse<Trigger>(fn, out var t) || t == Trigger.NotAvailable) continue;
+                if (!CardDispatch.TryTrigger(fn, out var t) || t == Trigger.NotAvailable) continue;
                 if (!byTrigger.TryGetValue(t, out var list)) byTrigger[t] = list = new List<string>();
                 list.Add(kv.Key);
             }
@@ -144,9 +164,7 @@ public static class TriggerAudit
 
     private static IEnumerable<string> GeneratedFiles()
     {
-        var root = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "Generated");
-        if (!Directory.Exists(root)) root = "Generated";
-        if (!Directory.Exists(root)) yield break;
+        var root = Path.Combine(SourceRoot, "Generated");
         foreach (var f in Directory.EnumerateFiles(root, "*.g.cs", SearchOption.AllDirectories))
             yield return f;
     }
@@ -161,15 +179,70 @@ public static class TriggerAudit
     private static HashSet<Trigger> ScanEngineFired()
     {
         var set = new HashSet<Trigger>();
-        var dir = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "Engine");
-        if (!Directory.Exists(dir)) dir = "Engine";
-        if (!Directory.Exists(dir)) return set;
+        var dir = Path.Combine(SourceRoot, "Engine");
 
-        foreach (var f in Directory.EnumerateFiles(dir, "*.cs"))
+        var executors = new HashSet<string>(StringComparer.Ordinal);
+        var bridge = Path.Combine(Path.GetFullPath(dir), "..", "Bridge");
+        foreach (var f in Directory.EnumerateFiles(dir, "*.cs")
+            .Concat(Directory.Exists(bridge) ? Directory.EnumerateFiles(bridge, "*.cs") : []))
         {
             var text = File.ReadAllText(f);
+            foreach (Match call in Regex.Matches(text, @"\b(?:CardEvent|LogicEvent)\(""([a-zA-Z0-9_]+)"""))
+                executors.Add(call.Groups[1].Value);
             foreach (Match m in Regex.Matches(text, @"\bFire(?:Trigger)?\(Trigger\.(\w+)"))
                 if (Enum.TryParse<Trigger>(m.Groups[1].Value, out var t)) set.Add(t);
+        }
+        // 引擎可以直接进入公共蓝图，也可以先触发卡牌事件，再由卡牌调用公共蓝图。
+        // 跟随嵌套调用，避免漏掉 CardPlayedFromHand -> SetCardsSeenByCipher 之类的分派。
+        // 这里只计算静态可达性，具体条件和实际效果由场景回归验证。
+        var calls = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+        var events = new Dictionary<string, HashSet<Trigger>>(StringComparer.Ordinal);
+        var cardEntry = new Regex(@"H\.Call\(""(\w+)"", new Val\[\] \{ H\.GetMember\(self, ""(?:cardFunction|GameStateRef)""\)", RegexOptions.Compiled);
+        foreach (var path in GeneratedFiles())
+        {
+            string name = Path.GetFileName(path);
+            if (name.StartsWith("card_", StringComparison.OrdinalIgnoreCase))
+            {
+                foreach (Match m in cardEntry.Matches(File.ReadAllText(path)))
+                    executors.Add(m.Groups[1].Value);
+                continue;
+            }
+            if (name is not ("BP_CardFunctions.g.cs" or "BP_Logic.g.cs")) continue;
+            string fn = null;
+            foreach (var line in File.ReadLines(path))
+            {
+                var header = FnHeaderRe.Match(line);
+                if (header.Success)
+                {
+                    fn = header.Groups[1].Value;
+                    calls.TryAdd(fn, new(StringComparer.Ordinal));
+                    events.TryAdd(fn, new());
+                    continue;
+                }
+                if (fn is null) continue;
+                const string prefix = "H.Call(\"";
+                int pos = line.IndexOf(prefix, StringComparison.Ordinal);
+                if (pos < 0) continue;
+                int start = pos + prefix.Length;
+                int end = line.IndexOf('"', start);
+                if (end <= start) continue;
+                string target = line[start..end];
+                calls[fn].Add(target);
+                if (target.StartsWith("On", StringComparison.Ordinal) && CardDispatch.TryTrigger(target, out var resolved))
+                    events[fn].Add(resolved);
+                if (target != "FetchAllCardsWithEventTrigger") continue;
+                var match = TriggerIdRe.Match(line);
+                if (match.Success && Enum.IsDefined(typeof(Trigger), int.Parse(match.Groups[1].Value)))
+                    events[fn].Add((Trigger)int.Parse(match.Groups[1].Value));
+            }
+        }
+        var queue = new Queue<string>(executors);
+        while (queue.TryDequeue(out var fn))
+        {
+            if (!calls.TryGetValue(fn, out var targets)) continue;
+            set.UnionWith(events[fn]);
+            foreach (var target in targets)
+                if (calls.ContainsKey(target) && executors.Add(target)) queue.Enqueue(target);
         }
         return set;
     }

@@ -41,12 +41,14 @@ public static Val ExecuteUbergraph_card_event_guerilla_warfare_school(IHost H, V
             case 887: goto L_0377;
             case 892: goto L_037C;
             case 897: goto L_0381;
+            case 902: goto L_0386;
+            case 907: goto L_038B;
             default: goto __halt;
         }
     L_000A:
         _ = H.Call("IsLocatedInHand", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedInHand_isIt"), __v => L["CallFunc_IsLocatedInHand_isIt"] = __v) });
     L_001D:
-        if (!(GetLocal(L, "CallFunc_IsLocatedInHand_isIt")).AsBool()) goto L_0386;
+        if (!(GetLocal(L, "CallFunc_IsLocatedInHand_isIt")).AsBool()) goto L_0390;
     L_002B:
         _ = H.Call("isBuffedByCard", new Val[] { self, H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_isBuffedByCard_isBuffed"), __v => L["CallFunc_isBuffedByCard_isBuffed"] = __v) });
     L_0055:
@@ -54,25 +56,25 @@ public static Val ExecuteUbergraph_card_event_guerilla_warfare_school(IHost H, V
     L_0063:
         _ = H.Call("GetRightMostCardInHand", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Out(GetLocal(L, "CallFunc_GetRightMostCardInHand_WasFound"), __v => L["CallFunc_GetRightMostCardInHand_WasFound"] = __v), Val.Out(GetLocal(L, "CallFunc_GetRightMostCardInHand_RightMostCard"), __v => L["CallFunc_GetRightMostCardInHand_RightMostCard"] = __v) });
     L_009A:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_GetRightMostCardInHand_RightMostCard"), "cardID"), H.GetMember(self, "cardID")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_GetRightMostCardInHand_RightMostCard"), "cardID")).AsInt().CompareTo((H.GetMember(self, "cardID")).AsInt()) == 0);
     L_00D6:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_01AE;
     L_00E4:
-        goto L_0386;
+        goto L_0390;
     L_00E9:
         _ = H.Call("GetRightMostCardInHand", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Out(GetLocal(L, "CallFunc_GetRightMostCardInHand_WasFound"), __v => L["CallFunc_GetRightMostCardInHand_WasFound"] = __v), Val.Out(GetLocal(L, "CallFunc_GetRightMostCardInHand_RightMostCard"), __v => L["CallFunc_GetRightMostCardInHand_RightMostCard"] = __v) });
     L_0120:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_GetRightMostCardInHand_RightMostCard"), "cardID"), H.GetMember(self, "cardID")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_GetRightMostCardInHand_RightMostCard"), "cardID")).AsInt().CompareTo((H.GetMember(self, "cardID")).AsInt()) == 0);
     L_015C:
-        if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_0386;
+        if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_0390;
     L_016A:
         _ = H.Call("ChangeKreditCost", new Val[] { H.GetMember(self, "cardFunction"), self, H.GetMember(self, "cardID"), Val.Of(-1), Val.Of(0), Val.False, Val.Out(GetLocal(L, "CallFunc_ChangeKreditCost_qqq_1"), __v => L["CallFunc_ChangeKreditCost_qqq_1"] = __v) });
     L_01A9:
-        goto L_0386;
+        goto L_0390;
     L_01AE:
         _ = H.Call("ChangeKreditCost", new Val[] { H.GetMember(self, "cardFunction"), self, H.GetMember(self, "cardID"), Val.Of(0), Val.Of(4), Val.False, Val.Out(GetLocal(L, "CallFunc_ChangeKreditCost_qqq"), __v => L["CallFunc_ChangeKreditCost_qqq"] = __v) });
     L_01ED:
-        goto L_0386;
+        goto L_0390;
     L_01F2:
         _ = H.Call("GetOppositeSide", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide"), __v => L["CallFunc_GetOppositeSide_oppositeSide"] = __v) });
     L_0205:
@@ -80,21 +82,21 @@ public static Val ExecuteUbergraph_card_event_guerilla_warfare_school(IHost H, V
     L_023D:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCardsOnBoardBySide_cards") });
     L_0278:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Length_ReturnValue"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_029A:
-        if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0386;
+        if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0390;
     L_02A8:
         _ = H.Call("GetRandomCard", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(GetLocal(L, "CallFunc_GetCardsOnBoardBySide_cards"), __v => L["CallFunc_GetCardsOnBoardBySide_cards"] = __v), Val.False, Val.Out(GetLocal(L, "CallFunc_GetRandomCard_randomCard"), __v => L["CallFunc_GetRandomCard_randomCard"] = __v) });
     L_02DF:
         L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "CallFunc_GetRandomCard_randomCard") });
     L_02FC:
-        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_0386;
+        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_0390;
     L_030A:
         L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { GetLocal(L, "CallFunc_GetRandomCard_randomCard") });
     L_031E:
         _ = H.Call("MakeCardRetreat", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "K2Node_MakeArray_Array"), H.GetMember(self, "cardID") });
     L_0354:
-        goto L_0386;
+        goto L_0390;
     L_0359:
         goto L_000A;
     L_035E:
@@ -114,15 +116,19 @@ public static Val ExecuteUbergraph_card_event_guerilla_warfare_school(IHost H, V
     L_0381:
         goto L_000A;
     L_0386:
+        goto L_000A;
+    L_038B:
+        goto L_000A;
+    L_0390:
         goto __halt;
-    L_0388:
+    L_0392:
         goto __halt;
     __halt:
         return __ret;
     __dispatch:
         switch ((int)L["EntryPoint"].AsInt())
         {
-            case 10: // OnOtherCovertCardPlayedFromHand
+            case 10: // OnStartOfTurn
                 goto L_000A;
             case 498: // OnPlayedFromHand
                 goto L_01F2;
@@ -144,6 +150,10 @@ public static Val ExecuteUbergraph_card_event_guerilla_warfare_school(IHost H, V
                 goto L_037C;
             case 897: // OnOtherCardDiscarded
                 goto L_0381;
+            case 902: // OnOtherCovertCardPlayedFromHand
+                goto L_0386;
+            case 907: // OnStartOfGame
+                goto L_038B;
             default:
                 goto __halt;
         }
@@ -159,9 +169,9 @@ public static Val OnAfterOtherCardLeaveBoardOrOwner(IHost H, Val self, Val[] arg
         L["cardLeaving"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["oldLocation"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardLeaving", GetLocal(L, "cardLeaving"));
+        H.SetVar(self, "K2Node_Event_cardLeaving", GetLocal(L, "cardLeaving"));
     L_0012:
-        H.SetVar("K2Node_Event_oldLocation", GetLocal(L, "oldLocation"));
+        H.SetVar(self, "K2Node_Event_oldLocation", GetLocal(L, "oldLocation"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_guerilla_warfare_school", new Val[] { self, Val.Of(887) });
     L_0033:
@@ -182,9 +192,9 @@ public static Val OnCardDrawnFromDeck(IHost H, Val self, Val[] args)
         L["StartOfTurnDraw"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["drawnSide"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_StartOfTurnDraw_1", GetLocal(L, "StartOfTurnDraw"));
+        H.SetVar(self, "K2Node_Event_StartOfTurnDraw_1", GetLocal(L, "StartOfTurnDraw"));
     L_0012:
-        H.SetVar("K2Node_Event_drawnSide_1", GetLocal(L, "drawnSide"));
+        H.SetVar(self, "K2Node_Event_drawnSide_1", GetLocal(L, "drawnSide"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_guerilla_warfare_school", new Val[] { self, Val.Of(862) });
     L_0033:
@@ -221,7 +231,7 @@ public static Val OnCardSpawnedInHand(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["spawnedSide"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_spawnedSide_1", GetLocal(L, "spawnedSide"));
+        H.SetVar(self, "K2Node_Event_spawnedSide_1", GetLocal(L, "spawnedSide"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_event_guerilla_warfare_school", new Val[] { self, Val.Of(867) });
     L_0021:
@@ -242,9 +252,9 @@ public static Val OnOtherCardDiscarded(IHost H, Val self, Val[] args)
         L["discardedCard"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["discarderID"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_discardedCard", GetLocal(L, "discardedCard"));
+        H.SetVar(self, "K2Node_Event_discardedCard", GetLocal(L, "discardedCard"));
     L_0012:
-        H.SetVar("K2Node_Event_discarderID", GetLocal(L, "discarderID"));
+        H.SetVar(self, "K2Node_Event_discarderID", GetLocal(L, "discarderID"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_guerilla_warfare_school", new Val[] { self, Val.Of(897) });
     L_0033:
@@ -266,11 +276,11 @@ public static Val OnOtherCardDrawnFromDeck(IHost H, Val self, Val[] args)
         L["StartOfTurnDraw"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["drawnSide"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_drawnCardID", GetLocal(L, "drawnCardID"));
+        H.SetVar(self, "K2Node_Event_drawnCardID", GetLocal(L, "drawnCardID"));
     L_0012:
-        H.SetVar("K2Node_Event_StartOfTurnDraw", GetLocal(L, "StartOfTurnDraw"));
+        H.SetVar(self, "K2Node_Event_StartOfTurnDraw", GetLocal(L, "StartOfTurnDraw"));
     L_0024:
-        H.SetVar("K2Node_Event_drawnSide", GetLocal(L, "drawnSide"));
+        H.SetVar(self, "K2Node_Event_drawnSide", GetLocal(L, "drawnSide"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_event_guerilla_warfare_school", new Val[] { self, Val.Of(872) });
     L_0045:
@@ -307,7 +317,7 @@ public static Val OnOtherCardPlayedFromHand(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed_1", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed_1", GetLocal(L, "cardPlayed"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_event_guerilla_warfare_school", new Val[] { self, Val.Of(882) });
     L_0021:
@@ -328,9 +338,9 @@ public static Val OnOtherCardSpawnedInHand(IHost H, Val self, Val[] args)
         L["spawnedCardID"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["spawnedSide"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_spawnedCardID", GetLocal(L, "spawnedCardID"));
+        H.SetVar(self, "K2Node_Event_spawnedCardID", GetLocal(L, "spawnedCardID"));
     L_0012:
-        H.SetVar("K2Node_Event_spawnedSide", GetLocal(L, "spawnedSide"));
+        H.SetVar(self, "K2Node_Event_spawnedSide", GetLocal(L, "spawnedSide"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_guerilla_warfare_school", new Val[] { self, Val.Of(877) });
     L_0033:
@@ -350,9 +360,9 @@ public static Val OnOtherCovertCardPlayedFromHand(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
     L_0012:
-        _ = H.Call("ExecuteUbergraph_card_event_guerilla_warfare_school", new Val[] { self, Val.Of(10) });
+        _ = H.Call("ExecuteUbergraph_card_event_guerilla_warfare_school", new Val[] { self, Val.Of(902) });
     L_0021:
         goto __halt;
     L_0023:
@@ -369,10 +379,50 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_guerilla_warfare_school", new Val[] { self, Val.Of(498) });
+    L_0033:
+        goto __halt;
+    L_0035:
+        goto __halt;
+    __halt:
+        return __ret;
+}
+
+
+// ---- OnStartOfGame ----
+public static Val OnStartOfGame(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+    L_0000:
+        _ = H.Call("ExecuteUbergraph_card_event_guerilla_warfare_school", new Val[] { self, Val.Of(907) });
+    L_000F:
+        goto __halt;
+    L_0011:
+        goto __halt;
+    __halt:
+        return __ret;
+}
+
+
+// ---- OnStartOfTurn ----
+public static Val OnStartOfTurn(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
+    L_0000:
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+    L_0012:
+        _ = H.Call("ExecuteUbergraph_card_event_guerilla_warfare_school", new Val[] { self, Val.Of(10) });
     L_0021:
         goto __halt;
     L_0023:
@@ -393,7 +443,7 @@ public static Val ShouldHighlightInHand(IHost H, Val self, Val[] args)
     L_0000:
         _ = H.Call("GetRightMostCardInHand", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Out(GetLocal(L, "CallFunc_GetRightMostCardInHand_WasFound"), __v => L["CallFunc_GetRightMostCardInHand_WasFound"] = __v), Val.Out(GetLocal(L, "CallFunc_GetRightMostCardInHand_RightMostCard"), __v => L["CallFunc_GetRightMostCardInHand_RightMostCard"] = __v) });
     L_0037:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_GetRightMostCardInHand_RightMostCard"), "cardID"), H.GetMember(self, "cardID")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_GetRightMostCardInHand_RightMostCard"), "cardID")).AsInt().CompareTo((H.GetMember(self, "cardID")).AsInt()) == 0);
     L_0073:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_0091;
     L_0081:
@@ -428,6 +478,8 @@ public static class Registry
         ["OnOtherCardSpawnedInHand"] = OnOtherCardSpawnedInHand,
         ["OnOtherCovertCardPlayedFromHand"] = OnOtherCovertCardPlayedFromHand,
         ["OnPlayedFromHand"] = OnPlayedFromHand,
+        ["OnStartOfGame"] = OnStartOfGame,
+        ["OnStartOfTurn"] = OnStartOfTurn,
         ["ShouldHighlightInHand"] = ShouldHighlightInHand,
     };
 }

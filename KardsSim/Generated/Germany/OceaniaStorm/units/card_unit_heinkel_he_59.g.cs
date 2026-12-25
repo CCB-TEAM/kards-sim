@@ -49,7 +49,7 @@ public static Val ExecuteUbergraph_card_unit_heinkel_he_59(IHost H, Val self, Va
     L_00CC:
         _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
     L_00DF:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetVar("K2Node_Event_cardBecomingVeteran"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetVar(self, "K2Node_Event_cardBecomingVeteran"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_011B:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool());
     L_0141:
@@ -122,7 +122,7 @@ public static Val OnEndOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_heinkel_he_59", new Val[] { self, Val.Of(678) });
     L_0021:
@@ -142,7 +142,7 @@ public static Val OnOtherCardBecomingVeteran(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardBecomingVeteran"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardBecomingVeteran", GetLocal(L, "cardBecomingVeteran"));
+        H.SetVar(self, "K2Node_Event_cardBecomingVeteran", GetLocal(L, "cardBecomingVeteran"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_heinkel_he_59", new Val[] { self, Val.Of(204) });
     L_0021:

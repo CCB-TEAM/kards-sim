@@ -31,71 +31,36 @@ public static Val ExecuteUbergraph_card_unit_gordon_highlanders(IHost H, Val sel
         switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
         {
             case 10: goto L_000A;
-            case 1007: goto L_03EF;
-            case 1012: goto L_03F4;
+            case 267: goto L_010B;
             default: goto __halt;
         }
     L_000A:
-        _ = H.Call("JSON_GetIntArray", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("suppressionException"), Val.Out(GetLocal(L, "CallFunc_JSON_GetIntArray_values_1"), __v => L["CallFunc_JSON_GetIntArray_values_1"] = __v), Val.Out(GetLocal(L, "CallFunc_JSON_GetIntArray_found_1"), __v => L["CallFunc_JSON_GetIntArray_found_1"] = __v) });
-    L_0057:
-        H.SetMember(self, "AffectedCards", GetLocal(L, "CallFunc_JSON_GetIntArray_values_1"));
-    L_0072:
-        L["CallFunc_Array_Contains_ReturnValue"] = H.Call("Array_Contains", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "AffectedCards"), H.GetVar("K2Node_Event_drawnCardID") });
-    L_00AE:
-        if (!(GetLocal(L, "CallFunc_Array_Contains_ReturnValue")).AsBool()) goto L_042A;
-    L_00BC:
-        _ = H.Call("GetCardFromID", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar("K2Node_Event_drawnCardID"), Val.Out(GetLocal(L, "CallFunc_GetCardFromID_card"), __v => L["CallFunc_GetCardFromID_card"] = __v) });
-    L_00F2:
+        _ = H.Call("MoveCardToTopOfOwnersDeck", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar(self, "K2Node_Event_handTargetCardID"), H.GetMember(self, "cardID"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_MoveCardToTopOfOwnersDeck_qqq"), __v => L["CallFunc_MoveCardToTopOfOwnersDeck_qqq"] = __v) });
+    L_004E:
+        _ = H.Call("GetCardFromID", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar(self, "K2Node_Event_handTargetCardID"), Val.Out(GetLocal(L, "CallFunc_GetCardFromID_card"), __v => L["CallFunc_GetCardFromID_card"] = __v) });
+    L_0084:
         _ = H.Call("ChangeKreditCost", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "CallFunc_GetCardFromID_card"), H.GetMember(self, "cardID"), Val.Of(0), Val.Of(2), Val.False, Val.Out(GetLocal(L, "CallFunc_ChangeKreditCost_qqq"), __v => L["CallFunc_ChangeKreditCost_qqq"] = __v) });
-    L_0139:
-        L["CallFunc_Array_RemoveItem_ReturnValue"] = H.Call("Array_RemoveItem", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "AffectedCards"), H.GetVar("K2Node_Event_drawnCardID") });
-    L_0175:
-        L["CallFunc_Array_IsNotEmpty_ReturnValue"] = H.Call("Array_IsNotEmpty", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "AffectedCards") });
-    L_01A8:
-        if (!(GetLocal(L, "CallFunc_Array_IsNotEmpty_ReturnValue")).AsBool()) goto L_0236;
-    L_01B6:
-        _ = H.Call("JSON_SetIntArray", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("suppressionException"), H.GetMember(self, "AffectedCards"), Val.Out(GetLocal(L, "CallFunc_JSON_SetIntArray_found_1"), __v => L["CallFunc_JSON_SetIntArray_found_1"] = __v) });
-    L_0203:
-        _ = H.Call("PersistCustomFields", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "cardID"), Val.False });
-    L_0231:
-        goto L_042A;
-    L_0236:
-        _ = H.Call("JSON_Clear", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("suppressionException"), Val.Out(GetLocal(L, "CallFunc_JSON_Clear_found"), __v => L["CallFunc_JSON_Clear_found"] = __v) });
-    L_027A:
-        goto L_0203;
-    L_027F:
-        _ = H.Call("JSON_GetIntArray", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("suppressionException"), Val.Out(GetLocal(L, "CallFunc_JSON_GetIntArray_values"), __v => L["CallFunc_JSON_GetIntArray_values"] = __v), Val.Out(GetLocal(L, "CallFunc_JSON_GetIntArray_found"), __v => L["CallFunc_JSON_GetIntArray_found"] = __v) });
-    L_02CC:
-        H.SetMember(self, "AffectedCards", GetLocal(L, "CallFunc_JSON_GetIntArray_values"));
-    L_02E7:
-        L["CallFunc_Array_AddUnique_ReturnValue"] = H.Call("Array_AddUnique", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "AffectedCards"), H.GetVar("K2Node_Event_handTargetCardID") });
-    L_032B:
-        _ = H.Call("JSON_SetIntArray", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("suppressionException"), H.GetMember(self, "AffectedCards"), Val.Out(GetLocal(L, "CallFunc_JSON_SetIntArray_found"), __v => L["CallFunc_JSON_SetIntArray_found"] = __v) });
-    L_0378:
-        _ = H.Call("PersistCustomFields", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "cardID"), Val.False });
-    L_03A6:
-        _ = H.Call("MoveCardToTopOfOwnersDeck", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar("K2Node_Event_handTargetCardID"), H.GetMember(self, "cardID"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_MoveCardToTopOfOwnersDeck_qqq"), __v => L["CallFunc_MoveCardToTopOfOwnersDeck_qqq"] = __v) });
-    L_03EA:
-        goto L_042A;
-    L_03EF:
-        goto L_027F;
-    L_03F4:
+    L_00CB:
+        goto L_0110;
+    L_00D0:
         _ = H.Call("selectTargetFromHand", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_selectTargetFromHand_qqq"), __v => L["CallFunc_selectTargetFromHand_qqq"] = __v) });
-    L_042A:
+    L_0106:
+        goto L_0110;
+    L_010B:
+        goto L_00D0;
+    L_0110:
         goto __halt;
-    L_042C:
+    L_0112:
         goto __halt;
     __halt:
         return __ret;
     __dispatch:
         switch ((int)L["EntryPoint"].AsInt())
         {
-            case 10: // OnOtherCardDrawnFromDeck
+            case 10: // OnHandTargetSelected
                 goto L_000A;
-            case 1007: // OnHandTargetSelected
-                goto L_03EF;
-            case 1012: // OnPlayedFromHand
-                goto L_03F4;
+            case 267: // OnPlayedFromHand
+                goto L_010B;
             default:
                 goto __halt;
         }
@@ -147,40 +112,14 @@ public static Val OnHandTargetSelected(IHost H, Val self, Val[] args)
         L["handTargetCardID"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["instigatorID"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_handTargetCardID", GetLocal(L, "handTargetCardID"));
+        H.SetVar(self, "K2Node_Event_handTargetCardID", GetLocal(L, "handTargetCardID"));
     L_0012:
-        H.SetVar("K2Node_Event_instigatorID", GetLocal(L, "instigatorID"));
+        H.SetVar(self, "K2Node_Event_instigatorID", GetLocal(L, "instigatorID"));
     L_0024:
-        _ = H.Call("ExecuteUbergraph_card_unit_gordon_highlanders", new Val[] { self, Val.Of(1007) });
+        _ = H.Call("ExecuteUbergraph_card_unit_gordon_highlanders", new Val[] { self, Val.Of(10) });
     L_0033:
         goto __halt;
     L_0035:
-        goto __halt;
-    __halt:
-        return __ret;
-}
-
-
-// ---- OnOtherCardDrawnFromDeck ----
-public static Val OnOtherCardDrawnFromDeck(IHost H, Val self, Val[] args)
-{
-        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
-        var __ef = new Stack<int>();
-        var __ret = Val.Nothing;
-        L["drawnCardID"] = args.Length > 0 ? args[0] : Val.Nothing;
-        L["StartOfTurnDraw"] = args.Length > 1 ? args[1] : Val.Nothing;
-        L["drawnSide"] = args.Length > 2 ? args[2] : Val.Nothing;
-    L_0000:
-        H.SetVar("K2Node_Event_drawnCardID", GetLocal(L, "drawnCardID"));
-    L_0012:
-        H.SetVar("K2Node_Event_StartOfTurnDraw", GetLocal(L, "StartOfTurnDraw"));
-    L_0024:
-        H.SetVar("K2Node_Event_drawnSide", GetLocal(L, "drawnSide"));
-    L_0036:
-        _ = H.Call("ExecuteUbergraph_card_unit_gordon_highlanders", new Val[] { self, Val.Of(10) });
-    L_0045:
-        goto __halt;
-    L_0047:
         goto __halt;
     __halt:
         return __ret;
@@ -194,13 +133,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
-        _ = H.Call("ExecuteUbergraph_card_unit_gordon_highlanders", new Val[] { self, Val.Of(1012) });
-    L_0021:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
+        _ = H.Call("ExecuteUbergraph_card_unit_gordon_highlanders", new Val[] { self, Val.Of(267) });
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;
@@ -214,7 +156,6 @@ public static class Registry
         ["ExecuteUbergraph_card_unit_gordon_highlanders"] = ExecuteUbergraph_card_unit_gordon_highlanders,
         ["IsValidHandTarget"] = IsValidHandTarget,
         ["OnHandTargetSelected"] = OnHandTargetSelected,
-        ["OnOtherCardDrawnFromDeck"] = OnOtherCardDrawnFromDeck,
         ["OnPlayedFromHand"] = OnPlayedFromHand,
     };
 }

@@ -45,7 +45,7 @@ public static Val ExecuteUbergraph_card_event_the_big_three(IHost H, Val self, V
     L_002F:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllUnitsOnBoard_cards"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_006A:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_00A6:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool())
         {
@@ -61,11 +61,11 @@ public static Val ExecuteUbergraph_card_event_the_big_three(IHost H, Val self, V
     L_00B0:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllUnitsOnBoard_cards"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_00EB:
-        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(self, "factionCount"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "faction"), GetLocal(L, "CallFunc_Map_Find_Value") });
+        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(self, "factionCount"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "faction"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value"), __v => L["CallFunc_Map_Find_Value"] = __v) });
     L_0146:
         L["CallFunc_Add_IntInt_ReturnValue_2"] = (GetLocal(L, "CallFunc_Map_Find_Value") + Val.Of(1));
     L_0170:
-        _ = H.Call("Map_Add", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(self, "factionCount"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "faction"), GetLocal(L, "CallFunc_Add_IntInt_ReturnValue_2") });
+        _ = H.Call("Map_Add", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetContainer(self, "factionCount"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "faction"), GetLocal(L, "CallFunc_Add_IntInt_ReturnValue_2") });
     L_01C1:
         L["CallFunc_Add_IntInt_ReturnValue_3"] = (H.GetMember(self, "totalUnits") + Val.Of(1));
     L_01EB:
@@ -88,7 +88,7 @@ public static Val ExecuteUbergraph_card_event_the_big_three(IHost H, Val self, V
     L_0267:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllUnitsOnBoard_cards") });
     L_02A2:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_02C8:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_02DB;
     L_02D6:
@@ -102,7 +102,7 @@ public static Val ExecuteUbergraph_card_event_the_big_three(IHost H, Val self, V
     L_0337:
         L["CallFunc_Array_Length_ReturnValue_1"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllUnitsOnBoard_cards_1") });
     L_0372:
-        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable_1"), GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable_1")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")).AsInt()) < 0);
     L_0398:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue_1")).AsBool())
         {
@@ -122,7 +122,7 @@ public static Val ExecuteUbergraph_card_event_the_big_three(IHost H, Val self, V
     L_03C2:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllUnitsOnBoard_cards_1"), GetLocal(L, "Temp_int_Array_Index_Variable_1"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item_1"), __v => L["CallFunc_Array_Get_Item_1"] = __v) });
     L_03FD:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item_1"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item_1"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_0439:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_1")).AsBool())
         {
@@ -138,11 +138,11 @@ public static Val ExecuteUbergraph_card_event_the_big_three(IHost H, Val self, V
     L_0443:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllUnitsOnBoard_cards_1"), GetLocal(L, "Temp_int_Array_Index_Variable_1"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item_1"), __v => L["CallFunc_Array_Get_Item_1"] = __v) });
     L_047E:
-        L["CallFunc_Map_Find_ReturnValue_1"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(self, "factionCount"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item_1"), "faction"), GetLocal(L, "CallFunc_Map_Find_Value_1") });
+        L["CallFunc_Map_Find_ReturnValue_1"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(self, "factionCount"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item_1"), "faction"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value_1"), __v => L["CallFunc_Map_Find_Value_1"] = __v) });
     L_04D9:
         L["CallFunc_Subtract_IntInt_ReturnValue"] = (H.GetMember(self, "totalUnits") - GetLocal(L, "CallFunc_Map_Find_Value_1"));
     L_0507:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0529:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool())
         {
@@ -158,7 +158,7 @@ public static Val ExecuteUbergraph_card_event_the_big_three(IHost H, Val self, V
     L_0533:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllUnitsOnBoard_cards_1"), GetLocal(L, "Temp_int_Array_Index_Variable_1"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item_1"), __v => L["CallFunc_Array_Get_Item_1"] = __v) });
     L_056E:
-        L["CallFunc_Map_Find_ReturnValue_1"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(self, "factionCount"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item_1"), "faction"), GetLocal(L, "CallFunc_Map_Find_Value_1") });
+        L["CallFunc_Map_Find_ReturnValue_1"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(self, "factionCount"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item_1"), "faction"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value_1"), __v => L["CallFunc_Map_Find_Value_1"] = __v) });
     L_05C9:
         L["CallFunc_Subtract_IntInt_ReturnValue"] = (H.GetMember(self, "totalUnits") - GetLocal(L, "CallFunc_Map_Find_Value_1"));
     L_05F7:
@@ -166,7 +166,7 @@ public static Val ExecuteUbergraph_card_event_the_big_three(IHost H, Val self, V
     L_0642:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllUnitsOnBoard_cards_1"), GetLocal(L, "Temp_int_Array_Index_Variable_1"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item_1"), __v => L["CallFunc_Array_Get_Item_1"] = __v) });
     L_067D:
-        L["CallFunc_Map_Find_ReturnValue_1"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(self, "factionCount"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item_1"), "faction"), GetLocal(L, "CallFunc_Map_Find_Value_1") });
+        L["CallFunc_Map_Find_ReturnValue_1"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(self, "factionCount"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item_1"), "faction"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value_1"), __v => L["CallFunc_Map_Find_Value_1"] = __v) });
     L_06D8:
         L["CallFunc_Subtract_IntInt_ReturnValue"] = (H.GetMember(self, "totalUnits") - GetLocal(L, "CallFunc_Map_Find_Value_1"));
     L_0706:
@@ -222,13 +222,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_the_big_three", new Val[] { self, Val.Of(2004) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

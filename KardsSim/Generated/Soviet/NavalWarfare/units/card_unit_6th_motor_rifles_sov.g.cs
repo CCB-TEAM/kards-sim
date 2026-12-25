@@ -45,7 +45,7 @@ public static Val ExecuteUbergraph_card_unit_6th_motor_rifles_sov(IHost H, Val s
     L_0090:
         H.SetMember(self, "DeckCardIDs", GetLocal(L, "CallFunc_GetDeckByside_deckCardIDs"));
     L_00AB:
-        _ = H.Call("Array_Clear", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "cardsToConvert") });
+        _ = H.Call("Array_Clear", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetContainer(self, "cardsToConvert") });
     L_00D4:
         __ef.Push(1094);
     L_00D9:
@@ -75,9 +75,9 @@ public static Val ExecuteUbergraph_card_unit_6th_motor_rifles_sov(IHost H, Val s
     L_01F6:
         H.SetMember(self, "cardToAdd", GetLocal(L, "CallFunc_Array_Get_Item"));
     L_0211:
-        L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "cardsToConvert"), H.GetMember(self, "cardToAdd") });
+        L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetContainer(self, "cardsToConvert"), H.GetMember(self, "cardToAdd") });
     L_0255:
-        L["CallFunc_Array_RemoveItem_ReturnValue"] = H.Call("Array_RemoveItem", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "DeckCardIDs"), H.GetMember(self, "cardToAdd") });
+        L["CallFunc_Array_RemoveItem_ReturnValue"] = H.Call("Array_RemoveItem", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetContainer(self, "DeckCardIDs"), H.GetMember(self, "cardToAdd") });
     L_0291:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -112,9 +112,9 @@ public static Val ExecuteUbergraph_card_unit_6th_motor_rifles_sov(IHost H, Val s
     L_03AA:
         H.SetMember(self, "cardToAdd", GetLocal(L, "CallFunc_Array_Get_Item_1"));
     L_03C5:
-        L["CallFunc_Array_Add_ReturnValue_1"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "cardsToConvert"), H.GetMember(self, "cardToAdd") });
+        L["CallFunc_Array_Add_ReturnValue_1"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetContainer(self, "cardsToConvert"), H.GetMember(self, "cardToAdd") });
     L_0409:
-        L["CallFunc_Array_RemoveItem_ReturnValue_1"] = H.Call("Array_RemoveItem", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "DeckCardIDs"), H.GetMember(self, "cardToAdd") });
+        L["CallFunc_Array_RemoveItem_ReturnValue_1"] = H.Call("Array_RemoveItem", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetContainer(self, "DeckCardIDs"), H.GetMember(self, "cardToAdd") });
     L_0445:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -173,13 +173,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_6th_motor_rifles_sov", new Val[] { self, Val.Of(15) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

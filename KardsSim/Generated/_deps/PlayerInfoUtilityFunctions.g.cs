@@ -31,23 +31,23 @@ public static Val GetCrateRewards(IHost H, Val self, Val[] args)
         var __out_Array = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["Array"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "crateTier"), Val.Of(1)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "crateTier")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_0022:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_00F5;
     L_0030:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "crateTier"), Val.Of(2)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "crateTier")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_0052:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_03F4;
     L_0060:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "crateTier"), Val.Of(3)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "crateTier")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_0082:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_079C;
     L_0090:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "crateTier"), Val.Of(4)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "crateTier")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_00B2:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0BF4;
     L_00C0:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "crateTier"), Val.Of(5)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "crateTier")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_00E2:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_10F5;
     L_00F0:
@@ -55,42 +55,57 @@ public static Val GetCrateRewards(IHost H, Val self, Val[] args)
     L_00F5:
         L["CallFunc_Conv_IntToInt64_ReturnValue"] = H.Call("Conv_IntToInt64", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "crateTier") });
     L_011A:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentName", Val.Of("tier"));
     L_013B:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueType", Val.Of(0));
     L_0158:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValue", Val.Of(""));
     L_0175:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueInt", GetLocal(L, "CallFunc_Conv_IntToInt64_ReturnValue"));
     L_0199:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueFloat", Val.Of(0f));
     L_01B9:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueDouble", Val.Of(0));
     L_01DD:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueGender", Val.Of(0));
     L_01FA:
         L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData") });
     L_020E:
         L["CallFunc_Format_ReturnValue"] = H.Call("Format", new Val[] { Val.Ref("KismetTextLibrary"), Val.Of("Crate {tier}"), GetLocal(L, "K2Node_MakeArray_Array") });
     L_0267:
-        _ = H.Call("CreateQuantityItem", new Val[] { self, Val.Of(10), Val.Of(30), Val.Out(__v => L["CallFunc_CreateQuantityItem_Item_4"] = __v) });
+        _ = H.Call("CreateQuantityItem", new Val[] { self, Val.Of(10), Val.Of(30), Val.Out(GetLocal(L, "CallFunc_CreateQuantityItem_Item_4"), __v => L["CallFunc_CreateQuantityItem_Item_4"] = __v) });
     L_0281:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_17").IsNothing) L["K2Node_MakeStruct_RewardVariables_17"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_17"), "Item", GetLocal(L, "CallFunc_CreateQuantityItem_Item_4"));
     L_02A5:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_17").IsNothing) L["K2Node_MakeStruct_RewardVariables_17"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_17"), "ReasonText", GetLocal(L, "CallFunc_Format_ReturnValue"));
     L_02C9:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_17").IsNothing) L["K2Node_MakeStruct_RewardVariables_17"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_17"), "NationalLevelOrSeasonRank", Val.Of(0));
     L_02E9:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_17").IsNothing) L["K2Node_MakeStruct_RewardVariables_17"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_17"), "Variant", Val.Of(-1));
     L_0309:
-        _ = H.Call("CreateCard", new Val[] { self, GetLocal(L, "CallFunc_CreateCard_Item_8"), Val.Name("card_wildcard_standard"), Val.False, Val.Of(1) });
+        _ = H.Call("CreateCard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_CreateCard_Item_8"), __v => L["CallFunc_CreateCard_Item_8"] = __v), Val.Name("card_wildcard_standard"), Val.False, Val.Of(1) });
     L_032F:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_18").IsNothing) L["K2Node_MakeStruct_RewardVariables_18"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_18"), "Item", GetLocal(L, "CallFunc_CreateCard_Item_8"));
     L_0353:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_18").IsNothing) L["K2Node_MakeStruct_RewardVariables_18"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_18"), "ReasonText", GetLocal(L, "CallFunc_Format_ReturnValue"));
     L_0377:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_18").IsNothing) L["K2Node_MakeStruct_RewardVariables_18"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_18"), "NationalLevelOrSeasonRank", Val.Of(0));
     L_0397:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_18").IsNothing) L["K2Node_MakeStruct_RewardVariables_18"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_18"), "Variant", Val.Of(-1));
     L_03B7:
         L["K2Node_MakeArray_Array_5"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_RewardVariables_18"), GetLocal(L, "K2Node_MakeStruct_RewardVariables_17") });
@@ -101,52 +116,71 @@ public static Val GetCrateRewards(IHost H, Val self, Val[] args)
     L_03F4:
         L["CallFunc_Conv_IntToInt64_ReturnValue"] = H.Call("Conv_IntToInt64", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "crateTier") });
     L_0419:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentName", Val.Of("tier"));
     L_043A:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueType", Val.Of(0));
     L_0457:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValue", Val.Of(""));
     L_0474:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueInt", GetLocal(L, "CallFunc_Conv_IntToInt64_ReturnValue"));
     L_0498:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueFloat", Val.Of(0f));
     L_04B8:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueDouble", Val.Of(0));
     L_04DC:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueGender", Val.Of(0));
     L_04F9:
         L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData") });
     L_050D:
         L["CallFunc_Format_ReturnValue"] = H.Call("Format", new Val[] { Val.Ref("KismetTextLibrary"), Val.Of("Crate {tier}"), GetLocal(L, "K2Node_MakeArray_Array") });
     L_0566:
-        _ = H.Call("CreateRandomCard", new Val[] { self, GetLocal(L, "CallFunc_CreateRandomCard_Item_4"), Val.Of(14), Val.Of(0), Val.Of(1), Val.True, Val.Of(2) });
+        _ = H.Call("CreateRandomCard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_CreateRandomCard_Item_4"), __v => L["CallFunc_CreateRandomCard_Item_4"] = __v), Val.Of(14), Val.Of(0), Val.Of(1), Val.True, Val.Of(2) });
     L_0585:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_7").IsNothing) L["K2Node_MakeStruct_RewardVariables_7"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_7"), "Item", GetLocal(L, "CallFunc_CreateRandomCard_Item_4"));
     L_05A9:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_7").IsNothing) L["K2Node_MakeStruct_RewardVariables_7"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_7"), "ReasonText", Val.Of(""));
     L_05C6:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_7").IsNothing) L["K2Node_MakeStruct_RewardVariables_7"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_7"), "NationalLevelOrSeasonRank", Val.Of(0));
     L_05E6:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_7").IsNothing) L["K2Node_MakeStruct_RewardVariables_7"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_7"), "Variant", Val.Of(-1));
     L_0606:
-        _ = H.Call("CreateQuantityItem", new Val[] { self, Val.Of(10), Val.Of(80), Val.Out(__v => L["CallFunc_CreateQuantityItem_Item_3"] = __v) });
+        _ = H.Call("CreateQuantityItem", new Val[] { self, Val.Of(10), Val.Of(80), Val.Out(GetLocal(L, "CallFunc_CreateQuantityItem_Item_3"), __v => L["CallFunc_CreateQuantityItem_Item_3"] = __v) });
     L_0620:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_15").IsNothing) L["K2Node_MakeStruct_RewardVariables_15"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_15"), "Item", GetLocal(L, "CallFunc_CreateQuantityItem_Item_3"));
     L_0644:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_15").IsNothing) L["K2Node_MakeStruct_RewardVariables_15"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_15"), "ReasonText", GetLocal(L, "CallFunc_Format_ReturnValue"));
     L_0668:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_15").IsNothing) L["K2Node_MakeStruct_RewardVariables_15"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_15"), "NationalLevelOrSeasonRank", Val.Of(0));
     L_0688:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_15").IsNothing) L["K2Node_MakeStruct_RewardVariables_15"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_15"), "Variant", Val.Of(-1));
     L_06A8:
-        _ = H.Call("CreateCard", new Val[] { self, GetLocal(L, "CallFunc_CreateCard_Item_7"), Val.Name("card_wildcard_standard"), Val.False, Val.Of(2) });
+        _ = H.Call("CreateCard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_CreateCard_Item_7"), __v => L["CallFunc_CreateCard_Item_7"] = __v), Val.Name("card_wildcard_standard"), Val.False, Val.Of(2) });
     L_06CE:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_16").IsNothing) L["K2Node_MakeStruct_RewardVariables_16"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_16"), "Item", GetLocal(L, "CallFunc_CreateCard_Item_7"));
     L_06F2:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_16").IsNothing) L["K2Node_MakeStruct_RewardVariables_16"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_16"), "ReasonText", GetLocal(L, "CallFunc_Format_ReturnValue"));
     L_0716:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_16").IsNothing) L["K2Node_MakeStruct_RewardVariables_16"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_16"), "NationalLevelOrSeasonRank", Val.Of(0));
     L_0736:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_16").IsNothing) L["K2Node_MakeStruct_RewardVariables_16"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_16"), "Variant", Val.Of(-1));
     L_0756:
         L["K2Node_MakeArray_Array_4"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_RewardVariables_16"), GetLocal(L, "K2Node_MakeStruct_RewardVariables_7"), GetLocal(L, "K2Node_MakeStruct_RewardVariables_15") });
@@ -157,62 +191,85 @@ public static Val GetCrateRewards(IHost H, Val self, Val[] args)
     L_079C:
         L["CallFunc_Conv_IntToInt64_ReturnValue"] = H.Call("Conv_IntToInt64", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "crateTier") });
     L_07C1:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentName", Val.Of("tier"));
     L_07E2:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueType", Val.Of(0));
     L_07FF:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValue", Val.Of(""));
     L_081C:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueInt", GetLocal(L, "CallFunc_Conv_IntToInt64_ReturnValue"));
     L_0840:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueFloat", Val.Of(0f));
     L_0860:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueDouble", Val.Of(0));
     L_0884:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueGender", Val.Of(0));
     L_08A1:
         L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData") });
     L_08B5:
         L["CallFunc_Format_ReturnValue"] = H.Call("Format", new Val[] { Val.Ref("KismetTextLibrary"), Val.Of("Crate {tier}"), GetLocal(L, "K2Node_MakeArray_Array") });
     L_090E:
-        _ = H.Call("CreateRandomCard", new Val[] { self, GetLocal(L, "CallFunc_CreateRandomCard_Item_3"), Val.Of(14), Val.Of(0), Val.Of(2), Val.True, Val.Of(2) });
+        _ = H.Call("CreateRandomCard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_CreateRandomCard_Item_3"), __v => L["CallFunc_CreateRandomCard_Item_3"] = __v), Val.Of(14), Val.Of(0), Val.Of(2), Val.True, Val.Of(2) });
     L_092D:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_5").IsNothing) L["K2Node_MakeStruct_RewardVariables_5"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_5"), "Item", GetLocal(L, "CallFunc_CreateRandomCard_Item_3"));
     L_0951:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_5").IsNothing) L["K2Node_MakeStruct_RewardVariables_5"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_5"), "ReasonText", Val.Of(""));
     L_096E:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_5").IsNothing) L["K2Node_MakeStruct_RewardVariables_5"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_5"), "NationalLevelOrSeasonRank", Val.Of(0));
     L_098E:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_5").IsNothing) L["K2Node_MakeStruct_RewardVariables_5"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_5"), "Variant", Val.Of(-1));
     L_09AE:
-        _ = H.Call("CreateCard", new Val[] { self, GetLocal(L, "CallFunc_CreateCard_Item_2"), Val.Name("card_wildcard_standard"), Val.False, Val.Of(2) });
+        _ = H.Call("CreateCard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_CreateCard_Item_2"), __v => L["CallFunc_CreateCard_Item_2"] = __v), Val.Name("card_wildcard_standard"), Val.False, Val.Of(2) });
     L_09D4:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_6").IsNothing) L["K2Node_MakeStruct_RewardVariables_6"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_6"), "Item", GetLocal(L, "CallFunc_CreateCard_Item_2"));
     L_09F8:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_6").IsNothing) L["K2Node_MakeStruct_RewardVariables_6"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_6"), "ReasonText", Val.Of(""));
     L_0A15:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_6").IsNothing) L["K2Node_MakeStruct_RewardVariables_6"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_6"), "NationalLevelOrSeasonRank", Val.Of(0));
     L_0A35:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_6").IsNothing) L["K2Node_MakeStruct_RewardVariables_6"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_6"), "Variant", Val.Of(-1));
     L_0A55:
-        _ = H.Call("CreateQuantityItem", new Val[] { self, Val.Of(10), Val.Of(150), Val.Out(__v => L["CallFunc_CreateQuantityItem_Item_2"] = __v) });
+        _ = H.Call("CreateQuantityItem", new Val[] { self, Val.Of(10), Val.Of(150), Val.Out(GetLocal(L, "CallFunc_CreateQuantityItem_Item_2"), __v => L["CallFunc_CreateQuantityItem_Item_2"] = __v) });
     L_0A6F:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_13").IsNothing) L["K2Node_MakeStruct_RewardVariables_13"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_13"), "Item", GetLocal(L, "CallFunc_CreateQuantityItem_Item_2"));
     L_0A93:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_13").IsNothing) L["K2Node_MakeStruct_RewardVariables_13"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_13"), "ReasonText", GetLocal(L, "CallFunc_Format_ReturnValue"));
     L_0AB7:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_13").IsNothing) L["K2Node_MakeStruct_RewardVariables_13"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_13"), "NationalLevelOrSeasonRank", Val.Of(0));
     L_0AD7:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_13").IsNothing) L["K2Node_MakeStruct_RewardVariables_13"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_13"), "Variant", Val.Of(-1));
     L_0AF7:
-        _ = H.Call("CreateCard", new Val[] { self, GetLocal(L, "CallFunc_CreateCard_Item_6"), Val.Name("card_wildcard_limited"), Val.False, Val.Of(1) });
+        _ = H.Call("CreateCard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_CreateCard_Item_6"), __v => L["CallFunc_CreateCard_Item_6"] = __v), Val.Name("card_wildcard_limited"), Val.False, Val.Of(1) });
     L_0B1D:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_14").IsNothing) L["K2Node_MakeStruct_RewardVariables_14"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_14"), "Item", GetLocal(L, "CallFunc_CreateCard_Item_6"));
     L_0B41:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_14").IsNothing) L["K2Node_MakeStruct_RewardVariables_14"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_14"), "ReasonText", GetLocal(L, "CallFunc_Format_ReturnValue"));
     L_0B65:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_14").IsNothing) L["K2Node_MakeStruct_RewardVariables_14"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_14"), "NationalLevelOrSeasonRank", Val.Of(0));
     L_0B85:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_14").IsNothing) L["K2Node_MakeStruct_RewardVariables_14"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_14"), "Variant", Val.Of(-1));
     L_0BA5:
         L["K2Node_MakeArray_Array_3"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_RewardVariables_14"), GetLocal(L, "K2Node_MakeStruct_RewardVariables_6"), GetLocal(L, "K2Node_MakeStruct_RewardVariables_5"), GetLocal(L, "K2Node_MakeStruct_RewardVariables_13") });
@@ -223,72 +280,99 @@ public static Val GetCrateRewards(IHost H, Val self, Val[] args)
     L_0BF4:
         L["CallFunc_Conv_IntToInt64_ReturnValue"] = H.Call("Conv_IntToInt64", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "crateTier") });
     L_0C19:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentName", Val.Of("tier"));
     L_0C3A:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueType", Val.Of(0));
     L_0C57:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValue", Val.Of(""));
     L_0C74:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueInt", GetLocal(L, "CallFunc_Conv_IntToInt64_ReturnValue"));
     L_0C98:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueFloat", Val.Of(0f));
     L_0CB8:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueDouble", Val.Of(0));
     L_0CDC:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueGender", Val.Of(0));
     L_0CF9:
         L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData") });
     L_0D0D:
         L["CallFunc_Format_ReturnValue"] = H.Call("Format", new Val[] { Val.Ref("KismetTextLibrary"), Val.Of("Crate {tier}"), GetLocal(L, "K2Node_MakeArray_Array") });
     L_0D66:
-        _ = H.Call("CreateRandomCard", new Val[] { self, GetLocal(L, "CallFunc_CreateRandomCard_Item_1"), Val.Of(14), Val.Of(0), Val.Of(2), Val.True, Val.Of(2) });
+        _ = H.Call("CreateRandomCard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_CreateRandomCard_Item_1"), __v => L["CallFunc_CreateRandomCard_Item_1"] = __v), Val.Of(14), Val.Of(0), Val.Of(2), Val.True, Val.Of(2) });
     L_0D85:
-        _ = H.Call("CreateRandomCard", new Val[] { self, GetLocal(L, "CallFunc_CreateRandomCard_Item_2"), Val.Of(14), Val.Of(0), Val.Of(3), Val.True, Val.Of(1) });
+        _ = H.Call("CreateRandomCard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_CreateRandomCard_Item_2"), __v => L["CallFunc_CreateRandomCard_Item_2"] = __v), Val.Of(14), Val.Of(0), Val.Of(3), Val.True, Val.Of(1) });
     L_0DA4:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_2").IsNothing) L["K2Node_MakeStruct_RewardVariables_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_2"), "Item", GetLocal(L, "CallFunc_CreateRandomCard_Item_1"));
     L_0DC8:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_2").IsNothing) L["K2Node_MakeStruct_RewardVariables_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_2"), "ReasonText", Val.Of(""));
     L_0DE5:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_2").IsNothing) L["K2Node_MakeStruct_RewardVariables_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_2"), "NationalLevelOrSeasonRank", Val.Of(0));
     L_0E05:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_2").IsNothing) L["K2Node_MakeStruct_RewardVariables_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_2"), "Variant", Val.Of(-1));
     L_0E25:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_3").IsNothing) L["K2Node_MakeStruct_RewardVariables_3"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_3"), "Item", GetLocal(L, "CallFunc_CreateRandomCard_Item_2"));
     L_0E49:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_3").IsNothing) L["K2Node_MakeStruct_RewardVariables_3"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_3"), "ReasonText", Val.Of(""));
     L_0E66:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_3").IsNothing) L["K2Node_MakeStruct_RewardVariables_3"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_3"), "NationalLevelOrSeasonRank", Val.Of(0));
     L_0E86:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_3").IsNothing) L["K2Node_MakeStruct_RewardVariables_3"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_3"), "Variant", Val.Of(-1));
     L_0EA6:
-        _ = H.Call("CreateCard", new Val[] { self, GetLocal(L, "CallFunc_CreateCard_Item_1"), Val.Name("card_wildcard_limited"), Val.False, Val.Of(1) });
+        _ = H.Call("CreateCard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_CreateCard_Item_1"), __v => L["CallFunc_CreateCard_Item_1"] = __v), Val.Name("card_wildcard_limited"), Val.False, Val.Of(1) });
     L_0ECC:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_4").IsNothing) L["K2Node_MakeStruct_RewardVariables_4"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_4"), "Item", GetLocal(L, "CallFunc_CreateCard_Item_1"));
     L_0EF0:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_4").IsNothing) L["K2Node_MakeStruct_RewardVariables_4"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_4"), "ReasonText", Val.Of(""));
     L_0F0D:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_4").IsNothing) L["K2Node_MakeStruct_RewardVariables_4"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_4"), "NationalLevelOrSeasonRank", Val.Of(0));
     L_0F2D:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_4").IsNothing) L["K2Node_MakeStruct_RewardVariables_4"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_4"), "Variant", Val.Of(-1));
     L_0F4D:
-        _ = H.Call("CreateQuantityItem", new Val[] { self, Val.Of(10), Val.Of(250), Val.Out(__v => L["CallFunc_CreateQuantityItem_Item_1"] = __v) });
+        _ = H.Call("CreateQuantityItem", new Val[] { self, Val.Of(10), Val.Of(250), Val.Out(GetLocal(L, "CallFunc_CreateQuantityItem_Item_1"), __v => L["CallFunc_CreateQuantityItem_Item_1"] = __v) });
     L_0F67:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_11").IsNothing) L["K2Node_MakeStruct_RewardVariables_11"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_11"), "Item", GetLocal(L, "CallFunc_CreateQuantityItem_Item_1"));
     L_0F8B:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_11").IsNothing) L["K2Node_MakeStruct_RewardVariables_11"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_11"), "ReasonText", GetLocal(L, "CallFunc_Format_ReturnValue"));
     L_0FAF:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_11").IsNothing) L["K2Node_MakeStruct_RewardVariables_11"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_11"), "NationalLevelOrSeasonRank", Val.Of(0));
     L_0FCF:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_11").IsNothing) L["K2Node_MakeStruct_RewardVariables_11"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_11"), "Variant", Val.Of(-1));
     L_0FEF:
-        _ = H.Call("CreateCard", new Val[] { self, GetLocal(L, "CallFunc_CreateCard_Item_5"), Val.Name("card_wildcard_special"), Val.False, Val.Of(1) });
+        _ = H.Call("CreateCard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_CreateCard_Item_5"), __v => L["CallFunc_CreateCard_Item_5"] = __v), Val.Name("card_wildcard_special"), Val.False, Val.Of(1) });
     L_1015:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_12").IsNothing) L["K2Node_MakeStruct_RewardVariables_12"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_12"), "Item", GetLocal(L, "CallFunc_CreateCard_Item_5"));
     L_1039:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_12").IsNothing) L["K2Node_MakeStruct_RewardVariables_12"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_12"), "ReasonText", GetLocal(L, "CallFunc_Format_ReturnValue"));
     L_105D:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_12").IsNothing) L["K2Node_MakeStruct_RewardVariables_12"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_12"), "NationalLevelOrSeasonRank", Val.Of(0));
     L_107D:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_12").IsNothing) L["K2Node_MakeStruct_RewardVariables_12"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_12"), "Variant", Val.Of(-1));
     L_109D:
         L["K2Node_MakeArray_Array_2"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_RewardVariables_12"), GetLocal(L, "K2Node_MakeStruct_RewardVariables_4"), GetLocal(L, "K2Node_MakeStruct_RewardVariables_3"), GetLocal(L, "K2Node_MakeStruct_RewardVariables_2"), GetLocal(L, "K2Node_MakeStruct_RewardVariables_11") });
@@ -297,74 +381,101 @@ public static Val GetCrateRewards(IHost H, Val self, Val[] args)
     L_10F0:
         goto L_15F8;
     L_10F5:
-        _ = H.Call("CreateRandomCard", new Val[] { self, GetLocal(L, "CallFunc_CreateRandomCard_Item"), Val.Of(14), Val.Of(0), Val.Of(3), Val.True, Val.Of(2) });
+        _ = H.Call("CreateRandomCard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_CreateRandomCard_Item"), __v => L["CallFunc_CreateRandomCard_Item"] = __v), Val.Of(14), Val.Of(0), Val.Of(3), Val.True, Val.Of(2) });
     L_1114:
         L["CallFunc_Conv_IntToInt64_ReturnValue"] = H.Call("Conv_IntToInt64", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "crateTier") });
     L_1139:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables").IsNothing) L["K2Node_MakeStruct_RewardVariables"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables"), "Item", GetLocal(L, "CallFunc_CreateRandomCard_Item"));
     L_115D:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables").IsNothing) L["K2Node_MakeStruct_RewardVariables"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables"), "ReasonText", Val.Of(""));
     L_117A:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables").IsNothing) L["K2Node_MakeStruct_RewardVariables"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables"), "NationalLevelOrSeasonRank", Val.Of(0));
     L_119A:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables").IsNothing) L["K2Node_MakeStruct_RewardVariables"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables"), "Variant", Val.Of(-1));
     L_11BA:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentName", Val.Of("tier"));
     L_11DB:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueType", Val.Of(0));
     L_11F8:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValue", Val.Of(""));
     L_1215:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueInt", GetLocal(L, "CallFunc_Conv_IntToInt64_ReturnValue"));
     L_1239:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueFloat", Val.Of(0f));
     L_1259:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueDouble", Val.Of(0));
     L_127D:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueGender", Val.Of(0));
     L_129A:
         L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData") });
     L_12AE:
-        _ = H.Call("CreateCard", new Val[] { self, GetLocal(L, "CallFunc_CreateCard_Item"), Val.Name("card_wildcard_special"), Val.False, Val.Of(1) });
+        _ = H.Call("CreateCard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_CreateCard_Item"), __v => L["CallFunc_CreateCard_Item"] = __v), Val.Name("card_wildcard_special"), Val.False, Val.Of(1) });
     L_12D4:
         L["CallFunc_Format_ReturnValue"] = H.Call("Format", new Val[] { Val.Ref("KismetTextLibrary"), Val.Of("Crate {tier}"), GetLocal(L, "K2Node_MakeArray_Array") });
     L_132D:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_1").IsNothing) L["K2Node_MakeStruct_RewardVariables_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_1"), "Item", GetLocal(L, "CallFunc_CreateCard_Item"));
     L_1351:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_1").IsNothing) L["K2Node_MakeStruct_RewardVariables_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_1"), "ReasonText", Val.Of(""));
     L_136E:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_1").IsNothing) L["K2Node_MakeStruct_RewardVariables_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_1"), "NationalLevelOrSeasonRank", Val.Of(0));
     L_138E:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_1").IsNothing) L["K2Node_MakeStruct_RewardVariables_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_1"), "Variant", Val.Of(-1));
     L_13AE:
-        _ = H.Call("CreateCard", new Val[] { self, GetLocal(L, "CallFunc_CreateCard_Item_3"), Val.Name("card_wildcard_limited"), Val.False, Val.Of(1) });
+        _ = H.Call("CreateCard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_CreateCard_Item_3"), __v => L["CallFunc_CreateCard_Item_3"] = __v), Val.Name("card_wildcard_limited"), Val.False, Val.Of(1) });
     L_13D4:
-        _ = H.Call("CreateQuantityItem", new Val[] { self, Val.Of(10), Val.Of(350), Val.Out(__v => L["CallFunc_CreateQuantityItem_Item"] = __v) });
+        _ = H.Call("CreateQuantityItem", new Val[] { self, Val.Of(10), Val.Of(350), Val.Out(GetLocal(L, "CallFunc_CreateQuantityItem_Item"), __v => L["CallFunc_CreateQuantityItem_Item"] = __v) });
     L_13EE:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_8").IsNothing) L["K2Node_MakeStruct_RewardVariables_8"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_8"), "Item", GetLocal(L, "CallFunc_CreateCard_Item_3"));
     L_1412:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_8").IsNothing) L["K2Node_MakeStruct_RewardVariables_8"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_8"), "ReasonText", GetLocal(L, "CallFunc_Format_ReturnValue"));
     L_1436:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_8").IsNothing) L["K2Node_MakeStruct_RewardVariables_8"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_8"), "NationalLevelOrSeasonRank", Val.Of(0));
     L_1456:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_8").IsNothing) L["K2Node_MakeStruct_RewardVariables_8"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_8"), "Variant", Val.Of(-1));
     L_1476:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_9").IsNothing) L["K2Node_MakeStruct_RewardVariables_9"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_9"), "Item", GetLocal(L, "CallFunc_CreateQuantityItem_Item"));
     L_149A:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_9").IsNothing) L["K2Node_MakeStruct_RewardVariables_9"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_9"), "ReasonText", Val.Of(""));
     L_14B7:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_9").IsNothing) L["K2Node_MakeStruct_RewardVariables_9"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_9"), "NationalLevelOrSeasonRank", Val.Of(0));
     L_14D7:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_9").IsNothing) L["K2Node_MakeStruct_RewardVariables_9"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_9"), "Variant", Val.Of(-1));
     L_14F7:
-        _ = H.Call("CreateCard", new Val[] { self, GetLocal(L, "CallFunc_CreateCard_Item_4"), Val.Name("card_wildcard_elite"), Val.False, Val.Of(1) });
+        _ = H.Call("CreateCard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_CreateCard_Item_4"), __v => L["CallFunc_CreateCard_Item_4"] = __v), Val.Name("card_wildcard_elite"), Val.False, Val.Of(1) });
     L_151D:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_10").IsNothing) L["K2Node_MakeStruct_RewardVariables_10"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_10"), "Item", GetLocal(L, "CallFunc_CreateCard_Item_4"));
     L_1541:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_10").IsNothing) L["K2Node_MakeStruct_RewardVariables_10"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_10"), "ReasonText", GetLocal(L, "CallFunc_Format_ReturnValue"));
     L_1565:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_10").IsNothing) L["K2Node_MakeStruct_RewardVariables_10"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_10"), "NationalLevelOrSeasonRank", Val.Of(0));
     L_1585:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardVariables_10").IsNothing) L["K2Node_MakeStruct_RewardVariables_10"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardVariables_10"), "Variant", Val.Of(-1));
     L_15A5:
         L["K2Node_MakeArray_Array_1"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_RewardVariables_10"), GetLocal(L, "K2Node_MakeStruct_RewardVariables_1"), GetLocal(L, "K2Node_MakeStruct_RewardVariables_8"), GetLocal(L, "K2Node_MakeStruct_RewardVariables"), GetLocal(L, "K2Node_MakeStruct_RewardVariables_9") });
@@ -395,11 +506,11 @@ public static Val GetCrateTierInfo(IHost H, Val self, Val[] args)
         var __out_tierRewards = args.Length > 4 ? args[4].As<Action<Val>>() : null;
         L["tierRewards"] = args.Length > 4 ? args[4].In : Val.Nothing;
     L_0000:
-        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "tier"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "tier")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0022:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue_1")).AsBool()) goto L_00AF;
     L_0030:
-        _ = H.Call("GetCrateRewards", new Val[] { self, GetLocal(L, "tier"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetCrateRewards_Array_1"] = __v) });
+        _ = H.Call("GetCrateRewards", new Val[] { self, GetLocal(L, "tier"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetCrateRewards_Array_1"), __v => L["CallFunc_GetCrateRewards_Array_1"] = __v) });
     L_0059:
         L["crateTier"] = GetLocal(L, "tier");
     L_0074:
@@ -409,15 +520,15 @@ public static Val GetCrateTierInfo(IHost H, Val self, Val[] args)
     L_00AA:
         goto L_06C4;
     L_00AF:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
     L_00E5:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), "claimable_crate_level"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), "claimable_crate_level")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0110:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_01E5;
     L_011E:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_0154:
-        _ = H.Call("GetCrateRewards", new Val[] { self, H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "claimable_crate_level"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetCrateRewards_Array"] = __v) });
+        _ = H.Call("GetCrateRewards", new Val[] { self, H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "claimable_crate_level"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetCrateRewards_Array"), __v => L["CallFunc_GetCrateRewards_Array"] = __v) });
     L_0186:
         L["crateTier"] = H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "claimable_crate_level");
     L_01AA:
@@ -427,17 +538,17 @@ public static Val GetCrateTierInfo(IHost H, Val self, Val[] args)
     L_01E0:
         goto L_06C4;
     L_01E5:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
     L_021B:
         L["CallFunc_Conv_IntToDouble_ReturnValue"] = H.Call("Conv_IntToDouble", new Val[] { Val.Ref("KismetMathLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), "dust") });
     L_0249:
         L["cratePoints"] = GetLocal(L, "CallFunc_Conv_IntToDouble_ReturnValue");
     L_0264:
-        L["CallFunc_Less_DoubleDouble_ReturnValue_3"] = Val.Of(Val.Cmp(GetLocal(L, "cratePoints"), Val.Of(100)) < 0);
+        L["CallFunc_Less_DoubleDouble_ReturnValue_3"] = Val.Of((GetLocal(L, "cratePoints")).AsFloat().CompareTo((Val.Of(100)).AsFloat()) < 0);
     L_028A:
         if (!(GetLocal(L, "CallFunc_Less_DoubleDouble_ReturnValue_3")).AsBool()) goto L_033D;
     L_0298:
-        _ = H.Call("GetCrateRewards", new Val[] { self, Val.Of(1), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetCrateRewards_Array_6"] = __v) });
+        _ = H.Call("GetCrateRewards", new Val[] { self, Val.Of(1), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetCrateRewards_Array_6"), __v => L["CallFunc_GetCrateRewards_Array_6"] = __v) });
     L_02BD:
         L["CallFunc_Divide_DoubleDouble_ReturnValue_3"] = (GetLocal(L, "cratePoints") / Val.Of(100));
     L_02EB:
@@ -449,11 +560,11 @@ public static Val GetCrateTierInfo(IHost H, Val self, Val[] args)
     L_0338:
         goto L_06C4;
     L_033D:
-        L["CallFunc_Less_DoubleDouble_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "cratePoints"), Val.Of(250)) < 0);
+        L["CallFunc_Less_DoubleDouble_ReturnValue"] = Val.Of((GetLocal(L, "cratePoints")).AsFloat().CompareTo((Val.Of(250)).AsFloat()) < 0);
     L_0363:
         if (!(GetLocal(L, "CallFunc_Less_DoubleDouble_ReturnValue")).AsBool()) goto L_0444;
     L_0371:
-        _ = H.Call("GetCrateRewards", new Val[] { self, Val.Of(2), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetCrateRewards_Array_5"] = __v) });
+        _ = H.Call("GetCrateRewards", new Val[] { self, Val.Of(2), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetCrateRewards_Array_5"), __v => L["CallFunc_GetCrateRewards_Array_5"] = __v) });
     L_0396:
         L["CallFunc_Subtract_DoubleDouble_ReturnValue_2"] = (GetLocal(L, "cratePoints") - Val.Of(100));
     L_03C4:
@@ -467,11 +578,11 @@ public static Val GetCrateTierInfo(IHost H, Val self, Val[] args)
     L_043F:
         goto L_06C4;
     L_0444:
-        L["CallFunc_Less_DoubleDouble_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "cratePoints"), Val.Of(500)) < 0);
+        L["CallFunc_Less_DoubleDouble_ReturnValue_1"] = Val.Of((GetLocal(L, "cratePoints")).AsFloat().CompareTo((Val.Of(500)).AsFloat()) < 0);
     L_046A:
         if (!(GetLocal(L, "CallFunc_Less_DoubleDouble_ReturnValue_1")).AsBool()) goto L_054B;
     L_0478:
-        _ = H.Call("GetCrateRewards", new Val[] { self, Val.Of(3), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetCrateRewards_Array_4"] = __v) });
+        _ = H.Call("GetCrateRewards", new Val[] { self, Val.Of(3), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetCrateRewards_Array_4"), __v => L["CallFunc_GetCrateRewards_Array_4"] = __v) });
     L_049D:
         L["CallFunc_Subtract_DoubleDouble_ReturnValue_1"] = (GetLocal(L, "cratePoints") - Val.Of(250));
     L_04CB:
@@ -485,11 +596,11 @@ public static Val GetCrateTierInfo(IHost H, Val self, Val[] args)
     L_0546:
         goto L_06C4;
     L_054B:
-        L["CallFunc_Less_DoubleDouble_ReturnValue_2"] = Val.Of(Val.Cmp(GetLocal(L, "cratePoints"), Val.Of(1000)) < 0);
+        L["CallFunc_Less_DoubleDouble_ReturnValue_2"] = Val.Of((GetLocal(L, "cratePoints")).AsFloat().CompareTo((Val.Of(1000)).AsFloat()) < 0);
     L_0571:
         if (!(GetLocal(L, "CallFunc_Less_DoubleDouble_ReturnValue_2")).AsBool()) goto L_0652;
     L_057F:
-        _ = H.Call("GetCrateRewards", new Val[] { self, Val.Of(4), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetCrateRewards_Array_3"] = __v) });
+        _ = H.Call("GetCrateRewards", new Val[] { self, Val.Of(4), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetCrateRewards_Array_3"), __v => L["CallFunc_GetCrateRewards_Array_3"] = __v) });
     L_05A4:
         L["CallFunc_Subtract_DoubleDouble_ReturnValue"] = (GetLocal(L, "cratePoints") - Val.Of(500));
     L_05D2:
@@ -503,7 +614,7 @@ public static Val GetCrateTierInfo(IHost H, Val self, Val[] args)
     L_064D:
         goto L_06C4;
     L_0652:
-        _ = H.Call("GetCrateRewards", new Val[] { self, Val.Of(5), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetCrateRewards_Array_2"] = __v) });
+        _ = H.Call("GetCrateRewards", new Val[] { self, Val.Of(5), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetCrateRewards_Array_2"), __v => L["CallFunc_GetCrateRewards_Array_2"] = __v) });
     L_0677:
         L["crateTier"] = Val.Of(5);
     L_068E:
@@ -534,11 +645,11 @@ public static Val GetFinishedUnlockingFaction(IHost H, Val self, Val[] args)
     L_0000:
         __ef.Push(1137);
     L_0005:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_003B:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "germany_level"), Val.Of(7)) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "germany_level")).AsInt().CompareTo((Val.Of(7)).AsInt()) >= 0);
     L_0066:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "usa_level"), Val.Of(7)) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue_1"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "usa_level")).AsInt().CompareTo((Val.Of(7)).AsInt()) >= 0);
     L_0091:
         L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue_1")).AsBool() || (GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue")).AsBool());
     L_00B7:
@@ -548,11 +659,11 @@ public static Val GetFinishedUnlockingFaction(IHost H, Val self, Val[] args)
     L_00DC:
         L["Temp_int_Array_Index_Variable"] = Val.Of(0);
     L_00F3:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_0129:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "tutorials_finished") });
     L_016D:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_0193:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -569,9 +680,9 @@ public static Val GetFinishedUnlockingFaction(IHost H, Val self, Val[] args)
     L_01B8:
         __ef.Push(1018);
     L_01BD:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_01F3:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "tutorials_finished"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "tutorials_finished"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0237:
         L["CallFunc_EndsWith_ReturnValue"] = H.Call("EndsWith", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of("_1"), Val.Of(1) });
     L_025A:
@@ -590,9 +701,9 @@ public static Val GetFinishedUnlockingFaction(IHost H, Val self, Val[] args)
             }
         }
     L_02B5:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_02EB:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "tutorials_finished"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "tutorials_finished"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_032F:
         L["CallFunc_ParseIntoArray_ReturnValue"] = H.Call("ParseIntoArray", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of("_"), Val.True });
     L_0358:
@@ -643,7 +754,7 @@ public static Val GetMaxNationalLevel(IHost H, Val self, Val[] args)
         var __out_NewParam = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["NewParam"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("IsChinaISBN", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_IsChinaISBN_is_ISBN"] = __v) });
+        _ = H.Call("IsChinaISBN", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN"), __v => L["CallFunc_IsChinaISBN_is_ISBN"] = __v) });
     L_0036:
         L["Temp_bool_Variable"] = GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN");
     L_0049:
@@ -673,9 +784,9 @@ public static Val HadBattlePassOnDate(IHost H, Val self, Val[] args)
         var __out_hasPass = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["hasPass"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetEquipmentBP", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetEquipmentBP_Equipment"] = __v) });
+        _ = H.Call("GetEquipmentBP", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetEquipmentBP_Equipment"), __v => L["CallFunc_GetEquipmentBP_Equipment"] = __v) });
     L_0036:
-        _ = H.Call("HadBattlePassOnDate", new Val[] { GetLocal(L, "CallFunc_GetEquipmentBP_Equipment"), GetLocal(L, "InDate"), Val.Out(__v => L["CallFunc_HadBattlePassOnDate_hasPass"] = __v) });
+        _ = H.Call("HadBattlePassOnDate", new Val[] { GetLocal(L, "CallFunc_GetEquipmentBP_Equipment"), GetLocal(L, "InDate"), Val.Out(GetLocal(L, "CallFunc_HadBattlePassOnDate_hasPass"), __v => L["CallFunc_HadBattlePassOnDate_hasPass"] = __v) });
     L_006C:
         L["hasPass"] = GetLocal(L, "CallFunc_HadBattlePassOnDate_hasPass");
     L_007F:
@@ -698,9 +809,9 @@ public static Val HasBattlePass(IHost H, Val self, Val[] args)
         var __out_hasPass = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["hasPass"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetEquipmentBP", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetEquipmentBP_Equipment"] = __v) });
+        _ = H.Call("GetEquipmentBP", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetEquipmentBP_Equipment"), __v => L["CallFunc_GetEquipmentBP_Equipment"] = __v) });
     L_0036:
-        _ = H.Call("GetBattlePass", new Val[] { GetLocal(L, "CallFunc_GetEquipmentBP_Equipment"), Val.Out(__v => L["CallFunc_GetBattlePass_hasPass"] = __v) });
+        _ = H.Call("GetBattlePass", new Val[] { GetLocal(L, "CallFunc_GetEquipmentBP_Equipment"), Val.Out(GetLocal(L, "CallFunc_GetBattlePass_hasPass"), __v => L["CallFunc_GetBattlePass_hasPass"] = __v) });
     L_0063:
         L["hasPass"] = GetLocal(L, "CallFunc_GetBattlePass_hasPass");
     L_0076:
@@ -723,9 +834,9 @@ public static Val IsTutorialFinished(IHost H, Val self, Val[] args)
         var __out_Finished = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["Finished"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("IsTutorialFinishedForFaction", new Val[] { self, Val.Of(1), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_IsTutorialFinishedForFaction_IsFinished"] = __v) });
+        _ = H.Call("IsTutorialFinishedForFaction", new Val[] { self, Val.Of(1), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsTutorialFinishedForFaction_IsFinished"), __v => L["CallFunc_IsTutorialFinishedForFaction_IsFinished"] = __v) });
     L_0022:
-        _ = H.Call("IsTutorialFinishedForFaction", new Val[] { self, Val.Of(5), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_IsTutorialFinishedForFaction_IsFinished_1"] = __v) });
+        _ = H.Call("IsTutorialFinishedForFaction", new Val[] { self, Val.Of(5), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsTutorialFinishedForFaction_IsFinished_1"), __v => L["CallFunc_IsTutorialFinishedForFaction_IsFinished_1"] = __v) });
     L_0044:
         L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsTutorialFinishedForFaction_IsFinished")).AsBool() || (GetLocal(L, "CallFunc_IsTutorialFinishedForFaction_IsFinished_1")).AsBool());
     L_006A:
@@ -751,9 +862,9 @@ public static Val IsTutorialFinishedForFaction(IHost H, Val self, Val[] args)
         var __out_IsFinished = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["IsFinished"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("getNationalLevelForFaction", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "Faction"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_getNationalLevelForFaction_level"] = __v) });
+        _ = H.Call("getNationalLevelForFaction", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "Faction"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_getNationalLevelForFaction_level"), __v => L["CallFunc_getNationalLevelForFaction_level"] = __v) });
     L_003F:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getNationalLevelForFaction_level"), Val.Of(7)) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_getNationalLevelForFaction_level")).AsInt().CompareTo((Val.Of(7)).AsInt()) >= 0);
     L_0061:
         L["IsFinished"] = GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue");
     L_0074:
@@ -775,16 +886,17 @@ public static Val Player_Info_Add_Crate_Resources(IHost H, Val self, Val[] args)
         L["resources"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "resources"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "resources")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0022:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0137;
     L_0030:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_0066:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
     L_009C:
         L["CallFunc_Add_IntInt_ReturnValue"] = (H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "dust") + GetLocal(L, "resources"));
     L_00D3:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), "dust", GetLocal(L, "CallFunc_Add_IntInt_ReturnValue"));
     L_00F7:
         L["K2Node_SetFieldsInStruct_StructOut"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1");
@@ -793,7 +905,7 @@ public static Val Player_Info_Add_Crate_Resources(IHost H, Val self, Val[] args)
     L_0132:
         goto L_01D3;
     L_0137:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "resources"), Val.Of(0)) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "resources")).AsInt().CompareTo((Val.Of(0)).AsInt()) < 0);
     L_0159:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_01D3;
     L_0167:
@@ -816,16 +928,17 @@ public static Val Player_Info_Add_Gold(IHost H, Val self, Val[] args)
         L["gold"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "gold"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "gold")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0022:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0137;
     L_0030:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_0066:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
     L_009C:
         L["CallFunc_Add_IntInt_ReturnValue"] = (H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "gold") + GetLocal(L, "gold"));
     L_00D3:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), "gold", GetLocal(L, "CallFunc_Add_IntInt_ReturnValue"));
     L_00F7:
         L["K2Node_SetFieldsInStruct_StructOut"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1");
@@ -853,12 +966,13 @@ public static Val Player_Info_Add_New_Cards(IHost H, Val self, Val[] args)
         var __out_newCards = args.Length > 0 ? args[0].As<Action<Val>>() : null;
         L["newCards"] = args.Length > 0 ? args[0].In : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
+        L["arr"] = H.MakeArray(new Val[] { });
     L_0000:
         __ef.Push(1335);
     L_0005:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "newCards") });
     L_0040:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Length_ReturnValue"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0062:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool())
         {
@@ -871,7 +985,7 @@ public static Val Player_Info_Add_New_Cards(IHost H, Val self, Val[] args)
             }
         }
     L_006C:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_00A2:
         L["arr"] = H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "new_cards");
     L_00C6:
@@ -889,7 +1003,7 @@ public static Val Player_Info_Add_New_Cards(IHost H, Val self, Val[] args)
     L_0158:
         L["CallFunc_Array_Length_ReturnValue_1"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "newCards") });
     L_0193:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")).AsInt()) < 0);
     L_01B9:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_03D5;
     L_01C7:
@@ -897,13 +1011,13 @@ public static Val Player_Info_Add_New_Cards(IHost H, Val self, Val[] args)
     L_01E2:
         __ef.Push(1192);
     L_01E7:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "newCards"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "newCards"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0222:
         L["currentCard"] = GetLocal(L, "CallFunc_Array_Get_Item");
     L_023D:
         L["CallFunc_StartsWith_ReturnValue"] = H.Call("StartsWith", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "currentCard"), Val.Of("card_wildcard"), Val.Of(1) });
     L_026B:
-        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "cardLibrary"), "myCards"), GetLocal(L, "currentCard"), GetLocal(L, "CallFunc_Map_Find_Value") });
+        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "cardLibrary"), "myCards"), GetLocal(L, "currentCard"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value"), __v => L["CallFunc_Map_Find_Value"] = __v) });
     L_02C6:
         L["CallFunc_Array_Contains_ReturnValue"] = H.Call("Array_Contains", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "arr"), GetLocal(L, "currentCard") });
     L_0302:
@@ -944,8 +1058,9 @@ public static Val Player_Info_Add_New_Cards(IHost H, Val self, Val[] args)
             }
         }
     L_0412:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
     L_0448:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), "new_cards", GetLocal(L, "arr"));
     L_046C:
         L["K2Node_SetFieldsInStruct_StructOut"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1");
@@ -995,20 +1110,22 @@ public static Val Player_Info_Set_Crate_Resources(IHost H, Val self, Val[] args)
         L["CrateLevel"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["__WorldContext"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_0036:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CrateLevel"), Val.Of(0)) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CrateLevel")).AsInt().CompareTo((Val.Of(0)).AsInt()) >= 0);
     L_0058:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
     L_008E:
         L["CallFunc_SelectInt_ReturnValue"] = H.Call("SelectInt", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CrateLevel"), H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), "claimable_crate_level"), GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue") });
     L_00CE:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "Dust"), Val.Of(0)) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "Dust")).AsInt().CompareTo((Val.Of(0)).AsInt()) >= 0);
     L_00F0:
         L["CallFunc_SelectInt_ReturnValue_1"] = H.Call("SelectInt", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "Dust"), H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), "dust"), GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue_1") });
     L_0130:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "dust", GetLocal(L, "CallFunc_SelectInt_ReturnValue_1"));
     L_0154:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "claimable_crate_level", GetLocal(L, "CallFunc_SelectInt_ReturnValue"));
     L_0178:
         L["K2Node_SetFieldsInStruct_StructOut"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info");
@@ -1033,30 +1150,31 @@ public static Val Player_Info_Set_Last_National_Level_Claimed(IHost H, Val self,
         L["lastClaimedLevel"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["__WorldContext"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_001F:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_00E6;
     L_002D:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(2)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_004C:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0180;
     L_005A:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(3)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_0079:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_021A;
     L_0087:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(4)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_00A6:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02B4;
     L_00B4:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(5)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_00D3:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_034E;
     L_00E1:
         goto L_03E3;
     L_00E6:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_4"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_4"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_4"] = __v) });
     L_011C:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_4").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info_4"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_4"), "germany_level_claimed", GetLocal(L, "lastClaimedLevel"));
     L_0140:
         L["K2Node_SetFieldsInStruct_StructOut_4"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_4");
@@ -1065,8 +1183,9 @@ public static Val Player_Info_Set_Last_National_Level_Claimed(IHost H, Val self,
     L_017B:
         goto L_03E3;
     L_0180:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_3"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_3"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_3"] = __v) });
     L_01B6:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_3").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info_3"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_3"), "britain_level_claimed", GetLocal(L, "lastClaimedLevel"));
     L_01DA:
         L["K2Node_SetFieldsInStruct_StructOut_3"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_3");
@@ -1075,8 +1194,9 @@ public static Val Player_Info_Set_Last_National_Level_Claimed(IHost H, Val self,
     L_0215:
         goto L_03E3;
     L_021A:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_2"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_2"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_2"] = __v) });
     L_0250:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_2").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_2"), "japan_level_claimed", GetLocal(L, "lastClaimedLevel"));
     L_0274:
         L["K2Node_SetFieldsInStruct_StructOut_2"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_2");
@@ -1085,8 +1205,9 @@ public static Val Player_Info_Set_Last_National_Level_Claimed(IHost H, Val self,
     L_02AF:
         goto L_03E3;
     L_02B4:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
     L_02EA:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), "soviet_level_claimed", GetLocal(L, "lastClaimedLevel"));
     L_030E:
         L["K2Node_SetFieldsInStruct_StructOut_1"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1");
@@ -1095,8 +1216,9 @@ public static Val Player_Info_Set_Last_National_Level_Claimed(IHost H, Val self,
     L_0349:
         goto L_03E3;
     L_034E:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_0384:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "usa_level_claimed", GetLocal(L, "lastClaimedLevel"));
     L_03A8:
         L["K2Node_SetFieldsInStruct_StructOut"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info");
@@ -1120,16 +1242,17 @@ public static Val PlayerInfoAddDiamonds(IHost H, Val self, Val[] args)
         L["diamonds"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "diamonds"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "diamonds")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0022:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0137;
     L_0030:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_0066:
         L["CallFunc_Add_IntInt_ReturnValue"] = (H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "diamonds") + GetLocal(L, "diamonds"));
     L_009D:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
     L_00D3:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), "diamonds", GetLocal(L, "CallFunc_Add_IntInt_ReturnValue"));
     L_00F7:
         L["K2Node_SetFieldsInStruct_StructOut"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1");
@@ -1157,16 +1280,17 @@ public static Val PlayerInfoAddDraftAdmissions(IHost H, Val self, Val[] args)
         L["draftAdmissions"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "draftAdmissions"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "draftAdmissions")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0022:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0137;
     L_0030:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_0066:
         L["CallFunc_Add_IntInt_ReturnValue"] = (H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "draft_admissions") + GetLocal(L, "draftAdmissions"));
     L_009D:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
     L_00D3:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), "draft_admissions", GetLocal(L, "CallFunc_Add_IntInt_ReturnValue"));
     L_00F7:
         L["K2Node_SetFieldsInStruct_StructOut"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1");
@@ -1193,15 +1317,17 @@ public static Val PlayerInfoAddTutorialFinished(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["tutorial"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
+        L["arr"] = H.MakeArray(new Val[] { });
     L_0000:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_0036:
         L["arr"] = H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "tutorials_finished");
     L_005A:
         L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "arr"), GetLocal(L, "tutorial") });
     L_009E:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
     L_00D4:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), "tutorials_finished", GetLocal(L, "arr"));
     L_00F8:
         L["K2Node_SetFieldsInStruct_StructOut"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1");
@@ -1227,12 +1353,14 @@ public static Val PlayerInfoCrateClaimed(IHost H, Val self, Val[] args)
     L_0000:
         _ = H.Call("Player Info Set Crate Resources", new Val[] { self, GetLocal(L, "dust"), Val.Of(-1), GetLocal(L, "__WorldContext") });
     L_0025:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_005B:
-        _ = H.Call("getAntiCheatServerUTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_getAntiCheatServerUTC_serverUTC"] = __v) });
+        _ = H.Call("getAntiCheatServerUTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC"), __v => L["CallFunc_getAntiCheatServerUTC_serverUTC"] = __v) });
     L_0091:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "last_crate_claimed_date", GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC"));
     L_00B5:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "claimable_crate_level", Val.Of(0));
     L_00D5:
         L["K2Node_SetFieldsInStruct_StructOut"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info");
@@ -1257,11 +1385,11 @@ public static Val PlayerInfoGetCurrentFactionUnlockingStatus(IHost H, Val self, 
         var __out_UnlockingDone = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["UnlockingDone"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetLogic", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetLogic_Logic"] = __v) });
+        _ = H.Call("GetLogic", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetLogic_Logic"), __v => L["CallFunc_GetLogic_Logic"] = __v) });
     L_0036:
-        _ = H.Call("GetCurrentFactionLevel", new Val[] { Val.Ref("UtilityFunctions"), H.GetMember(GetLocal(L, "CallFunc_GetLogic_Logic"), "myFaction"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetCurrentFactionLevel_level"] = __v) });
+        _ = H.Call("GetCurrentFactionLevel", new Val[] { Val.Ref("UtilityFunctions"), H.GetMember(GetLocal(L, "CallFunc_GetLogic_Logic"), "myFaction"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetCurrentFactionLevel_level"), __v => L["CallFunc_GetCurrentFactionLevel_level"] = __v) });
     L_008B:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetCurrentFactionLevel_level"), Val.Of(6)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_GetCurrentFactionLevel_level")).AsInt().CompareTo((Val.Of(6)).AsInt()) > 0);
     L_00AD:
         L["UnlockingDone"] = GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue");
     L_00C0:
@@ -1284,7 +1412,7 @@ public static Val PlayerInfoGetDoubleXpEndDate(IHost H, Val self, Val[] args)
         var __out_doubleXpEndDate = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["doubleXpEndDate"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_0036:
         L["doubleXpEndDate"] = H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "double_xp_end_date");
     L_005A:
@@ -1308,7 +1436,7 @@ public static Val PlayerInfoGetLastNationalLevelClaimed(IHost H, Val self, Val[]
         var __out_lastClaimedLevel = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["lastClaimedLevel"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_0036:
         L["Temp_int_Variable"] = Val.Of(0);
     L_004D:
@@ -1371,7 +1499,7 @@ public static Val PlayerInfoGetPlayerName(IHost H, Val self, Val[] args)
         var __out_playerName = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["playerName"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_0036:
         L["playerName"] = H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "player_name");
     L_005A:
@@ -1394,9 +1522,9 @@ public static Val PlayerInfoGetTotalUnlockingCampaignsCompleted(IHost H, Val sel
         var __out_OutCompletedCount = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["OutCompletedCount"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("getNationalLevelForFaction", new Val[] { Val.Ref("UtilityFunctions"), Val.Of(1), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_getNationalLevelForFaction_level_4"] = __v) });
+        _ = H.Call("getNationalLevelForFaction", new Val[] { Val.Ref("UtilityFunctions"), Val.Of(1), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_getNationalLevelForFaction_level_4"), __v => L["CallFunc_getNationalLevelForFaction_level_4"] = __v) });
     L_0038:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue_4"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getNationalLevelForFaction_level_4"), Val.Of(7)) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue_4"] = Val.Of((GetLocal(L, "CallFunc_getNationalLevelForFaction_level_4")).AsInt().CompareTo((Val.Of(7)).AsInt()) >= 0);
     L_005A:
         if (!(GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue_4")).AsBool()) goto L_00C8;
     L_0068:
@@ -1406,9 +1534,9 @@ public static Val PlayerInfoGetTotalUnlockingCampaignsCompleted(IHost H, Val sel
     L_00AD:
         L["Count"] = GetLocal(L, "Temp_int_Variable_1");
     L_00C8:
-        _ = H.Call("getNationalLevelForFaction", new Val[] { Val.Ref("UtilityFunctions"), Val.Of(5), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_getNationalLevelForFaction_level_3"] = __v) });
+        _ = H.Call("getNationalLevelForFaction", new Val[] { Val.Ref("UtilityFunctions"), Val.Of(5), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_getNationalLevelForFaction_level_3"), __v => L["CallFunc_getNationalLevelForFaction_level_3"] = __v) });
     L_0100:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue_3"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getNationalLevelForFaction_level_3"), Val.Of(7)) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue_3"] = Val.Of((GetLocal(L, "CallFunc_getNationalLevelForFaction_level_3")).AsInt().CompareTo((Val.Of(7)).AsInt()) >= 0);
     L_0122:
         if (!(GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue_3")).AsBool()) goto L_0190;
     L_0130:
@@ -1418,9 +1546,9 @@ public static Val PlayerInfoGetTotalUnlockingCampaignsCompleted(IHost H, Val sel
     L_0175:
         L["Count"] = GetLocal(L, "Temp_int_Variable_3");
     L_0190:
-        _ = H.Call("getNationalLevelForFaction", new Val[] { Val.Ref("UtilityFunctions"), Val.Of(2), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_getNationalLevelForFaction_level_2"] = __v) });
+        _ = H.Call("getNationalLevelForFaction", new Val[] { Val.Ref("UtilityFunctions"), Val.Of(2), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_getNationalLevelForFaction_level_2"), __v => L["CallFunc_getNationalLevelForFaction_level_2"] = __v) });
     L_01C8:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getNationalLevelForFaction_level_2"), Val.Of(7)) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue_2"] = Val.Of((GetLocal(L, "CallFunc_getNationalLevelForFaction_level_2")).AsInt().CompareTo((Val.Of(7)).AsInt()) >= 0);
     L_01EA:
         if (!(GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue_2")).AsBool()) goto L_0258;
     L_01F8:
@@ -1430,9 +1558,9 @@ public static Val PlayerInfoGetTotalUnlockingCampaignsCompleted(IHost H, Val sel
     L_023D:
         L["Count"] = GetLocal(L, "Temp_int_Variable_4");
     L_0258:
-        _ = H.Call("getNationalLevelForFaction", new Val[] { Val.Ref("UtilityFunctions"), Val.Of(3), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_getNationalLevelForFaction_level_1"] = __v) });
+        _ = H.Call("getNationalLevelForFaction", new Val[] { Val.Ref("UtilityFunctions"), Val.Of(3), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_getNationalLevelForFaction_level_1"), __v => L["CallFunc_getNationalLevelForFaction_level_1"] = __v) });
     L_0290:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getNationalLevelForFaction_level_1"), Val.Of(7)) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_getNationalLevelForFaction_level_1")).AsInt().CompareTo((Val.Of(7)).AsInt()) >= 0);
     L_02B2:
         if (!(GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue_1")).AsBool()) goto L_0320;
     L_02C0:
@@ -1442,9 +1570,9 @@ public static Val PlayerInfoGetTotalUnlockingCampaignsCompleted(IHost H, Val sel
     L_0305:
         L["Count"] = GetLocal(L, "Temp_int_Variable");
     L_0320:
-        _ = H.Call("getNationalLevelForFaction", new Val[] { Val.Ref("UtilityFunctions"), Val.Of(4), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_getNationalLevelForFaction_level"] = __v) });
+        _ = H.Call("getNationalLevelForFaction", new Val[] { Val.Ref("UtilityFunctions"), Val.Of(4), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_getNationalLevelForFaction_level"), __v => L["CallFunc_getNationalLevelForFaction_level"] = __v) });
     L_0358:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getNationalLevelForFaction_level"), Val.Of(7)) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_getNationalLevelForFaction_level")).AsInt().CompareTo((Val.Of(7)).AsInt()) >= 0);
     L_037A:
         if (!(GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue")).AsBool()) goto L_03E8;
     L_0388:
@@ -1478,7 +1606,7 @@ public static Val PlayerInfoIsCardNew(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_Conv_NameToString_ReturnValue"] = H.Call("Conv_NameToString", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "cardName") });
     L_0025:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_005B:
         L["CallFunc_Array_Contains_ReturnValue"] = H.Call("Array_Contains", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "new_cards"), GetLocal(L, "CallFunc_Conv_NameToString_ReturnValue") });
     L_00A0:
@@ -1502,16 +1630,17 @@ public static Val PlayerInfoRemoveGold(IHost H, Val self, Val[] args)
         L["gold"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "gold"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "gold")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0022:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0137;
     L_0030:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_0066:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
     L_009C:
         L["CallFunc_Subtract_IntInt_ReturnValue"] = (H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "gold") - GetLocal(L, "gold"));
     L_00D3:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), "gold", GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue"));
     L_00F7:
         L["K2Node_SetFieldsInStruct_StructOut"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1");
@@ -1538,8 +1667,9 @@ public static Val PlayerInfoRemoveNewCards(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["newCard"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
+        L["arr"] = H.MakeArray(new Val[] { });
     L_0000:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_0036:
         L["arr"] = H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "new_cards");
     L_005A:
@@ -1547,8 +1677,9 @@ public static Val PlayerInfoRemoveNewCards(IHost H, Val self, Val[] args)
     L_0096:
         if (!(GetLocal(L, "CallFunc_Array_RemoveItem_ReturnValue")).AsBool()) goto L_0139;
     L_00A4:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
     L_00DA:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), "new_cards", GetLocal(L, "arr"));
     L_00FE:
         L["K2Node_SetFieldsInStruct_StructOut"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1");
@@ -1572,7 +1703,7 @@ public static Val PlayerInfoSetDoubleXpEndDate(IHost H, Val self, Val[] args)
         L["newEndDate"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        _ = H.Call("GetKardsGameInstancePure", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstancePure", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), __v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
     L_0036:
         H.SetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "double_xp_end_date", GetLocal(L, "newEndDate"));
     L_0070:
@@ -1593,8 +1724,9 @@ public static Val PlayerInfoSetEmail(IHost H, Val self, Val[] args)
         L["email"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_0036:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "email", GetLocal(L, "email"));
     L_005A:
         L["K2Node_SetFieldsInStruct_StructOut"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info");
@@ -1618,8 +1750,9 @@ public static Val PlayerInfoSetEmailVerified(IHost H, Val self, Val[] args)
         L["emailVerified"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_0036:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "email_verified", GetLocal(L, "emailVerified"));
     L_0052:
         L["K2Node_SetFieldsInStruct_StructOut"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info");
@@ -1644,30 +1777,31 @@ public static Val PlayerInfoSetFactionLevel(IHost H, Val self, Val[] args)
         L["level"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["__WorldContext"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_001F:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_00E6;
     L_002D:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(2)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_004C:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0180;
     L_005A:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(3)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_0079:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_021A;
     L_0087:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(4)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_00A6:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02B4;
     L_00B4:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(5)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_00D3:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_034E;
     L_00E1:
         goto L_03E3;
     L_00E6:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_4"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_4"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_4"] = __v) });
     L_011C:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_4").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info_4"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_4"), "germany_level", GetLocal(L, "level"));
     L_0140:
         L["K2Node_SetFieldsInStruct_StructOut_4"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_4");
@@ -1676,8 +1810,9 @@ public static Val PlayerInfoSetFactionLevel(IHost H, Val self, Val[] args)
     L_017B:
         goto L_03E3;
     L_0180:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_3"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_3"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_3"] = __v) });
     L_01B6:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_3").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info_3"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_3"), "britain_level", GetLocal(L, "level"));
     L_01DA:
         L["K2Node_SetFieldsInStruct_StructOut_3"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_3");
@@ -1686,8 +1821,9 @@ public static Val PlayerInfoSetFactionLevel(IHost H, Val self, Val[] args)
     L_0215:
         goto L_03E3;
     L_021A:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_2"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_2"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_2"] = __v) });
     L_0250:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_2").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_2"), "japan_level", GetLocal(L, "level"));
     L_0274:
         L["K2Node_SetFieldsInStruct_StructOut_2"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_2");
@@ -1696,8 +1832,9 @@ public static Val PlayerInfoSetFactionLevel(IHost H, Val self, Val[] args)
     L_02AF:
         goto L_03E3;
     L_02B4:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = __v) });
     L_02EA:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1"), "soviet_level", GetLocal(L, "level"));
     L_030E:
         L["K2Node_SetFieldsInStruct_StructOut_1"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info_1");
@@ -1706,8 +1843,9 @@ public static Val PlayerInfoSetFactionLevel(IHost H, Val self, Val[] args)
     L_0349:
         goto L_03E3;
     L_034E:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_0384:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "usa_level", GetLocal(L, "level"));
     L_03A8:
         L["K2Node_SetFieldsInStruct_StructOut"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info");
@@ -1733,7 +1871,7 @@ public static Val PlayerInfoSetSevenDayRewardInfo(IHost H, Val self, Val[] args)
         L["Seconds"] = args.Length > 2 ? args[2] : Val.Nothing;
         L["__WorldContext"] = args.Length > 3 ? args[3] : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_0036:
         H.SetMember(H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "new_player_login_reward"), "day", GetLocal(L, "Day"));
     L_0063:
@@ -1743,8 +1881,9 @@ public static Val PlayerInfoSetSevenDayRewardInfo(IHost H, Val self, Val[] args)
     L_00BD:
         L["K2Node_SetFieldsInStruct_StructOut"] = H.GetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "new_player_login_reward");
     L_00E1:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_0117:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "new_player_login_reward", GetLocal(L, "K2Node_SetFieldsInStruct_StructOut"));
     L_013B:
         L["K2Node_SetFieldsInStruct_StructOut_1"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info");
@@ -1767,16 +1906,21 @@ public static Val PlayerInfoSkipToHome(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_0036:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "usa_level", Val.Of(7));
     L_0056:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "germany_level", Val.Of(7));
     L_0076:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "soviet_level", Val.Of(7));
     L_0096:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "japan_level", Val.Of(7));
     L_00B6:
+        if (GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info").IsNothing) L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), "britain_level", Val.Of(7));
     L_00D6:
         L["K2Node_SetFieldsInStruct_StructOut"] = GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info");
@@ -1800,7 +1944,7 @@ public static Val SavePlayerInfo(IHost H, Val self, Val[] args)
         L["playerInfo"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        _ = H.Call("GetKardsGameInstancePure", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstancePure", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), __v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
     L_0036:
         H.SetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo", GetLocal(L, "playerInfo"));
     L_0067:
@@ -1822,7 +1966,7 @@ public static Val WasTutorialSkipped(IHost H, Val self, Val[] args)
         var __out_wasSkipped = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["wasSkipped"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
+        _ = H.Call("GetPlayerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerInfo_Kards_Player_Info"), __v => L["CallFunc_GetPlayerInfo_Kards_Player_Info"] = __v) });
     L_0036:
         L["Temp_string_Variable"] = Val.Of("tutorial_skip");
     L_0057:

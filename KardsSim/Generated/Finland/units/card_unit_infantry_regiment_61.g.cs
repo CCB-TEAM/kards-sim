@@ -42,7 +42,7 @@ public static Val ExecuteUbergraph_card_unit_infantry_regiment_61(IHost H, Val s
     L_0048:
         if (!(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool()) goto L_0187;
     L_0056:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "side"), H.GetMember(H.GetMember(self, "tempCard"), "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(self, "side")).AsInt().CompareTo((H.GetMember(H.GetMember(self, "tempCard"), "side")).AsInt()) == 0);
     L_0092:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(self, "tempCard"), "isSalvaged")).AsBool() && (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool());
     L_00CE:
@@ -54,7 +54,7 @@ public static Val ExecuteUbergraph_card_unit_infantry_regiment_61(IHost H, Val s
     L_016A:
         goto L_0187;
     L_016F:
-        H.SetMember(self, "tempCard", H.GetVar("K2Node_Event_cardPlayed"));
+        H.SetMember(self, "tempCard", H.GetVar(self, "K2Node_Event_cardPlayed"));
     L_0182:
         goto L_000A;
     L_0187:
@@ -82,7 +82,7 @@ public static Val OnBeforeOtherCardPlayedFromHand(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_infantry_regiment_61", new Val[] { self, Val.Of(367) });
     L_0021:

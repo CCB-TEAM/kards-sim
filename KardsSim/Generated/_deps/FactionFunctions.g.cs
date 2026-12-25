@@ -35,13 +35,13 @@ public static Val Get_Faction_Icon_256_Air(IHost H, Val self, Val[] args)
     L_002E:
         L["CallFunc_Conv_StringToName_ReturnValue"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue") });
     L_0053:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("DT_FactionIconTextures"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("DT_FactionIconTextures"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
     L_0098:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_0193;
     L_00A6:
-        _ = H.Call("useChinaAlternatives", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_useChinaAlternatives_yes"] = __v) });
+        _ = H.Call("useChinaAlternatives", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_useChinaAlternatives_yes"), __v => L["CallFunc_useChinaAlternatives_yes"] = __v) });
     L_00DC:
-        _ = H.Call("IsChinaISBN", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_IsChinaISBN_is_ISBN"] = __v) });
+        _ = H.Call("IsChinaISBN", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN"), __v => L["CallFunc_IsChinaISBN_is_ISBN"] = __v) });
     L_0112:
         L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_useChinaAlternatives_yes")).AsBool() || (GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN")).AsBool());
     L_0138:
@@ -77,13 +77,13 @@ public static Val GetFactionIcon_256(IHost H, Val self, Val[] args)
     L_002E:
         L["CallFunc_Conv_StringToName_ReturnValue"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue") });
     L_0053:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("DT_FactionIconTextures"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("DT_FactionIconTextures"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
     L_0098:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_0193;
     L_00A6:
-        _ = H.Call("IsChinaISBN", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_IsChinaISBN_is_ISBN"] = __v) });
+        _ = H.Call("IsChinaISBN", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN"), __v => L["CallFunc_IsChinaISBN_is_ISBN"] = __v) });
     L_00DC:
-        _ = H.Call("useChinaAlternatives", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_useChinaAlternatives_yes"] = __v) });
+        _ = H.Call("useChinaAlternatives", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_useChinaAlternatives_yes"), __v => L["CallFunc_useChinaAlternatives_yes"] = __v) });
     L_0112:
         L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_useChinaAlternatives_yes")).AsBool() || (GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN")).AsBool());
     L_0138:
@@ -119,13 +119,13 @@ public static Val GetFactionIcon_256_Color(IHost H, Val self, Val[] args)
     L_002E:
         L["CallFunc_Conv_StringToName_ReturnValue"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue") });
     L_0053:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("DT_FactionIconTextures"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("DT_FactionIconTextures"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
     L_0098:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_0193;
     L_00A6:
-        _ = H.Call("IsChinaISBN", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_IsChinaISBN_is_ISBN"] = __v) });
+        _ = H.Call("IsChinaISBN", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN"), __v => L["CallFunc_IsChinaISBN_is_ISBN"] = __v) });
     L_00DC:
-        _ = H.Call("useChinaAlternatives", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_useChinaAlternatives_yes"] = __v) });
+        _ = H.Call("useChinaAlternatives", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_useChinaAlternatives_yes"), __v => L["CallFunc_useChinaAlternatives_yes"] = __v) });
     L_0112:
         L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_useChinaAlternatives_yes")).AsBool() || (GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN")).AsBool());
     L_0138:
@@ -161,13 +161,13 @@ public static Val GetFactionIcon_512_ColorHover(IHost H, Val self, Val[] args)
     L_002E:
         L["CallFunc_Conv_StringToName_ReturnValue"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue") });
     L_0053:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("DT_FactionIconTextures"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("DT_FactionIconTextures"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
     L_0098:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_0193;
     L_00A6:
-        _ = H.Call("useChinaAlternatives", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_useChinaAlternatives_yes"] = __v) });
+        _ = H.Call("useChinaAlternatives", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_useChinaAlternatives_yes"), __v => L["CallFunc_useChinaAlternatives_yes"] = __v) });
     L_00DC:
-        _ = H.Call("IsChinaISBN", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_IsChinaISBN_is_ISBN"] = __v) });
+        _ = H.Call("IsChinaISBN", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN"), __v => L["CallFunc_IsChinaISBN_is_ISBN"] = __v) });
     L_0112:
         L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_useChinaAlternatives_yes")).AsBool() || (GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN")).AsBool());
     L_0138:
@@ -221,7 +221,7 @@ public static Val GetFactionIconForCard(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
     L_001D:
-        L["CallFunc_GetBool_ReturnValue"] = H.Call("GetBool", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of("debug_trace_cardrender"), GetLocal(L, "CallFunc_GetBool_Value") });
+        L["CallFunc_GetBool_ReturnValue"] = H.Call("GetBool", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of("debug_trace_cardrender"), Val.Out(GetLocal(L, "CallFunc_GetBool_Value"), __v => L["CallFunc_GetBool_Value"] = __v) });
     L_0068:
         if (!(GetLocal(L, "CallFunc_GetBool_Value")).AsBool()) goto L_012D;
     L_0076:
@@ -231,13 +231,13 @@ public static Val GetFactionIconForCard(IHost H, Val self, Val[] args)
     L_00E3:
         _ = H.Call("PrintString", new Val[] { Val.Ref("KismetSystemLibrary"), Val.Nothing, GetLocal(L, "CallFunc_Concat_StrStr_ReturnValue"), Val.True, Val.True, H.MakeArray(new Val[] { Val.Of(0f), Val.Of(0.66f), Val.Of(1f), Val.Of(1f) }), Val.Of(2f), Val.Name("None") });
     L_012D:
-        _ = H.Call("GetFactionIconAsTexture", new Val[] { Val.Ref("staticCardFunctions"), GetLocal(L, "InCardName"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetFactionIconAsTexture_OutSoftTexture2"] = __v) });
+        _ = H.Call("GetFactionIconAsTexture", new Val[] { Val.Ref("staticCardFunctions"), GetLocal(L, "InCardName"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetFactionIconAsTexture_OutSoftTexture2"), __v => L["CallFunc_GetFactionIconAsTexture_OutSoftTexture2"] = __v) });
     L_016C:
-        _ = H.Call("IsAirUnit", new Val[] { GetLocal(L, "InCardObject"), Val.Out(__v => L["CallFunc_IsAirUnit_isIt"] = __v) });
+        _ = H.Call("IsAirUnit", new Val[] { GetLocal(L, "InCardObject"), Val.Out(GetLocal(L, "CallFunc_IsAirUnit_isIt"), __v => L["CallFunc_IsAirUnit_isIt"] = __v) });
     L_0195:
         L["Temp_bool_Variable"] = H.GetMember(GetLocal(L, "InCardObject"), "isSalvaged");
     L_01BE:
-        _ = H.Call("GetFactionIconTexture", new Val[] { Val.Ref("staticCardFunctions"), H.GetMember(GetLocal(L, "InCardObject"), "salvageFaction"), GetLocal(L, "CallFunc_IsAirUnit_isIt"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetFactionIconTexture_OutSoftTexRef"] = __v) });
+        _ = H.Call("GetFactionIconTexture", new Val[] { Val.Ref("staticCardFunctions"), H.GetMember(GetLocal(L, "InCardObject"), "salvageFaction"), GetLocal(L, "CallFunc_IsAirUnit_isIt"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetFactionIconTexture_OutSoftTexRef"), __v => L["CallFunc_GetFactionIconTexture_OutSoftTexRef"] = __v) });
     L_021C:
         L["OutSoftTexture"] = Val.Switch(GetLocal(L, "Temp_bool_Variable"), new[] { ValueTuple.Create(Val.False, GetLocal(L, "CallFunc_GetFactionIconAsTexture_OutSoftTexture2")), ValueTuple.Create(Val.True, GetLocal(L, "CallFunc_GetFactionIconTexture_OutSoftTexRef")) }, GetLocal(L, "K2Node_Select_Default"));
     L_0263:
@@ -327,18 +327,25 @@ public static Val GetFactionPackText(IHost H, Val self, Val[] args)
     L_05CC:
         L["CallFunc_Conv_IntToInt64_ReturnValue"] = H.Call("Conv_IntToInt64", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_MakeLiteralInt_ReturnValue") });
     L_05F1:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentName", Val.Of("quantity"));
     L_0616:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueType", Val.Of(0));
     L_0633:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValue", Val.Of(""));
     L_0650:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueInt", GetLocal(L, "CallFunc_Conv_IntToInt64_ReturnValue"));
     L_0674:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueFloat", Val.Of(0f));
     L_0694:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueDouble", Val.Of(0));
     L_06B8:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueGender", Val.Of(0));
     L_06D5:
         L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData") });
@@ -413,18 +420,25 @@ public static Val GetFactionPackText(IHost H, Val self, Val[] args)
     L_1122:
         L["CallFunc_Conv_IntToInt64_ReturnValue"] = H.Call("Conv_IntToInt64", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_MakeLiteralInt_ReturnValue") });
     L_1147:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentName", Val.Of("quantity"));
     L_116C:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueType", Val.Of(0));
     L_1189:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValue", Val.Of(""));
     L_11A6:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueInt", GetLocal(L, "CallFunc_Conv_IntToInt64_ReturnValue"));
     L_11CA:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueFloat", Val.Of(0f));
     L_11EA:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueDouble", Val.Of(0));
     L_120E:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueGender", Val.Of(0));
     L_122B:
         L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData") });
@@ -455,13 +469,13 @@ public static Val GetFontByFaction(IHost H, Val self, Val[] args)
         var __out_CustomFontSize = args.Length > 3 ? args[3].As<Action<Val>>() : null;
         L["CustomFontSize"] = args.Length > 3 ? args[3].In : Val.Nothing;
     L_0000:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Faction"), Val.Of(4)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((GetLocal(L, "Faction")).AsInt().CompareTo((Val.Of(4)).AsInt()) == 0);
     L_001F:
         L["CallFunc_GetCurrentCulture_ReturnValue"] = H.Call("GetCurrentCulture", new Val[] { self });
     L_003B:
-        _ = H.Call("Get Language Enum From Culture String", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "CallFunc_GetCurrentCulture_ReturnValue"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Language_Enum_From_Culture_String_language"] = __v) });
+        _ = H.Call("Get Language Enum From Culture String", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "CallFunc_GetCurrentCulture_ReturnValue"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Language_Enum_From_Culture_String_language"), __v => L["CallFunc_Get_Language_Enum_From_Culture_String_language"] = __v) });
     L_007A:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Get_Language_Enum_From_Culture_String_language"), Val.Of(7)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_Get_Language_Enum_From_Culture_String_language")).AsInt().CompareTo((Val.Of(7)).AsInt()) == 0);
     L_0099:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_1")).AsBool());
     L_00BF:
@@ -491,7 +505,7 @@ public static Val GetFontByFaction(IHost H, Val self, Val[] args)
     L_01F0:
         L["CallFunc_MakeLiteralName_ReturnValue"] = H.Call("MakeLiteralName", new Val[] { Val.Ref("KismetSystemLibrary"), Val.Name("this_is_not_row_name") });
     L_0219:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("campaigns"), Val.Switch(GetLocal(L, "Temp_byte_Variable"), new[] { ValueTuple.Create(Val.Of(0), GetLocal(L, "CallFunc_MakeLiteralName_ReturnValue")), ValueTuple.Create(Val.Of(1), GetLocal(L, "Temp_name_Variable_6")), ValueTuple.Create(Val.Of(2), GetLocal(L, "Temp_name_Variable_5")), ValueTuple.Create(Val.Of(3), GetLocal(L, "Temp_name_Variable_4")), ValueTuple.Create(Val.Of(4), GetLocal(L, "Temp_name_Variable_3")), ValueTuple.Create(Val.Of(5), GetLocal(L, "Temp_name_Variable_2")), ValueTuple.Create(Val.Of(6), GetLocal(L, "CallFunc_MakeLiteralName_ReturnValue")), ValueTuple.Create(Val.Of(7), GetLocal(L, "CallFunc_MakeLiteralName_ReturnValue")), ValueTuple.Create(Val.Of(8), GetLocal(L, "CallFunc_MakeLiteralName_ReturnValue")), ValueTuple.Create(Val.Of(9), GetLocal(L, "CallFunc_MakeLiteralName_ReturnValue")), ValueTuple.Create(Val.Of(10), GetLocal(L, "CallFunc_MakeLiteralName_ReturnValue")), ValueTuple.Create(Val.Of(11), GetLocal(L, "Temp_name_Variable_1")), ValueTuple.Create(Val.Of(12), GetLocal(L, "Temp_name_Variable")) }, GetLocal(L, "K2Node_Select_Default_1")), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("campaigns"), Val.Switch(GetLocal(L, "Temp_byte_Variable"), new[] { ValueTuple.Create(Val.Of(0), GetLocal(L, "CallFunc_MakeLiteralName_ReturnValue")), ValueTuple.Create(Val.Of(1), GetLocal(L, "Temp_name_Variable_6")), ValueTuple.Create(Val.Of(2), GetLocal(L, "Temp_name_Variable_5")), ValueTuple.Create(Val.Of(3), GetLocal(L, "Temp_name_Variable_4")), ValueTuple.Create(Val.Of(4), GetLocal(L, "Temp_name_Variable_3")), ValueTuple.Create(Val.Of(5), GetLocal(L, "Temp_name_Variable_2")), ValueTuple.Create(Val.Of(6), GetLocal(L, "CallFunc_MakeLiteralName_ReturnValue")), ValueTuple.Create(Val.Of(7), GetLocal(L, "CallFunc_MakeLiteralName_ReturnValue")), ValueTuple.Create(Val.Of(8), GetLocal(L, "CallFunc_MakeLiteralName_ReturnValue")), ValueTuple.Create(Val.Of(9), GetLocal(L, "CallFunc_MakeLiteralName_ReturnValue")), ValueTuple.Create(Val.Of(10), GetLocal(L, "CallFunc_MakeLiteralName_ReturnValue")), ValueTuple.Create(Val.Of(11), GetLocal(L, "Temp_name_Variable_1")), ValueTuple.Create(Val.Of(12), GetLocal(L, "Temp_name_Variable")) }, GetLocal(L, "K2Node_Select_Default_1")), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
     L_0331:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_00CD;
     L_033F:

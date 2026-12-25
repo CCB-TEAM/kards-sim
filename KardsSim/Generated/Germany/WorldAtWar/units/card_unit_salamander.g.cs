@@ -32,13 +32,13 @@ public static Val ExecuteUbergraph_card_unit_salamander(IHost H, Val self, Val[]
         {
             case 10: goto L_000A;
             case 215: goto L_00D7;
-            case 541: goto L_021D;
+            case 542: goto L_021E;
             default: goto __halt;
         }
     L_000A:
         _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
     L_001D:
-        if (!(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool()) goto L_0222;
+        if (!(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool()) goto L_0223;
     L_002B:
         _ = H.Call("RemoveCardFromBoard", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "cardID"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_RemoveCardFromBoard_qqq"), __v => L["CallFunc_RemoveCardFromBoard_qqq"] = __v) });
     L_006A:
@@ -46,28 +46,28 @@ public static Val ExecuteUbergraph_card_unit_salamander(IHost H, Val self, Val[]
     L_00A4:
         _ = H.Call("PersistCustomFields", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "cardID"), Val.False });
     L_00D2:
-        goto L_0222;
+        goto L_0223;
     L_00D7:
         _ = H.Call("IsSideActive", new Val[] { self, H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_IsSideActive_active"), __v => L["CallFunc_IsSideActive_active"] = __v) });
     L_00F3:
-        if (!(GetLocal(L, "CallFunc_IsSideActive_active")).AsBool()) goto L_0222;
+        if (!(GetLocal(L, "CallFunc_IsSideActive_active")).AsBool()) goto L_0223;
     L_0101:
         _ = H.Call("JSON_GetBool", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("isRemoved"), Val.Out(GetLocal(L, "CallFunc_JSON_GetBool_value"), __v => L["CallFunc_JSON_GetBool_value"] = __v), Val.Out(GetLocal(L, "CallFunc_JSON_GetBool_found"), __v => L["CallFunc_JSON_GetBool_found"] = __v) });
     L_0143:
-        if (!(GetLocal(L, "CallFunc_JSON_GetBool_found")).AsBool()) goto L_0222;
+        if (!(GetLocal(L, "CallFunc_JSON_GetBool_found")).AsBool()) goto L_0223;
     L_0151:
-        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, Val.Name("card_unit_salamander"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID"] = __v) });
-    L_01B1:
+        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, Val.Name("card_unit_salamander"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID"] = __v), Val.False });
+    L_01B2:
         _ = H.Call("JSON_Clear", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("isRemoved"), Val.Out(GetLocal(L, "CallFunc_JSON_Clear_found"), __v => L["CallFunc_JSON_Clear_found"] = __v) });
-    L_01EA:
+    L_01EB:
         _ = H.Call("PersistCustomFields", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "cardID"), Val.False });
-    L_0218:
-        goto L_0222;
-    L_021D:
+    L_0219:
+        goto L_0223;
+    L_021E:
         goto L_000A;
-    L_0222:
+    L_0223:
         goto __halt;
-    L_0224:
+    L_0225:
         goto __halt;
     __halt:
         return __ret;
@@ -78,8 +78,8 @@ public static Val ExecuteUbergraph_card_unit_salamander(IHost H, Val self, Val[]
                 goto L_000A;
             case 215: // OnStartOfTurn
                 goto L_00D7;
-            case 541: // OnAttackStopped
-                goto L_021D;
+            case 542: // OnAttackStopped
+                goto L_021E;
             default:
                 goto __halt;
         }
@@ -96,11 +96,11 @@ public static Val OnAfterAttack(IHost H, Val self, Val[] args)
         L["wasShockAttack"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["attackCost"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
+        H.SetVar(self, "K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
     L_0012:
-        H.SetVar("K2Node_Event_wasShockAttack", GetLocal(L, "wasShockAttack"));
+        H.SetVar(self, "K2Node_Event_wasShockAttack", GetLocal(L, "wasShockAttack"));
     L_0024:
-        H.SetVar("K2Node_Event_attackCost", GetLocal(L, "attackCost"));
+        H.SetVar(self, "K2Node_Event_attackCost", GetLocal(L, "attackCost"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_unit_salamander", new Val[] { self, Val.Of(10) });
     L_0045:
@@ -119,7 +119,7 @@ public static Val OnAttackStopped(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
     L_0000:
-        _ = H.Call("ExecuteUbergraph_card_unit_salamander", new Val[] { self, Val.Of(541) });
+        _ = H.Call("ExecuteUbergraph_card_unit_salamander", new Val[] { self, Val.Of(542) });
     L_000F:
         goto __halt;
     L_0011:
@@ -137,7 +137,7 @@ public static Val OnStartOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_salamander", new Val[] { self, Val.Of(215) });
     L_0021:

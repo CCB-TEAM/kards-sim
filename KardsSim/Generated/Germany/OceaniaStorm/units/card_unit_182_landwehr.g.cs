@@ -30,7 +30,7 @@ public static Val ExecuteUbergraph_card_unit_182_landwehr(IHost H, Val self, Val
     L_0000:
         switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
         {
-            case 732: goto L_02DC;
+            case 862: goto L_035E;
             case 982: goto L_03D6;
             case 987: goto L_03DB;
             case 992: goto L_03E0;
@@ -44,9 +44,9 @@ public static Val ExecuteUbergraph_card_unit_182_landwehr(IHost H, Val self, Val
     L_0018:
         goto L_04AD;
     L_001D:
-        _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt_1"), __v => L["CallFunc_IsLocatedOnBoard_isIt_1"] = __v) });
+        _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
     L_0030:
-        if (!(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt_1")).AsBool()) goto L_04AD;
+        if (!(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool()) goto L_04AD;
     L_003E:
         _ = H.Call("IsVeteran", new Val[] { self, Val.False, Val.Out(GetLocal(L, "CallFunc_IsVeteran_isIt"), __v => L["CallFunc_IsVeteran_isIt"] = __v) });
     L_0052:
@@ -66,7 +66,7 @@ public static Val ExecuteUbergraph_card_unit_182_landwehr(IHost H, Val self, Val
     L_0122:
         _ = H.Call("JSON_GetInt", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("opCount"), Val.Out(GetLocal(L, "CallFunc_JSON_GetInt_value_1"), __v => L["CallFunc_JSON_GetInt_value_1"] = __v), Val.Out(GetLocal(L, "CallFunc_JSON_GetInt_found_1"), __v => L["CallFunc_JSON_GetInt_found_1"] = __v) });
     L_0162:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_JSON_GetInt_value_1"), Val.Of(2)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_JSON_GetInt_value_1")).AsInt().CompareTo((Val.Of(2)).AsInt()) > 0);
     L_0184:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_01C5;
     L_0192:
@@ -96,39 +96,39 @@ public static Val ExecuteUbergraph_card_unit_182_landwehr(IHost H, Val self, Val
     L_02D7:
         goto L_04AD;
     L_02DC:
-        _ = H.Call("JSON_Clear", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("opCount"), Val.Out(GetLocal(L, "CallFunc_JSON_Clear_found"), __v => L["CallFunc_JSON_Clear_found"] = __v) });
-    L_0313:
-        if (!(GetLocal(L, "CallFunc_JSON_Clear_found")).AsBool()) goto L_04AD;
-    L_0321:
-        _ = H.Call("PersistCustomFields", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "cardID"), Val.False });
-    L_034F:
-        goto L_04AD;
-    L_0354:
         _ = H.Call("GiveKreditsBySide", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), H.GetMember(self, "opCost"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_GiveKreditsBySide_qqq"), __v => L["CallFunc_GiveKreditsBySide_qqq"] = __v) });
-    L_039C:
+    L_0324:
         goto L_04AD;
-    L_03A1:
-        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(self, "opCost"), Val.Of(0)) > 0);
-    L_03C3:
+    L_0329:
+        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of((H.GetMember(self, "opCost")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
+    L_034B:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue_1")).AsBool()) goto L_04AD;
+    L_0359:
+        goto L_02DC;
+    L_035E:
+        _ = H.Call("JSON_Clear", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("opCount"), Val.Out(GetLocal(L, "CallFunc_JSON_Clear_found"), __v => L["CallFunc_JSON_Clear_found"] = __v) });
+    L_0395:
+        if (!(GetLocal(L, "CallFunc_JSON_Clear_found")).AsBool()) goto L_04AD;
+    L_03A3:
+        _ = H.Call("PersistCustomFields", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "cardID"), Val.False });
     L_03D1:
-        goto L_0354;
+        goto L_04AD;
     L_03D6:
-        goto L_02DC;
+        goto L_035E;
     L_03DB:
-        goto L_02DC;
+        goto L_035E;
     L_03E0:
-        H.SetMember(self, "opCost", H.GetVar("K2Node_Event_kreditsSpent_1"));
+        H.SetMember(self, "opCost", H.GetVar(self, "K2Node_Event_kreditsSpent_1"));
     L_03FB:
         goto L_001D;
     L_0400:
-        H.SetMember(self, "opCost", H.GetVar("K2Node_Event_kreditsSpent"));
+        H.SetMember(self, "opCost", H.GetVar(self, "K2Node_Event_kreditsSpent"));
     L_041B:
-        _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
+        _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt_1"), __v => L["CallFunc_IsLocatedOnBoard_isIt_1"] = __v) });
     L_042E:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetVar("K2Node_Event_cardOperated"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetVar(self, "K2Node_Event_cardOperated"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_046A:
-        L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool());
+        L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt_1")).AsBool());
     L_0490:
         if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool()) goto L_04AD;
     L_049E:
@@ -136,7 +136,7 @@ public static Val ExecuteUbergraph_card_unit_182_landwehr(IHost H, Val self, Val
     L_04A3:
         goto L_0078;
     L_04A8:
-        goto L_03A1;
+        goto L_0329;
     L_04AD:
         goto __halt;
     L_04AF:
@@ -146,8 +146,8 @@ public static Val ExecuteUbergraph_card_unit_182_landwehr(IHost H, Val self, Val
     __dispatch:
         switch ((int)L["EntryPoint"].AsInt())
         {
-            case 732: // OnCardReset
-                goto L_02DC;
+            case 862: // OnCardReset
+                goto L_035E;
             case 982: // OnBecomingVeteran
                 goto L_03D6;
             case 987: // OnSuppressed
@@ -224,7 +224,7 @@ public static Val OnCardReset(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
     L_0000:
-        _ = H.Call("ExecuteUbergraph_card_unit_182_landwehr", new Val[] { self, Val.Of(732) });
+        _ = H.Call("ExecuteUbergraph_card_unit_182_landwehr", new Val[] { self, Val.Of(862) });
     L_000F:
         goto __halt;
     L_0011:
@@ -242,7 +242,7 @@ public static Val OnOperationKreditsSpent(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["kreditsSpent"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_kreditsSpent_1", GetLocal(L, "kreditsSpent"));
+        H.SetVar(self, "K2Node_Event_kreditsSpent_1", GetLocal(L, "kreditsSpent"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_182_landwehr", new Val[] { self, Val.Of(992) });
     L_0021:
@@ -263,9 +263,9 @@ public static Val OnOtherCardOperationKreditsSpent(IHost H, Val self, Val[] args
         L["cardOperated"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["kreditsSpent"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardOperated", GetLocal(L, "cardOperated"));
+        H.SetVar(self, "K2Node_Event_cardOperated", GetLocal(L, "cardOperated"));
     L_0012:
-        H.SetVar("K2Node_Event_kreditsSpent", GetLocal(L, "kreditsSpent"));
+        H.SetVar(self, "K2Node_Event_kreditsSpent", GetLocal(L, "kreditsSpent"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_182_landwehr", new Val[] { self, Val.Of(1024) });
     L_0033:

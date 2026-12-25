@@ -34,7 +34,7 @@ public static Val ExecuteUbergraph_card_unit_511th_airborne(IHost H, Val self, V
             default: goto __halt;
         }
     L_000A:
-        if (!(H.GetVar("K2Node_Event_wasShockAttack")).AsBool()) goto L_0050;
+        if (!(H.GetVar(self, "K2Node_Event_wasShockAttack")).AsBool()) goto L_0050;
     L_0018:
         _ = H.Call("ChangeOperationCost", new Val[] { H.GetMember(self, "cardFunction"), self, H.GetMember(self, "cardID"), Val.Of(-3), Val.Of(1), Val.False, Val.False, Val.False });
     L_0050:
@@ -64,11 +64,11 @@ public static Val OnAfterAttack(IHost H, Val self, Val[] args)
         L["wasShockAttack"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["attackCost"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
+        H.SetVar(self, "K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
     L_0012:
-        H.SetVar("K2Node_Event_wasShockAttack", GetLocal(L, "wasShockAttack"));
+        H.SetVar(self, "K2Node_Event_wasShockAttack", GetLocal(L, "wasShockAttack"));
     L_0024:
-        H.SetVar("K2Node_Event_attackCost", GetLocal(L, "attackCost"));
+        H.SetVar(self, "K2Node_Event_attackCost", GetLocal(L, "attackCost"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_unit_511th_airborne", new Val[] { self, Val.Of(10) });
     L_0045:

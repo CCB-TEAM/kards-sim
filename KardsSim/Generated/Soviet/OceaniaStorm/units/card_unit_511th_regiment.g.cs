@@ -37,7 +37,7 @@ public static Val checkAndUpdateBuffOnAllCards(IHost H, Val self, Val[] args)
     L_0061:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCardsOnBoard_cards") });
     L_009C:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00C2:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -94,13 +94,13 @@ public static Val checkAndUpdateBuffOnCard(IHost H, Val self, Val[] args)
     L_0037:
         _ = H.Call("getAttackTempBuffAmount", new Val[] { GetLocal(L, "cardToUpdate"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_getAttackTempBuffAmount_tempAmount"), __v => L["CallFunc_getAttackTempBuffAmount_tempAmount"] = __v) });
     L_0069:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getAttackTempBuffAmount_tempAmount"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_getAttackTempBuffAmount_tempAmount")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_008B:
         L["isBuffed"] = GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue");
     L_009E:
         _ = H.Call("getTotalDefense", new Val[] { GetLocal(L, "cardToUpdate"), Val.Out(GetLocal(L, "CallFunc_getTotalDefense_totalDefense"), __v => L["CallFunc_getTotalDefense_totalDefense"] = __v) });
     L_00C7:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getTotalDefense_totalDefense"), Val.Of(1)) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_getTotalDefense_totalDefense")).AsInt().CompareTo((Val.Of(1)).AsInt()) == 0);
     L_00E9:
         _ = H.Call("IsInfantry", new Val[] { GetLocal(L, "cardToUpdate"), Val.Out(GetLocal(L, "CallFunc_IsInfantry_isIt"), __v => L["CallFunc_IsInfantry_isIt"] = __v) });
     L_0112:
@@ -108,7 +108,7 @@ public static Val checkAndUpdateBuffOnCard(IHost H, Val self, Val[] args)
     L_0126:
         _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt_1"), __v => L["CallFunc_IsLocatedOnBoard_isIt_1"] = __v) });
     L_0139:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "side"), H.GetMember(GetLocal(L, "cardToUpdate"), "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(self, "side")).AsInt().CompareTo((H.GetMember(GetLocal(L, "cardToUpdate"), "side")).AsInt()) == 0);
     L_0175:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt_1")).AsBool() && (GetLocal(L, "CallFunc_IsVeteran_isIt")).AsBool());
     L_019B:
@@ -120,7 +120,7 @@ public static Val checkAndUpdateBuffOnCard(IHost H, Val self, Val[] args)
     L_020D:
         L["ShouldBeBuffed"] = GetLocal(L, "CallFunc_BooleanAND_ReturnValue_3");
     L_0220:
-        L["CallFunc_NotEqual_BoolBool_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "ShouldBeBuffed"), GetLocal(L, "isBuffed")) != 0);
+        L["CallFunc_NotEqual_BoolBool_ReturnValue"] = Val.Of((GetLocal(L, "ShouldBeBuffed")).AsBool().CompareTo((GetLocal(L, "isBuffed")).AsBool()) != 0);
     L_0246:
         if (!(GetLocal(L, "CallFunc_NotEqual_BoolBool_ReturnValue")).AsBool()) goto L_02CE;
     L_0254:
@@ -148,111 +148,168 @@ public static Val ExecuteUbergraph_card_unit_511th_regiment(IHost H, Val self, V
         {
             case 10: goto L_000A;
             case 38: goto L_0026;
-            case 58: goto L_003A;
-            case 63: goto L_003F;
+            case 66: goto L_0042;
+            case 86: goto L_0056;
             case 91: goto L_005B;
-            case 96: goto L_0060;
-            case 460: goto L_01CC;
+            case 119: goto L_0077;
+            case 124: goto L_007C;
             case 488: goto L_01E8;
-            case 507: goto L_01FB;
-            case 512: goto L_0200;
-            case 517: goto L_0205;
+            case 516: goto L_0204;
+            case 535: goto L_0217;
+            case 540: goto L_021C;
+            case 545: goto L_0221;
+            case 573: goto L_023D;
             default: goto __halt;
         }
     L_000A:
-        _ = H.Call("checkAndUpdateBuffOnCard", new Val[] { self, H.GetVar("K2Node_Event_cardGainingDefense") });
+        _ = H.Call("checkAndUpdateBuffOnCard", new Val[] { self, H.GetVar(self, "K2Node_Event_cardBecomingVeteran") });
     L_0021:
-        goto L_021C;
+        goto L_0254;
     L_0026:
+        _ = H.Call("checkAndUpdateBuffOnCard", new Val[] { self, H.GetVar(self, "K2Node_Event_cardGainingDefense") });
+    L_003D:
+        goto L_0254;
+    L_0042:
         _ = H.Call("checkAndUpdateBuffOnCard", new Val[] { self, self });
-    L_0035:
-        goto L_021C;
-    L_003A:
-        goto L_0026;
-    L_003F:
-        _ = H.Call("checkAndUpdateBuffOnCard", new Val[] { self, H.GetVar("K2Node_Event_cardRepaired") });
+    L_0051:
+        goto L_0254;
     L_0056:
-        goto L_021C;
+        goto L_0042;
     L_005B:
-        goto L_0026;
-    L_0060:
+        _ = H.Call("checkAndUpdateBuffOnCard", new Val[] { self, H.GetVar(self, "K2Node_Event_cardRepaired") });
+    L_0072:
+        goto L_0254;
+    L_0077:
+        goto L_0042;
+    L_007C:
         _ = H.Call("IsVeteran", new Val[] { self, Val.False, Val.Out(GetLocal(L, "CallFunc_IsVeteran_isIt"), __v => L["CallFunc_IsVeteran_isIt"] = __v) });
-    L_0074:
+    L_0090:
         L["CallFunc_Not_PreBool_ReturnValue"] = H.Call("Not_PreBool", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_IsVeteran_isIt") });
-    L_0091:
-        L["CallFunc_EqualEqual_ObjectObject_ReturnValue"] = Val.Of(Val.Cmp(self, H.GetVar("K2Node_Event_toCard")) == 0);
-    L_00AF:
+    L_00AD:
+        L["CallFunc_EqualEqual_ObjectObject_ReturnValue"] = Val.Of(Val.Cmp(self, H.GetVar(self, "K2Node_Event_toCard")) == 0);
+    L_00CB:
         L["CallFunc_BooleanAND_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_Not_PreBool_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_EqualEqual_ObjectObject_ReturnValue")).AsBool());
-    L_00D5:
-        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue_1")).AsBool()) goto L_017D;
-    L_00E3:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_damage"), Val.Of(0)) > 0);
-    L_0105:
-        if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_021C;
-    L_0113:
-        _ = H.Call("HasCustomAbility", new Val[] { H.GetVar("K2Node_Event_cardDealingDamage"), Val.Of("lethal"), Val.Out(GetLocal(L, "CallFunc_HasCustomAbility_doesIt"), __v => L["CallFunc_HasCustomAbility_doesIt"] = __v) });
-    L_0144:
-        L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((H.GetVar("K2Node_Event_isCombatDamage")).AsBool() && (GetLocal(L, "CallFunc_HasCustomAbility_doesIt")).AsBool());
-    L_016A:
-        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool()) goto L_0199;
-    L_0178:
-        goto L_021C;
-    L_017D:
-        _ = H.Call("checkAndUpdateBuffOnCard", new Val[] { self, H.GetVar("K2Node_Event_toCard") });
+    L_00F1:
+        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue_1")).AsBool()) goto L_0199;
+    L_00FF:
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_damage")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
+    L_0121:
+        if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0254;
+    L_012F:
+        _ = H.Call("HasCustomAbility", new Val[] { H.GetVar(self, "K2Node_Event_cardDealingDamage"), Val.Of("lethal"), Val.Out(GetLocal(L, "CallFunc_HasCustomAbility_doesIt"), __v => L["CallFunc_HasCustomAbility_doesIt"] = __v) });
+    L_0160:
+        L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_isCombatDamage")).AsBool() && (GetLocal(L, "CallFunc_HasCustomAbility_doesIt")).AsBool());
+    L_0186:
+        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool()) goto L_01B5;
     L_0194:
-        goto L_021C;
+        goto L_0254;
     L_0199:
+        _ = H.Call("checkAndUpdateBuffOnCard", new Val[] { self, H.GetVar(self, "K2Node_Event_toCard") });
+    L_01B0:
+        goto L_0254;
+    L_01B5:
         _ = H.Call("MakeVeteran", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Out(GetLocal(L, "CallFunc_MakeVeteran_qqq"), __v => L["CallFunc_MakeVeteran_qqq"] = __v) });
-    L_01C7:
-        goto L_021C;
-    L_01CC:
-        _ = H.Call("checkAndUpdateBuffOnCard", new Val[] { self, H.GetVar("K2Node_Event_cardDefenseSet") });
     L_01E3:
-        goto L_021C;
+        goto L_0254;
     L_01E8:
+        _ = H.Call("checkAndUpdateBuffOnCard", new Val[] { self, H.GetVar(self, "K2Node_Event_cardDefenseSet") });
+    L_01FF:
+        goto L_0254;
+    L_0204:
         _ = H.Call("checkAndUpdateBuffOnAllCards", new Val[] { self });
-    L_01F6:
-        goto L_021C;
-    L_01FB:
-        goto L_01E8;
-    L_0200:
-        goto L_01E8;
-    L_0205:
-        _ = H.Call("checkAndUpdateBuffOnCard", new Val[] { self, H.GetVar("K2Node_Event_cardPlayed") });
+    L_0212:
+        goto L_0254;
+    L_0217:
+        goto L_0204;
     L_021C:
+        goto L_0204;
+    L_0221:
+        _ = H.Call("checkAndUpdateBuffOnCard", new Val[] { self, H.GetVar(self, "K2Node_Event_cardPlayed") });
+    L_0238:
+        goto L_0254;
+    L_023D:
+        _ = H.Call("checkAndUpdateBuffOnCard", new Val[] { self, H.GetVar(self, "K2Node_Event_card") });
+    L_0254:
         goto __halt;
-    L_021E:
+    L_0256:
         goto __halt;
     __halt:
         return __ret;
     __dispatch:
         switch ((int)L["EntryPoint"].AsInt())
         {
-            case 10: // OnAfterOtherCardGainDefense
+            case 10: // OnOtherCardBecomingVeteran
                 goto L_000A;
-            case 38: // OnAfterGainDefense
+            case 38: // OnAfterOtherCardGainDefense
                 goto L_0026;
-            case 58: // OnAfterDefenseIsSet
-                goto L_003A;
-            case 63: // OnOtherCardFullyRepaired
-                goto L_003F;
-            case 91: // OnFullyRepaired
+            case 66: // OnAfterGainDefense
+                goto L_0042;
+            case 86: // OnAfterDefenseIsSet
+                goto L_0056;
+            case 91: // OnOtherCardFullyRepaired
                 goto L_005B;
-            case 96: // OnOtherCardDealDamage
-                goto L_0060;
-            case 460: // OnAfterOtherCardDefenseIsSet
-                goto L_01CC;
-            case 488: // OnAfterLeaveBoard
+            case 119: // OnFullyRepaired
+                goto L_0077;
+            case 124: // OnOtherCardDealDamage
+                goto L_007C;
+            case 488: // OnAfterOtherCardDefenseIsSet
                 goto L_01E8;
-            case 507: // OnBecomingVeteran
-                goto L_01FB;
-            case 512: // OnEnterPlay
-                goto L_0200;
-            case 517: // OnOtherCardEnterPlay
-                goto L_0205;
+            case 516: // OnAfterLeaveBoard
+                goto L_0204;
+            case 535: // OnBecomingVeteran
+                goto L_0217;
+            case 540: // OnEnterPlay
+                goto L_021C;
+            case 545: // OnOtherCardEnterPlay
+                goto L_0221;
+            case 573: // OnAfterOtherCardSuppressed
+                goto L_023D;
             default:
                 goto __halt;
         }
+}
+
+
+// ---- GetPassiveDefenseBuff ----
+public static Val GetPassiveDefenseBuff(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["incomingDamage"] = args.Length > 0 ? args[0] : Val.Nothing;
+        var __out_amount = args.Length > 1 ? args[1].As<Action<Val>>() : null;
+        L["amount"] = args.Length > 1 ? args[1].In : Val.Nothing;
+    L_0000:
+        if (!(H.GetMember(self, "isSuppressed")).AsBool()) goto L_002A;
+    L_000E:
+        L["amount"] = Val.Of(0);
+    L_0025:
+        goto L_0118;
+    L_002A:
+        _ = H.Call("IsVeteran", new Val[] { self, Val.False, Val.Out(GetLocal(L, "CallFunc_IsVeteran_isIt"), __v => L["CallFunc_IsVeteran_isIt"] = __v) });
+    L_003E:
+        if (!(GetLocal(L, "CallFunc_IsVeteran_isIt")).AsBool()) goto L_0051;
+    L_004C:
+        goto L_000E;
+    L_0051:
+        _ = H.Call("getTotalHeavyArmor", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_getTotalHeavyArmor_totalHeavyArmor"), __v => L["CallFunc_getTotalHeavyArmor_totalHeavyArmor"] = __v) });
+    L_0064:
+        _ = H.Call("getTotalDefense", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_getTotalDefense_totalDefense"), __v => L["CallFunc_getTotalDefense_totalDefense"] = __v) });
+    L_0077:
+        L["CallFunc_Subtract_IntInt_ReturnValue"] = (GetLocal(L, "incomingDamage") - GetLocal(L, "CallFunc_getTotalDefense_totalDefense"));
+    L_00A5:
+        L["CallFunc_Subtract_IntInt_ReturnValue_1"] = (GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue") - GetLocal(L, "CallFunc_getTotalHeavyArmor_totalHeavyArmor"));
+    L_00D3:
+        L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue_1") + Val.Of(1));
+    L_00FD:
+        L["amount"] = GetLocal(L, "CallFunc_Add_IntInt_ReturnValue");
+    L_0118:
+        goto __halt;
+    L_011A:
+        goto __halt;
+    __halt:
+        __out_amount?.Invoke(L["amount"]);
+        return __ret;
 }
 
 
@@ -263,7 +320,7 @@ public static Val OnAfterDefenseIsSet(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
     L_0000:
-        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(58) });
+        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(86) });
     L_000F:
         goto __halt;
     L_0011:
@@ -281,9 +338,9 @@ public static Val OnAfterGainDefense(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["defenseGained"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_defenseGained", GetLocal(L, "defenseGained"));
+        H.SetVar(self, "K2Node_Event_defenseGained", GetLocal(L, "defenseGained"));
     L_0012:
-        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(38) });
+        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(66) });
     L_0021:
         goto __halt;
     L_0023:
@@ -301,9 +358,9 @@ public static Val OnAfterLeaveBoard(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["goingToLocation"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_goingToLocation", GetLocal(L, "goingToLocation"));
+        H.SetVar(self, "K2Node_Event_goingToLocation", GetLocal(L, "goingToLocation"));
     L_0012:
-        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(488) });
+        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(516) });
     L_0021:
         goto __halt;
     L_0023:
@@ -321,9 +378,9 @@ public static Val OnAfterOtherCardDefenseIsSet(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardDefenseSet"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardDefenseSet", GetLocal(L, "cardDefenseSet"));
+        H.SetVar(self, "K2Node_Event_cardDefenseSet", GetLocal(L, "cardDefenseSet"));
     L_0012:
-        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(460) });
+        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(488) });
     L_0021:
         goto __halt;
     L_0023:
@@ -342,14 +399,34 @@ public static Val OnAfterOtherCardGainDefense(IHost H, Val self, Val[] args)
         L["cardGainingDefense"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["defenseGained"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardGainingDefense", GetLocal(L, "cardGainingDefense"));
+        H.SetVar(self, "K2Node_Event_cardGainingDefense", GetLocal(L, "cardGainingDefense"));
     L_0012:
-        H.SetVar("K2Node_Event_defenseGained_1", GetLocal(L, "defenseGained"));
+        H.SetVar(self, "K2Node_Event_defenseGained_1", GetLocal(L, "defenseGained"));
     L_0024:
-        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(10) });
+        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(38) });
     L_0033:
         goto __halt;
     L_0035:
+        goto __halt;
+    __halt:
+        return __ret;
+}
+
+
+// ---- OnAfterOtherCardSuppressed ----
+public static Val OnAfterOtherCardSuppressed(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["card"] = args.Length > 0 ? args[0] : Val.Nothing;
+    L_0000:
+        H.SetVar(self, "K2Node_Event_card", GetLocal(L, "card"));
+    L_0012:
+        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(573) });
+    L_0021:
+        goto __halt;
+    L_0023:
         goto __halt;
     __halt:
         return __ret;
@@ -363,7 +440,7 @@ public static Val OnBecomingVeteran(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
     L_0000:
-        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(507) });
+        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(535) });
     L_000F:
         goto __halt;
     L_0011:
@@ -397,7 +474,7 @@ public static Val OnCardDealDamage(IHost H, Val self, Val[] args)
     L_0075:
         if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue_1")).AsBool()) goto L_011D;
     L_0083:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "damage"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "damage")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_00A5:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0172;
     L_00B3:
@@ -450,13 +527,13 @@ public static Val OnDealDamageAddDamageAfterCalc(IHost H, Val self, Val[] args)
     L_006A:
         if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool()) goto L_01C0;
     L_0078:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "cardID"), H.GetMember(GetLocal(L, "toCard"), "cardID")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(self, "cardID")).AsInt().CompareTo((H.GetMember(GetLocal(L, "toCard"), "cardID")).AsInt()) == 0);
     L_00B4:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_01C0;
     L_00C2:
         _ = H.Call("getTotalDefense", new Val[] { GetLocal(L, "toCard"), Val.Out(GetLocal(L, "CallFunc_getTotalDefense_totalDefense_1"), __v => L["CallFunc_getTotalDefense_totalDefense_1"] = __v) });
     L_00EB:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "damage"), GetLocal(L, "CallFunc_getTotalDefense_totalDefense_1")) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "damage")).AsInt().CompareTo((GetLocal(L, "CallFunc_getTotalDefense_totalDefense_1")).AsInt()) >= 0);
     L_0111:
         if (!(GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue")).AsBool()) goto L_01C0;
     L_011F:
@@ -489,9 +566,9 @@ public static Val OnEnterPlay(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["method"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_method", GetLocal(L, "method"));
+        H.SetVar(self, "K2Node_Event_method", GetLocal(L, "method"));
     L_0012:
-        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(512) });
+        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(540) });
     L_0021:
         goto __halt;
     L_0023:
@@ -509,9 +586,29 @@ public static Val OnFullyRepaired(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["amount"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_amount", GetLocal(L, "amount"));
+        H.SetVar(self, "K2Node_Event_amount", GetLocal(L, "amount"));
     L_0012:
-        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(91) });
+        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(119) });
+    L_0021:
+        goto __halt;
+    L_0023:
+        goto __halt;
+    __halt:
+        return __ret;
+}
+
+
+// ---- OnOtherCardBecomingVeteran ----
+public static Val OnOtherCardBecomingVeteran(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["cardBecomingVeteran"] = args.Length > 0 ? args[0] : Val.Nothing;
+    L_0000:
+        H.SetVar(self, "K2Node_Event_cardBecomingVeteran", GetLocal(L, "cardBecomingVeteran"));
+    L_0012:
+        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(10) });
     L_0021:
         goto __halt;
     L_0023:
@@ -534,19 +631,19 @@ public static Val OnOtherCardDealDamage(IHost H, Val self, Val[] args)
         L["CounterDamage"] = args.Length > 4 ? args[4] : Val.Nothing;
         L["isRedirected"] = args.Length > 5 ? args[5] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardDealingDamage", GetLocal(L, "cardDealingDamage"));
+        H.SetVar(self, "K2Node_Event_cardDealingDamage", GetLocal(L, "cardDealingDamage"));
     L_0012:
-        H.SetVar("K2Node_Event_toCard", GetLocal(L, "toCard"));
+        H.SetVar(self, "K2Node_Event_toCard", GetLocal(L, "toCard"));
     L_0024:
-        H.SetVar("K2Node_Event_damage", GetLocal(L, "damage"));
+        H.SetVar(self, "K2Node_Event_damage", GetLocal(L, "damage"));
     L_0036:
-        H.SetVar("K2Node_Event_isCombatDamage", GetLocal(L, "isCombatDamage"));
+        H.SetVar(self, "K2Node_Event_isCombatDamage", GetLocal(L, "isCombatDamage"));
     L_0048:
-        H.SetVar("K2Node_Event_CounterDamage", GetLocal(L, "CounterDamage"));
+        H.SetVar(self, "K2Node_Event_CounterDamage", GetLocal(L, "CounterDamage"));
     L_005A:
-        H.SetVar("K2Node_Event_isRedirected", GetLocal(L, "isRedirected"));
+        H.SetVar(self, "K2Node_Event_isRedirected", GetLocal(L, "isRedirected"));
     L_006C:
-        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(96) });
+        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(124) });
     L_007B:
         goto __halt;
     L_007D:
@@ -582,13 +679,13 @@ public static Val OnOtherCardDealDamageAddDamageAfterCalc(IHost H, Val self, Val
     L_006A:
         if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool()) goto L_01CB;
     L_0078:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "cardID"), H.GetMember(GetLocal(L, "toCard"), "cardID")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(self, "cardID")).AsInt().CompareTo((H.GetMember(GetLocal(L, "toCard"), "cardID")).AsInt()) == 0);
     L_00B4:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_01CB;
     L_00C2:
         _ = H.Call("getTotalDefense", new Val[] { GetLocal(L, "toCard"), Val.Out(GetLocal(L, "CallFunc_getTotalDefense_totalDefense_1"), __v => L["CallFunc_getTotalDefense_totalDefense_1"] = __v) });
     L_00EB:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "damage"), GetLocal(L, "CallFunc_getTotalDefense_totalDefense_1")) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "damage")).AsInt().CompareTo((GetLocal(L, "CallFunc_getTotalDefense_totalDefense_1")).AsInt()) >= 0);
     L_0111:
         if (!(GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue")).AsBool()) goto L_01CB;
     L_011F:
@@ -627,11 +724,11 @@ public static Val OnOtherCardEnterPlay(IHost H, Val self, Val[] args)
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["method"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
     L_0012:
-        H.SetVar("K2Node_Event_method_1", GetLocal(L, "method"));
+        H.SetVar(self, "K2Node_Event_method_1", GetLocal(L, "method"));
     L_0024:
-        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(517) });
+        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(545) });
     L_0033:
         goto __halt;
     L_0035:
@@ -650,11 +747,11 @@ public static Val OnOtherCardFullyRepaired(IHost H, Val self, Val[] args)
         L["cardRepaired"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["amount"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardRepaired", GetLocal(L, "cardRepaired"));
+        H.SetVar(self, "K2Node_Event_cardRepaired", GetLocal(L, "cardRepaired"));
     L_0012:
-        H.SetVar("K2Node_Event_amount_1", GetLocal(L, "amount"));
+        H.SetVar(self, "K2Node_Event_amount_1", GetLocal(L, "amount"));
     L_0024:
-        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(63) });
+        _ = H.Call("ExecuteUbergraph_card_unit_511th_regiment", new Val[] { self, Val.Of(91) });
     L_0033:
         goto __halt;
     L_0035:
@@ -671,16 +768,19 @@ public static class Registry
         ["checkAndUpdateBuffOnAllCards"] = checkAndUpdateBuffOnAllCards,
         ["checkAndUpdateBuffOnCard"] = checkAndUpdateBuffOnCard,
         ["ExecuteUbergraph_card_unit_511th_regiment"] = ExecuteUbergraph_card_unit_511th_regiment,
+        ["GetPassiveDefenseBuff"] = GetPassiveDefenseBuff,
         ["OnAfterDefenseIsSet"] = OnAfterDefenseIsSet,
         ["OnAfterGainDefense"] = OnAfterGainDefense,
         ["OnAfterLeaveBoard"] = OnAfterLeaveBoard,
         ["OnAfterOtherCardDefenseIsSet"] = OnAfterOtherCardDefenseIsSet,
         ["OnAfterOtherCardGainDefense"] = OnAfterOtherCardGainDefense,
+        ["OnAfterOtherCardSuppressed"] = OnAfterOtherCardSuppressed,
         ["OnBecomingVeteran"] = OnBecomingVeteran,
         ["OnCardDealDamage"] = OnCardDealDamage,
         ["OnDealDamageAddDamageAfterCalc"] = OnDealDamageAddDamageAfterCalc,
         ["OnEnterPlay"] = OnEnterPlay,
         ["OnFullyRepaired"] = OnFullyRepaired,
+        ["OnOtherCardBecomingVeteran"] = OnOtherCardBecomingVeteran,
         ["OnOtherCardDealDamage"] = OnOtherCardDealDamage,
         ["OnOtherCardDealDamageAddDamageAfterCalc"] = OnOtherCardDealDamageAddDamageAfterCalc,
         ["OnOtherCardEnterPlay"] = OnOtherCardEnterPlay,

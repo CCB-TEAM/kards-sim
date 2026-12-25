@@ -103,13 +103,13 @@ public static Val ExecuteUbergraph_card_unit_me_bf_109_brothers(IHost H, Val sel
     L_0050:
         if (!(GetLocal(L, "CallFunc_JSON_GetInt_found_1")).AsBool()) goto L_0944;
     L_005E:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_JSON_GetInt_value_1"), H.GetMember(H.GetVar("K2Node_Event_cardLeaving"), "cardID")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_JSON_GetInt_value_1")).AsInt().CompareTo((H.GetMember(H.GetVar(self, "K2Node_Event_cardLeaving"), "cardID")).AsInt()) == 0);
     L_009A:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_0944;
     L_00A8:
-        H.SetMember(self, "affected_CardID", H.GetMember(H.GetVar("K2Node_Event_cardLeaving"), "cardID"));
+        H.SetMember(self, "affected_CardID", H.GetMember(H.GetVar(self, "K2Node_Event_cardLeaving"), "cardID"));
     L_00D9:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(Val.Of(8), H.GetMember(H.GetVar("K2Node_Event_cardLeaving"), "location")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((Val.Of(8)).AsInt().CompareTo((H.GetMember(H.GetVar(self, "K2Node_Event_cardLeaving"), "location")).AsInt()) == 0);
     L_010E:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_020E;
     L_011C:
@@ -155,7 +155,7 @@ public static Val ExecuteUbergraph_card_unit_me_bf_109_brothers(IHost H, Val sel
     L_04D5:
         goto L_0346;
     L_04DA:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_goingToLocation"), Val.Of(8)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of((H.GetVar(self, "K2Node_Event_goingToLocation")).AsInt().CompareTo((Val.Of(8)).AsInt()) == 0);
     L_04F9:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_1")).AsBool()) goto L_048C;
     L_0507:
@@ -165,25 +165,25 @@ public static Val ExecuteUbergraph_card_unit_me_bf_109_brothers(IHost H, Val sel
     L_053A:
         goto L_0944;
     L_053F:
-        _ = H.Call("CustomAbilityAdd", new Val[] { H.GetMember(self, "cardFunction"), Val.Of("passive"), H.GetMember(H.GetVar("K2Node_Event_card_2"), "cardID"), H.GetMember(self, "cardID"), Val.False, Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_CustomAbilityAdd_qqq"), __v => L["CallFunc_CustomAbilityAdd_qqq"] = __v) });
+        _ = H.Call("CustomAbilityAdd", new Val[] { H.GetMember(self, "cardFunction"), Val.Of("passive"), H.GetMember(H.GetVar(self, "K2Node_Event_card_2"), "cardID"), H.GetMember(self, "cardID"), Val.False, Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_CustomAbilityAdd_qqq"), __v => L["CallFunc_CustomAbilityAdd_qqq"] = __v) });
     L_05A0:
-        _ = H.Call("JSON_SetInt", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("affected_card"), H.GetMember(H.GetVar("K2Node_Event_card_2"), "cardID"), Val.Out(GetLocal(L, "CallFunc_JSON_SetInt_found_1"), __v => L["CallFunc_JSON_SetInt_found_1"] = __v) });
+        _ = H.Call("JSON_SetInt", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("affected_card"), H.GetMember(H.GetVar(self, "K2Node_Event_card_2"), "cardID"), Val.Out(GetLocal(L, "CallFunc_JSON_SetInt_found_1"), __v => L["CallFunc_JSON_SetInt_found_1"] = __v) });
     L_05FC:
         _ = H.Call("JSON_SetInt", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("ownPincer"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_JSON_SetInt_found"), __v => L["CallFunc_JSON_SetInt_found"] = __v) });
     L_063A:
         goto L_050C;
     L_063F:
-        if (!(H.GetVar("K2Node_Event_TriggerNotDestroyed")).AsBool()) goto L_0652;
+        if (!(H.GetVar(self, "K2Node_Event_TriggerNotDestroyed")).AsBool()) goto L_0652;
     L_064D:
         goto L_0944;
     L_0652:
-        if (!(H.GetVar("K2Node_Event_destroyedInCombat")).AsBool()) goto L_0944;
+        if (!(H.GetVar(self, "K2Node_Event_destroyedInCombat")).AsBool()) goto L_0944;
     L_0660:
-        H.SetMember(self, "Card Destroyed", H.GetVar("K2Node_Event_cardDestroyed"));
+        H.SetMember(self, "Card Destroyed", H.GetVar(self, "K2Node_Event_cardDestroyed"));
     L_0673:
-        H.SetMember(self, "Killer", H.GetVar("K2Node_Event_killer"));
+        H.SetMember(self, "Killer", H.GetVar(self, "K2Node_Event_killer"));
     L_0686:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue_2"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "Killer"), "cardID"), H.GetMember(self, "cardID")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue_2"] = Val.Of((H.GetMember(H.GetMember(self, "Killer"), "cardID")).AsInt().CompareTo((H.GetMember(self, "cardID")).AsInt()) == 0);
     L_06C2:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue_2")).AsBool()) goto L_07BE;
     L_06D0:
@@ -193,7 +193,7 @@ public static Val ExecuteUbergraph_card_unit_me_bf_109_brothers(IHost H, Val sel
     L_0720:
         _ = H.Call("IsUnit", new Val[] { H.GetMember(self, "Card Destroyed"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt"), __v => L["CallFunc_IsUnit_isIt"] = __v) });
     L_0749:
-        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "Card Destroyed"), "side"), H.GetMember(self, "side")) != 0);
+        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(self, "Card Destroyed"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) != 0);
     L_0785:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsUnit_isIt")).AsBool() && (GetLocal(L, "CallFunc_NotEqual_ByteByte_ReturnValue")).AsBool());
     L_07AB:
@@ -207,7 +207,7 @@ public static Val ExecuteUbergraph_card_unit_me_bf_109_brothers(IHost H, Val sel
     L_0807:
         goto L_0720;
     L_080C:
-        _ = H.Call("CustomAbilityRemove", new Val[] { H.GetMember(self, "cardFunction"), Val.Of("passive"), H.GetMember(H.GetVar("K2Node_Event_card_1"), "cardID"), H.GetMember(self, "cardID"), Val.False, Val.Out(GetLocal(L, "CallFunc_CustomAbilityRemove_qqq_4"), __v => L["CallFunc_CustomAbilityRemove_qqq_4"] = __v) });
+        _ = H.Call("CustomAbilityRemove", new Val[] { H.GetMember(self, "cardFunction"), Val.Of("passive"), H.GetMember(H.GetVar(self, "K2Node_Event_card_1"), "cardID"), H.GetMember(self, "cardID"), Val.False, Val.Out(GetLocal(L, "CallFunc_CustomAbilityRemove_qqq_4"), __v => L["CallFunc_CustomAbilityRemove_qqq_4"] = __v) });
     L_086B:
         goto L_0944;
     L_0870:
@@ -215,11 +215,11 @@ public static Val ExecuteUbergraph_card_unit_me_bf_109_brothers(IHost H, Val sel
     L_08B6:
         if (!(GetLocal(L, "CallFunc_JSON_GetInt_found_3")).AsBool()) goto L_0944;
     L_08C4:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_JSON_GetInt_value_3"), H.GetMember(H.GetVar("K2Node_Event_card"), "cardID")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_JSON_GetInt_value_3")).AsInt().CompareTo((H.GetMember(H.GetVar(self, "K2Node_Event_card"), "cardID")).AsInt()) == 0);
     L_0900:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue_1")).AsBool()) goto L_0944;
     L_090E:
-        H.SetMember(self, "affected_CardID", H.GetMember(H.GetVar("K2Node_Event_card"), "cardID"));
+        H.SetMember(self, "affected_CardID", H.GetMember(H.GetVar(self, "K2Node_Event_card"), "cardID"));
     L_093F:
         goto L_020E;
     L_0944:
@@ -258,9 +258,9 @@ public static Val OnAfterOtherCardLeaveBoardOrOwner(IHost H, Val self, Val[] arg
         L["cardLeaving"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["oldLocation"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardLeaving", GetLocal(L, "cardLeaving"));
+        H.SetVar(self, "K2Node_Event_cardLeaving", GetLocal(L, "cardLeaving"));
     L_0012:
-        H.SetVar("K2Node_Event_oldLocation", GetLocal(L, "oldLocation"));
+        H.SetVar(self, "K2Node_Event_oldLocation", GetLocal(L, "oldLocation"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_me_bf_109_brothers", new Val[] { self, Val.Of(10) });
     L_0033:
@@ -283,13 +283,13 @@ public static Val OnBeforeOtherCardDestroyed(IHost H, Val self, Val[] args)
         L["TriggerNotDestroyed"] = args.Length > 2 ? args[2] : Val.Nothing;
         L["destroyedInCombat"] = args.Length > 3 ? args[3] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardDestroyed", GetLocal(L, "cardDestroyed"));
+        H.SetVar(self, "K2Node_Event_cardDestroyed", GetLocal(L, "cardDestroyed"));
     L_0012:
-        H.SetVar("K2Node_Event_killer", GetLocal(L, "killer"));
+        H.SetVar(self, "K2Node_Event_killer", GetLocal(L, "killer"));
     L_0024:
-        H.SetVar("K2Node_Event_TriggerNotDestroyed", GetLocal(L, "TriggerNotDestroyed"));
+        H.SetVar(self, "K2Node_Event_TriggerNotDestroyed", GetLocal(L, "TriggerNotDestroyed"));
     L_0036:
-        H.SetVar("K2Node_Event_destroyedInCombat", GetLocal(L, "destroyedInCombat"));
+        H.SetVar(self, "K2Node_Event_destroyedInCombat", GetLocal(L, "destroyedInCombat"));
     L_0048:
         _ = H.Call("ExecuteUbergraph_card_unit_me_bf_109_brothers", new Val[] { self, Val.Of(1599) });
     L_0057:
@@ -310,9 +310,9 @@ public static Val OnLeaveBoardOrOwner(IHost H, Val self, Val[] args)
         L["goingToLocation"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["leavePlayMethod"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_goingToLocation", GetLocal(L, "goingToLocation"));
+        H.SetVar(self, "K2Node_Event_goingToLocation", GetLocal(L, "goingToLocation"));
     L_0012:
-        H.SetVar("K2Node_Event_leavePlayMethod", GetLocal(L, "leavePlayMethod"));
+        H.SetVar(self, "K2Node_Event_leavePlayMethod", GetLocal(L, "leavePlayMethod"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_me_bf_109_brothers", new Val[] { self, Val.Of(1242) });
     L_0033:
@@ -332,7 +332,7 @@ public static Val OnOtherCardSuppressed(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["card"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_card", GetLocal(L, "card"));
+        H.SetVar(self, "K2Node_Event_card", GetLocal(L, "card"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_me_bf_109_brothers", new Val[] { self, Val.Of(2160) });
     L_0021:
@@ -352,7 +352,7 @@ public static Val OnPincerEffectApplied(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["card"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_card_2", GetLocal(L, "card"));
+        H.SetVar(self, "K2Node_Event_card_2", GetLocal(L, "card"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_me_bf_109_brothers", new Val[] { self, Val.Of(1343) });
     L_0021:
@@ -372,7 +372,7 @@ public static Val OnPincerEffectRemoved(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["card"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_card_1", GetLocal(L, "card"));
+        H.SetVar(self, "K2Node_Event_card_1", GetLocal(L, "card"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_me_bf_109_brothers", new Val[] { self, Val.Of(2060) });
     L_0021:

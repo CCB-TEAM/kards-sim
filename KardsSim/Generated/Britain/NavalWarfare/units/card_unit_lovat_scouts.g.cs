@@ -59,7 +59,7 @@ public static Val ExecuteUbergraph_card_unit_lovat_scouts(IHost H, Val self, Val
     L_0099:
         H.SetMember(self, "affectedCardID", GetLocal(L, "CallFunc_Array_Get_Item"));
     L_00B4:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "affectedCardID"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((H.GetMember(self, "affectedCardID")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_00D6:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool())
         {
@@ -156,7 +156,7 @@ public static Val OnAfterDeckChanged(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["deckSide"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_deckSide", GetLocal(L, "deckSide"));
+        H.SetVar(self, "K2Node_Event_deckSide", GetLocal(L, "deckSide"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_lovat_scouts", new Val[] { self, Val.Of(648) });
     L_0021:
@@ -176,7 +176,7 @@ public static Val OnAfterLeaveBoard(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["goingToLocation"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_goingToLocation", GetLocal(L, "goingToLocation"));
+        H.SetVar(self, "K2Node_Event_goingToLocation", GetLocal(L, "goingToLocation"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_lovat_scouts", new Val[] { self, Val.Of(386) });
     L_0021:
@@ -196,7 +196,7 @@ public static Val OnEnterPlay(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["method"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_method", GetLocal(L, "method"));
+        H.SetVar(self, "K2Node_Event_method", GetLocal(L, "method"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_lovat_scouts", new Val[] { self, Val.Of(15) });
     L_0021:

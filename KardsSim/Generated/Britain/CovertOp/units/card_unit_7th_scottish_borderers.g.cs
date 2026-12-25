@@ -37,7 +37,7 @@ public static Val DisableOtherFriendly7th(IHost H, Val self, Val[] args)
     L_0061:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCardsOnBoard_cards") });
     L_009C:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00C2:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -71,7 +71,7 @@ public static Val DisableOtherFriendly7th(IHost H, Val self, Val[] args)
     L_016D:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCardsOnBoard_cards"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_01A8:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_01E4:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool())
         {
@@ -86,7 +86,7 @@ public static Val DisableOtherFriendly7th(IHost H, Val self, Val[] args)
     L_01EE:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCardsOnBoard_cards"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0229:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardID"), H.GetMember(self, "cardID")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardID")).AsInt().CompareTo((H.GetMember(self, "cardID")).AsInt()) == 0);
     L_0265:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_02BE;
     L_0273:
@@ -143,7 +143,7 @@ public static Val ExecuteUbergraph_card_unit_7th_scottish_borderers(IHost H, Val
     L_0021:
         H.SetMember(self, "unseenCards", GetLocal(L, "CallFunc_getUnseenCardsOppositeSide_unseenCount"));
     L_003C:
-        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(self, "intelValue"), H.GetMember(self, "unseenCards")) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of((H.GetMember(self, "intelValue")).AsInt().CompareTo((H.GetMember(self, "unseenCards")).AsInt()) > 0);
     L_0062:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue_1")).AsBool()) goto L_0363;
     L_0070:
@@ -163,9 +163,9 @@ public static Val ExecuteUbergraph_card_unit_7th_scottish_borderers(IHost H, Val
     L_0165:
         _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
     L_0178:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "intelValue"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((H.GetMember(self, "intelValue")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_019A:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetVar("K2Node_Event_intelCard"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetVar(self, "K2Node_Event_intelCard"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_01D6:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool());
     L_01FC:
@@ -181,7 +181,7 @@ public static Val ExecuteUbergraph_card_unit_7th_scottish_borderers(IHost H, Val
     L_02B7:
         goto L_0363;
     L_02BC:
-        H.SetMember(self, "intelValue", H.GetVar("K2Node_Event_intelValue"));
+        H.SetMember(self, "intelValue", H.GetVar(self, "K2Node_Event_intelValue"));
     L_02D7:
         goto L_014E;
     L_02DC:
@@ -230,7 +230,7 @@ public static Val getUnseenCardsOppositeSide(IHost H, Val self, Val[] args)
     L_007C:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCardsInHandBySide_cards") });
     L_00B7:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00DD:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_016B;
     L_00EB:
@@ -309,9 +309,9 @@ public static Val OnIntelTriggered(IHost H, Val self, Val[] args)
         L["intelCard"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["intelValue"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_intelCard", GetLocal(L, "intelCard"));
+        H.SetVar(self, "K2Node_Event_intelCard", GetLocal(L, "intelCard"));
     L_0012:
-        H.SetVar("K2Node_Event_intelValue", GetLocal(L, "intelValue"));
+        H.SetVar(self, "K2Node_Event_intelValue", GetLocal(L, "intelValue"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_7th_scottish_borderers", new Val[] { self, Val.Of(700) });
     L_0033:

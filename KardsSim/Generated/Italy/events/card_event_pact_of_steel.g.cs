@@ -56,7 +56,7 @@ public static Val ExecuteUbergraph_card_event_pact_of_steel(IHost H, Val self, V
     L_00CE:
         H.SetMember(self, "CardIdSide", GetLocal(L, "CallFunc_Array_Get_Item"));
     L_00E9:
-        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(self, "CardIdSide"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of((H.GetMember(self, "CardIdSide")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_010B:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue_1")).AsBool())
         {
@@ -91,7 +91,7 @@ public static Val ExecuteUbergraph_card_event_pact_of_steel(IHost H, Val self, V
     L_01BA:
         L["Temp_int_Variable"] = GetLocal(L, "CallFunc_Add_IntInt_ReturnValue");
     L_01D5:
-        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Variable"), Val.Of(3)) <= 0);
+        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Variable")).AsInt().CompareTo((Val.Of(3)).AsInt()) <= 0);
     L_01F7:
         if (!(GetLocal(L, "CallFunc_LessEqual_IntInt_ReturnValue")).AsBool())
         {
@@ -120,7 +120,7 @@ public static Val ExecuteUbergraph_card_event_pact_of_steel(IHost H, Val self, V
     L_02C9:
         H.SetMember(self, "CardIdOppositeSide", GetLocal(L, "CallFunc_Array_Get_Item_1"));
     L_02E4:
-        L["CallFunc_Greater_IntInt_ReturnValue_2"] = Val.Of(Val.Cmp(H.GetMember(self, "CardIdOppositeSide"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_2"] = Val.Of((H.GetMember(self, "CardIdOppositeSide")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0306:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue_2")).AsBool())
         {
@@ -151,7 +151,7 @@ public static Val ExecuteUbergraph_card_event_pact_of_steel(IHost H, Val self, V
             default: goto __halt;
         }
     L_038B:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "CostOfCardSide"), H.GetMember(self, "CostOfCardOppositeSide")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(self, "CostOfCardSide")).AsInt().CompareTo((H.GetMember(self, "CostOfCardOppositeSide")).AsInt()) == 0);
     L_03B1:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_03C0;
     L_03BF:
@@ -165,7 +165,7 @@ public static Val ExecuteUbergraph_card_event_pact_of_steel(IHost H, Val self, V
             default: goto __halt;
         }
     L_03C0:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "CostOfCardSide"), H.GetMember(self, "CostOfCardOppositeSide")) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((H.GetMember(self, "CostOfCardSide")).AsInt().CompareTo((H.GetMember(self, "CostOfCardOppositeSide")).AsInt()) > 0);
     L_03E6:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0436;
     L_03F4:
@@ -220,13 +220,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_pact_of_steel", new Val[] { self, Val.Of(1144) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

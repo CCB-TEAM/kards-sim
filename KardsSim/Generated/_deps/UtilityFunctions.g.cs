@@ -33,6 +33,7 @@ public static Val AreIntArraysEqual(IHost H, Val self, Val[] args)
         L["__WorldContext"] = args.Length > 2 ? args[2] : Val.Nothing;
         var __out_equal = args.Length > 3 ? args[3].As<Action<Val>>() : null;
         L["equal"] = args.Length > 3 ? args[3].In : Val.Nothing;
+        L["_secondArray"] = H.MakeArray(new Val[] { });
     L_0000:
         __ef.Push(1320);
     L_0005:
@@ -58,7 +59,7 @@ public static Val AreIntArraysEqual(IHost H, Val self, Val[] args)
     L_0087:
         L["CallFunc_Array_Length_ReturnValue_4"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "_firstArray") });
     L_00C2:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Length_ReturnValue_4"), GetLocal(L, "CallFunc_Array_Length_ReturnValue_3")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue_2"] = Val.Of((GetLocal(L, "CallFunc_Array_Length_ReturnValue_4")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue_3")).AsInt()) == 0);
     L_00E8:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue_2")).AsBool()) goto L_03F0;
     L_00F6:
@@ -72,7 +73,7 @@ public static Val AreIntArraysEqual(IHost H, Val self, Val[] args)
     L_014C:
         L["CallFunc_Array_Length_ReturnValue_2"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "_firstArray") });
     L_0187:
-        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue_2")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue_2")).AsInt()) < 0);
     L_01AD:
         L["CallFunc_BooleanAND_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_Not_PreBool_ReturnValue_1")).AsBool() && (GetLocal(L, "CallFunc_Less_IntInt_ReturnValue_1")).AsBool());
     L_01D3:
@@ -92,7 +93,7 @@ public static Val AreIntArraysEqual(IHost H, Val self, Val[] args)
     L_0257:
         L["CallFunc_Array_Length_ReturnValue_1"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "_secondArray") });
     L_0292:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable_1"), GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable_1")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")).AsInt()) < 0);
     L_02B8:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Not_PreBool_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool());
     L_02DE:
@@ -102,11 +103,11 @@ public static Val AreIntArraysEqual(IHost H, Val self, Val[] args)
     L_0307:
         __ef.Push(1246);
     L_030C:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "_secondArray"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "_secondArray"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0347:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "_firstArray"), GetLocal(L, "Temp_int_Array_Index_Variable_1"), Val.Out(__v => L["CallFunc_Array_Get_Item_1"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "_firstArray"), GetLocal(L, "Temp_int_Array_Index_Variable_1"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item_1"), __v => L["CallFunc_Array_Get_Item_1"] = __v) });
     L_0382:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item_1"), GetLocal(L, "CallFunc_Array_Get_Item")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item_1")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt()) == 0);
     L_03A8:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue_1")).AsBool())
         {
@@ -141,7 +142,7 @@ public static Val AreIntArraysEqual(IHost H, Val self, Val[] args)
     L_0400:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "_secondArray") });
     L_043B:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Length_ReturnValue"), Val.Of(0)) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt().CompareTo((Val.Of(0)).AsInt()) == 0);
     L_045D:
         L["equal"] = GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue");
     L_0470:
@@ -199,6 +200,7 @@ public static Val AreNameArraysEqual(IHost H, Val self, Val[] args)
         L["__WorldContext"] = args.Length > 2 ? args[2] : Val.Nothing;
         var __out_equal = args.Length > 3 ? args[3].As<Action<Val>>() : null;
         L["equal"] = args.Length > 3 ? args[3].In : Val.Nothing;
+        L["_secondArray"] = H.MakeArray(new Val[] { });
     L_0000:
         __ef.Push(1164);
     L_0005:
@@ -224,7 +226,7 @@ public static Val AreNameArraysEqual(IHost H, Val self, Val[] args)
     L_0087:
         L["CallFunc_Array_Length_ReturnValue_4"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "_firstArray") });
     L_00C2:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Length_ReturnValue_4"), GetLocal(L, "CallFunc_Array_Length_ReturnValue_3")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_Array_Length_ReturnValue_4")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue_3")).AsInt()) == 0);
     L_00E8:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue_1")).AsBool()) goto L_0354;
     L_00F6:
@@ -234,7 +236,7 @@ public static Val AreNameArraysEqual(IHost H, Val self, Val[] args)
     L_0124:
         L["CallFunc_Array_Length_ReturnValue_1"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "_firstArray") });
     L_015F:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")).AsInt()) < 0);
     L_0185:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_0364;
     L_0193:
@@ -248,7 +250,7 @@ public static Val AreNameArraysEqual(IHost H, Val self, Val[] args)
     L_01E1:
         L["CallFunc_Array_Length_ReturnValue_2"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "_secondArray") });
     L_021C:
-        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable_1"), GetLocal(L, "CallFunc_Array_Length_ReturnValue_2")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable_1")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue_2")).AsInt()) < 0);
     L_0242:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue_1")).AsBool()) goto L_0423;
     L_0250:
@@ -256,9 +258,9 @@ public static Val AreNameArraysEqual(IHost H, Val self, Val[] args)
     L_026B:
         __ef.Push(1090);
     L_0270:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "_secondArray"), GetLocal(L, "Temp_int_Array_Index_Variable_1"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "_secondArray"), GetLocal(L, "Temp_int_Array_Index_Variable_1"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_02AB:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "_firstArray"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item_1"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "_firstArray"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item_1"), __v => L["CallFunc_Array_Get_Item_1"] = __v) });
     L_02E6:
         L["CallFunc_EqualEqual_NameName_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item_1"), GetLocal(L, "CallFunc_Array_Get_Item")) == 0);
     L_030C:
@@ -295,7 +297,7 @@ public static Val AreNameArraysEqual(IHost H, Val self, Val[] args)
     L_0364:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "_secondArray") });
     L_039F:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Length_ReturnValue"), Val.Of(0)) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt().CompareTo((Val.Of(0)).AsInt()) == 0);
     L_03C1:
         L["equal"] = GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue");
     L_03D4:
@@ -393,7 +395,7 @@ public static Val Create_Pack_String_From_Card_Set_Array(IHost H, Val self, Val[
     L_0057:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "cardSets") });
     L_0092:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00B8:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_01DC;
     L_00C6:
@@ -401,7 +403,7 @@ public static Val Create_Pack_String_From_Card_Set_Array(IHost H, Val self, Val[
     L_00E1:
         __ef.Push(796);
     L_00E6:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "cardSets"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "cardSets"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0121:
         L["CallFunc_GetEnumeratorUserFriendlyName_ReturnValue_1"] = H.Call("GetEnumeratorUserFriendlyName", new Val[] { Val.Ref("KismetNodeHelperLibrary"), Val.Ref("ECardSetEnum"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_014F:
@@ -423,7 +425,7 @@ public static Val Create_Pack_String_From_Card_Set_Array(IHost H, Val self, Val[
     L_01D7:
         goto L_0029;
     L_01DC:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(0)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(0)).AsInt()) == 0);
     L_01FB:
         L["CallFunc_GetEnumeratorUserFriendlyName_ReturnValue"] = H.Call("GetEnumeratorUserFriendlyName", new Val[] { Val.Ref("KismetNodeHelperLibrary"), Val.Ref("EFactionEnum"), GetLocal(L, "faction") });
     L_0229:
@@ -478,7 +480,7 @@ public static Val CreateCardFromLimitedCardText(IHost H, Val self, Val[] args)
     L_005C:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue") });
     L_0097:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00BD:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_041C;
     L_00CB:
@@ -486,71 +488,71 @@ public static Val CreateCardFromLimitedCardText(IHost H, Val self, Val[] args)
     L_00E6:
         __ef.Push(1076);
     L_00EB:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Of(0)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "Temp_int_Array_Index_Variable")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_010D:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_047E;
     L_011B:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Of(1)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "Temp_int_Array_Index_Variable")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_013D:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0562;
     L_014B:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Of(2)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "Temp_int_Array_Index_Variable")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_016D:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0621;
     L_017B:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Of(3)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "Temp_int_Array_Index_Variable")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_019D:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_06DC;
     L_01AB:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Of(4)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "Temp_int_Array_Index_Variable")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_01CD:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0797;
     L_01DB:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Of(5)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "Temp_int_Array_Index_Variable")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_01FD:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0856;
     L_020B:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Of(6)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "Temp_int_Array_Index_Variable")).AsInt().CompareTo((Val.Of(6)).AsInt()) != 0);
     L_022D:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0918;
     L_023B:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Of(7)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "Temp_int_Array_Index_Variable")).AsInt().CompareTo((Val.Of(7)).AsInt()) != 0);
     L_025D:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_09DA;
     L_026B:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Of(8)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "Temp_int_Array_Index_Variable")).AsInt().CompareTo((Val.Of(8)).AsInt()) != 0);
     L_028D:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0A9C;
     L_029B:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Of(9)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "Temp_int_Array_Index_Variable")).AsInt().CompareTo((Val.Of(9)).AsInt()) != 0);
     L_02BD:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0B57;
     L_02CB:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Of(10)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "Temp_int_Array_Index_Variable")).AsInt().CompareTo((Val.Of(10)).AsInt()) != 0);
     L_02ED:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0C12;
     L_02FB:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Of(11)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "Temp_int_Array_Index_Variable")).AsInt().CompareTo((Val.Of(11)).AsInt()) != 0);
     L_031D:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0CE2;
     L_032B:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Of(12)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "Temp_int_Array_Index_Variable")).AsInt().CompareTo((Val.Of(12)).AsInt()) != 0);
     L_034D:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0DB2;
     L_035B:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Of(13)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "Temp_int_Array_Index_Variable")).AsInt().CompareTo((Val.Of(13)).AsInt()) != 0);
     L_037D:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0E82;
     L_038B:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Of(14)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "Temp_int_Array_Index_Variable")).AsInt().CompareTo((Val.Of(14)).AsInt()) != 0);
     L_03AD:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0F52;
     L_03BB:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Of(15)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "Temp_int_Array_Index_Variable")).AsInt().CompareTo((Val.Of(15)).AsInt()) != 0);
     L_03DD:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_100D;
     L_03EB:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Of(16)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "Temp_int_Array_Index_Variable")).AsInt().CompareTo((Val.Of(16)).AsInt()) != 0);
     L_040D:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_10DD;
     L_041B:
@@ -574,7 +576,7 @@ public static Val CreateCardFromLimitedCardText(IHost H, Val self, Val[] args)
     L_047E:
         L["CallFunc_ParseIntoArray_ReturnValue"] = H.Call("ParseIntoArray", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "str"), Val.Of(","), Val.True });
     L_04A7:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_04E2:
         L["CallFunc_Conv_StringToName_ReturnValue"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_0507:
@@ -594,9 +596,9 @@ public static Val CreateCardFromLimitedCardText(IHost H, Val self, Val[] args)
     L_0562:
         L["CallFunc_ParseIntoArray_ReturnValue"] = H.Call("ParseIntoArray", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "str"), Val.Of(","), Val.True });
     L_058B:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_05C6:
-        _ = H.Call("LocationStringToEnum", new Val[] { self, GetLocal(L, "CallFunc_Array_Get_Item"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_LocationStringToEnum_location"] = __v) });
+        _ = H.Call("LocationStringToEnum", new Val[] { self, GetLocal(L, "CallFunc_Array_Get_Item"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_LocationStringToEnum_location"), __v => L["CallFunc_LocationStringToEnum_location"] = __v) });
     L_05EF:
         H.SetMember(GetLocal(L, "_card"), "location", GetLocal(L, "CallFunc_LocationStringToEnum_location"));
     L_0620:
@@ -610,7 +612,7 @@ public static Val CreateCardFromLimitedCardText(IHost H, Val self, Val[] args)
     L_0621:
         L["CallFunc_ParseIntoArray_ReturnValue"] = H.Call("ParseIntoArray", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "str"), Val.Of(","), Val.True });
     L_064A:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0685:
         L["CallFunc_Conv_StringToInt_ReturnValue_1"] = H.Call("Conv_StringToInt", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_06AA:
@@ -626,7 +628,7 @@ public static Val CreateCardFromLimitedCardText(IHost H, Val self, Val[] args)
     L_06DC:
         L["CallFunc_ParseIntoArray_ReturnValue"] = H.Call("ParseIntoArray", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "str"), Val.Of(","), Val.True });
     L_0705:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0740:
         L["CallFunc_Conv_StringToInt_ReturnValue_13"] = H.Call("Conv_StringToInt", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_0765:
@@ -642,9 +644,9 @@ public static Val CreateCardFromLimitedCardText(IHost H, Val self, Val[] args)
     L_0797:
         L["CallFunc_ParseIntoArray_ReturnValue"] = H.Call("ParseIntoArray", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "str"), Val.Of(","), Val.True });
     L_07C0:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_07FB:
-        _ = H.Call("SideStringToEnum", new Val[] { self, GetLocal(L, "CallFunc_Array_Get_Item"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_SideStringToEnum_side"] = __v) });
+        _ = H.Call("SideStringToEnum", new Val[] { self, GetLocal(L, "CallFunc_Array_Get_Item"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_SideStringToEnum_side"), __v => L["CallFunc_SideStringToEnum_side"] = __v) });
     L_0824:
         H.SetMember(GetLocal(L, "_card"), "side", GetLocal(L, "CallFunc_SideStringToEnum_side"));
     L_0855:
@@ -658,7 +660,7 @@ public static Val CreateCardFromLimitedCardText(IHost H, Val self, Val[] args)
     L_0856:
         L["CallFunc_ParseIntoArray_ReturnValue"] = H.Call("ParseIntoArray", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "str"), Val.Of(","), Val.True });
     L_087F:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_08BA:
         L["CallFunc_Conv_StringToInt_ReturnValue_12"] = H.Call("Conv_StringToInt", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_08DF:
@@ -674,7 +676,7 @@ public static Val CreateCardFromLimitedCardText(IHost H, Val self, Val[] args)
     L_0918:
         L["CallFunc_ParseIntoArray_ReturnValue"] = H.Call("ParseIntoArray", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "str"), Val.Of(","), Val.True });
     L_0941:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_097C:
         L["CallFunc_Conv_StringToInt_ReturnValue_11"] = H.Call("Conv_StringToInt", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_09A1:
@@ -690,7 +692,7 @@ public static Val CreateCardFromLimitedCardText(IHost H, Val self, Val[] args)
     L_09DA:
         L["CallFunc_ParseIntoArray_ReturnValue"] = H.Call("ParseIntoArray", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "str"), Val.Of(","), Val.True });
     L_0A03:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0A3E:
         L["CallFunc_Conv_StringToInt_ReturnValue_10"] = H.Call("Conv_StringToInt", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_0A63:
@@ -706,7 +708,7 @@ public static Val CreateCardFromLimitedCardText(IHost H, Val self, Val[] args)
     L_0A9C:
         L["CallFunc_ParseIntoArray_ReturnValue"] = H.Call("ParseIntoArray", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "str"), Val.Of(","), Val.True });
     L_0AC5:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0B00:
         L["CallFunc_Conv_StringToInt_ReturnValue_9"] = H.Call("Conv_StringToInt", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_0B25:
@@ -722,7 +724,7 @@ public static Val CreateCardFromLimitedCardText(IHost H, Val self, Val[] args)
     L_0B57:
         L["CallFunc_ParseIntoArray_ReturnValue"] = H.Call("ParseIntoArray", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "str"), Val.Of(","), Val.True });
     L_0B80:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0BBB:
         L["CallFunc_Conv_StringToInt_ReturnValue_8"] = H.Call("Conv_StringToInt", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_0BE0:
@@ -738,7 +740,7 @@ public static Val CreateCardFromLimitedCardText(IHost H, Val self, Val[] args)
     L_0C12:
         L["CallFunc_ParseIntoArray_ReturnValue"] = H.Call("ParseIntoArray", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "str"), Val.Of(","), Val.True });
     L_0C3B:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0C76:
         L["CallFunc_Conv_StringToInt_ReturnValue_7"] = H.Call("Conv_StringToInt", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_0C9B:
@@ -756,7 +758,7 @@ public static Val CreateCardFromLimitedCardText(IHost H, Val self, Val[] args)
     L_0CE2:
         L["CallFunc_ParseIntoArray_ReturnValue"] = H.Call("ParseIntoArray", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "str"), Val.Of(","), Val.True });
     L_0D0B:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0D46:
         L["CallFunc_Conv_StringToInt_ReturnValue_6"] = H.Call("Conv_StringToInt", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_0D6B:
@@ -774,7 +776,7 @@ public static Val CreateCardFromLimitedCardText(IHost H, Val self, Val[] args)
     L_0DB2:
         L["CallFunc_ParseIntoArray_ReturnValue"] = H.Call("ParseIntoArray", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "str"), Val.Of(","), Val.True });
     L_0DDB:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0E16:
         L["CallFunc_Conv_StringToInt_ReturnValue_5"] = H.Call("Conv_StringToInt", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_0E3B:
@@ -792,7 +794,7 @@ public static Val CreateCardFromLimitedCardText(IHost H, Val self, Val[] args)
     L_0E82:
         L["CallFunc_ParseIntoArray_ReturnValue"] = H.Call("ParseIntoArray", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "str"), Val.Of(","), Val.True });
     L_0EAB:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0EE6:
         L["CallFunc_Conv_StringToInt_ReturnValue_4"] = H.Call("Conv_StringToInt", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_0F0B:
@@ -810,7 +812,7 @@ public static Val CreateCardFromLimitedCardText(IHost H, Val self, Val[] args)
     L_0F52:
         L["CallFunc_ParseIntoArray_ReturnValue"] = H.Call("ParseIntoArray", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "str"), Val.Of(","), Val.True });
     L_0F7B:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0FB6:
         L["CallFunc_Conv_StringToInt_ReturnValue_3"] = H.Call("Conv_StringToInt", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_0FDB:
@@ -826,7 +828,7 @@ public static Val CreateCardFromLimitedCardText(IHost H, Val self, Val[] args)
     L_100D:
         L["CallFunc_ParseIntoArray_ReturnValue"] = H.Call("ParseIntoArray", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "str"), Val.Of(","), Val.True });
     L_1036:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_1071:
         L["CallFunc_Conv_StringToInt_ReturnValue_2"] = H.Call("Conv_StringToInt", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_1096:
@@ -844,7 +846,7 @@ public static Val CreateCardFromLimitedCardText(IHost H, Val self, Val[] args)
     L_10DD:
         L["CallFunc_ParseIntoArray_ReturnValue"] = H.Call("ParseIntoArray", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "str"), Val.Of(","), Val.True });
     L_1106:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_1141:
         L["CallFunc_Conv_StringToInt_ReturnValue"] = H.Call("Conv_StringToInt", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_1166:
@@ -886,7 +888,7 @@ public static Val DeckLocationFromSide(IHost H, Val self, Val[] args)
     L_000A:
         __ef.Push(81);
     L_000F:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "side"), Val.Of(1)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of((GetLocal(L, "side")).AsInt().CompareTo((Val.Of(1)).AsInt()) == 0);
     L_002E:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_1")).AsBool())
         {
@@ -904,7 +906,7 @@ public static Val DeckLocationFromSide(IHost H, Val self, Val[] args)
     L_004C:
         goto L_0111;
     L_0051:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "side"), Val.Of(2)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((GetLocal(L, "side")).AsInt().CompareTo((Val.Of(2)).AsInt()) == 0);
     L_0070:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool())
         {
@@ -963,7 +965,7 @@ public static Val destroyActorAndChildActors(IHost H, Val self, Val[] args)
     L_002C:
         L["CallFunc_GetAttachedActors_OutActors"] = H.MakeArray(new Val[] {  });
     L_0037:
-        _ = H.Call("GetAttachedActors", new Val[] { GetLocal(L, "actor"), GetLocal(L, "CallFunc_GetAttachedActors_OutActors"), Val.True, Val.False });
+        _ = H.Call("GetAttachedActors", new Val[] { GetLocal(L, "actor"), Val.Out(GetLocal(L, "CallFunc_GetAttachedActors_OutActors"), __v => L["CallFunc_GetAttachedActors_OutActors"] = __v), Val.True, Val.False });
     L_0062:
         L["NewLocalVar_0"] = GetLocal(L, "CallFunc_GetAttachedActors_OutActors");
     L_007D:
@@ -973,7 +975,7 @@ public static Val destroyActorAndChildActors(IHost H, Val self, Val[] args)
     L_00AB:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "NewLocalVar_0") });
     L_00E6:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_010C:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_0196;
     L_011A:
@@ -981,7 +983,7 @@ public static Val destroyActorAndChildActors(IHost H, Val self, Val[] args)
     L_0135:
         __ef.Push(482);
     L_013A:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "NewLocalVar_0"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "NewLocalVar_0"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0175:
         _ = H.Call("destroyActorAndChildActors", new Val[] { self, GetLocal(L, "CallFunc_Array_Get_Item"), GetLocal(L, "__WorldContext") });
     L_0195:
@@ -1043,7 +1045,7 @@ public static Val DestroyAllActorsOfClass(IHost H, Val self, Val[] args)
     L_0005:
         L["CallFunc_GetAllActorsOfClass_OutActors"] = H.MakeArray(new Val[] {  });
     L_0010:
-        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), GetLocal(L, "actorClass"), Val.Out(__v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
+        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), GetLocal(L, "actorClass"), Val.Out(GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), __v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
     L_0035:
         L["Temp_int_Loop_Counter_Variable"] = Val.Of(0);
     L_004C:
@@ -1051,7 +1053,7 @@ public static Val DestroyAllActorsOfClass(IHost H, Val self, Val[] args)
     L_0063:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors") });
     L_009E:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00C4:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -1068,7 +1070,7 @@ public static Val DestroyAllActorsOfClass(IHost H, Val self, Val[] args)
     L_00E9:
         __ef.Push(330);
     L_00EE:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0129:
         _ = H.Call("destroyActorAndChildActors", new Val[] { self, GetLocal(L, "CallFunc_Array_Get_Item"), GetLocal(L, "__WorldContext") });
     L_0149:
@@ -1107,7 +1109,7 @@ public static Val DestroyAllWidgetOfClass(IHost H, Val self, Val[] args)
     L_0005:
         L["CallFunc_GetAllWidgetsOfClass_FoundWidgets"] = H.MakeArray(new Val[] {  });
     L_0010:
-        _ = H.Call("GetAllWidgetsOfClass", new Val[] { Val.Ref("WidgetBlueprintLibrary"), GetLocal(L, "__WorldContext"), GetLocal(L, "CallFunc_GetAllWidgetsOfClass_FoundWidgets"), GetLocal(L, "userWidgetClass"), Val.False });
+        _ = H.Call("GetAllWidgetsOfClass", new Val[] { Val.Ref("WidgetBlueprintLibrary"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetAllWidgetsOfClass_FoundWidgets"), __v => L["CallFunc_GetAllWidgetsOfClass_FoundWidgets"] = __v), GetLocal(L, "userWidgetClass"), Val.False });
     L_004C:
         L["Temp_int_Loop_Counter_Variable"] = Val.Of(0);
     L_0063:
@@ -1115,7 +1117,7 @@ public static Val DestroyAllWidgetOfClass(IHost H, Val self, Val[] args)
     L_007A:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllWidgetsOfClass_FoundWidgets") });
     L_00B5:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00DB:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -1132,7 +1134,7 @@ public static Val DestroyAllWidgetOfClass(IHost H, Val self, Val[] args)
     L_0100:
         __ef.Push(357);
     L_0105:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllWidgetsOfClass_FoundWidgets"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllWidgetsOfClass_FoundWidgets"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0140:
         _ = H.Call("RemoveFromParent", new Val[] { GetLocal(L, "CallFunc_Array_Get_Item") });
     L_0164:
@@ -1166,7 +1168,7 @@ public static Val DidStuff(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        _ = H.Call("GetLogic", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetLogic_Logic"] = __v) });
+        _ = H.Call("GetLogic", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetLogic_Logic"), __v => L["CallFunc_GetLogic_Logic"] = __v) });
     L_0020:
         _ = H.Call("DidStuff", new Val[] { GetLocal(L, "CallFunc_GetLogic_Logic") });
     L_0044:
@@ -1197,6 +1199,60 @@ public static Val ErrorWithStackTrace(IHost H, Val self, Val[] args)
     L_009C:
         goto __halt;
     __halt:
+        return __ret;
+}
+
+
+// ---- exportedDateTimeStringToDateTime ----
+public static Val exportedDateTimeStringToDateTime(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["dateTimeString"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
+        var __out_dateTime = args.Length > 2 ? args[2].As<Action<Val>>() : null;
+        L["dateTime"] = args.Length > 2 ? args[2].In : Val.Nothing;
+    L_0000:
+        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "dateTimeString"), Val.Of(" "), Val.Out(GetLocal(L, "CallFunc_Split_LeftS"), __v => L["CallFunc_Split_LeftS"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS"), __v => L["CallFunc_Split_RightS"] = __v), Val.Of(1), Val.Of(0) });
+    L_0036:
+        L["CallFunc_ParseIntoArray_ReturnValue"] = H.Call("ParseIntoArray", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Split_LeftS"), Val.Of("/"), Val.True });
+    L_005F:
+        L["CallFunc_ParseIntoArray_ReturnValue_1"] = H.Call("ParseIntoArray", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Split_RightS"), Val.Of(":"), Val.True });
+    L_0088:
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), Val.Of(2), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
+    L_00BF:
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue_1"), Val.Of(2), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item_1"), __v => L["CallFunc_Array_Get_Item_1"] = __v) });
+    L_00F6:
+        L["CallFunc_Conv_StringToInt_ReturnValue"] = H.Call("Conv_StringToInt", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
+    L_011B:
+        L["CallFunc_Conv_StringToInt_ReturnValue_1"] = H.Call("Conv_StringToInt", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item_1") });
+    L_0140:
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue_1"), Val.Of(1), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item_2"), __v => L["CallFunc_Array_Get_Item_2"] = __v) });
+    L_0177:
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue_1"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item_3"), __v => L["CallFunc_Array_Get_Item_3"] = __v) });
+    L_01AE:
+        L["CallFunc_Conv_StringToInt_ReturnValue_2"] = H.Call("Conv_StringToInt", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item_2") });
+    L_01D3:
+        L["CallFunc_Conv_StringToInt_ReturnValue_3"] = H.Call("Conv_StringToInt", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item_3") });
+    L_01F8:
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), Val.Of(1), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item_4"), __v => L["CallFunc_Array_Get_Item_4"] = __v) });
+    L_022F:
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_ParseIntoArray_ReturnValue"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item_5"), __v => L["CallFunc_Array_Get_Item_5"] = __v) });
+    L_0266:
+        L["CallFunc_Conv_StringToInt_ReturnValue_4"] = H.Call("Conv_StringToInt", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item_4") });
+    L_028B:
+        L["CallFunc_Conv_StringToInt_ReturnValue_5"] = H.Call("Conv_StringToInt", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item_5") });
+    L_02B0:
+        L["CallFunc_MakeDateTime_ReturnValue"] = H.Call("MakeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Conv_StringToInt_ReturnValue"), GetLocal(L, "CallFunc_Conv_StringToInt_ReturnValue_4"), GetLocal(L, "CallFunc_Conv_StringToInt_ReturnValue_5"), GetLocal(L, "CallFunc_Conv_StringToInt_ReturnValue_3"), GetLocal(L, "CallFunc_Conv_StringToInt_ReturnValue_2"), GetLocal(L, "CallFunc_Conv_StringToInt_ReturnValue_1"), Val.Of(0) });
+    L_0307:
+        L["dateTime"] = GetLocal(L, "CallFunc_MakeDateTime_ReturnValue");
+    L_0322:
+        goto __halt;
+    L_0324:
+        goto __halt;
+    __halt:
+        __out_dateTime?.Invoke(L["dateTime"]);
         return __ret;
 }
 
@@ -1341,314 +1397,190 @@ public static Val Get_Card_Set_Name_From_String(IHost H, Val self, Val[] args)
         var __out_includesOfficer = args.Length > 4 ? args[4].As<Action<Val>>() : null;
         L["includesOfficer"] = args.Length > 4 ? args[4].In : Val.Nothing;
     L_0000:
-        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "cardSet"), Val.Of("|"), GetLocal(L, "CallFunc_Split_LeftS"), GetLocal(L, "CallFunc_Split_RightS"), Val.Of(1), Val.Of(0) });
+        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "cardSet"), Val.Of("|"), Val.Out(GetLocal(L, "CallFunc_Split_LeftS"), __v => L["CallFunc_Split_LeftS"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS"), __v => L["CallFunc_Split_RightS"] = __v), Val.Of(1), Val.Of(0) });
     L_0036:
-        if (!(GetLocal(L, "CallFunc_Split_ReturnValue")).AsBool()) goto L_0998;
+        if (!(GetLocal(L, "CallFunc_Split_ReturnValue")).AsBool()) goto L_0753;
     L_0044:
-        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "cardSet"), Val.Of("|"), GetLocal(L, "CallFunc_Split_LeftS"), GetLocal(L, "CallFunc_Split_RightS"), Val.Of(1), Val.Of(0) });
+        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "cardSet"), Val.Of("|"), Val.Out(GetLocal(L, "CallFunc_Split_LeftS"), __v => L["CallFunc_Split_LeftS"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS"), __v => L["CallFunc_Split_RightS"] = __v), Val.Of(1), Val.Of(0) });
     L_007A:
         L["CallFunc_Conv_StringToInt_ReturnValue"] = H.Call("Conv_StringToInt", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Split_LeftS") });
     L_009F:
         L["size"] = GetLocal(L, "CallFunc_Conv_StringToInt_ReturnValue");
     L_00BA:
-        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "cardSet"), Val.Of("|"), GetLocal(L, "CallFunc_Split_LeftS"), GetLocal(L, "CallFunc_Split_RightS"), Val.Of(1), Val.Of(0) });
+        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "cardSet"), Val.Of("|"), Val.Out(GetLocal(L, "CallFunc_Split_LeftS"), __v => L["CallFunc_Split_LeftS"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS"), __v => L["CallFunc_Split_RightS"] = __v), Val.Of(1), Val.Of(0) });
     L_00F0:
         L["tmpSet"] = GetLocal(L, "CallFunc_Split_RightS");
     L_010B:
-        L["CallFunc_Split_ReturnValue_1"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of(":"), GetLocal(L, "CallFunc_Split_LeftS_1"), GetLocal(L, "CallFunc_Split_RightS_1"), Val.Of(1), Val.Of(0) });
+        L["CallFunc_Split_ReturnValue_1"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of(":"), Val.Out(GetLocal(L, "CallFunc_Split_LeftS_1"), __v => L["CallFunc_Split_LeftS_1"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS_1"), __v => L["CallFunc_Split_RightS_1"] = __v), Val.Of(1), Val.Of(0) });
     L_0141:
         if (!(GetLocal(L, "CallFunc_Split_ReturnValue_1")).AsBool()) goto L_01A0;
     L_014F:
-        L["CallFunc_Split_ReturnValue_1"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of(":"), GetLocal(L, "CallFunc_Split_LeftS_1"), GetLocal(L, "CallFunc_Split_RightS_1"), Val.Of(1), Val.Of(0) });
+        L["CallFunc_Split_ReturnValue_1"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of(":"), Val.Out(GetLocal(L, "CallFunc_Split_LeftS_1"), __v => L["CallFunc_Split_LeftS_1"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS_1"), __v => L["CallFunc_Split_RightS_1"] = __v), Val.Of(1), Val.Of(0) });
     L_0185:
         L["tmpSet"] = GetLocal(L, "CallFunc_Split_RightS_1");
     L_01A0:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "size"), Val.Of(7)) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "size")).AsInt().CompareTo((Val.Of(7)).AsInt()) == 0);
     L_01C2:
         L["doesIncludeOfficer"] = GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue");
     L_01D5:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Basic") });
-    L_01F9:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_09CF;
-    L_0207:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Expansion2019") });
-    L_0233:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0A41;
-    L_0241:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Basic;Expansion2019") });
-    L_0273:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_09CF;
-    L_0281:
+    L_0207:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_078A;
+    L_0215:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Expansion2019;Basic") });
-    L_02B3:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_09CF;
-    L_02C1:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Breakthrough") });
-    L_02EC:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0AB2;
-    L_02FA:
+    L_0247:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_078A;
+    L_0255:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Breakthrough;Basic") });
-    L_032B:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_09CF;
-    L_0339:
+    L_0286:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_078A;
+    L_0294:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Basic;Breakthrough") });
-    L_036A:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_09CF;
-    L_0378:
+    L_02C5:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_078A;
+    L_02D3:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Breakthrough;Expansion2019") });
-    L_03B1:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_09CF;
-    L_03BF:
+    L_030C:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_078A;
+    L_031A:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Expansion2019;Breakthrough") });
-    L_03F8:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_09CF;
-    L_0406:
+    L_0353:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_078A;
+    L_0361:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Basic;Expansion2019;Breakthrough") });
-    L_0445:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_09CF;
-    L_0453:
+    L_03A0:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_078A;
+    L_03AE:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Basic;Breakthrough;Expansion2019") });
-    L_0492:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_09CF;
-    L_04A0:
+    L_03ED:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_078A;
+    L_03FB:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Expansion2019;Basic;Breakthrough") });
-    L_04DF:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_09CF;
-    L_04ED:
+    L_043A:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_078A;
+    L_0448:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Expansion2019;Breakthrough;Basic") });
-    L_052C:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_09CF;
-    L_053A:
+    L_0487:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_078A;
+    L_0495:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Breakthrough;Expansion2019;Basic") });
-    L_0579:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_09CF;
-    L_0587:
+    L_04D4:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_078A;
+    L_04E2:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Breakthrough;Basic;Expansion2019") });
-    L_05C6:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_09CF;
-    L_05D4:
+    L_0521:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_078A;
+    L_052F:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Britain") });
-    L_05FA:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0B29;
-    L_0608:
+    L_0555:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_07FC;
+    L_0563:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Germany") });
-    L_062E:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0B91;
-    L_063C:
+    L_0589:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0864;
+    L_0597:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Japan") });
-    L_0660:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0BF9;
-    L_066E:
+    L_05BB:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_08CC;
+    L_05C9:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Soviet") });
-    L_0693:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0C5B;
-    L_06A1:
+    L_05EE:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_092E;
+    L_05FC:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("USA") });
-    L_06C3:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0CC0;
-    L_06D1:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Legions") });
-    L_06F7:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0D1C;
-    L_0705:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Core") });
-    L_0728:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_09CF;
-    L_0736:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("BrothersInArms") });
-    L_0763:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0D94;
-    L_0771:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("WinterWar") });
-    L_0799:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0E1E;
-    L_07A7:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("CovertOps") });
-    L_07CF:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0E9C;
-    L_07DD:
+    L_061E:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0993;
+    L_062C:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Allies") });
-    L_0802:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0F28;
-    L_0810:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("BloodAndIron") });
-    L_083B:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0FAA;
-    L_0849:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("NavalWarfare") });
-    L_0874:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_102C;
-    L_0882:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Homefront") });
-    L_08AA:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_10B0;
-    L_08B8:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Reserved") });
-    L_08DF:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_112C;
-    L_08ED:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("OceaniaStorm") });
-    L_0918:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_11A6;
-    L_0926:
-        L["cardSetText"] = Val.Of("Pack");
-    L_0968:
-        L["nonLocalized"] = Val.Of("Pack");
-    L_0980:
+    L_0651:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_09EF;
+    L_065F:
+        L["CallFunc_GetCardSetEnumFromString_ReturnValue"] = H.Call("GetCardSetEnumFromString", new Val[] { self, GetLocal(L, "tmpSet") });
+    L_0684:
+        L["CallFunc_CardSetEnumToRowName_ReturnValue"] = H.Call("CardSetEnumToRowName", new Val[] { self, GetLocal(L, "CallFunc_GetCardSetEnumFromString_ReturnValue") });
+    L_06A9:
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("DT_CardSets"), GetLocal(L, "CallFunc_CardSetEnumToRowName_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+    L_06EE:
+        if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_0A71;
+    L_06FC:
+        L["cardSetText"] = H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "DisplayName");
+    L_0720:
+        L["nonLocalized"] = GetLocal(L, "tmpSet");
+    L_073B:
         L["includesOfficer"] = GetLocal(L, "doesIncludeOfficer");
-    L_0993:
-        goto L_1225;
-    L_0998:
+    L_074E:
+        goto L_0ADE;
+    L_0753:
         L["size"] = Val.Of(5);
-    L_09AF:
+    L_076A:
         L["tmpSet"] = GetLocal(L, "cardSet");
-    L_09CA:
+    L_0785:
         goto L_010B;
-    L_09CF:
+    L_078A:
         L["cardSetText"] = Val.Of("Core");
-    L_0A11:
+    L_07CC:
         L["nonLocalized"] = Val.Of("Core");
-    L_0A29:
+    L_07E4:
         L["includesOfficer"] = GetLocal(L, "doesIncludeOfficer");
-    L_0A3C:
-        goto L_1225;
-    L_0A41:
-        L["cardSetText"] = Val.Of("Allegiance");
-    L_0A7C:
-        L["nonLocalized"] = Val.Of("Allegiance");
-    L_0A9A:
-        L["includesOfficer"] = GetLocal(L, "doesIncludeOfficer");
-    L_0AAD:
-        goto L_1225;
-    L_0AB2:
-        L["cardSetText"] = Val.Of("Breakthrough");
-    L_0AF1:
-        L["nonLocalized"] = Val.Of("Breakthrough");
-    L_0B11:
-        L["includesOfficer"] = GetLocal(L, "doesIncludeOfficer");
-    L_0B24:
-        goto L_1225;
-    L_0B29:
+    L_07F7:
+        goto L_0ADE;
+    L_07FC:
         L["cardSetText"] = Val.Of("Britain");
-    L_0B5E:
+    L_0831:
         L["nonLocalized"] = Val.Of("Britain");
-    L_0B79:
+    L_084C:
         L["includesOfficer"] = GetLocal(L, "doesIncludeOfficer");
-    L_0B8C:
-        goto L_1225;
-    L_0B91:
+    L_085F:
+        goto L_0ADE;
+    L_0864:
         L["cardSetText"] = Val.Of("Germany");
-    L_0BC6:
+    L_0899:
         L["nonLocalized"] = Val.Of("Germany");
-    L_0BE1:
+    L_08B4:
         L["includesOfficer"] = GetLocal(L, "doesIncludeOfficer");
-    L_0BF4:
-        goto L_1225;
-    L_0BF9:
+    L_08C7:
+        goto L_0ADE;
+    L_08CC:
         L["cardSetText"] = Val.Of("Japan");
-    L_0C2A:
+    L_08FD:
         L["nonLocalized"] = Val.Of("Japan");
-    L_0C43:
+    L_0916:
         L["includesOfficer"] = GetLocal(L, "doesIncludeOfficer");
-    L_0C56:
-        goto L_1225;
-    L_0C5B:
+    L_0929:
+        goto L_0ADE;
+    L_092E:
         L["cardSetText"] = Val.Of("Soviet");
-    L_0C8E:
+    L_0961:
         L["nonLocalized"] = Val.Of("Soviet");
-    L_0CA8:
+    L_097B:
         L["includesOfficer"] = GetLocal(L, "doesIncludeOfficer");
-    L_0CBB:
-        goto L_1225;
-    L_0CC0:
+    L_098E:
+        goto L_0ADE;
+    L_0993:
         L["cardSetText"] = Val.Of("USA");
-    L_0CED:
+    L_09C0:
         L["nonLocalized"] = Val.Of("USA");
-    L_0D04:
+    L_09D7:
         L["includesOfficer"] = GetLocal(L, "doesIncludeOfficer");
-    L_0D17:
-        goto L_1225;
-    L_0D1C:
-        L["cardSetText"] = Val.Of("Legions");
-    L_0D61:
-        L["nonLocalized"] = Val.Of("Legions");
-    L_0D7C:
-        L["includesOfficer"] = GetLocal(L, "doesIncludeOfficer");
-    L_0D8F:
-        goto L_1225;
-    L_0D94:
-        L["cardSetText"] = Val.Of("Brothers in Arms");
-    L_0DE2:
-        L["nonLocalized"] = Val.Of("Brothers in Arms");
-    L_0E06:
-        L["includesOfficer"] = GetLocal(L, "doesIncludeOfficer");
-    L_0E19:
-        goto L_1225;
-    L_0E1E:
-        L["cardSetText"] = Val.Of("Winter War");
-    L_0E66:
-        L["nonLocalized"] = Val.Of("Winter War");
-    L_0E84:
-        L["includesOfficer"] = GetLocal(L, "doesIncludeOfficer");
-    L_0E97:
-        goto L_1225;
-    L_0E9C:
-        L["cardSetText"] = Val.Of("Covert Operations");
-    L_0EEB:
-        L["nonLocalized"] = Val.Of("Covert Operations");
-    L_0F10:
-        L["includesOfficer"] = GetLocal(L, "doesIncludeOfficer");
-    L_0F23:
-        goto L_1225;
-    L_0F28:
+    L_09EA:
+        goto L_0ADE;
+    L_09EF:
         L["cardSetText"] = Val.Of("Ally Nations");
-    L_0F72:
+    L_0A39:
         L["nonLocalized"] = Val.Of("Ally Nations");
-    L_0F92:
+    L_0A59:
         L["includesOfficer"] = GetLocal(L, "doesIncludeOfficer");
-    L_0FA5:
-        goto L_1225;
-    L_0FAA:
-        L["cardSetText"] = Val.Of("Blood & Iron");
-    L_0FF4:
-        L["nonLocalized"] = Val.Of("Blood & Iron");
-    L_1014:
+    L_0A6C:
+        goto L_0ADE;
+    L_0A71:
+        L["cardSetText"] = Val.Of("Pack");
+    L_0AB3:
+        L["nonLocalized"] = Val.Of("Pack");
+    L_0ACB:
         L["includesOfficer"] = GetLocal(L, "doesIncludeOfficer");
-    L_1027:
-        goto L_1225;
-    L_102C:
-        L["cardSetText"] = Val.Of("Naval Warfare");
-    L_1077:
-        L["nonLocalized"] = Val.Of("Naval Warfare");
-    L_1098:
-        L["includesOfficer"] = GetLocal(L, "doesIncludeOfficer");
-    L_10AB:
-        goto L_1225;
-    L_10B0:
-        L["cardSetText"] = Val.Of("Homefront");
-    L_10F7:
-        L["nonLocalized"] = Val.Of("Homefront");
-    L_1114:
-        L["includesOfficer"] = GetLocal(L, "doesIncludeOfficer");
-    L_1127:
-        goto L_1225;
-    L_112C:
-        L["cardSetText"] = Val.Of("Reserves");
-    L_1172:
-        L["nonLocalized"] = Val.Of("Reserves");
-    L_118E:
-        L["includesOfficer"] = GetLocal(L, "doesIncludeOfficer");
-    L_11A1:
-        goto L_1225;
-    L_11A6:
-        L["cardSetText"] = Val.Of("Oceania Storm");
-    L_11F1:
-        L["nonLocalized"] = Val.Of("Oceania STorm");
-    L_1212:
-        L["includesOfficer"] = GetLocal(L, "doesIncludeOfficer");
-    L_1225:
+    L_0ADE:
         goto __halt;
-    L_1227:
+    L_0AE0:
         goto __halt;
     __halt:
         __out_cardSetText?.Invoke(L["cardSetText"]);
@@ -1671,13 +1603,13 @@ public static Val Get_Is_Server_Config(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
     L_001D:
-        L["CallFunc_GetBool_ReturnValue"] = H.Call("GetBool", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), GetLocal(L, "key"), GetLocal(L, "CallFunc_GetBool_Value") });
+        L["CallFunc_GetBool_ReturnValue"] = H.Call("GetBool", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), GetLocal(L, "key"), Val.Out(GetLocal(L, "CallFunc_GetBool_Value"), __v => L["CallFunc_GetBool_Value"] = __v) });
     L_0059:
         if (!(GetLocal(L, "CallFunc_GetBool_ReturnValue")).AsBool()) goto L_00D8;
     L_0067:
         L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
     L_0084:
-        L["CallFunc_GetBool_ReturnValue"] = H.Call("GetBool", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), GetLocal(L, "key"), GetLocal(L, "CallFunc_GetBool_Value") });
+        L["CallFunc_GetBool_ReturnValue"] = H.Call("GetBool", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), GetLocal(L, "key"), Val.Out(GetLocal(L, "CallFunc_GetBool_Value"), __v => L["CallFunc_GetBool_Value"] = __v) });
     L_00C0:
         L["KeyTrue"] = GetLocal(L, "CallFunc_GetBool_Value");
     L_00D3:
@@ -1705,7 +1637,7 @@ public static Val Get_Language_Enum_From_Culture_String(IHost H, Val self, Val[]
         var __out_language = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["language"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        L["CallFunc_ReplaceInline_ReturnValue"] = H.Call("ReplaceInline", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "culture"), Val.Of("_"), Val.Of("-"), Val.Of(1) });
+        L["CallFunc_ReplaceInline_ReturnValue"] = H.Call("ReplaceInline", new Val[] { Val.Ref("KismetStringLibrary"), Val.Out(GetLocal(L, "culture"), __v => L["culture"] = __v), Val.Of("_"), Val.Of("-"), Val.Of(1) });
     L_002D:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "culture"), Val.Of("en-EN") });
     L_0051:
@@ -1828,9 +1760,9 @@ public static Val Get_Player_Library(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_GetAllActorsOfClass_OutActors"] = H.MakeArray(new Val[] {  });
     L_000B:
-        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("CardLibrary"), Val.Out(__v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
+        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("CardLibrary"), Val.Out(GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), __v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
     L_0030:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0067:
         _ = H.Call("GetPlayerLibrary", new Val[] { GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of("") });
     L_0089:
@@ -1852,13 +1784,13 @@ public static Val Get_Provider_From_Version_String(IHost H, Val self, Val[] args
         var __out_OutProvider = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["OutProvider"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetVersionInfo", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetVersionInfo_Version"] = __v) });
+        _ = H.Call("GetVersionInfo", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetVersionInfo_Version"), __v => L["CallFunc_GetVersionInfo_Version"] = __v) });
     L_0020:
         L["CallFunc_Conv_TextToString_ReturnValue"] = H.Call("Conv_TextToString", new Val[] { Val.Ref("KismetTextLibrary"), GetLocal(L, "CallFunc_GetVersionInfo_Version") });
     L_0045:
         L["CallFunc_StringExplode_OutputStrings"] = H.MakeArray(new Val[] {  });
     L_0050:
-        _ = H.Call("StringExplode", new Val[] { self, GetLocal(L, "CallFunc_StringExplode_OutputStrings"), GetLocal(L, "CallFunc_Conv_TextToString_ReturnValue"), Val.Of("."), Val.Of(0), Val.False });
+        _ = H.Call("StringExplode", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_StringExplode_OutputStrings"), __v => L["CallFunc_StringExplode_OutputStrings"] = __v), GetLocal(L, "CallFunc_Conv_TextToString_ReturnValue"), Val.Of("."), Val.Of(0), Val.False });
     L_0075:
         L["OutProvider"] = H.ArrayGet(GetLocal(L, "CallFunc_StringExplode_OutputStrings"), (int)(Val.Of(3)).AsInt());
     L_0096:
@@ -1881,7 +1813,7 @@ public static Val Get_Server_UTC(IHost H, Val self, Val[] args)
         var __out_serverUTC = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["serverUTC"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("getAntiCheatServerUTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_getAntiCheatServerUTC_serverUTC"] = __v) });
+        _ = H.Call("getAntiCheatServerUTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC"), __v => L["CallFunc_getAntiCheatServerUTC_serverUTC"] = __v) });
     L_0020:
         L["serverUTC"] = GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC");
     L_003B:
@@ -1904,162 +1836,104 @@ public static Val getAllCardsFromActiveSets(IHost H, Val self, Val[] args)
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
         var __out_cards = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["cards"] = args.Length > 2 ? args[2].In : Val.Nothing;
-    L["_staticActiveCards"] = H.MakeArray(new Val[] { });
+        L["_staticActiveCards"] = H.MakeArray(new Val[] { });
     L_0000:
-        __ef.Push(1854);
+        __ef.Push(1062);
     L_0005:
-        _ = H.Call("GetLogic", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetLogic_Logic"] = __v) });
-    L_0025:
+        _ = H.Call("GetActiveCardSets", new Val[] { Val.Ref("DeckAndCollectionUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetActiveCardSets_ActiveCardSets"), __v => L["CallFunc_GetActiveCardSets_ActiveCardSets"] = __v) });
+    L_003B:
+        _ = H.Call("GetLogic", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetLogic_Logic"), __v => L["CallFunc_GetLogic_Logic"] = __v) });
+    L_005B:
         L["CallFunc_Map_Values_Values"] = H.MakeArray(new Val[] {  });
-    L_0030:
-        _ = H.Call("Map_Values", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetLogic_Logic"), "StaticCards"), Val.Out(__v => L["CallFunc_Map_Values_Values"] = __v) });
-    L_0078:
+    L_0066:
+        _ = H.Call("Map_Values", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetLogic_Logic"), "StaticCards"), Val.Out(GetLocal(L, "CallFunc_Map_Values_Values"), __v => L["CallFunc_Map_Values_Values"] = __v) });
+    L_00AE:
         L["Temp_int_Loop_Counter_Variable"] = Val.Of(0);
-    L_008F:
+    L_00C5:
         L["Temp_int_Array_Index_Variable"] = Val.Of(0);
-    L_00A6:
+    L_00DC:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_Map_Values_Values") });
-    L_00E1:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
-    L_0107:
-        if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_01BE;
-    L_0115:
+    L_0117:
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
+    L_013D:
+        if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_01F4;
+    L_014B:
         L["Temp_int_Array_Index_Variable"] = GetLocal(L, "Temp_int_Loop_Counter_Variable");
-    L_0130:
-        __ef.Push(478);
-    L_0135:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_Map_Values_Values"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
-    L_0170:
-        _ = H.Call("isCardBlacklisted", new Val[] { self, H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "name"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_isCardBlacklisted_itIs"] = __v) });
-    L_01AF:
-        if (!(GetLocal(L, "CallFunc_isCardBlacklisted_itIs")).AsBool()) goto L_0228;
-    L_01BD:
+    L_0166:
+        __ef.Push(532);
+    L_016B:
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_Map_Values_Values"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
+    L_01A6:
+        _ = H.Call("isCardBlacklisted", new Val[] { self, H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "name"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_isCardBlacklisted_itIs"), __v => L["CallFunc_isCardBlacklisted_itIs"] = __v) });
+    L_01E5:
+        if (!(GetLocal(L, "CallFunc_isCardBlacklisted_itIs")).AsBool()) goto L_025E;
+    L_01F3:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
-            case 478: goto L_01DE;
-            case 1854: goto L_073E;
+            case 532: goto L_0214;
+            case 1062: goto L_0426;
             default: goto __halt;
         }
-    L_01BE:
+    L_01F4:
         L["cards"] = GetLocal(L, "_staticActiveCards");
-    L_01D9:
-        goto L_073E;
-    L_01DE:
+    L_020F:
+        goto L_0426;
+    L_0214:
         L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "Temp_int_Loop_Counter_Variable") + Val.Of(1));
-    L_0208:
+    L_023E:
         L["Temp_int_Loop_Counter_Variable"] = GetLocal(L, "CallFunc_Add_IntInt_ReturnValue");
-    L_0223:
-        goto L_00A6;
-    L_0228:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_Map_Values_Values"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
-    L_0263:
-        _ = H.Call("IsLocation", new Val[] { GetLocal(L, "CallFunc_Array_Get_Item"), Val.Out(__v => L["CallFunc_IsLocation_isIt"] = __v) });
-    L_028C:
+    L_0259:
+        goto L_00DC;
+    L_025E:
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_Map_Values_Values"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
+    L_0299:
+        _ = H.Call("IsLocation", new Val[] { GetLocal(L, "CallFunc_Array_Get_Item"), Val.Out(GetLocal(L, "CallFunc_IsLocation_isIt"), __v => L["CallFunc_IsLocation_isIt"] = __v) });
+    L_02C2:
         L["CallFunc_Not_PreBool_ReturnValue"] = H.Call("Not_PreBool", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_IsLocation_isIt") });
-    L_02A9:
+    L_02DF:
         L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "getHQsAlso")).AsBool() || (GetLocal(L, "CallFunc_Not_PreBool_ReturnValue")).AsBool());
-    L_02CF:
+    L_0305:
         if (!(GetLocal(L, "CallFunc_BooleanOR_ReturnValue")).AsBool())
         {
             if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
             switch (__ef.Pop())
             {
-                case 478: goto L_01DE;
-                case 1854: goto L_073E;
+                case 532: goto L_0214;
+                case 1062: goto L_0426;
                 default: goto __halt;
             }
         }
-    L_02D9:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_Map_Values_Values"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
-    L_0314:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardSet"), Val.Of(1)) != 0);
-    L_0349:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_06BE;
-    L_0357:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardSet"), Val.Of(8)) != 0);
-    L_038C:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_06BE;
-    L_039A:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardSet"), Val.Of(9)) != 0);
-    L_03CF:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_06BE;
-    L_03DD:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardSet"), Val.Of(10)) != 0);
-    L_0412:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_06BE;
-    L_0420:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardSet"), Val.Of(12)) != 0);
-    L_0455:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_06BE;
-    L_0463:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardSet"), Val.Of(13)) != 0);
-    L_0498:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_06BE;
-    L_04A6:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardSet"), Val.Of(15)) != 0);
-    L_04DB:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_06BE;
-    L_04E9:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardSet"), Val.Of(16)) != 0);
-    L_051E:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_06BE;
-    L_052C:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardSet"), Val.Of(17)) != 0);
-    L_0561:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_06BE;
-    L_056F:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardSet"), Val.Of(18)) != 0);
-    L_05A4:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_06BE;
-    L_05B2:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardSet"), Val.Of(19)) != 0);
-    L_05E7:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_06BE;
-    L_05F5:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardSet"), Val.Of(20)) != 0);
-    L_062A:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_06BE;
-    L_0638:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardSet"), Val.Of(21)) != 0);
-    L_066D:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_067C;
-    L_067B:
-        if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
-        switch (__ef.Pop())
-        {
-            case 478: goto L_01DE;
-            case 1854: goto L_073E;
-            default: goto __halt;
-        }
-    L_067C:
-        _ = H.Call("isCardSetConfigActive", new Val[] { Val.Ref("DeckAndCollectionUtilityFunctions"), Val.Of(21), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_isCardSetConfigActive_isActive"] = __v) });
-    L_06B4:
-        if (!(GetLocal(L, "CallFunc_isCardSetConfigActive_isActive")).AsBool())
+    L_030F:
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_Map_Values_Values"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
+    L_034A:
+        L["CallFunc_Array_Contains_ReturnValue"] = H.Call("Array_Contains", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetActiveCardSets_ActiveCardSets"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardSet") });
+    L_039C:
+        if (!(GetLocal(L, "CallFunc_Array_Contains_ReturnValue")).AsBool())
         {
             if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
             switch (__ef.Pop())
             {
-                case 478: goto L_01DE;
-                case 1854: goto L_073E;
+                case 532: goto L_0214;
+                case 1062: goto L_0426;
                 default: goto __halt;
             }
         }
-    L_06BE:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_Map_Values_Values"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
-    L_06F9:
+    L_03A6:
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_Map_Values_Values"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
+    L_03E1:
         L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "_staticActiveCards"), GetLocal(L, "CallFunc_Array_Get_Item") });
-    L_073D:
+    L_0425:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
-            case 478: goto L_01DE;
-            case 1854: goto L_073E;
+            case 532: goto L_0214;
+            case 1062: goto L_0426;
             default: goto __halt;
         }
-    L_073E:
+    L_0426:
         goto __halt;
-    L_0740:
+    L_0428:
         goto __halt;
     __halt:
         __out_cards?.Invoke(L["cards"]);
@@ -2077,7 +1951,7 @@ public static Val getAntiCheatServerUTC(IHost H, Val self, Val[] args)
         var __out_serverUTC = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["serverUTC"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_0020:
         L["CallFunc_GetRealTimeSeconds_ReturnValue"] = H.Call("GetRealTimeSeconds", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext") });
     L_0045:
@@ -2107,7 +1981,7 @@ public static Val GetAttackSound(IHost H, Val self, Val[] args)
         var __out_soundCue = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["soundCue"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("attackSounds"), GetLocal(L, "rowName"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("attackSounds"), GetLocal(L, "rowName"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
     L_0045:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_0074;
     L_0053:
@@ -2143,7 +2017,7 @@ public static Val GetBlowupSound(IHost H, Val self, Val[] args)
         var __out_soundCue = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["soundCue"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("blowUpSounds"), GetLocal(L, "rowName"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("blowUpSounds"), GetLocal(L, "rowName"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
     L_0045:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_0074;
     L_0053:
@@ -2203,13 +2077,13 @@ public static Val GetBob(IHost H, Val self, Val[] args)
         var __out_bobExists = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["bobExists"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetOnlineMatch", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetOnlineMatch_onlineMatch"] = __v) });
+        _ = H.Call("GetOnlineMatch", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetOnlineMatch_onlineMatch"), __v => L["CallFunc_GetOnlineMatch_onlineMatch"] = __v) });
     L_0020:
         L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetOnlineMatch_onlineMatch"), "bob") });
     L_0053:
         if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_00BA;
     L_0061:
-        _ = H.Call("GetOnlineMatch", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetOnlineMatch_onlineMatch"] = __v) });
+        _ = H.Call("GetOnlineMatch", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetOnlineMatch_onlineMatch"), __v => L["CallFunc_GetOnlineMatch_onlineMatch"] = __v) });
     L_0081:
         L["bob"] = H.GetMember(GetLocal(L, "CallFunc_GetOnlineMatch_onlineMatch"), "bob");
     L_00AA:
@@ -2243,13 +2117,13 @@ public static Val GetBPLevelParameters(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_GetAllActorsOfClass_OutActors"] = H.MakeArray(new Val[] {  });
     L_000B:
-        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_LevelParameters"), Val.Out(__v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
+        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_LevelParameters"), Val.Out(GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), __v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
     L_0030:
         L["CallFunc_Array_IsValidIndex_ReturnValue"] = H.Call("Array_IsValidIndex", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0) });
     L_0068:
         if (!(GetLocal(L, "CallFunc_Array_IsValidIndex_ReturnValue")).AsBool()) goto L_00C5;
     L_0076:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_00AD:
         L["LevelParameters"] = GetLocal(L, "CallFunc_Array_Get_Item");
     L_00C0:
@@ -2304,7 +2178,7 @@ public static Val GetCampaign(IHost H, Val self, Val[] args)
         var __out_campaignBP = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["campaignBP"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetKardsGameInstancePure", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstancePure", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), __v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
     L_0020:
         L["campaignBP"] = H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "CampaignBP");
     L_0049:
@@ -2326,7 +2200,7 @@ public static Val getCardbackDeckCodeIDMap(IHost H, Val self, Val[] args)
         L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
         var __out_cardbackToDeckCodeID = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["cardbackToDeckCodeID"] = args.Length > 1 ? args[1].In : Val.Nothing;
-    L["_cardbackToDeckCodeID"] = H.MakeArray(new Val[] { });
+        L["_cardbackToDeckCodeID"] = H.MakeArray(new Val[] { });
     L_0000:
         __ef.Push(829);
     L_0005:
@@ -2334,7 +2208,7 @@ public static Val getCardbackDeckCodeIDMap(IHost H, Val self, Val[] args)
     L_002E:
         L["CallFunc_GetPrimaryAssetIdList_OutPrimaryAssetIdList"] = H.MakeArray(new Val[] {  });
     L_0039:
-        _ = H.Call("GetPrimaryAssetIdList", new Val[] { Val.Ref("KismetSystemLibrary"), H.MakeArray(new Val[] { Val.Name("Cardback") }), Val.Out(__v => L["CallFunc_GetPrimaryAssetIdList_OutPrimaryAssetIdList"] = __v) });
+        _ = H.Call("GetPrimaryAssetIdList", new Val[] { Val.Ref("KismetSystemLibrary"), H.MakeArray(new Val[] { Val.Name("Cardback") }), Val.Out(GetLocal(L, "CallFunc_GetPrimaryAssetIdList_OutPrimaryAssetIdList"), __v => L["CallFunc_GetPrimaryAssetIdList_OutPrimaryAssetIdList"] = __v) });
     L_0067:
         L["Temp_int_Loop_Counter_Variable"] = Val.Of(0);
     L_007E:
@@ -2342,7 +2216,7 @@ public static Val getCardbackDeckCodeIDMap(IHost H, Val self, Val[] args)
     L_0095:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetPrimaryAssetIdList_OutPrimaryAssetIdList") });
     L_00D0:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00F6:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_02D3;
     L_0104:
@@ -2350,7 +2224,7 @@ public static Val getCardbackDeckCodeIDMap(IHost H, Val self, Val[] args)
     L_011F:
         __ef.Push(755);
     L_0124:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetPrimaryAssetIdList_OutPrimaryAssetIdList"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetPrimaryAssetIdList_OutPrimaryAssetIdList"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_015F:
         L["CallFunc_GetObjectFromPrimaryAssetId_ReturnValue"] = H.Call("GetObjectFromPrimaryAssetId", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_017C:
@@ -2367,7 +2241,7 @@ public static Val getCardbackDeckCodeIDMap(IHost H, Val self, Val[] args)
             }
         }
     L_01A3:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetPrimaryAssetIdList_OutPrimaryAssetIdList"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetPrimaryAssetIdList_OutPrimaryAssetIdList"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_01DE:
         L["CallFunc_GetObjectFromPrimaryAssetId_ReturnValue"] = H.Call("GetObjectFromPrimaryAssetId", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_01FB:
@@ -2599,9 +2473,9 @@ public static Val GetCardBackMainTexture(IHost H, Val self, Val[] args)
         L["cardbackName"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
         var __out_Main_Texture = args.Length > 2 ? args[2].As<Action<Val>>() : null;
-        L["Main Texture"] = Val.Nothing;
+        L["Main Texture"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("IsChinaISBN", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_IsChinaISBN_is_ISBN"] = __v) });
+        _ = H.Call("IsChinaISBN", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN"), __v => L["CallFunc_IsChinaISBN_is_ISBN"] = __v) });
     L_0036:
         if (!(GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN")).AsBool()) goto L_00F3;
     L_0044:
@@ -2609,7 +2483,7 @@ public static Val GetCardBackMainTexture(IHost H, Val self, Val[] args)
     L_0069:
         L["CallFunc_GetCardbackAsset_ReturnValue_1"] = H.Call("GetCardbackAsset", new Val[] { self, GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue_1") });
     L_0086:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetCardbackAsset_ReturnValue_1"), "ISBNTextures"), Val.Of(0), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetCardbackAsset_ReturnValue_1"), "ISBNTextures"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_00D3:
         L["Main Texture"] = GetLocal(L, "CallFunc_Array_Get_Item");
     L_00EE:
@@ -2642,21 +2516,21 @@ public static Val GetCardFunctions(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_GetAllActorsOfClass_OutActors"] = H.MakeArray(new Val[] {  });
     L_000B:
-        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_CardFunctions"), Val.Out(__v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
+        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_CardFunctions"), Val.Out(GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), __v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
     L_0030:
         L["CallFunc_Array_IsValidIndex_ReturnValue"] = H.Call("Array_IsValidIndex", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0) });
     L_0068:
         if (!(GetLocal(L, "CallFunc_Array_IsValidIndex_ReturnValue")).AsBool()) goto L_00C5;
     L_0076:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_00AD:
         L["cardFunctions"] = GetLocal(L, "CallFunc_Array_Get_Item");
     L_00C0:
         goto L_0125;
     L_00C5:
-        _ = H.Call("GetLogic", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetLogic_Logic"] = __v) });
+        _ = H.Call("GetLogic", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetLogic_Logic"), __v => L["CallFunc_GetLogic_Logic"] = __v) });
     L_00E5:
-        _ = H.Call("spawnCardFunctions", new Val[] { GetLocal(L, "CallFunc_GetLogic_Logic"), Val.Out(__v => L["CallFunc_spawnCardFunctions_OutCardFunctions"] = __v) });
+        _ = H.Call("spawnCardFunctions", new Val[] { GetLocal(L, "CallFunc_GetLogic_Logic"), Val.Out(GetLocal(L, "CallFunc_spawnCardFunctions_OutCardFunctions"), __v => L["CallFunc_spawnCardFunctions_OutCardFunctions"] = __v) });
     L_0112:
         L["cardFunctions"] = GetLocal(L, "CallFunc_spawnCardFunctions_OutCardFunctions");
     L_0125:
@@ -2682,7 +2556,7 @@ public static Val GetCardSound(IHost H, Val self, Val[] args)
         var __out_found = args.Length > 3 ? args[3].As<Action<Val>>() : null;
         L["found"] = args.Length > 3 ? args[3].In : Val.Nothing;
     L_0000:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("cardFoleySounds"), GetLocal(L, "RowName"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("cardFoleySounds"), GetLocal(L, "RowName"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
     L_0045:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_007F;
     L_0053:
@@ -2744,7 +2618,7 @@ public static Val GetCurrentFactionLevel(IHost H, Val self, Val[] args)
         var __out_level = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["level"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetKardsGameInstancePure", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstancePure", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), __v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
     L_0020:
         L["Temp_byte_Variable"] = GetLocal(L, "faction");
     L_003B:
@@ -2787,11 +2661,11 @@ public static Val GetDailyMissions(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_GetAllActorsOfClass_OutActors"] = H.MakeArray(new Val[] {  });
     L_000B:
-        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_DailyMissions"), Val.Out(__v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
+        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_DailyMissions"), Val.Out(GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), __v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
     L_0030:
         L["CallFunc_Array_Length_ReturnValue_1"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors") });
     L_006B:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Length_ReturnValue_1"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_008D:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0130;
     L_009B:
@@ -2799,7 +2673,7 @@ public static Val GetDailyMissions(IHost H, Val self, Val[] args)
     L_00D3:
         if (!(GetLocal(L, "CallFunc_Array_IsValidIndex_ReturnValue")).AsBool()) goto L_016E;
     L_00E1:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(__v => L["CallFunc_Array_Get_Item_1"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item_1"), __v => L["CallFunc_Array_Get_Item_1"] = __v) });
     L_0118:
         L["dailyMissions"] = GetLocal(L, "CallFunc_Array_Get_Item_1");
     L_012B:
@@ -2815,18 +2689,25 @@ public static Val GetDailyMissions(IHost H, Val self, Val[] args)
     L_01A9:
         L["CallFunc_Conv_IntToInt64_ReturnValue"] = H.Call("Conv_IntToInt64", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Array_Length_ReturnValue") });
     L_01CE:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentName", Val.Of("len"));
     L_01EE:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueType", Val.Of(0));
     L_020B:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValue", Val.Of(""));
     L_0228:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueInt", GetLocal(L, "CallFunc_Conv_IntToInt64_ReturnValue"));
     L_024C:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueFloat", Val.Of(0f));
     L_026C:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueDouble", Val.Of(0));
     L_0290:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueGender", Val.Of(0));
     L_02AD:
         L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData") });
@@ -2837,7 +2718,7 @@ public static Val GetDailyMissions(IHost H, Val self, Val[] args)
     L_0333:
         _ = H.Call("PrintRed", new Val[] { self, GetLocal(L, "CallFunc_Conv_TextToString_ReturnValue"), Val.Of(""), Val.Of(""), Val.Of(0), Val.Of(0), GetLocal(L, "__WorldContext") });
     L_0361:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0398:
         L["dailyMissions"] = GetLocal(L, "CallFunc_Array_Get_Item");
     L_03AB:
@@ -2865,7 +2746,7 @@ public static Val GetDeckBP(IHost H, Val self, Val[] args)
     L_0005:
         L["CallFunc_GetAllActorsOfClass_OutActors"] = H.MakeArray(new Val[] {  });
     L_0010:
-        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_Deck"), Val.Out(__v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
+        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_Deck"), Val.Out(GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), __v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
     L_0035:
         L["Temp_int_Loop_Counter_Variable"] = Val.Of(0);
     L_004C:
@@ -2873,7 +2754,7 @@ public static Val GetDeckBP(IHost H, Val self, Val[] args)
     L_0063:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors") });
     L_009E:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00C4:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_01C6;
     L_00D2:
@@ -2881,9 +2762,9 @@ public static Val GetDeckBP(IHost H, Val self, Val[] args)
     L_00ED:
         __ef.Push(470);
     L_00F2:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_012D:
-        L["CallFunc_EqualEqual_BoolBool_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "deckForEnemy"), GetLocal(L, "deckForEnemy")) == 0);
+        L["CallFunc_EqualEqual_BoolBool_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "deckForEnemy")).AsBool().CompareTo((GetLocal(L, "deckForEnemy")).AsBool()) == 0);
     L_0169:
         if (!(GetLocal(L, "CallFunc_EqualEqual_BoolBool_ReturnValue")).AsBool())
         {
@@ -2896,7 +2777,7 @@ public static Val GetDeckBP(IHost H, Val self, Val[] args)
             }
         }
     L_0173:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_01AE:
         L["Deck"] = GetLocal(L, "CallFunc_Array_Get_Item");
     L_01C1:
@@ -2921,6 +2802,118 @@ public static Val GetDeckBP(IHost H, Val self, Val[] args)
 }
 
 
+// ---- getDefaultCardbackNameFromFaction ----
+public static Val getDefaultCardbackNameFromFaction(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["faction"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
+        var __out_defaultCardbackName = args.Length > 2 ? args[2].As<Action<Val>>() : null;
+        L["defaultCardbackName"] = args.Length > 2 ? args[2].In : Val.Nothing;
+    L_0000:
+        L["default_cardback_name"] = Val.Name("cardback_default");
+    L_001F:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
+    L_003E:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_026D;
+    L_004C:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
+    L_006B:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_028D;
+    L_0079:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
+    L_0098:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02D6;
+    L_00A6:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
+    L_00C5:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_031F;
+    L_00D3:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
+    L_00F2:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0368;
+    L_0100:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
+    L_011F:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_03B1;
+    L_012D:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(6)).AsInt()) != 0);
+    L_014C:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_03FA;
+    L_015A:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(7)).AsInt()) != 0);
+    L_0179:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_03FA;
+    L_0187:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(8)).AsInt()) != 0);
+    L_01A6:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_03FA;
+    L_01B4:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(9)).AsInt()) != 0);
+    L_01D3:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_03FA;
+    L_01E1:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(10)).AsInt()) != 0);
+    L_0200:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_03FA;
+    L_020E:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(11)).AsInt()) != 0);
+    L_022D:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_03FA;
+    L_023B:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(12)).AsInt()) != 0);
+    L_025A:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_03FA;
+    L_0268:
+        goto L_0415;
+    L_026D:
+        L["defaultCardbackName"] = GetLocal(L, "default_cardback_name");
+    L_0288:
+        goto L_0415;
+    L_028D:
+        L["CallFunc_MakeLiteralName_ReturnValue_4"] = H.Call("MakeLiteralName", new Val[] { Val.Ref("KismetSystemLibrary"), Val.Name("cardback_starter_german") });
+    L_02B6:
+        L["defaultCardbackName"] = GetLocal(L, "CallFunc_MakeLiteralName_ReturnValue_4");
+    L_02D1:
+        goto L_0415;
+    L_02D6:
+        L["CallFunc_MakeLiteralName_ReturnValue_3"] = H.Call("MakeLiteralName", new Val[] { Val.Ref("KismetSystemLibrary"), Val.Name("cardback_starter_britain") });
+    L_02FF:
+        L["defaultCardbackName"] = GetLocal(L, "CallFunc_MakeLiteralName_ReturnValue_3");
+    L_031A:
+        goto L_0415;
+    L_031F:
+        L["CallFunc_MakeLiteralName_ReturnValue_2"] = H.Call("MakeLiteralName", new Val[] { Val.Ref("KismetSystemLibrary"), Val.Name("cardback_starter_japan") });
+    L_0348:
+        L["defaultCardbackName"] = GetLocal(L, "CallFunc_MakeLiteralName_ReturnValue_2");
+    L_0363:
+        goto L_0415;
+    L_0368:
+        L["CallFunc_MakeLiteralName_ReturnValue_1"] = H.Call("MakeLiteralName", new Val[] { Val.Ref("KismetSystemLibrary"), Val.Name("cardback_starter_soviet") });
+    L_0391:
+        L["defaultCardbackName"] = GetLocal(L, "CallFunc_MakeLiteralName_ReturnValue_1");
+    L_03AC:
+        goto L_0415;
+    L_03B1:
+        L["CallFunc_MakeLiteralName_ReturnValue"] = H.Call("MakeLiteralName", new Val[] { Val.Ref("KismetSystemLibrary"), Val.Name("cardback_starter_usa") });
+    L_03DA:
+        L["defaultCardbackName"] = GetLocal(L, "CallFunc_MakeLiteralName_ReturnValue");
+    L_03F5:
+        goto L_0415;
+    L_03FA:
+        L["defaultCardbackName"] = GetLocal(L, "default_cardback_name");
+    L_0415:
+        goto __halt;
+    L_0417:
+        goto __halt;
+    __halt:
+        __out_defaultCardbackName?.Invoke(L["defaultCardbackName"]);
+        return __ret;
+}
+
+
 // ---- GetDSession ----
 public static Val GetDSession(IHost H, Val self, Val[] args)
 {
@@ -2933,11 +2926,11 @@ public static Val GetDSession(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_GetAllActorsOfClass_OutActors"] = H.MakeArray(new Val[] {  });
     L_000B:
-        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_KardsSession"), Val.Out(__v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
+        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_KardsSession"), Val.Out(GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), __v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
     L_0030:
         L["CallFunc_Array_Length_ReturnValue_1"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors") });
     L_006B:
-        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Length_ReturnValue_1"), Val.Of(1)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")).AsInt().CompareTo((Val.Of(1)).AsInt()) > 0);
     L_008D:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue_1")).AsBool()) goto L_00D9;
     L_009B:
@@ -2947,11 +2940,11 @@ public static Val GetDSession(IHost H, Val self, Val[] args)
     L_00D9:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors") });
     L_0114:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Length_ReturnValue"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0136:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0193;
     L_0144:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_017B:
         L["dSession"] = GetLocal(L, "CallFunc_Array_Get_Item");
     L_018E:
@@ -2987,7 +2980,7 @@ public static Val GetEnterPlaySound(IHost H, Val self, Val[] args)
         var __out_soundCue = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["soundCue"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("enterPlaySounds"), GetLocal(L, "rowName"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("enterPlaySounds"), GetLocal(L, "rowName"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
     L_0045:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_0074;
     L_0053:
@@ -3024,13 +3017,13 @@ public static Val GetEquipmentBP(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_GetAllActorsOfClass_OutActors"] = H.MakeArray(new Val[] {  });
     L_000B:
-        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_Equipment"), Val.Out(__v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
+        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_Equipment"), Val.Out(GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), __v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
     L_0030:
         L["CallFunc_Array_IsValidIndex_ReturnValue"] = H.Call("Array_IsValidIndex", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0) });
     L_0068:
         if (!(GetLocal(L, "CallFunc_Array_IsValidIndex_ReturnValue")).AsBool()) goto L_00C5;
     L_0076:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_00AD:
         L["Equipment"] = GetLocal(L, "CallFunc_Array_Get_Item");
     L_00C0:
@@ -3064,17 +3057,17 @@ public static Val GetEquipmentNameAndType(IHost H, Val self, Val[] args)
     L_0000:
         L["Item"] = GetLocal(L, "name string");
     L_001B:
-        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "Item"), Val.Of("_"), GetLocal(L, "CallFunc_Split_LeftS"), GetLocal(L, "CallFunc_Split_RightS"), Val.Of(1), Val.Of(0) });
+        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "Item"), Val.Of("_"), Val.Out(GetLocal(L, "CallFunc_Split_LeftS"), __v => L["CallFunc_Split_LeftS"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS"), __v => L["CallFunc_Split_RightS"] = __v), Val.Of(1), Val.Of(0) });
     L_0051:
         L["TypeString"] = GetLocal(L, "CallFunc_Split_LeftS");
     L_006C:
-        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "Item"), Val.Of("_"), GetLocal(L, "CallFunc_Split_LeftS"), GetLocal(L, "CallFunc_Split_RightS"), Val.Of(1), Val.Of(0) });
+        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "Item"), Val.Of("_"), Val.Out(GetLocal(L, "CallFunc_Split_LeftS"), __v => L["CallFunc_Split_LeftS"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS"), __v => L["CallFunc_Split_RightS"] = __v), Val.Of(1), Val.Of(0) });
     L_00A2:
         L["CallFunc_EqualEqual_StrStr_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Split_LeftS"), Val.Of("equipment")) == 0);
     L_00CA:
         if (!(GetLocal(L, "CallFunc_EqualEqual_StrStr_ReturnValue")).AsBool()) goto L_012E;
     L_00D8:
-        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "Item"), Val.Of("_"), GetLocal(L, "CallFunc_Split_LeftS"), GetLocal(L, "CallFunc_Split_RightS"), Val.Of(1), Val.Of(0) });
+        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "Item"), Val.Of("_"), Val.Out(GetLocal(L, "CallFunc_Split_LeftS"), __v => L["CallFunc_Split_LeftS"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS"), __v => L["CallFunc_Split_RightS"] = __v), Val.Of(1), Val.Of(0) });
     L_010E:
         L["Item"] = GetLocal(L, "CallFunc_Split_RightS");
     L_0129:
@@ -3112,36 +3105,50 @@ public static Val GetEquipmentNameAndType(IHost H, Val self, Val[] args)
     L_029E:
         L["CallFunc_Conv_StringToName_ReturnValue_2"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "Item") });
     L_02C3:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue_1"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("emojiList"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue_2"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow_1"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue_1"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("emojiList"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue_2"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_1"), __v => L["CallFunc_GetDataTableRowFromName_OutRow_1"] = __v) });
     L_0308:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue_1")).AsBool()) goto L_0229;
     L_0316:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentName", Val.Of("text"));
     L_0337:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueType", Val.Of(4));
     L_0354:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValue", H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_1"), "text_25_2F84DC8D4DD308FF2B1445834BF0F46C"));
     L_0381:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueInt", Val.Of(0L));
     L_03A5:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueFloat", Val.Of(0f));
     L_03C5:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueDouble", Val.Of(0));
     L_03E9:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueGender", Val.Of(0));
     L_0406:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentName", Val.Of("title"));
     L_0428:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueType", Val.Of(4));
     L_0445:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValue", H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_1"), "Title_14_3714C8CA47CDD69AE4BF55A42FE37387"));
     L_0472:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueInt", Val.Of(0L));
     L_0496:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueFloat", Val.Of(0f));
     L_04B6:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueDouble", Val.Of(0));
     L_04DA:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueGender", Val.Of(0));
     L_04F7:
         L["K2Node_MakeArray_Array_1"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1") });
@@ -3186,7 +3193,7 @@ public static Val GetEquipmentNameAndType(IHost H, Val self, Val[] args)
     L_074A:
         L["CallFunc_Conv_StringToName_ReturnValue_1"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "Item") });
     L_076F:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("BoardItems2"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue_1"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("BoardItems2"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue_1"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
     L_07B4:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_0229;
     L_07C2:
@@ -3198,28 +3205,35 @@ public static Val GetEquipmentNameAndType(IHost H, Val self, Val[] args)
     L_0825:
         goto L_0BA2;
     L_082A:
-        _ = H.Call("GetLogic", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetLogic_Logic"] = __v) });
+        _ = H.Call("GetLogic", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetLogic_Logic"), __v => L["CallFunc_GetLogic_Logic"] = __v) });
     L_084A:
-        L["CallFunc_Split_ReturnValue_1"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "Item"), Val.Of("_"), GetLocal(L, "CallFunc_Split_LeftS_1"), GetLocal(L, "CallFunc_Split_RightS_1"), Val.Of(1), Val.Of(0) });
+        L["CallFunc_Split_ReturnValue_1"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "Item"), Val.Of("_"), Val.Out(GetLocal(L, "CallFunc_Split_LeftS_1"), __v => L["CallFunc_Split_LeftS_1"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS_1"), __v => L["CallFunc_Split_RightS_1"] = __v), Val.Of(1), Val.Of(0) });
     L_0880:
-        L["CallFunc_Split_ReturnValue_2"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Split_RightS_1"), Val.Of("_"), GetLocal(L, "CallFunc_Split_LeftS_2"), GetLocal(L, "CallFunc_Split_RightS_2"), Val.Of(1), Val.Of(0) });
+        L["CallFunc_Split_ReturnValue_2"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Split_RightS_1"), Val.Of("_"), Val.Out(GetLocal(L, "CallFunc_Split_LeftS_2"), __v => L["CallFunc_Split_LeftS_2"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS_2"), __v => L["CallFunc_Split_RightS_2"] = __v), Val.Of(1), Val.Of(0) });
     L_08B6:
         L["CallFunc_Conv_StringToName_ReturnValue"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Split_RightS_2") });
     L_08DB:
-        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetLogic_Logic"), "StaticCards"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), GetLocal(L, "CallFunc_Map_Find_Value") });
+        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetLogic_Logic"), "StaticCards"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value"), __v => L["CallFunc_Map_Find_Value"] = __v) });
     L_0936:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentName", Val.Of("cardname"));
     L_095B:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueType", Val.Of(4));
     L_0978:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValue", H.GetMember(GetLocal(L, "CallFunc_Map_Find_Value"), "title"));
     L_09B2:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueInt", Val.Of(0L));
     L_09D6:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueFloat", Val.Of(0f));
     L_09F6:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueDouble", Val.Of(0));
     L_0A1A:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueGender", Val.Of(0));
     L_0A37:
         L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData") });
@@ -3262,51 +3276,51 @@ public static Val GetFactionColor(IHost H, Val self, Val[] args)
         var __out_factionColor = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["factionColor"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_001F:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0221;
     L_002D:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_004C:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_025A;
     L_005A:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(2)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_0079:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0293;
     L_0087:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(3)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_00A6:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02CC;
     L_00B4:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(4)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_00D3:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0305;
     L_00E1:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(5)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_0100:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_033E;
     L_010E:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(6)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(6)).AsInt()) != 0);
     L_012D:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0377;
     L_013B:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(7)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(7)).AsInt()) != 0);
     L_015A:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_03B0;
     L_0168:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(8)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(8)).AsInt()) != 0);
     L_0187:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_03E9;
     L_0195:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(9)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(9)).AsInt()) != 0);
     L_01B4:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0422;
     L_01C2:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(10)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(10)).AsInt()) != 0);
     L_01E1:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_045B;
     L_01EF:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "faction"), Val.Of(12)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "faction")).AsInt().CompareTo((Val.Of(12)).AsInt()) != 0);
     L_020E:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0494;
     L_021C:
@@ -3382,7 +3396,7 @@ public static Val GetFactionName(IHost H, Val self, Val[] args)
     L_0005:
         L["CallFunc_GetDataTableRowNames_OutRowNames"] = H.MakeArray(new Val[] {  });
     L_0010:
-        _ = H.Call("GetDataTableRowNames", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("DT_FactionNames"), Val.Out(__v => L["CallFunc_GetDataTableRowNames_OutRowNames"] = __v) });
+        _ = H.Call("GetDataTableRowNames", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("DT_FactionNames"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowNames_OutRowNames"), __v => L["CallFunc_GetDataTableRowNames_OutRowNames"] = __v) });
     L_002C:
         L["Temp_int_Loop_Counter_Variable"] = Val.Of(0);
     L_0043:
@@ -3390,7 +3404,7 @@ public static Val GetFactionName(IHost H, Val self, Val[] args)
     L_005A:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetDataTableRowNames_OutRowNames") });
     L_0095:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00BB:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_01CF;
     L_00C9:
@@ -3398,9 +3412,9 @@ public static Val GetFactionName(IHost H, Val self, Val[] args)
     L_00E4:
         __ef.Push(488);
     L_00E9:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetDataTableRowNames_OutRowNames"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetDataTableRowNames_OutRowNames"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0124:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("DT_FactionNames"), GetLocal(L, "CallFunc_Array_Get_Item"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("DT_FactionNames"), GetLocal(L, "CallFunc_Array_Get_Item"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
     L_0169:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool())
         {
@@ -3413,9 +3427,9 @@ public static Val GetFactionName(IHost H, Val self, Val[] args)
             }
         }
     L_0173:
-        _ = H.Call("EnumCompareFaction", new Val[] { self, H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "faction_2_E5B88F774DFEADA4C53B318D0E60D1DB"), GetLocal(L, "faction"), Val.Out(__v => L["CallFunc_EnumCompareFaction_Branches"] = __v) });
+        _ = H.Call("EnumCompareFaction", new Val[] { self, H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "faction_2_E5B88F774DFEADA4C53B318D0E60D1DB"), GetLocal(L, "faction"), Val.Out(GetLocal(L, "CallFunc_EnumCompareFaction_Branches"), __v => L["CallFunc_EnumCompareFaction_Branches"] = __v) });
     L_01A1:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareFaction_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareFaction_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_01C0:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0232;
     L_01CE:
@@ -3495,9 +3509,9 @@ public static Val GetHistory(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_GetAllActorsOfClass_OutActors"] = H.MakeArray(new Val[] {  });
     L_000B:
-        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_History"), Val.Out(__v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
+        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_History"), Val.Out(GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), __v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
     L_0030:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0067:
         L["history"] = GetLocal(L, "CallFunc_Array_Get_Item");
     L_007A:
@@ -3521,7 +3535,7 @@ public static Val GetImpactSound(IHost H, Val self, Val[] args)
         var __out_soundCue = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["soundCue"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("projectileImpactSounds"), GetLocal(L, "rowName"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("projectileImpactSounds"), GetLocal(L, "rowName"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
     L_0045:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_0074;
     L_0053:
@@ -3625,13 +3639,13 @@ public static Val GetLadderLevelRow(IHost H, Val self, Val[] args)
         L["level"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
         var __out_Out_Row = args.Length > 2 ? args[2].As<Action<Val>>() : null;
-        L["Out Row"] = Val.Nothing;
+        L["Out Row"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
         L["CallFunc_Conv_IntToString_ReturnValue"] = H.Call("Conv_IntToString", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "level") });
     L_0025:
         L["CallFunc_Conv_StringToName_ReturnValue"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Conv_IntToString_ReturnValue") });
     L_004A:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("RankLevelDataTable"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("RankLevelDataTable"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
     L_008F:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_00B8;
     L_009D:
@@ -3680,7 +3694,7 @@ public static Val GetLimitedCardDataAsText(IHost H, Val self, Val[] args)
         var __out_str = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["str"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("getAndDecryptKredit", new Val[] { GetLocal(L, "card"), Val.Out(__v => L["CallFunc_getAndDecryptKredit_decryptedKredit"] = __v) });
+        _ = H.Call("getAndDecryptKredit", new Val[] { GetLocal(L, "card"), Val.Out(GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit"), __v => L["CallFunc_getAndDecryptKredit_decryptedKredit"] = __v) });
     L_0029:
         L["CallFunc_Conv_BoolToInt_ReturnValue"] = H.Call("Conv_BoolToInt", new Val[] { Val.Ref("KismetMathLibrary"), H.GetMember(GetLocal(L, "card"), "hasBlitz") });
     L_0064:
@@ -3688,9 +3702,9 @@ public static Val GetLimitedCardDataAsText(IHost H, Val self, Val[] args)
     L_0089:
         L["CallFunc_Conv_IntToString_ReturnValue_1"] = H.Call("Conv_IntToString", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Conv_BoolToInt_ReturnValue") });
     L_00AE:
-        _ = H.Call("getAndDecryptDefense", new Val[] { GetLocal(L, "card"), Val.Out(__v => L["CallFunc_getAndDecryptDefense_decryptedDefense"] = __v) });
+        _ = H.Call("getAndDecryptDefense", new Val[] { GetLocal(L, "card"), Val.Out(GetLocal(L, "CallFunc_getAndDecryptDefense_decryptedDefense"), __v => L["CallFunc_getAndDecryptDefense_decryptedDefense"] = __v) });
     L_00D7:
-        _ = H.Call("getAndDecryptAttack", new Val[] { GetLocal(L, "card"), Val.Out(__v => L["CallFunc_getAndDecryptAttack_decryptedAttack"] = __v) });
+        _ = H.Call("getAndDecryptAttack", new Val[] { GetLocal(L, "card"), Val.Out(GetLocal(L, "CallFunc_getAndDecryptAttack_decryptedAttack"), __v => L["CallFunc_getAndDecryptAttack_decryptedAttack"] = __v) });
     L_0100:
         L["CallFunc_Conv_IntToString_ReturnValue_2"] = H.Call("Conv_IntToString", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_getAndDecryptDefense_decryptedDefense") });
     L_0125:
@@ -3852,19 +3866,19 @@ public static Val GetMainBackgroundImage(IHost H, Val self, Val[] args)
         var __out_Brush = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["Brush"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("BranchOnPlatformType", new Val[] { self, Val.Out(__v => L["CallFunc_BranchOnPlatformType_Branches"] = __v) });
+        _ = H.Call("BranchOnPlatformType", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_BranchOnPlatformType_Branches"), __v => L["CallFunc_BranchOnPlatformType_Branches"] = __v) });
     L_0013:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BranchOnPlatformType_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnPlatformType_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_0032:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0072;
     L_0040:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BranchOnPlatformType_Branches"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnPlatformType_Branches")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_005F:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_015C;
     L_006D:
         goto L_0197;
     L_0072:
-        _ = H.Call("IsChinaISBN", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_IsChinaISBN_is_ISBN"] = __v) });
+        _ = H.Call("IsChinaISBN", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN"), __v => L["CallFunc_IsChinaISBN_is_ISBN"] = __v) });
     L_00A8:
         L["Temp_bool_Variable"] = GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN");
     L_00BB:
@@ -3878,7 +3892,7 @@ public static Val GetMainBackgroundImage(IHost H, Val self, Val[] args)
     L_0157:
         goto L_0197;
     L_015C:
-        _ = H.Call("GetMainBackgroundImageStill", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetMainBackgroundImageStill_Brush"] = __v) });
+        _ = H.Call("GetMainBackgroundImageStill", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetMainBackgroundImageStill_Brush"), __v => L["CallFunc_GetMainBackgroundImageStill_Brush"] = __v) });
     L_017C:
         L["Brush"] = GetLocal(L, "CallFunc_GetMainBackgroundImageStill_Brush");
     L_0197:
@@ -3901,38 +3915,30 @@ public static Val GetMainBackgroundImageStill(IHost H, Val self, Val[] args)
         var __out_Brush = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["Brush"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("IsChinaISBN", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_IsChinaISBN_is_ISBN"] = __v) });
+        _ = H.Call("IsChinaISBN", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN"), __v => L["CallFunc_IsChinaISBN_is_ISBN"] = __v) });
     L_0036:
-        L["Temp_object_Variable"] = Val.Ref("bloodAndIron_keyart_still_noLogo");
+        L["Temp_bool_Variable"] = GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN");
     L_0049:
-        L["Temp_object_Variable_1"] = Val.Ref("T_OceaniaStorm_keyart_still_noLogo");
+        L["Temp_object_Variable"] = Val.Ref("blood-and-iron_ISBN_rework-still");
     L_005C:
+        L["Temp_object_Variable_1"] = Val.Ref("T_CallToArms_keyart_still_noLogo");
+    L_006F:
         L["CallFunc_MakeBrushFromTexture_ReturnValue"] = H.Call("MakeBrushFromTexture", new Val[] { Val.Ref("WidgetBlueprintLibrary"), Val.Ref("WinterKeyart2021_still"), Val.Of(2048), Val.Of(1024) });
-    L_008B:
-        L["CallFunc_MakeDateTime_ReturnValue"] = H.Call("MakeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), Val.Of(2024), Val.Of(1), Val.Of(5), Val.Of(9), Val.Of(0), Val.Of(0), Val.Of(0) });
-    L_00CA:
-        L["CallFunc_UtcNow_ReturnValue"] = H.Call("UtcNow", new Val[] { Val.Ref("KismetMathLibrary") });
-    L_00E6:
-        L["Temp_bool_Variable_1"] = GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN");
-    L_00F9:
-        L["CallFunc_Less_DateTimeDateTime_ReturnValue"] = H.Call("Less_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_UtcNow_ReturnValue"), GetLocal(L, "CallFunc_MakeDateTime_ReturnValue") });
-    L_011F:
-        L["CallFunc_MakeDateTime_ReturnValue_1"] = H.Call("MakeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), Val.Of(2023), Val.Of(12), Val.Of(11), Val.Of(9), Val.Of(0), Val.Of(0), Val.Of(0) });
-    L_015E:
-        L["CallFunc_MakeBrushFromTexture_ReturnValue_1"] = H.Call("MakeBrushFromTexture", new Val[] { Val.Ref("WidgetBlueprintLibrary"), Val.Switch(GetLocal(L, "Temp_bool_Variable_1"), new[] { ValueTuple.Create(Val.False, GetLocal(L, "Temp_object_Variable_1")), ValueTuple.Create(Val.True, GetLocal(L, "Temp_object_Variable")) }, GetLocal(L, "K2Node_Select_Default")), Val.Of(2048), Val.Of(1024) });
-    L_01B9:
-        L["CallFunc_UtcNow_ReturnValue_1"] = H.Call("UtcNow", new Val[] { Val.Ref("KismetMathLibrary") });
-    L_01D5:
-        L["CallFunc_Greater_DateTimeDateTime_ReturnValue"] = H.Call("Greater_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_UtcNow_ReturnValue_1"), GetLocal(L, "CallFunc_MakeDateTime_ReturnValue_1") });
-    L_01FB:
-        L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Greater_DateTimeDateTime_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_Less_DateTimeDateTime_ReturnValue")).AsBool());
-    L_0221:
-        L["Temp_bool_Variable"] = GetLocal(L, "CallFunc_BooleanAND_ReturnValue");
-    L_0234:
-        L["Brush"] = Val.Switch(GetLocal(L, "Temp_bool_Variable"), new[] { ValueTuple.Create(Val.False, GetLocal(L, "CallFunc_MakeBrushFromTexture_ReturnValue_1")), ValueTuple.Create(Val.True, GetLocal(L, "CallFunc_MakeBrushFromTexture_ReturnValue")) }, GetLocal(L, "K2Node_Select_Default_1"));
-    L_027B:
+    L_009E:
+        L["CallFunc_MakeDateTime_ReturnValue"] = H.Call("MakeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), Val.Of(2001), Val.Of(1), Val.Of(6), Val.Of(9), Val.Of(0), Val.Of(0), Val.Of(0) });
+    L_00DD:
+        L["CallFunc_MakeBrushFromTexture_ReturnValue_1"] = H.Call("MakeBrushFromTexture", new Val[] { Val.Ref("WidgetBlueprintLibrary"), Val.Switch(GetLocal(L, "Temp_bool_Variable"), new[] { ValueTuple.Create(Val.False, GetLocal(L, "Temp_object_Variable_1")), ValueTuple.Create(Val.True, GetLocal(L, "Temp_object_Variable")) }, GetLocal(L, "K2Node_Select_Default")), Val.Of(2048), Val.Of(1024) });
+    L_0138:
+        L["CallFunc_MakeDateTime_ReturnValue_1"] = H.Call("MakeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), Val.Of(2000), Val.Of(12), Val.Of(12), Val.Of(9), Val.Of(0), Val.Of(0), Val.Of(0) });
+    L_0177:
+        _ = H.Call("StartDateAndEndDateValid", new Val[] { self, GetLocal(L, "CallFunc_MakeDateTime_ReturnValue_1"), GetLocal(L, "CallFunc_MakeDateTime_ReturnValue"), Val.True, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_StartDateAndEndDateValid_isValid"), __v => L["CallFunc_StartDateAndEndDateValid_isValid"] = __v) });
+    L_01AA:
+        L["Temp_bool_Variable_1"] = GetLocal(L, "CallFunc_StartDateAndEndDateValid_isValid");
+    L_01BD:
+        L["Brush"] = Val.Switch(GetLocal(L, "Temp_bool_Variable_1"), new[] { ValueTuple.Create(Val.False, GetLocal(L, "CallFunc_MakeBrushFromTexture_ReturnValue_1")), ValueTuple.Create(Val.True, GetLocal(L, "CallFunc_MakeBrushFromTexture_ReturnValue")) }, GetLocal(L, "K2Node_Select_Default_1"));
+    L_0204:
         goto __halt;
-    L_027D:
+    L_0206:
         goto __halt;
     __halt:
         __out_Brush?.Invoke(L["Brush"]);
@@ -3975,13 +3981,13 @@ public static Val GetMatchController(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_GetAllActorsOfClass_OutActors"] = H.MakeArray(new Val[] {  });
     L_000B:
-        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_MatchData"), Val.Out(__v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
+        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_MatchData"), Val.Out(GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), __v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
     L_0030:
         L["CallFunc_Array_IsValidIndex_ReturnValue"] = H.Call("Array_IsValidIndex", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0) });
     L_0068:
         if (!(GetLocal(L, "CallFunc_Array_IsValidIndex_ReturnValue")).AsBool()) goto L_00C5;
     L_0076:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_00AD:
         L["MatchController"] = GetLocal(L, "CallFunc_Array_Get_Item");
     L_00C0:
@@ -4009,7 +4015,7 @@ public static Val GetMovementSound(IHost H, Val self, Val[] args)
         var __out_soundCue = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["soundCue"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("moveToFrontlineSounds"), GetLocal(L, "rowName"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("moveToFrontlineSounds"), GetLocal(L, "rowName"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
     L_0045:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_0074;
     L_0053:
@@ -4045,7 +4051,7 @@ public static Val getNationalLevelForFaction(IHost H, Val self, Val[] args)
         var __out_level = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["level"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetKardsGameInstancePure", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstancePure", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), __v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
     L_0020:
         L["Temp_int_Variable"] = Val.Of(0);
     L_0037:
@@ -4088,15 +4094,15 @@ public static Val GetNotificationText(IHost H, Val self, Val[] args)
         var __out_text = args.Length > 3 ? args[3].As<Action<Val>>() : null;
         L["text"] = args.Length > 3 ? args[3].In : Val.Nothing;
     L_0000:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("textNotifications"), GetLocal(L, "category"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("textNotifications"), GetLocal(L, "category"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
     L_0045:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_011D;
     L_0053:
-        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "texts_12_57C9B6784E2CE40B4CC7FAAE3D9145F7"), GetLocal(L, "key"), GetLocal(L, "CallFunc_Map_Find_Value") });
+        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "texts_12_57C9B6784E2CE40B4CC7FAAE3D9145F7"), GetLocal(L, "key"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value"), __v => L["CallFunc_Map_Find_Value"] = __v) });
     L_00A1:
         if (!(GetLocal(L, "CallFunc_Map_Find_ReturnValue")).AsBool()) goto L_01CC;
     L_00AF:
-        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "texts_12_57C9B6784E2CE40B4CC7FAAE3D9145F7"), GetLocal(L, "key"), GetLocal(L, "CallFunc_Map_Find_Value") });
+        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "texts_12_57C9B6784E2CE40B4CC7FAAE3D9145F7"), GetLocal(L, "key"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value"), __v => L["CallFunc_Map_Find_Value"] = __v) });
     L_00FD:
         L["text"] = GetLocal(L, "CallFunc_Map_Find_Value");
     L_0118:
@@ -4137,13 +4143,13 @@ public static Val GetOnlineMatch(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_GetAllActorsOfClass_OutActors"] = H.MakeArray(new Val[] {  });
     L_000B:
-        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_OnlineMatch"), Val.Out(__v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
+        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_OnlineMatch"), Val.Out(GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), __v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
     L_0030:
         L["CallFunc_Array_IsValidIndex_ReturnValue"] = H.Call("Array_IsValidIndex", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0) });
     L_0068:
         if (!(GetLocal(L, "CallFunc_Array_IsValidIndex_ReturnValue")).AsBool()) goto L_00C5;
     L_0076:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_00AD:
         L["onlineMatch"] = GetLocal(L, "CallFunc_Array_Get_Item");
     L_00C0:
@@ -4173,13 +4179,13 @@ public static Val GetOrSpawnActorInPersistentLevel(IHost H, Val self, Val[] args
     L_0000:
         L["CallFunc_GetAllActorsOfClass_OutActors"] = H.MakeArray(new Val[] {  });
     L_000B:
-        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), GetLocal(L, "ActorClass"), Val.Out(__v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
+        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), GetLocal(L, "ActorClass"), Val.Out(GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), __v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
     L_0030:
         L["CallFunc_Array_IsValidIndex_ReturnValue"] = H.Call("Array_IsValidIndex", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0) });
     L_0068:
         if (!(GetLocal(L, "CallFunc_Array_IsValidIndex_ReturnValue")).AsBool()) goto L_00C5;
     L_0076:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_00AD:
         L["Actor"] = GetLocal(L, "CallFunc_Array_Get_Item");
     L_00C0:
@@ -4218,13 +4224,13 @@ public static Val GetPlatformEnum(IHost H, Val self, Val[] args)
         var __out_CurrentPlatform = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["CurrentPlatform"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("BranchOnPlatformType", new Val[] { self, Val.Out(__v => L["CallFunc_BranchOnPlatformType_Branches"] = __v) });
+        _ = H.Call("BranchOnPlatformType", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_BranchOnPlatformType_Branches"), __v => L["CallFunc_BranchOnPlatformType_Branches"] = __v) });
     L_0013:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BranchOnPlatformType_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnPlatformType_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_0032:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0072;
     L_0040:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BranchOnPlatformType_Branches"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnPlatformType_Branches")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_005F:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_008B;
     L_006D:
@@ -4253,9 +4259,9 @@ public static Val GetPlayerInfo(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
         var __out_Kards_Player_Info = args.Length > 1 ? args[1].As<Action<Val>>() : null;
-        L["Kards Player Info"] = Val.Nothing;
+        L["Kards Player Info"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetKardsGameInstancePure", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstancePure", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), __v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
     L_0020:
         L["Kards Player Info"] = H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo");
     L_0051:
@@ -4287,7 +4293,7 @@ public static Val GetPlayerStatistics(IHost H, Val self, Val[] args)
     L_0056:
         goto L_0137;
     L_005B:
-        _ = H.Call("GetKardsGameInstance", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstance_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstance", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstance_instance"), __v => L["CallFunc_GetKardsGameInstance_instance"] = __v) });
     L_007B:
         L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstance_instance"), "MyPlayerStatistics") });
     L_00AE:
@@ -4384,7 +4390,7 @@ public static Val GetProjectileSound(IHost H, Val self, Val[] args)
         var __out_soundCue = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["soundCue"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("projectileFiringSounds"), GetLocal(L, "rowName"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("projectileFiringSounds"), GetLocal(L, "rowName"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
     L_0045:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_0074;
     L_0053:
@@ -4429,48 +4435,50 @@ public static Val GetRankInfo(IHost H, Val self, Val[] args)
         var __out_color = args.Length > 6 ? args[6].As<Action<Val>>() : null;
         L["color"] = args.Length > 6 ? args[6].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetKardsGameInstancePure", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstancePure", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), __v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
     L_0020:
-        L["currentStars"] = H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "stars");
-    L_005A:
+        L["CallFunc_Clamp_ReturnValue"] = H.Call("Clamp", new Val[] { Val.Ref("KismetMathLibrary"), H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "stars"), Val.Of(0), Val.Of(120) });
+    L_006E:
+        L["currentStars"] = GetLocal(L, "CallFunc_Clamp_ReturnValue");
+    L_0089:
         L["CallFunc_Divide_IntInt_ReturnValue"] = (GetLocal(L, "currentStars") / Val.Of(5));
-    L_0084:
+    L_00B3:
         L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_Divide_IntInt_ReturnValue") + Val.Of(1));
-    L_00AE:
+    L_00DD:
         L["CallFunc_Conv_IntToString_ReturnValue"] = H.Call("Conv_IntToString", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Add_IntInt_ReturnValue") });
-    L_00D3:
+    L_0102:
         L["CallFunc_Conv_StringToName_ReturnValue"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Conv_IntToString_ReturnValue") });
-    L_00F8:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("newRanks"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
-    L_013D:
-        if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_02F7;
-    L_014B:
-        L["CallFunc_Divide_IntInt_ReturnValue"] = (GetLocal(L, "currentStars") / Val.Of(5));
-    L_0175:
-        L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_Divide_IntInt_ReturnValue") + Val.Of(1));
-    L_019F:
+    L_0127:
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("newRanks"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+    L_016C:
+        if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_0326;
+    L_017A:
         L["CallFunc_Percent_IntInt_ReturnValue"] = (GetLocal(L, "currentStars") % Val.Of(5));
-    L_01C9:
-        L["CallFunc_MakeLiteralInt_ReturnValue"] = H.Call("MakeLiteralInt", new Val[] { Val.Ref("KismetSystemLibrary"), Val.Of(25) });
-    L_01EA:
+    L_01A4:
+        L["CallFunc_Divide_IntInt_ReturnValue"] = (GetLocal(L, "currentStars") / Val.Of(5));
+    L_01CE:
+        L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_Divide_IntInt_ReturnValue") + Val.Of(1));
+    L_01F8:
         L["CallFunc_Divide_IntInt_ReturnValue_1"] = (GetLocal(L, "currentStars") / Val.Of(5));
-    L_0214:
+    L_0222:
+        L["CallFunc_MakeLiteralInt_ReturnValue"] = H.Call("MakeLiteralInt", new Val[] { Val.Ref("KismetSystemLibrary"), Val.Of(25) });
+    L_0243:
         L["CallFunc_Subtract_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_MakeLiteralInt_ReturnValue") - GetLocal(L, "CallFunc_Divide_IntInt_ReturnValue_1"));
-    L_0242:
+    L_0271:
         L["rank"] = GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue");
-    L_025D:
+    L_028C:
         L["level"] = GetLocal(L, "CallFunc_Add_IntInt_ReturnValue");
-    L_0278:
+    L_02A7:
         L["stars"] = GetLocal(L, "CallFunc_Percent_IntInt_ReturnValue");
-    L_0293:
+    L_02C2:
         L["badge"] = H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "icon_2_B3A588F643FF503ABF17E88C8A75CBA6");
-    L_02AF:
+    L_02DE:
         L["text"] = H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "title_14_92D11A424F97B8E6FA70E883EA20405D");
-    L_02D3:
+    L_0302:
         L["color"] = H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "color_17_078A61714A5A53E0610E1B8DDB59014A");
-    L_02F7:
+    L_0326:
         goto __halt;
-    L_02F9:
+    L_0328:
         goto __halt;
     __halt:
         __out_rank?.Invoke(L["rank"]);
@@ -4500,34 +4508,38 @@ public static Val GetRankInfoForStars(IHost H, Val self, Val[] args)
         var __out_text = args.Length > 5 ? args[5].As<Action<Val>>() : null;
         L["text"] = args.Length > 5 ? args[5].In : Val.Nothing;
     L_0000:
-        L["CallFunc_Divide_IntInt_ReturnValue"] = (GetLocal(L, "rankStars") / Val.Of(5));
-    L_002A:
+        L["CallFunc_Clamp_ReturnValue"] = H.Call("Clamp", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "rankStars"), Val.Of(0), Val.Of(120) });
+    L_002F:
+        L["CallFunc_Divide_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_Clamp_ReturnValue") / Val.Of(5));
+    L_0059:
         L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_Divide_IntInt_ReturnValue") + Val.Of(1));
-    L_0054:
+    L_0083:
         L["CallFunc_Conv_IntToString_ReturnValue"] = H.Call("Conv_IntToString", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Add_IntInt_ReturnValue") });
-    L_0079:
+    L_00A8:
         L["CallFunc_Conv_StringToName_ReturnValue"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Conv_IntToString_ReturnValue") });
-    L_009E:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("newRanks"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
-    L_00E3:
-        if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_01E5;
-    L_00F1:
-        L["CallFunc_Divide_IntInt_ReturnValue"] = (GetLocal(L, "rankStars") / Val.Of(5));
-    L_011B:
-        L["CallFunc_Percent_IntInt_ReturnValue"] = (GetLocal(L, "rankStars") % Val.Of(5));
-    L_0145:
+    L_00CD:
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("newRanks"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+    L_0112:
+        if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_0243;
+    L_0120:
+        L["CallFunc_Clamp_ReturnValue"] = H.Call("Clamp", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "rankStars"), Val.Of(0), Val.Of(120) });
+    L_014F:
+        L["CallFunc_Divide_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_Clamp_ReturnValue") / Val.Of(5));
+    L_0179:
+        L["CallFunc_Percent_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_Clamp_ReturnValue") % Val.Of(5));
+    L_01A3:
         L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_Divide_IntInt_ReturnValue") + Val.Of(1));
-    L_016F:
+    L_01CD:
         L["level"] = GetLocal(L, "CallFunc_Add_IntInt_ReturnValue");
-    L_018A:
+    L_01E8:
         L["stars"] = GetLocal(L, "CallFunc_Percent_IntInt_ReturnValue");
-    L_01A5:
+    L_0203:
         L["badge"] = H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "icon_2_B3A588F643FF503ABF17E88C8A75CBA6");
-    L_01C1:
+    L_021F:
         L["text"] = H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "title_14_92D11A424F97B8E6FA70E883EA20405D");
-    L_01E5:
+    L_0243:
         goto __halt;
-    L_01E7:
+    L_0245:
         goto __halt;
     __halt:
         __out_level?.Invoke(L["level"]);
@@ -4549,27 +4561,27 @@ public static Val GetRarityDisplayName(IHost H, Val self, Val[] args)
         var __out_displayName = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["displayName"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "rarity"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "rarity")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_001F:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0113;
     L_002D:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "rarity"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "rarity")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_004C:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_012C;
     L_005A:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "rarity"), Val.Of(2)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "rarity")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_0079:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_016E;
     L_0087:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "rarity"), Val.Of(3)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "rarity")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_00A6:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_01AE;
     L_00B4:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "rarity"), Val.Of(4)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "rarity")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_00D3:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_01EE;
     L_00E1:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "rarity"), Val.Of(5)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "rarity")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_0100:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0113;
     L_010E:
@@ -4613,58 +4625,66 @@ public static Val GetRarityTextColor(IHost H, Val self, Val[] args)
         var __out_color = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["color"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "rarity"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "rarity")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_001F:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0113;
     L_002D:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "rarity"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "rarity")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_004C:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0113;
     L_005A:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "rarity"), Val.Of(2)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "rarity")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_0079:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_018D;
     L_0087:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "rarity"), Val.Of(3)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "rarity")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_00A6:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0207;
     L_00B4:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "rarity"), Val.Of(4)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "rarity")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_00D3:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0281;
     L_00E1:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "rarity"), Val.Of(5)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "rarity")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_0100:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0113;
     L_010E:
         goto L_02F6;
     L_0113:
+        if (GetLocal(L, "K2Node_MakeStruct_SlateColor_3").IsNothing) L["K2Node_MakeStruct_SlateColor_3"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_SlateColor_3"), "SpecifiedColor", H.MakeArray(new Val[] { Val.Of(0.162029f), Val.Of(0.165132f), Val.Of(0.162029f), Val.Of(1f) }));
     L_0150:
+        if (GetLocal(L, "K2Node_MakeStruct_SlateColor_3").IsNothing) L["K2Node_MakeStruct_SlateColor_3"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_SlateColor_3"), "ColorUseRule", Val.Of(0));
     L_016D:
         L["color"] = GetLocal(L, "K2Node_MakeStruct_SlateColor_3");
     L_0188:
         goto L_02F6;
     L_018D:
+        if (GetLocal(L, "K2Node_MakeStruct_SlateColor_2").IsNothing) L["K2Node_MakeStruct_SlateColor_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_SlateColor_2"), "SpecifiedColor", H.MakeArray(new Val[] { Val.Of(0.332452f), Val.Of(0.177888f), Val.Of(0.078187f), Val.Of(1f) }));
     L_01CA:
+        if (GetLocal(L, "K2Node_MakeStruct_SlateColor_2").IsNothing) L["K2Node_MakeStruct_SlateColor_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_SlateColor_2"), "ColorUseRule", Val.Of(0));
     L_01E7:
         L["color"] = GetLocal(L, "K2Node_MakeStruct_SlateColor_2");
     L_0202:
         goto L_02F6;
     L_0207:
+        if (GetLocal(L, "K2Node_MakeStruct_SlateColor_1").IsNothing) L["K2Node_MakeStruct_SlateColor_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_SlateColor_1"), "SpecifiedColor", H.MakeArray(new Val[] { Val.Of(0.283149f), Val.Of(0.287441f), Val.Of(0.283149f), Val.Of(1f) }));
     L_0244:
+        if (GetLocal(L, "K2Node_MakeStruct_SlateColor_1").IsNothing) L["K2Node_MakeStruct_SlateColor_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_SlateColor_1"), "ColorUseRule", Val.Of(0));
     L_0261:
         L["color"] = GetLocal(L, "K2Node_MakeStruct_SlateColor_1");
     L_027C:
         goto L_02F6;
     L_0281:
+        if (GetLocal(L, "K2Node_MakeStruct_SlateColor").IsNothing) L["K2Node_MakeStruct_SlateColor"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_SlateColor"), "SpecifiedColor", H.MakeArray(new Val[] { Val.Of(0.462077f), Val.Of(0.187821f), Val.Of(0.03434f), Val.Of(1f) }));
     L_02BE:
+        if (GetLocal(L, "K2Node_MakeStruct_SlateColor").IsNothing) L["K2Node_MakeStruct_SlateColor"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_SlateColor"), "ColorUseRule", Val.Of(0));
     L_02DB:
         L["color"] = GetLocal(L, "K2Node_MakeStruct_SlateColor");
@@ -4709,7 +4729,7 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
     L_007D:
         L["Temp_text_Variable_6"] = Val.Of("");
     L_0091:
-        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "level"), Val.Of(7)) <= 0);
+        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "level")).AsInt().CompareTo((Val.Of(7)).AsInt()) <= 0);
     L_00B3:
         L["CallFunc_Conv_StringToName_ReturnValue_5"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "faction") });
     L_00D8:
@@ -4719,32 +4739,46 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
     L_0122:
         L["CallFunc_Conv_IntToInt64_ReturnValue_1"] = H.Call("Conv_IntToInt64", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "level") });
     L_0147:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentName", Val.Of("number"));
     L_016A:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueType", Val.Of(0));
     L_0187:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValue", Val.Of(""));
     L_01A4:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueInt", GetLocal(L, "CallFunc_Conv_IntToInt64_ReturnValue"));
     L_01C8:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueFloat", Val.Of(0f));
     L_01E8:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueDouble", Val.Of(0));
     L_020C:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueGender", Val.Of(0));
     L_0229:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentName", Val.Of("number"));
     L_024C:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueType", Val.Of(0));
     L_0269:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValue", Val.Of(""));
     L_0286:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueInt", GetLocal(L, "CallFunc_Conv_IntToInt64_ReturnValue_1"));
     L_02AA:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueFloat", Val.Of(0f));
     L_02CA:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueDouble", Val.Of(0));
     L_02EE:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueGender", Val.Of(0));
     L_030B:
         L["K2Node_MakeArray_Array_5"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData") });
@@ -4759,32 +4793,46 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
     L_0419:
         L["CallFunc_Conv_IntToInt64_ReturnValue_3"] = H.Call("Conv_IntToInt64", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "level") });
     L_043E:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentName", Val.Of("number"));
     L_0461:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueType", Val.Of(0));
     L_047E:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValue", Val.Of(""));
     L_049B:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueInt", GetLocal(L, "CallFunc_Conv_IntToInt64_ReturnValue_2"));
     L_04BF:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueFloat", Val.Of(0f));
     L_04DF:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueDouble", Val.Of(0));
     L_0503:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueGender", Val.Of(0));
     L_0520:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_3"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3"), "ArgumentName", Val.Of("number"));
     L_0543:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_3"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3"), "ArgumentValueType", Val.Of(0));
     L_0560:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_3"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3"), "ArgumentValue", Val.Of(""));
     L_057D:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_3"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3"), "ArgumentValueInt", GetLocal(L, "CallFunc_Conv_IntToInt64_ReturnValue_3"));
     L_05A1:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_3"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3"), "ArgumentValueFloat", Val.Of(0f));
     L_05C1:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_3"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3"), "ArgumentValueDouble", Val.Of(0));
     L_05E5:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_3"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_3"), "ArgumentValueGender", Val.Of(0));
     L_0602:
         L["K2Node_MakeArray_Array_7"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2") });
@@ -4797,18 +4845,25 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
     L_06EE:
         L["CallFunc_Conv_IntToInt64_ReturnValue_4"] = H.Call("Conv_IntToInt64", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "level") });
     L_0713:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_4"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4"), "ArgumentName", Val.Of("number"));
     L_0736:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_4"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4"), "ArgumentValueType", Val.Of(0));
     L_0753:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_4"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4"), "ArgumentValue", Val.Of(""));
     L_0770:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_4"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4"), "ArgumentValueInt", GetLocal(L, "CallFunc_Conv_IntToInt64_ReturnValue_4"));
     L_0794:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_4"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4"), "ArgumentValueFloat", Val.Of(0f));
     L_07B4:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_4"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4"), "ArgumentValueDouble", Val.Of(0));
     L_07D8:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_4"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_4"), "ArgumentValueGender", Val.Of(0));
     L_07F5:
         L["Temp_text_Variable_7"] = Val.Of("");
@@ -4823,25 +4878,30 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
     L_08E2:
         L["Temp_bool_Variable_1"] = GetLocal(L, "CallFunc_LessEqual_IntInt_ReturnValue");
     L_08F5:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardStruct").IsNothing) L["K2Node_MakeStruct_RewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardStruct"), "Gold_2_CAFC741A4825039AE1D40A8358119550", Val.Of(0));
     L_0915:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardStruct").IsNothing) L["K2Node_MakeStruct_RewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardStruct"), "Resources_19_662586D0420E8F05B42BDEB0FF25DA17", Val.Of(0));
     L_0935:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardStruct").IsNothing) L["K2Node_MakeStruct_RewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardStruct"), "Diamonds_35_AFC91F9B43FA55B42C13CC93632094BE", Val.Of(0));
     L_0955:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardStruct").IsNothing) L["K2Node_MakeStruct_RewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardStruct"), "drafts_28_FE056C2C4227CE57B1BCCCA9E80A6541", Val.Of(0));
     L_0975:
+        if (GetLocal(L, "K2Node_MakeStruct_RewardStruct").IsNothing) L["K2Node_MakeStruct_RewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_RewardStruct"), "ReasonText_16_D52BDD774EAFDB11EBB0589632F5A33F", Val.Switch(GetLocal(L, "Temp_bool_Variable_1"), new[] { ValueTuple.Create(Val.False, Val.Switch(GetLocal(L, "Temp_byte_Variable"), new[] { ValueTuple.Create(Val.Of(0), GetLocal(L, "Temp_text_Variable_6")), ValueTuple.Create(Val.Of(1), GetLocal(L, "CallFunc_Format_ReturnValue_4")), ValueTuple.Create(Val.Of(2), GetLocal(L, "CallFunc_Format_ReturnValue_3")), ValueTuple.Create(Val.Of(3), GetLocal(L, "CallFunc_Format_ReturnValue_2")), ValueTuple.Create(Val.Of(4), GetLocal(L, "CallFunc_Format_ReturnValue_1")), ValueTuple.Create(Val.Of(5), GetLocal(L, "CallFunc_Format_ReturnValue")), ValueTuple.Create(Val.Of(6), GetLocal(L, "Temp_text_Variable_5")), ValueTuple.Create(Val.Of(7), GetLocal(L, "Temp_text_Variable_4")), ValueTuple.Create(Val.Of(8), GetLocal(L, "Temp_text_Variable_3")), ValueTuple.Create(Val.Of(9), GetLocal(L, "Temp_text_Variable_2")), ValueTuple.Create(Val.Of(10), GetLocal(L, "Temp_text_Variable_1")), ValueTuple.Create(Val.Of(11), GetLocal(L, "Temp_text_Variable")), ValueTuple.Create(Val.Of(12), GetLocal(L, "Temp_text_Variable_7")) }, GetLocal(L, "K2Node_Select_Default_1"))), ValueTuple.Create(Val.True, GetLocal(L, "Temp_text_Variable_8")) }, GetLocal(L, "K2Node_Select_Default_2")));
     L_0A98:
         L["rewardStruct"] = GetLocal(L, "K2Node_MakeStruct_RewardStruct");
     L_0AB3:
-        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), H.GetMember(GetLocal(L, "nationLevel"), "rewardString_2_4DF59A85455A5855CE2717AD2D294B8E"), Val.Of(":"), GetLocal(L, "CallFunc_Split_LeftS"), GetLocal(L, "CallFunc_Split_RightS"), Val.Of(1), Val.Of(0) });
+        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), H.GetMember(GetLocal(L, "nationLevel"), "rewardString_2_4DF59A85455A5855CE2717AD2D294B8E"), Val.Of(":"), Val.Out(GetLocal(L, "CallFunc_Split_LeftS"), __v => L["CallFunc_Split_LeftS"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS"), __v => L["CallFunc_Split_RightS"] = __v), Val.Of(1), Val.Of(0) });
     L_0AF2:
         L["Temp_bool_Variable"] = GetLocal(L, "CallFunc_Split_ReturnValue");
     L_0B05:
         L["leftString"] = Val.Switch(GetLocal(L, "Temp_bool_Variable"), new[] { ValueTuple.Create(Val.False, H.GetMember(GetLocal(L, "nationLevel"), "rewardString_2_4DF59A85455A5855CE2717AD2D294B8E")), ValueTuple.Create(Val.True, GetLocal(L, "CallFunc_Split_LeftS")) }, GetLocal(L, "K2Node_Select_Default"));
     L_0B55:
-        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), H.GetMember(GetLocal(L, "nationLevel"), "rewardString_2_4DF59A85455A5855CE2717AD2D294B8E"), Val.Of(":"), GetLocal(L, "CallFunc_Split_LeftS"), GetLocal(L, "CallFunc_Split_RightS"), Val.Of(1), Val.Of(0) });
+        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), H.GetMember(GetLocal(L, "nationLevel"), "rewardString_2_4DF59A85455A5855CE2717AD2D294B8E"), Val.Of(":"), Val.Out(GetLocal(L, "CallFunc_Split_LeftS"), __v => L["CallFunc_Split_LeftS"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS"), __v => L["CallFunc_Split_RightS"] = __v), Val.Of(1), Val.Of(0) });
     L_0B94:
         L["rightString"] = GetLocal(L, "CallFunc_Split_RightS");
     L_0BAF:
@@ -4981,6 +5041,7 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
     L_12B0:
         goto L_1C60;
     L_12B5:
+        if (GetLocal(L, "rewardStruct").IsNothing) L["rewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "rewardStruct"), "Gold_2_CAFC741A4825039AE1D40A8358119550", GetLocal(L, "count"));
     L_12D9:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
@@ -4991,6 +5052,7 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_12DA:
+        if (GetLocal(L, "rewardStruct").IsNothing) L["rewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "rewardStruct"), "drafts_28_FE056C2C4227CE57B1BCCCA9E80A6541", GetLocal(L, "count"));
     L_12FE:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
@@ -5001,6 +5063,7 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_12FF:
+        if (GetLocal(L, "rewardStruct").IsNothing) L["rewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "rewardStruct"), "Resources_19_662586D0420E8F05B42BDEB0FF25DA17", GetLocal(L, "count"));
     L_1323:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
@@ -5011,16 +5074,21 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_1324:
+        if (GetLocal(L, "K2Node_MakeStruct_PacksReward_2").IsNothing) L["K2Node_MakeStruct_PacksReward_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_PacksReward_2"), "cardSet", Val.Of(1));
     L_1341:
+        if (GetLocal(L, "K2Node_MakeStruct_PacksReward_2").IsNothing) L["K2Node_MakeStruct_PacksReward_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_PacksReward_2"), "faction", Val.Of(0));
     L_135E:
+        if (GetLocal(L, "K2Node_MakeStruct_PacksReward_2").IsNothing) L["K2Node_MakeStruct_PacksReward_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_PacksReward_2"), "count", GetLocal(L, "count"));
     L_1382:
+        if (GetLocal(L, "K2Node_MakeStruct_PacksReward_2").IsNothing) L["K2Node_MakeStruct_PacksReward_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_PacksReward_2"), "isOfficerPacks", Val.False);
     L_1396:
         L["K2Node_MakeArray_Array_18"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_PacksReward_2") });
     L_13AA:
+        if (GetLocal(L, "rewardStruct").IsNothing) L["rewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "rewardStruct"), "Packs_24_FA2A5F634B45EBAAECAB31A583D32950", GetLocal(L, "K2Node_MakeArray_Array_18"));
     L_13CE:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
@@ -5031,16 +5099,21 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_13CF:
+        if (GetLocal(L, "K2Node_MakeStruct_PacksReward_1").IsNothing) L["K2Node_MakeStruct_PacksReward_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_PacksReward_1"), "cardSet", Val.Of(8));
     L_13EC:
+        if (GetLocal(L, "K2Node_MakeStruct_PacksReward_1").IsNothing) L["K2Node_MakeStruct_PacksReward_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_PacksReward_1"), "faction", Val.Of(0));
     L_1409:
+        if (GetLocal(L, "K2Node_MakeStruct_PacksReward_1").IsNothing) L["K2Node_MakeStruct_PacksReward_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_PacksReward_1"), "count", GetLocal(L, "count"));
     L_142D:
+        if (GetLocal(L, "K2Node_MakeStruct_PacksReward_1").IsNothing) L["K2Node_MakeStruct_PacksReward_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_PacksReward_1"), "isOfficerPacks", Val.False);
     L_1441:
         L["K2Node_MakeArray_Array_17"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_PacksReward_1") });
     L_1455:
+        if (GetLocal(L, "rewardStruct").IsNothing) L["rewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "rewardStruct"), "Packs_24_FA2A5F634B45EBAAECAB31A583D32950", GetLocal(L, "K2Node_MakeArray_Array_17"));
     L_1479:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
@@ -5051,18 +5124,23 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_147A:
-        _ = H.Call("FactionStringToEnum", new Val[] { self, GetLocal(L, "faction"), Val.False, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_FactionStringToEnum_faction"] = __v) });
+        _ = H.Call("FactionStringToEnum", new Val[] { self, GetLocal(L, "faction"), Val.False, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_FactionStringToEnum_faction"), __v => L["CallFunc_FactionStringToEnum_faction"] = __v) });
     L_14A4:
+        if (GetLocal(L, "K2Node_MakeStruct_PacksReward").IsNothing) L["K2Node_MakeStruct_PacksReward"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_PacksReward"), "cardSet", Val.Of(1));
     L_14C1:
+        if (GetLocal(L, "K2Node_MakeStruct_PacksReward").IsNothing) L["K2Node_MakeStruct_PacksReward"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_PacksReward"), "faction", GetLocal(L, "CallFunc_FactionStringToEnum_faction"));
     L_14E5:
+        if (GetLocal(L, "K2Node_MakeStruct_PacksReward").IsNothing) L["K2Node_MakeStruct_PacksReward"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_PacksReward"), "count", GetLocal(L, "count"));
     L_1509:
+        if (GetLocal(L, "K2Node_MakeStruct_PacksReward").IsNothing) L["K2Node_MakeStruct_PacksReward"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_PacksReward"), "isOfficerPacks", Val.False);
     L_151D:
         L["K2Node_MakeArray_Array_15"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_PacksReward") });
     L_1531:
+        if (GetLocal(L, "rewardStruct").IsNothing) L["rewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "rewardStruct"), "Packs_24_FA2A5F634B45EBAAECAB31A583D32950", GetLocal(L, "K2Node_MakeArray_Array_15"));
     L_1555:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
@@ -5087,6 +5165,7 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
     L_160B:
         L["K2Node_MakeArray_Array_14"] = H.MakeArray(new Val[] { GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue_10") });
     L_161F:
+        if (GetLocal(L, "rewardStruct").IsNothing) L["rewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "rewardStruct"), "Cards_9_BF6852334ACEF4E824E6EE83823C973E", GetLocal(L, "K2Node_MakeArray_Array_14"));
     L_1643:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
@@ -5105,6 +5184,7 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
     L_16CD:
         L["K2Node_MakeArray_Array_13"] = H.MakeArray(new Val[] { GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue_9") });
     L_16E1:
+        if (GetLocal(L, "rewardStruct").IsNothing) L["rewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "rewardStruct"), "Cards_9_BF6852334ACEF4E824E6EE83823C973E", GetLocal(L, "K2Node_MakeArray_Array_13"));
     L_1705:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
@@ -5123,6 +5203,7 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
     L_178F:
         L["K2Node_MakeArray_Array_12"] = H.MakeArray(new Val[] { GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue_8") });
     L_17A3:
+        if (GetLocal(L, "rewardStruct").IsNothing) L["rewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "rewardStruct"), "Cards_9_BF6852334ACEF4E824E6EE83823C973E", GetLocal(L, "K2Node_MakeArray_Array_12"));
     L_17C7:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
@@ -5141,6 +5222,7 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
     L_184F:
         L["K2Node_MakeArray_Array_10"] = H.MakeArray(new Val[] { GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue_6") });
     L_1863:
+        if (GetLocal(L, "rewardStruct").IsNothing) L["rewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "rewardStruct"), "Cards_9_BF6852334ACEF4E824E6EE83823C973E", GetLocal(L, "K2Node_MakeArray_Array_10"));
     L_1887:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
@@ -5151,12 +5233,13 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_1888:
-        L["CallFunc_Map_Find_ReturnValue_2"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "nationLevel"), "specific_reward_17_5AAEE04949386D9BA6B14C9376847E67"), GetLocal(L, "faction"), GetLocal(L, "CallFunc_Map_Find_Value_2") });
+        L["CallFunc_Map_Find_ReturnValue_2"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "nationLevel"), "specific_reward_17_5AAEE04949386D9BA6B14C9376847E67"), GetLocal(L, "faction"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value_2"), __v => L["CallFunc_Map_Find_Value_2"] = __v) });
     L_18D6:
         L["CallFunc_Conv_StringToName_ReturnValue_11"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Map_Find_Value_2") });
     L_18FB:
         L["K2Node_MakeArray_Array_16"] = H.MakeArray(new Val[] { GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue_11") });
     L_190F:
+        if (GetLocal(L, "rewardStruct").IsNothing) L["rewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "rewardStruct"), "Cards_9_BF6852334ACEF4E824E6EE83823C973E", GetLocal(L, "K2Node_MakeArray_Array_16"));
     L_1933:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
@@ -5167,12 +5250,13 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_1934:
-        L["CallFunc_Map_Find_ReturnValue_1"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "nationLevel"), "specific_reward_17_5AAEE04949386D9BA6B14C9376847E67"), GetLocal(L, "faction"), GetLocal(L, "CallFunc_Map_Find_Value_1") });
+        L["CallFunc_Map_Find_ReturnValue_1"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "nationLevel"), "specific_reward_17_5AAEE04949386D9BA6B14C9376847E67"), GetLocal(L, "faction"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value_1"), __v => L["CallFunc_Map_Find_Value_1"] = __v) });
     L_1982:
         L["CallFunc_Conv_StringToName_ReturnValue_7"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Map_Find_Value_1") });
     L_19A7:
         L["K2Node_MakeArray_Array_11"] = H.MakeArray(new Val[] { GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue_7") });
     L_19BB:
+        if (GetLocal(L, "rewardStruct").IsNothing) L["rewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "rewardStruct"), "items_23_3449BC334520BE231F074F802695B828", GetLocal(L, "K2Node_MakeArray_Array_11"));
     L_19DF:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
@@ -5187,6 +5271,7 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
     L_1A14:
         L["K2Node_MakeArray_Array_1"] = H.MakeArray(new Val[] { GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue_1") });
     L_1A28:
+        if (GetLocal(L, "rewardStruct").IsNothing) L["rewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "rewardStruct"), "Cards_9_BF6852334ACEF4E824E6EE83823C973E", GetLocal(L, "K2Node_MakeArray_Array_1"));
     L_1A4C:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
@@ -5201,6 +5286,7 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
     L_1A80:
         L["K2Node_MakeArray_Array_2"] = H.MakeArray(new Val[] { GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue_2") });
     L_1A94:
+        if (GetLocal(L, "rewardStruct").IsNothing) L["rewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "rewardStruct"), "Cards_9_BF6852334ACEF4E824E6EE83823C973E", GetLocal(L, "K2Node_MakeArray_Array_2"));
     L_1AB8:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
@@ -5215,6 +5301,7 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
     L_1AEC:
         L["K2Node_MakeArray_Array_3"] = H.MakeArray(new Val[] { GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue_3") });
     L_1B00:
+        if (GetLocal(L, "rewardStruct").IsNothing) L["rewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "rewardStruct"), "Cards_9_BF6852334ACEF4E824E6EE83823C973E", GetLocal(L, "K2Node_MakeArray_Array_3"));
     L_1B24:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
@@ -5229,6 +5316,7 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
     L_1B56:
         L["K2Node_MakeArray_Array_4"] = H.MakeArray(new Val[] { GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue_4") });
     L_1B6A:
+        if (GetLocal(L, "rewardStruct").IsNothing) L["rewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "rewardStruct"), "Cards_9_BF6852334ACEF4E824E6EE83823C973E", GetLocal(L, "K2Node_MakeArray_Array_4"));
     L_1B8E:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
@@ -5239,6 +5327,7 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_1B8F:
+        if (GetLocal(L, "rewardStruct").IsNothing) L["rewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "rewardStruct"), "Diamonds_35_AFC91F9B43FA55B42C13CC93632094BE", GetLocal(L, "count"));
     L_1BB3:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
@@ -5249,12 +5338,13 @@ public static Val GetRewardsFromNationLevelTable(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_1BB4:
-        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "nationLevel"), "specific_reward_17_5AAEE04949386D9BA6B14C9376847E67"), GetLocal(L, "faction"), GetLocal(L, "CallFunc_Map_Find_Value") });
+        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "nationLevel"), "specific_reward_17_5AAEE04949386D9BA6B14C9376847E67"), GetLocal(L, "faction"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value"), __v => L["CallFunc_Map_Find_Value"] = __v) });
     L_1C02:
         L["CallFunc_Conv_StringToName_ReturnValue"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Map_Find_Value") });
     L_1C27:
         L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue") });
     L_1C3B:
+        if (GetLocal(L, "rewardStruct").IsNothing) L["rewardStruct"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "rewardStruct"), "items_23_3449BC334520BE231F074F802695B828", GetLocal(L, "K2Node_MakeArray_Array"));
     L_1C5F:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
@@ -5308,33 +5398,33 @@ public static Val GetServerInfo(IHost H, Val self, Val[] args)
         var __out_ServerName = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["ServerName"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_0020:
         L["CallFunc_StringExplode_OutputStrings"] = H.MakeArray(new Val[] {  });
     L_002B:
-        _ = H.Call("StringExplode", new Val[] { self, GetLocal(L, "CallFunc_StringExplode_OutputStrings"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "root_url"), Val.Of("."), Val.Of(0), Val.False });
+        _ = H.Call("StringExplode", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_StringExplode_OutputStrings"), __v => L["CallFunc_StringExplode_OutputStrings"] = __v), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "root_url"), Val.Of("."), Val.Of(0), Val.False });
     L_0066:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_StringExplode_OutputStrings") });
     L_00A1:
-        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Length_ReturnValue"), Val.Of(1)) != 0);
+        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_00C3:
         if (!(GetLocal(L, "CallFunc_NotEqual_IntInt_ReturnValue")).AsBool()) goto L_015D;
     L_00D1:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_00F1:
         L["CallFunc_StringExplode_OutputStrings"] = H.MakeArray(new Val[] {  });
     L_00FC:
-        _ = H.Call("StringExplode", new Val[] { self, GetLocal(L, "CallFunc_StringExplode_OutputStrings"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "root_url"), Val.Of("."), Val.Of(0), Val.False });
+        _ = H.Call("StringExplode", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_StringExplode_OutputStrings"), __v => L["CallFunc_StringExplode_OutputStrings"] = __v), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "root_url"), Val.Of("."), Val.Of(0), Val.False });
     L_0137:
         L["ServerName"] = H.ArrayGet(GetLocal(L, "CallFunc_StringExplode_OutputStrings"), (int)(Val.Of(1)).AsInt());
     L_0158:
         goto L_021B;
     L_015D:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_017D:
-        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "root_url"), Val.Of("//"), GetLocal(L, "CallFunc_Split_LeftS"), GetLocal(L, "CallFunc_Split_RightS"), Val.Of(1), Val.Of(0) });
+        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "root_url"), Val.Of("//"), Val.Out(GetLocal(L, "CallFunc_Split_LeftS"), __v => L["CallFunc_Split_LeftS"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS"), __v => L["CallFunc_Split_RightS"] = __v), Val.Of(1), Val.Of(0) });
     L_01CA:
-        L["CallFunc_Split_ReturnValue_1"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Split_RightS"), Val.Of(":"), GetLocal(L, "CallFunc_Split_LeftS_1"), GetLocal(L, "CallFunc_Split_RightS_1"), Val.Of(1), Val.Of(0) });
+        L["CallFunc_Split_ReturnValue_1"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Split_RightS"), Val.Of(":"), Val.Out(GetLocal(L, "CallFunc_Split_LeftS_1"), __v => L["CallFunc_Split_LeftS_1"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS_1"), __v => L["CallFunc_Split_RightS_1"] = __v), Val.Of(1), Val.Of(0) });
     L_0200:
         L["ServerName"] = GetLocal(L, "CallFunc_Split_LeftS_1");
     L_021B:
@@ -5363,7 +5453,7 @@ public static Val GetServerLocalizationString(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_Conv_StringToName_ReturnValue"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "str") });
     L_0025:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("localizationOfServerStrings"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("localizationOfServerStrings"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
     L_006A:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_00AC;
     L_0078:
@@ -5403,9 +5493,9 @@ public static Val GetStarterTutorialFaction(IHost H, Val self, Val[] args)
     L_000A:
         __ef.Push(147);
     L_000F:
-        _ = H.Call("GetKardsGameInstancePure", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstancePure", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), __v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
     L_002F:
-        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "usa_level"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of((H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "usa_level")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0070:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue_1")).AsBool())
         {
@@ -5423,9 +5513,9 @@ public static Val GetStarterTutorialFaction(IHost H, Val self, Val[] args)
     L_008E:
         goto L_012B;
     L_0093:
-        _ = H.Call("GetKardsGameInstancePure", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstancePure", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), __v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
     L_00B3:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "germany_level"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "germany_level")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_00F4:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool())
         {
@@ -5469,7 +5559,7 @@ public static Val GetTargetPointByTag(IHost H, Val self, Val[] args)
     L_0005:
         L["CallFunc_GetAllActorsOfClass_OutActors"] = H.MakeArray(new Val[] {  });
     L_0010:
-        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("TargetPoint"), Val.Out(__v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
+        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("TargetPoint"), Val.Out(GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), __v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
     L_0035:
         L["Temp_int_Loop_Counter_Variable"] = Val.Of(0);
     L_004C:
@@ -5477,7 +5567,7 @@ public static Val GetTargetPointByTag(IHost H, Val self, Val[] args)
     L_0063:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors") });
     L_009E:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00C4:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_01B9;
     L_00D2:
@@ -5485,7 +5575,7 @@ public static Val GetTargetPointByTag(IHost H, Val self, Val[] args)
     L_00ED:
         __ef.Push(630);
     L_00F2:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_012D:
         L["CallFunc_ActorHasTag_ReturnValue"] = H.Call("ActorHasTag", new Val[] { GetLocal(L, "CallFunc_Array_Get_Item"), GetLocal(L, "Tag") });
     L_0160:
@@ -5500,7 +5590,7 @@ public static Val GetTargetPointByTag(IHost H, Val self, Val[] args)
             }
         }
     L_016A:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_01A5:
         L["_locator"] = GetLocal(L, "CallFunc_Array_Get_Item");
     L_01B8:
@@ -5543,6 +5633,149 @@ public static Val GetTargetPointByTag(IHost H, Val self, Val[] args)
 }
 
 
+// ---- getTimeNowWithOverride ----
+public static Val getTimeNowWithOverride(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["useClientTime"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
+        var __out_timeNow = args.Length > 2 ? args[2].As<Action<Val>>() : null;
+        L["timeNow"] = args.Length > 2 ? args[2].In : Val.Nothing;
+    L_0000:
+        _ = H.Call("Get Is Server Config", new Val[] { self, Val.Of("force_use_client_time"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Is_Server_Config_KeyTrue"), __v => L["CallFunc_Get_Is_Server_Config_KeyTrue"] = __v) });
+    L_0037:
+        L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "useClientTime")).AsBool() || (GetLocal(L, "CallFunc_Get_Is_Server_Config_KeyTrue")).AsBool());
+    L_005D:
+        if (!(GetLocal(L, "CallFunc_BooleanOR_ReturnValue")).AsBool()) goto L_00A7;
+    L_006B:
+        L["CallFunc_UtcNow_ReturnValue"] = H.Call("UtcNow", new Val[] { Val.Ref("KismetMathLibrary") });
+    L_0087:
+        L["timeNow"] = GetLocal(L, "CallFunc_UtcNow_ReturnValue");
+    L_00A2:
+        goto L_00E2;
+    L_00A7:
+        _ = H.Call("Get Server UTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC"), __v => L["CallFunc_Get_Server_UTC_serverUTC"] = __v) });
+    L_00C7:
+        L["timeNow"] = GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC");
+    L_00E2:
+        goto __halt;
+    L_00E4:
+        goto __halt;
+    __halt:
+        __out_timeNow?.Invoke(L["timeNow"]);
+        return __ret;
+}
+
+
+// ---- getTimeSinceLastRotation ----
+public static Val getTimeSinceLastRotation(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
+        var __out_daysSinceLastRotation = args.Length > 1 ? args[1].As<Action<Val>>() : null;
+        L["daysSinceLastRotation"] = args.Length > 1 ? args[1].In : Val.Nothing;
+    L_0000:
+        __ef.Push(976);
+    L_0005:
+        L["CallFunc_MakeTimespan_ReturnValue"] = H.Call("MakeTimespan", new Val[] { Val.Ref("KismetMathLibrary"), Val.Of(9999), Val.Of(0), Val.Of(0), Val.Of(0), Val.Of(0) });
+    L_003A:
+        L["timeSinceLastRotation"] = GetLocal(L, "CallFunc_MakeTimespan_ReturnValue");
+    L_0055:
+        L["CallFunc_GetDataTableRowNames_OutRowNames"] = H.MakeArray(new Val[] {  });
+    L_0060:
+        _ = H.Call("GetDataTableRowNames", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("DT_SetRotations"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowNames_OutRowNames"), __v => L["CallFunc_GetDataTableRowNames_OutRowNames"] = __v) });
+    L_007C:
+        L["Temp_int_Loop_Counter_Variable"] = Val.Of(0);
+    L_0093:
+        L["Temp_int_Array_Index_Variable"] = Val.Of(0);
+    L_00AA:
+        L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetDataTableRowNames_OutRowNames") });
+    L_00E5:
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
+    L_010B:
+        if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_0341;
+    L_0119:
+        L["Temp_int_Array_Index_Variable"] = GetLocal(L, "Temp_int_Loop_Counter_Variable");
+    L_0134:
+        __ef.Push(902);
+    L_0139:
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetDataTableRowNames_OutRowNames"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
+    L_0174:
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("DT_SetRotations"), GetLocal(L, "CallFunc_Array_Get_Item"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+    L_01B9:
+        if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool())
+        {
+            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+            switch (__ef.Pop())
+            {
+                case 902: goto L_0386;
+                case 976: goto L_03D0;
+                default: goto __halt;
+            }
+        }
+    L_01C3:
+        _ = H.Call("getAntiCheatServerUTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC"), __v => L["CallFunc_getAntiCheatServerUTC_serverUTC"] = __v) });
+    L_01E3:
+        L["CallFunc_Subtract_DateTimeDateTime_ReturnValue"] = H.Call("Subtract_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC"), H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "date_9_C317C66846B680A375660AAEE5D9905F") });
+    L_021A:
+        L["CallFunc_Greater_DateTimeDateTime_ReturnValue"] = H.Call("Greater_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC"), H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "date_9_C317C66846B680A375660AAEE5D9905F") });
+    L_0249:
+        L["CallFunc_Less_TimespanTimespan_ReturnValue"] = H.Call("Less_TimespanTimespan", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Subtract_DateTimeDateTime_ReturnValue"), GetLocal(L, "timeSinceLastRotation") });
+    L_026F:
+        L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Less_TimespanTimespan_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_Greater_DateTimeDateTime_ReturnValue")).AsBool());
+    L_0295:
+        L["CallFunc_BooleanAND_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool() && (H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "final_date_set_7_31FD1A6448E0B756123BE1A10F83A4B0")).AsBool());
+    L_02C4:
+        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue_1")).AsBool())
+        {
+            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+            switch (__ef.Pop())
+            {
+                case 902: goto L_0386;
+                case 976: goto L_03D0;
+                default: goto __halt;
+            }
+        }
+    L_02CE:
+        _ = H.Call("getAntiCheatServerUTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC"), __v => L["CallFunc_getAntiCheatServerUTC_serverUTC"] = __v) });
+    L_02EE:
+        L["CallFunc_Subtract_DateTimeDateTime_ReturnValue"] = H.Call("Subtract_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC"), H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "date_9_C317C66846B680A375660AAEE5D9905F") });
+    L_0325:
+        L["timeSinceLastRotation"] = GetLocal(L, "CallFunc_Subtract_DateTimeDateTime_ReturnValue");
+    L_0340:
+        if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+        switch (__ef.Pop())
+        {
+            case 902: goto L_0386;
+            case 976: goto L_03D0;
+            default: goto __halt;
+        }
+    L_0341:
+        L["CallFunc_GetDays_ReturnValue"] = H.Call("GetDays", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "timeSinceLastRotation") });
+    L_0366:
+        L["daysSinceLastRotation"] = GetLocal(L, "CallFunc_GetDays_ReturnValue");
+    L_0381:
+        goto L_03D0;
+    L_0386:
+        L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "Temp_int_Loop_Counter_Variable") + Val.Of(1));
+    L_03B0:
+        L["Temp_int_Loop_Counter_Variable"] = GetLocal(L, "CallFunc_Add_IntInt_ReturnValue");
+    L_03CB:
+        goto L_00AA;
+    L_03D0:
+        goto __halt;
+    L_03D2:
+        goto __halt;
+    __halt:
+        __out_daysSinceLastRotation?.Invoke(L["daysSinceLastRotation"]);
+        return __ret;
+}
+
+
 // ---- GetTournamentByID ----
 public static Val GetTournamentByID(IHost H, Val self, Val[] args)
 {
@@ -5560,11 +5793,11 @@ public static Val GetTournamentByID(IHost H, Val self, Val[] args)
     L_001C:
         L["Temp_int_Array_Index_Variable"] = Val.Of(0);
     L_0033:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_0053:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "all_knockout_tourneys") });
     L_00A4:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00CA:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -5581,11 +5814,11 @@ public static Val GetTournamentByID(IHost H, Val self, Val[] args)
     L_00EF:
         __ef.Push(559);
     L_00F4:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_0114:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "all_knockout_tourneys"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "all_knockout_tourneys"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0165:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "id"), GetLocal(L, "tournamentID")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "id")).AsInt().CompareTo((GetLocal(L, "tournamentID")).AsInt()) == 0);
     L_0194:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool())
         {
@@ -5598,9 +5831,9 @@ public static Val GetTournamentByID(IHost H, Val self, Val[] args)
             }
         }
     L_019E:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_01BE:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "all_knockout_tourneys"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "all_knockout_tourneys"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_020F:
         L["tournament"] = GetLocal(L, "CallFunc_Array_Get_Item");
     L_022A:
@@ -5726,7 +5959,7 @@ public static Val GetTournamentTitle(IHost H, Val self, Val[] args)
     L_01DC:
         L["Temp_string_Variable_12"] = Val.Of("EN");
     L_01F2:
-        _ = H.Call("Get Language Enum From Culture String", new Val[] { self, GetLocal(L, "CallFunc_GetCurrentCulture_ReturnValue"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Language_Enum_From_Culture_String_language"] = __v) });
+        _ = H.Call("Get Language Enum From Culture String", new Val[] { self, GetLocal(L, "CallFunc_GetCurrentCulture_ReturnValue"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Language_Enum_From_Culture_String_language"), __v => L["CallFunc_Get_Language_Enum_From_Culture_String_language"] = __v) });
     L_021B:
         L["Temp_byte_Variable"] = GetLocal(L, "CallFunc_Get_Language_Enum_From_Culture_String_language");
     L_0236:
@@ -5759,9 +5992,9 @@ public static Val GetTutorialBP(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_GetAllActorsOfClass_OutActors"] = H.MakeArray(new Val[] {  });
     L_000B:
-        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_BaseTutorial"), Val.Out(__v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
+        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_BaseTutorial"), Val.Out(GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), __v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
     L_0030:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0067:
         L["NewParam"] = GetLocal(L, "CallFunc_Array_Get_Item");
     L_007A:
@@ -5791,35 +6024,35 @@ public static Val GetTypeAsText(IHost H, Val self, Val[] args)
     L_0019:
         __ef.Push(391);
     L_001E:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "type"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "type")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_003D:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_01A7;
     L_004B:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "type"), Val.Of(2)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "type")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_006A:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_021F;
     L_0078:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "type"), Val.Of(3)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "type")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_0097:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0297;
     L_00A5:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "type"), Val.Of(4)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "type")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_00C4:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_030F;
     L_00D2:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "type"), Val.Of(5)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "type")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_00F1:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0387;
     L_00FF:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "type"), Val.Of(6)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "type")).AsInt().CompareTo((Val.Of(6)).AsInt()) != 0);
     L_011E:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_03FF;
     L_012C:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "type"), Val.Of(7)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "type")).AsInt().CompareTo((Val.Of(7)).AsInt()) != 0);
     L_014B:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0477;
     L_0159:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "type"), Val.Of(11)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "type")).AsInt().CompareTo((Val.Of(11)).AsInt()) != 0);
     L_0178:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_04EF;
     L_0186:
@@ -5835,7 +6068,7 @@ public static Val GetTypeAsText(IHost H, Val self, Val[] args)
     L_01A2:
         goto L_0567;
     L_01A7:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue_3"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("tutorialPopups"), Val.Name("tutorial_hq"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow_3"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue_3"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("tutorialPopups"), Val.Name("tutorial_hq"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_3"), __v => L["CallFunc_GetDataTableRowFromName_OutRow_3"] = __v) });
     L_01F0:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue_3")).AsBool())
         {
@@ -5858,7 +6091,7 @@ public static Val GetTypeAsText(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_021F:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue_2"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("tutorialPopups"), Val.Name("tutorial_order"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow_2"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue_2"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("tutorialPopups"), Val.Name("tutorial_order"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_2"), __v => L["CallFunc_GetDataTableRowFromName_OutRow_2"] = __v) });
     L_0268:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue_2")).AsBool())
         {
@@ -5881,7 +6114,7 @@ public static Val GetTypeAsText(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_0297:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue_1"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("tutorialPopups"), Val.Name("tutorial_tank"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow_1"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue_1"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("tutorialPopups"), Val.Name("tutorial_tank"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_1"), __v => L["CallFunc_GetDataTableRowFromName_OutRow_1"] = __v) });
     L_02E0:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue_1")).AsBool())
         {
@@ -5904,7 +6137,7 @@ public static Val GetTypeAsText(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_030F:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("tutorialPopups"), Val.Name("tutorial_fighter"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("tutorialPopups"), Val.Name("tutorial_fighter"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
     L_0358:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool())
         {
@@ -5927,7 +6160,7 @@ public static Val GetTypeAsText(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_0387:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue_4"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("tutorialPopups"), Val.Name("tutorial_bomber"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow_4"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue_4"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("tutorialPopups"), Val.Name("tutorial_bomber"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_4"), __v => L["CallFunc_GetDataTableRowFromName_OutRow_4"] = __v) });
     L_03D0:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue_4")).AsBool())
         {
@@ -5950,7 +6183,7 @@ public static Val GetTypeAsText(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_03FF:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue_6"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("tutorialPopups"), Val.Name("tutorial_infantry"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow_6"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue_6"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("tutorialPopups"), Val.Name("tutorial_infantry"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_6"), __v => L["CallFunc_GetDataTableRowFromName_OutRow_6"] = __v) });
     L_0448:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue_6")).AsBool())
         {
@@ -5973,7 +6206,7 @@ public static Val GetTypeAsText(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_0477:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue_7"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("tutorialPopups"), Val.Name("tutorial_artillery"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow_7"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue_7"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("tutorialPopups"), Val.Name("tutorial_artillery"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_7"), __v => L["CallFunc_GetDataTableRowFromName_OutRow_7"] = __v) });
     L_04C0:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue_7")).AsBool())
         {
@@ -5996,7 +6229,7 @@ public static Val GetTypeAsText(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_04EF:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue_5"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("tutorialPopups"), Val.Name("tutorial_counter"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow_5"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue_5"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("tutorialPopups"), Val.Name("tutorial_counter"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_5"), __v => L["CallFunc_GetDataTableRowFromName_OutRow_5"] = __v) });
     L_0538:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue_5")).AsBool())
         {
@@ -6038,7 +6271,7 @@ public static Val GetUnlockingInfoForFaction(IHost H, Val self, Val[] args)
         L["isTutorial"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["__WorldContext"] = args.Length > 2 ? args[2] : Val.Nothing;
         var __out_Out_Row = args.Length > 3 ? args[3].As<Action<Val>>() : null;
-        L["Out Row"] = Val.Nothing;
+        L["Out Row"] = args.Length > 3 ? args[3].In : Val.Nothing;
     L_0000:
         L["Temp_bool_Variable"] = GetLocal(L, "isTutorial");
     L_0013:
@@ -6098,7 +6331,7 @@ public static Val GetUnlockingInfoForFaction(IHost H, Val self, Val[] args)
     L_0350:
         L["Temp_name_Variable_25"] = Val.Name("None");
     L_036F:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("unlockingTutorials"), Val.Switch(GetLocal(L, "Temp_bool_Variable"), new[] { ValueTuple.Create(Val.False, Val.Switch(GetLocal(L, "Temp_byte_Variable_1"), new[] { ValueTuple.Create(Val.Of(0), GetLocal(L, "Temp_name_Variable_25")), ValueTuple.Create(Val.Of(1), GetLocal(L, "Temp_name_Variable_24")), ValueTuple.Create(Val.Of(2), GetLocal(L, "Temp_name_Variable_23")), ValueTuple.Create(Val.Of(3), GetLocal(L, "Temp_name_Variable_22")), ValueTuple.Create(Val.Of(4), GetLocal(L, "Temp_name_Variable_21")), ValueTuple.Create(Val.Of(5), GetLocal(L, "Temp_name_Variable_20")), ValueTuple.Create(Val.Of(6), GetLocal(L, "Temp_name_Variable_19")), ValueTuple.Create(Val.Of(7), GetLocal(L, "Temp_name_Variable_18")), ValueTuple.Create(Val.Of(8), GetLocal(L, "Temp_name_Variable_17")), ValueTuple.Create(Val.Of(9), GetLocal(L, "Temp_name_Variable_16")), ValueTuple.Create(Val.Of(10), GetLocal(L, "Temp_name_Variable_15")), ValueTuple.Create(Val.Of(11), GetLocal(L, "Temp_name_Variable_14")), ValueTuple.Create(Val.Of(12), GetLocal(L, "Temp_name_Variable_13")) }, GetLocal(L, "K2Node_Select_Default_1"))), ValueTuple.Create(Val.True, Val.Switch(GetLocal(L, "Temp_byte_Variable"), new[] { ValueTuple.Create(Val.Of(0), GetLocal(L, "Temp_name_Variable_12")), ValueTuple.Create(Val.Of(1), GetLocal(L, "Temp_name_Variable_11")), ValueTuple.Create(Val.Of(2), GetLocal(L, "Temp_name_Variable_10")), ValueTuple.Create(Val.Of(3), GetLocal(L, "Temp_name_Variable_9")), ValueTuple.Create(Val.Of(4), GetLocal(L, "Temp_name_Variable_8")), ValueTuple.Create(Val.Of(5), GetLocal(L, "Temp_name_Variable_7")), ValueTuple.Create(Val.Of(6), GetLocal(L, "Temp_name_Variable_6")), ValueTuple.Create(Val.Of(7), GetLocal(L, "Temp_name_Variable_5")), ValueTuple.Create(Val.Of(8), GetLocal(L, "Temp_name_Variable_4")), ValueTuple.Create(Val.Of(9), GetLocal(L, "Temp_name_Variable_3")), ValueTuple.Create(Val.Of(10), GetLocal(L, "Temp_name_Variable_2")), ValueTuple.Create(Val.Of(11), GetLocal(L, "Temp_name_Variable_1")), ValueTuple.Create(Val.Of(12), GetLocal(L, "Temp_name_Variable")) }, GetLocal(L, "K2Node_Select_Default"))) }, GetLocal(L, "K2Node_Select_Default_2")), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("unlockingTutorials"), Val.Switch(GetLocal(L, "Temp_bool_Variable"), new[] { ValueTuple.Create(Val.False, Val.Switch(GetLocal(L, "Temp_byte_Variable_1"), new[] { ValueTuple.Create(Val.Of(0), GetLocal(L, "Temp_name_Variable_25")), ValueTuple.Create(Val.Of(1), GetLocal(L, "Temp_name_Variable_24")), ValueTuple.Create(Val.Of(2), GetLocal(L, "Temp_name_Variable_23")), ValueTuple.Create(Val.Of(3), GetLocal(L, "Temp_name_Variable_22")), ValueTuple.Create(Val.Of(4), GetLocal(L, "Temp_name_Variable_21")), ValueTuple.Create(Val.Of(5), GetLocal(L, "Temp_name_Variable_20")), ValueTuple.Create(Val.Of(6), GetLocal(L, "Temp_name_Variable_19")), ValueTuple.Create(Val.Of(7), GetLocal(L, "Temp_name_Variable_18")), ValueTuple.Create(Val.Of(8), GetLocal(L, "Temp_name_Variable_17")), ValueTuple.Create(Val.Of(9), GetLocal(L, "Temp_name_Variable_16")), ValueTuple.Create(Val.Of(10), GetLocal(L, "Temp_name_Variable_15")), ValueTuple.Create(Val.Of(11), GetLocal(L, "Temp_name_Variable_14")), ValueTuple.Create(Val.Of(12), GetLocal(L, "Temp_name_Variable_13")) }, GetLocal(L, "K2Node_Select_Default_1"))), ValueTuple.Create(Val.True, Val.Switch(GetLocal(L, "Temp_byte_Variable"), new[] { ValueTuple.Create(Val.Of(0), GetLocal(L, "Temp_name_Variable_12")), ValueTuple.Create(Val.Of(1), GetLocal(L, "Temp_name_Variable_11")), ValueTuple.Create(Val.Of(2), GetLocal(L, "Temp_name_Variable_10")), ValueTuple.Create(Val.Of(3), GetLocal(L, "Temp_name_Variable_9")), ValueTuple.Create(Val.Of(4), GetLocal(L, "Temp_name_Variable_8")), ValueTuple.Create(Val.Of(5), GetLocal(L, "Temp_name_Variable_7")), ValueTuple.Create(Val.Of(6), GetLocal(L, "Temp_name_Variable_6")), ValueTuple.Create(Val.Of(7), GetLocal(L, "Temp_name_Variable_5")), ValueTuple.Create(Val.Of(8), GetLocal(L, "Temp_name_Variable_4")), ValueTuple.Create(Val.Of(9), GetLocal(L, "Temp_name_Variable_3")), ValueTuple.Create(Val.Of(10), GetLocal(L, "Temp_name_Variable_2")), ValueTuple.Create(Val.Of(11), GetLocal(L, "Temp_name_Variable_1")), ValueTuple.Create(Val.Of(12), GetLocal(L, "Temp_name_Variable")) }, GetLocal(L, "K2Node_Select_Default"))) }, GetLocal(L, "K2Node_Select_Default_2")), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
     L_0586:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_05AF;
     L_0594:
@@ -6122,30 +6355,31 @@ public static Val GetVersionInfo(IHost H, Val self, Val[] args)
         L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
         var __out_Version = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["Version"] = args.Length > 1 ? args[1].In : Val.Nothing;
+        L["VersionSplit"] = H.MakeArray(new Val[] { });
     L_0000:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_0020:
         L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "CallFunc_GetDSession_dSession") });
     L_003D:
         if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_0324;
     L_004B:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession_2"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession_2"), __v => L["CallFunc_GetDSession_dSession_2"] = __v) });
     L_006B:
         L["CallFunc_Len_ReturnValue"] = H.Call("Len", new Val[] { Val.Ref("KismetStringLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession_2"), "changelist") });
     L_00A6:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Len_ReturnValue"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Len_ReturnValue")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_00C8:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0385;
     L_00D6:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession_1"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession_1"), __v => L["CallFunc_GetDSession_dSession_1"] = __v) });
     L_00F6:
         L["CallFunc_StringExplode_OutputStrings"] = H.MakeArray(new Val[] {  });
     L_0101:
-        _ = H.Call("StringExplode", new Val[] { self, GetLocal(L, "CallFunc_StringExplode_OutputStrings"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession_1"), "ProjectVersion"), Val.Of("."), Val.Of(0), Val.False });
+        _ = H.Call("StringExplode", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_StringExplode_OutputStrings"), __v => L["CallFunc_StringExplode_OutputStrings"] = __v), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession_1"), "ProjectVersion"), Val.Of("."), Val.Of(0), Val.False });
     L_013C:
         L["VersionSplit"] = GetLocal(L, "CallFunc_StringExplode_OutputStrings");
     L_0157:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession_1"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession_1"), __v => L["CallFunc_GetDSession_dSession_1"] = __v) });
     L_0177:
         _ = H.Call("Array_Set", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "VersionSplit"), Val.Of(2), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession_1"), "changelist"), Val.False });
     L_01C5:
@@ -6175,7 +6409,7 @@ public static Val GetVersionInfo(IHost H, Val self, Val[] args)
     L_0380:
         goto L_03FB;
     L_0385:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession_2"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession_2"), __v => L["CallFunc_GetDSession_dSession_2"] = __v) });
     L_03A5:
         L["CallFunc_Conv_StringToText_ReturnValue_1"] = H.Call("Conv_StringToText", new Val[] { Val.Ref("KismetTextLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession_2"), "ProjectVersion") });
     L_03E0:
@@ -6202,13 +6436,13 @@ public static Val GetVisualController(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_GetAllActorsOfClass_OutActors"] = H.MakeArray(new Val[] {  });
     L_000B:
-        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_VisualController"), Val.Out(__v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
+        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_VisualController"), Val.Out(GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), __v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
     L_0030:
         L["CallFunc_Array_IsValidIndex_ReturnValue"] = H.Call("Array_IsValidIndex", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0) });
     L_0068:
         if (!(GetLocal(L, "CallFunc_Array_IsValidIndex_ReturnValue")).AsBool()) goto L_00C5;
     L_0076:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_00AD:
         L["MatchController"] = GetLocal(L, "CallFunc_Array_Get_Item");
     L_00C0:
@@ -6242,7 +6476,7 @@ public static Val HandLocationFromSide(IHost H, Val self, Val[] args)
     L_000A:
         __ef.Push(81);
     L_000F:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "side"), Val.Of(1)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of((GetLocal(L, "side")).AsInt().CompareTo((Val.Of(1)).AsInt()) == 0);
     L_002E:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_1")).AsBool())
         {
@@ -6260,7 +6494,7 @@ public static Val HandLocationFromSide(IHost H, Val self, Val[] args)
     L_004C:
         goto L_0111;
     L_0051:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "side"), Val.Of(2)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((GetLocal(L, "side")).AsInt().CompareTo((Val.Of(2)).AsInt()) == 0);
     L_0070:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool())
         {
@@ -6301,11 +6535,11 @@ public static Val HasDoubleXP(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
         var __out_isIt_ = args.Length > 1 ? args[1].As<Action<Val>>() : null;
-        L["isIt?"] = Val.Nothing;
+        L["isIt?"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("Get Server UTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Server_UTC_serverUTC"] = __v) });
+        _ = H.Call("Get Server UTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC"), __v => L["CallFunc_Get_Server_UTC_serverUTC"] = __v) });
     L_0020:
-        _ = H.Call("GetKardsGameInstancePure", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstancePure", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), __v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
     L_0040:
         L["CallFunc_Greater_DateTimeDateTime_ReturnValue"] = H.Call("Greater_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "double_xp_end_date"), GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC") });
     L_0085:
@@ -6330,13 +6564,13 @@ public static Val HasFinishedTutorial(IHost H, Val self, Val[] args)
         var __out_hasFinished = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["hasFinished"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("IsChinaISBN", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_IsChinaISBN_is_ISBN"] = __v) });
+        _ = H.Call("IsChinaISBN", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN"), __v => L["CallFunc_IsChinaISBN_is_ISBN"] = __v) });
     L_0036:
-        _ = H.Call("GetKardsGameInstancePure", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstancePure", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), __v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
     L_0056:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "usa_level"), Val.Of(7)) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "usa_level")).AsInt().CompareTo((Val.Of(7)).AsInt()) >= 0);
     L_0097:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "germany_level"), Val.Of(7)) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue_1"] = Val.Of((H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "germany_level")).AsInt().CompareTo((Val.Of(7)).AsInt()) >= 0);
     L_00D8:
         L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue")).AsBool() || (GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue_1")).AsBool());
     L_00FE:
@@ -6369,7 +6603,7 @@ public static Val InTournamentLobby(IHost H, Val self, Val[] args)
         var __out_inLobby = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["inLobby"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_0020:
         L["inLobby"] = H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "KnockoutStatus"), "waitingForKnockout_1_0D2BD26D4F9DAF6A0DDBE29CCFF7AD13");
     L_0052:
@@ -6393,17 +6627,17 @@ public static Val isCardBlacklisted(IHost H, Val self, Val[] args)
         var __out_itIs = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["itIs"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetLogic", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetLogic_Logic"] = __v) });
+        _ = H.Call("GetLogic", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetLogic_Logic"), __v => L["CallFunc_GetLogic_Logic"] = __v) });
     L_0020:
-        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetLogic_Logic"), "blacklistedCards"), GetLocal(L, "cardName"), GetLocal(L, "CallFunc_Map_Find_Value") });
+        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetLogic_Logic"), "blacklistedCards"), GetLocal(L, "cardName"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value"), __v => L["CallFunc_Map_Find_Value"] = __v) });
     L_007B:
         if (!(GetLocal(L, "CallFunc_Map_Find_ReturnValue")).AsBool()) goto L_0162;
     L_0089:
-        _ = H.Call("getAntiCheatServerUTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_getAntiCheatServerUTC_serverUTC"] = __v) });
+        _ = H.Call("getAntiCheatServerUTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC"), __v => L["CallFunc_getAntiCheatServerUTC_serverUTC"] = __v) });
     L_00A9:
-        _ = H.Call("GetLogic", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetLogic_Logic"] = __v) });
+        _ = H.Call("GetLogic", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetLogic_Logic"), __v => L["CallFunc_GetLogic_Logic"] = __v) });
     L_00C9:
-        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetLogic_Logic"), "blacklistedCards"), GetLocal(L, "cardName"), GetLocal(L, "CallFunc_Map_Find_Value") });
+        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetLogic_Logic"), "blacklistedCards"), GetLocal(L, "cardName"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value"), __v => L["CallFunc_Map_Find_Value"] = __v) });
     L_0124:
         L["CallFunc_GreaterEqual_DateTimeDateTime_ReturnValue"] = H.Call("GreaterEqual_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Map_Find_Value"), GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC") });
     L_014A:
@@ -6439,11 +6673,11 @@ public static Val isCardComingBackFromReservedSoon(IHost H, Val self, Val[] args
     L_001C:
         L["Temp_int_Array_Index_Variable"] = Val.Of(0);
     L_0033:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_0053:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "cards_reserve_changes") });
     L_00A4:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00CA:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_0292;
     L_00D8:
@@ -6451,11 +6685,11 @@ public static Val isCardComingBackFromReservedSoon(IHost H, Val self, Val[] args
     L_00F3:
         __ef.Push(674);
     L_00F8:
-        _ = H.Call("getAntiCheatServerUTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_getAntiCheatServerUTC_serverUTC"] = __v) });
+        _ = H.Call("getAntiCheatServerUTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC"), __v => L["CallFunc_getAntiCheatServerUTC_serverUTC"] = __v) });
     L_0118:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_0138:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "cards_reserve_changes"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "cards_reserve_changes"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0189:
         L["CallFunc_Less_DateTimeDateTime_ReturnValue"] = H.Call("Less_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "activation_date") });
     L_01B8:
@@ -6470,9 +6704,9 @@ public static Val isCardComingBackFromReservedSoon(IHost H, Val self, Val[] args
             }
         }
     L_01C2:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_01E2:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "cards_reserve_changes"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "cards_reserve_changes"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0233:
         L["CallFunc_Set_Contains_ReturnValue"] = H.Call("Set_Contains", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "coming_back"), GetLocal(L, "cardName") });
     L_0278:
@@ -6521,17 +6755,17 @@ public static Val isCardLocked(IHost H, Val self, Val[] args)
         var __out_isLocked = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["isLocked"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_0020:
-        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "locked_cards"), GetLocal(L, "cardName"), GetLocal(L, "CallFunc_Map_Find_Value") });
+        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "locked_cards"), GetLocal(L, "cardName"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value"), __v => L["CallFunc_Map_Find_Value"] = __v) });
     L_007B:
         if (!(GetLocal(L, "CallFunc_Map_Find_ReturnValue")).AsBool()) goto L_0162;
     L_0089:
-        _ = H.Call("getAntiCheatServerUTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_getAntiCheatServerUTC_serverUTC"] = __v) });
+        _ = H.Call("getAntiCheatServerUTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC"), __v => L["CallFunc_getAntiCheatServerUTC_serverUTC"] = __v) });
     L_00A9:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_00C9:
-        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "locked_cards"), GetLocal(L, "cardName"), GetLocal(L, "CallFunc_Map_Find_Value") });
+        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "locked_cards"), GetLocal(L, "cardName"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value"), __v => L["CallFunc_Map_Find_Value"] = __v) });
     L_0124:
         L["CallFunc_Greater_DateTimeDateTime_ReturnValue"] = H.Call("Greater_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Map_Find_Value"), GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC") });
     L_014A:
@@ -6561,138 +6795,127 @@ public static Val isCardReserved(IHost H, Val self, Val[] args)
         var __out_isReserved = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["isReserved"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        __ef.Push(1538);
+        __ef.Push(1394);
     L_0005:
-        L["Temp_int_Loop_Counter_Variable"] = Val.Of(0);
-    L_001C:
-        L["Temp_int_Array_Index_Variable"] = Val.Of(0);
-    L_0033:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
-    L_0053:
-        L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "cards_reserve_changes") });
-    L_00A4:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
-    L_00CA:
-        if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_04B2;
-    L_00D8:
-        L["Temp_int_Array_Index_Variable"] = GetLocal(L, "Temp_int_Loop_Counter_Variable");
-    L_00F3:
-        __ef.Push(1441);
-    L_00F8:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
-    L_0118:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "cards_reserve_changes"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
-    L_0169:
-        L["CallFunc_Set_Contains_ReturnValue"] = H.Call("Set_Contains", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "to_be_reserved"), GetLocal(L, "cardName") });
-    L_01AE:
-        L["CallFunc_Set_Contains_ReturnValue_1"] = H.Call("Set_Contains", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "coming_back"), GetLocal(L, "cardName") });
-    L_01F3:
-        L["CallFunc_BooleanOR_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_Set_Contains_ReturnValue")).AsBool() || (GetLocal(L, "CallFunc_Set_Contains_ReturnValue_1")).AsBool());
-    L_0219:
-        if (!(GetLocal(L, "CallFunc_BooleanOR_ReturnValue_1")).AsBool())
-        {
-            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
-            switch (__ef.Pop())
-            {
-                case 1441: goto L_05A1;
-                case 1538: goto L_0602;
-                default: goto __halt;
-            }
-        }
-    L_0223:
-        _ = H.Call("getAntiCheatServerUTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_getAntiCheatServerUTC_serverUTC"] = __v) });
-    L_0243:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
-    L_0263:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "cards_reserve_changes"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
-    L_02B4:
-        L["CallFunc_LessEqual_DateTimeDateTime_ReturnValue"] = H.Call("LessEqual_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "activation_date"), GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC") });
-    L_02E3:
-        L["CallFunc_GreaterEqual_DateTimeDateTime_ReturnValue"] = H.Call("GreaterEqual_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "activation_date"), GetLocal(L, "_lastestActiveChanges") });
-    L_0312:
-        L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_LessEqual_DateTimeDateTime_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_GreaterEqual_DateTimeDateTime_ReturnValue")).AsBool());
-    L_0338:
-        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool())
-        {
-            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
-            switch (__ef.Pop())
-            {
-                case 1441: goto L_05A1;
-                case 1538: goto L_0602;
-                default: goto __halt;
-            }
-        }
-    L_0342:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
-    L_0362:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "cards_reserve_changes"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
-    L_03B3:
-        L["_lastestActiveChanges"] = H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "activation_date");
-    L_03D7:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
-    L_03F7:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "cards_reserve_changes"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
-    L_0448:
-        L["CallFunc_Set_Contains_ReturnValue"] = H.Call("Set_Contains", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "to_be_reserved"), GetLocal(L, "cardName") });
-    L_048D:
-        if (!(GetLocal(L, "CallFunc_Set_Contains_ReturnValue")).AsBool()) goto L_05EB;
-    L_049B:
-        L["_isMovedToReserved"] = Val.True;
-    L_04A6:
-        L["_isComingBack"] = Val.False;
-    L_04B1:
-        if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
-        switch (__ef.Pop())
-        {
-            case 1441: goto L_05A1;
-            case 1538: goto L_0602;
-            default: goto __halt;
-        }
-    L_04B2:
-        L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "_isMovedToReserved")).AsBool() || (GetLocal(L, "_isComingBack")).AsBool());
-    L_04D8:
-        if (!(GetLocal(L, "CallFunc_BooleanOR_ReturnValue")).AsBool()) goto L_04FE;
-    L_04E6:
-        L["isReserved"] = GetLocal(L, "_isMovedToReserved");
-    L_04F9:
-        goto L_0602;
-    L_04FE:
         L["CallFunc_GetStaticCard_ReturnValue"] = H.Call("GetStaticCard", new Val[] { self, GetLocal(L, "cardName") });
-    L_051B:
-        L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "CallFunc_GetStaticCard_ReturnValue") });
-    L_0538:
-        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_0591;
-    L_0546:
-        L["CallFunc_GetStaticCard_ReturnValue"] = H.Call("GetStaticCard", new Val[] { self, GetLocal(L, "cardName") });
-    L_0563:
-        L["isReserved"] = H.GetMember(GetLocal(L, "CallFunc_GetStaticCard_ReturnValue"), "isReserved");
-    L_058C:
-        goto L_0602;
-    L_0591:
+    L_0022:
+        if (!(H.GetMember(GetLocal(L, "CallFunc_GetStaticCard_ReturnValue"), "isInPermanentPool")).AsBool()) goto L_0056;
+    L_0046:
         L["isReserved"] = Val.False;
-    L_059C:
-        goto L_0602;
-    L_05A1:
-        L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "Temp_int_Loop_Counter_Variable") + Val.Of(1));
-    L_05CB:
-        L["Temp_int_Loop_Counter_Variable"] = GetLocal(L, "CallFunc_Add_IntInt_ReturnValue");
-    L_05E6:
-        goto L_0033;
-    L_05EB:
-        L["_isMovedToReserved"] = Val.False;
-    L_05F6:
-        L["_isComingBack"] = Val.True;
-    L_0601:
-        if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
-        switch (__ef.Pop())
+    L_0051:
+        goto L_0572;
+    L_0056:
+        _ = H.Call("GetStaticRotationSet", new Val[] { self, GetLocal(L, "cardName"), Val.Out(GetLocal(L, "CallFunc_GetStaticRotationSet_cardSet"), __v => L["CallFunc_GetStaticRotationSet_cardSet"] = __v) });
+    L_0072:
+        L["rotationSet"] = GetLocal(L, "CallFunc_GetStaticRotationSet_cardSet");
+    L_008D:
+        __ef.Push(914);
+    L_0092:
+        L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
+    L_00AF:
+        L["CallFunc_GetJsonObject_ReturnValue"] = H.Call("GetJsonObject", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of("dev_set_rotations"), Val.Out(GetLocal(L, "CallFunc_GetJsonObject_Value"), __v => L["CallFunc_GetJsonObject_Value"] = __v) });
+    L_00F5:
+        if (!(GetLocal(L, "CallFunc_GetJsonObject_ReturnValue")).AsBool())
         {
-            case 1441: goto L_05A1;
-            case 1538: goto L_0602;
-            default: goto __halt;
+            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+            switch (__ef.Pop())
+            {
+                case 914: goto L_0392;
+                case 1394: goto L_0572;
+                default: goto __halt;
+            }
         }
-    L_0602:
+    L_00FF:
+        L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
+    L_011C:
+        L["CallFunc_GetJsonObject_ReturnValue"] = H.Call("GetJsonObject", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of("dev_set_rotations"), Val.Out(GetLocal(L, "CallFunc_GetJsonObject_Value"), __v => L["CallFunc_GetJsonObject_Value"] = __v) });
+    L_0162:
+        L["CallFunc_ToString_ReturnValue"] = H.Call("ToString", new Val[] { self, GetLocal(L, "CallFunc_GetJsonObject_Value"), Val.Out(GetLocal(L, "CallFunc_ToString_OutJsonString"), __v => L["CallFunc_ToString_OutJsonString"] = __v) });
+    L_0188:
+        if (!(GetLocal(L, "CallFunc_ToString_ReturnValue")).AsBool())
+        {
+            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+            switch (__ef.Pop())
+            {
+                case 914: goto L_0392;
+                case 1394: goto L_0572;
+                default: goto __halt;
+            }
+        }
+    L_0192:
+        L["CallFunc_GetEnumeratorUserFriendlyName_ReturnValue"] = H.Call("GetEnumeratorUserFriendlyName", new Val[] { Val.Ref("KismetNodeHelperLibrary"), Val.Ref("ECardSetEnum"), GetLocal(L, "rotationSet") });
+    L_01C0:
+        L["CallFunc_Conv_StringToJsonObject_ReturnValue"] = H.Call("Conv_StringToJsonObject", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_ToString_OutJsonString") });
+    L_01E5:
+        L["CallFunc_JsonHasField_ReturnValue"] = H.Call("JsonHasField", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_StringToJsonObject_ReturnValue"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue") });
+    L_020B:
+        if (!(GetLocal(L, "CallFunc_JsonHasField_ReturnValue")).AsBool())
+        {
+            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+            switch (__ef.Pop())
+            {
+                case 914: goto L_0392;
+                case 1394: goto L_0572;
+                default: goto __halt;
+            }
+        }
+    L_0215:
+        _ = H.Call("getAntiCheatServerUTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC"), __v => L["CallFunc_getAntiCheatServerUTC_serverUTC"] = __v) });
+    L_0235:
+        L["CallFunc_GetEnumeratorUserFriendlyName_ReturnValue"] = H.Call("GetEnumeratorUserFriendlyName", new Val[] { Val.Ref("KismetNodeHelperLibrary"), Val.Ref("ECardSetEnum"), GetLocal(L, "rotationSet") });
+    L_0263:
+        L["CallFunc_Conv_StringToJsonObject_ReturnValue"] = H.Call("Conv_StringToJsonObject", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_ToString_OutJsonString") });
+    L_0288:
+        L["CallFunc_Conv_JsonObjectToJsonValue_ReturnValue"] = H.Call("Conv_JsonObjectToJsonValue", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_StringToJsonObject_ReturnValue"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue") });
+    L_02B6:
+        L["CallFunc_Conv_JsonValueToObject_ReturnValue"] = H.Call("Conv_JsonValueToObject", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_JsonObjectToJsonValue_ReturnValue") });
+    L_02DB:
+        L["CallFunc_Conv_JsonObjectToJsonValue_ReturnValue_1"] = H.Call("Conv_JsonObjectToJsonValue", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_JsonValueToObject_ReturnValue"), Val.Of("date") });
+    L_0306:
+        L["CallFunc_Conv_JsonValueToString_ReturnValue"] = H.Call("Conv_JsonValueToString", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_JsonObjectToJsonValue_ReturnValue_1") });
+    L_032B:
+        _ = H.Call("exportedDateTimeStringToDateTime", new Val[] { self, GetLocal(L, "CallFunc_Conv_JsonValueToString_ReturnValue"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_exportedDateTimeStringToDateTime_dateTime"), __v => L["CallFunc_exportedDateTimeStringToDateTime_dateTime"] = __v) });
+    L_0354:
+        L["CallFunc_Greater_DateTimeDateTime_ReturnValue_1"] = H.Call("Greater_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC"), GetLocal(L, "CallFunc_exportedDateTimeStringToDateTime_dateTime") });
+    L_037A:
+        L["isReserved"] = GetLocal(L, "CallFunc_Greater_DateTimeDateTime_ReturnValue_1");
+    L_038D:
+        goto L_0572;
+    L_0392:
+        L["CallFunc_GetEnumeratorUserFriendlyName_ReturnValue_1"] = H.Call("GetEnumeratorUserFriendlyName", new Val[] { Val.Ref("KismetNodeHelperLibrary"), Val.Ref("ECardSetEnum"), GetLocal(L, "rotationSet") });
+    L_03C0:
+        L["CallFunc_Conv_StringToName_ReturnValue"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue_1") });
+    L_03E5:
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("DT_SetRotations"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+    L_042A:
+        if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_04B6;
+    L_0438:
+        if (!(H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "final_date_set_7_31FD1A6448E0B756123BE1A10F83A4B0")).AsBool()) goto L_04C6;
+    L_044F:
+        _ = H.Call("getAntiCheatServerUTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC_2"), __v => L["CallFunc_getAntiCheatServerUTC_serverUTC_2"] = __v) });
+    L_046F:
+        L["CallFunc_Greater_DateTimeDateTime_ReturnValue"] = H.Call("Greater_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC_2"), H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "date_9_C317C66846B680A375660AAEE5D9905F") });
+    L_049E:
+        L["isReserved"] = GetLocal(L, "CallFunc_Greater_DateTimeDateTime_ReturnValue");
+    L_04B1:
+        goto L_0572;
+    L_04B6:
+        L["isReserved"] = Val.False;
+    L_04C1:
+        goto L_0572;
+    L_04C6:
+        _ = H.Call("getAntiCheatServerUTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC_1"), __v => L["CallFunc_getAntiCheatServerUTC_serverUTC_1"] = __v) });
+    L_04E6:
+        L["CallFunc_GetYear_ReturnValue"] = H.Call("GetYear", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC_1") });
+    L_050B:
+        L["CallFunc_GetYear_ReturnValue_1"] = H.Call("GetYear", new Val[] { Val.Ref("KismetMathLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "date_9_C317C66846B680A375660AAEE5D9905F") });
+    L_0539:
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_GetYear_ReturnValue")).AsInt().CompareTo((GetLocal(L, "CallFunc_GetYear_ReturnValue_1")).AsInt()) > 0);
+    L_055F:
+        L["isReserved"] = GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue");
+    L_0572:
         goto __halt;
-    L_0604:
+    L_0574:
         goto __halt;
     __halt:
         __out_isReserved?.Invoke(L["isReserved"]);
@@ -6711,76 +6934,112 @@ public static Val IsCardToBeReservedSoon(IHost H, Val self, Val[] args)
         var __out_toBeReservedSoon = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["toBeReservedSoon"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        __ef.Push(748);
-    L_0005:
-        L["Temp_int_Loop_Counter_Variable"] = Val.Of(0);
-    L_001C:
-        L["Temp_int_Array_Index_Variable"] = Val.Of(0);
-    L_0033:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
-    L_0053:
-        L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "cards_reserve_changes") });
-    L_00A4:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
-    L_00CA:
-        if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_0292;
-    L_00D8:
-        L["Temp_int_Array_Index_Variable"] = GetLocal(L, "Temp_int_Loop_Counter_Variable");
-    L_00F3:
-        __ef.Push(674);
-    L_00F8:
-        _ = H.Call("getAntiCheatServerUTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_getAntiCheatServerUTC_serverUTC"] = __v) });
-    L_0118:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
-    L_0138:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "cards_reserve_changes"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
-    L_0189:
-        L["CallFunc_Less_DateTimeDateTime_ReturnValue"] = H.Call("Less_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "activation_date") });
-    L_01B8:
-        if (!(GetLocal(L, "CallFunc_Less_DateTimeDateTime_ReturnValue")).AsBool())
-        {
-            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
-            switch (__ef.Pop())
-            {
-                case 674: goto L_02A2;
-                case 748: goto L_02EC;
-                default: goto __halt;
-            }
-        }
-    L_01C2:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
-    L_01E2:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "cards_reserve_changes"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
-    L_0233:
-        L["CallFunc_Set_Contains_ReturnValue"] = H.Call("Set_Contains", new Val[] { Val.Ref("BlueprintSetLibrary"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "to_be_reserved"), GetLocal(L, "cardName") });
-    L_0278:
-        if (!(GetLocal(L, "CallFunc_Set_Contains_ReturnValue")).AsBool())
-        {
-            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
-            switch (__ef.Pop())
-            {
-                case 674: goto L_02A2;
-                case 748: goto L_02EC;
-                default: goto __halt;
-            }
-        }
-    L_0282:
-        L["toBeReservedSoon"] = Val.True;
-    L_028D:
-        goto L_02EC;
-    L_0292:
+        L["CONST_GRACE_PERIOD_BEFORE_ROTATING_IN_DAYS"] = Val.Of(28);
+    L_0017:
+        L["CallFunc_GetStaticCard_ReturnValue"] = H.Call("GetStaticCard", new Val[] { self, GetLocal(L, "cardName") });
+    L_0034:
+        if (!(H.GetMember(GetLocal(L, "CallFunc_GetStaticCard_ReturnValue"), "isInPermanentPool")).AsBool()) goto L_0068;
+    L_0058:
         L["toBeReservedSoon"] = Val.False;
-    L_029D:
-        goto L_02EC;
-    L_02A2:
-        L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "Temp_int_Loop_Counter_Variable") + Val.Of(1));
-    L_02CC:
-        L["Temp_int_Loop_Counter_Variable"] = GetLocal(L, "CallFunc_Add_IntInt_ReturnValue");
-    L_02E7:
-        goto L_0033;
-    L_02EC:
+    L_0063:
+        goto L_0679;
+    L_0068:
+        _ = H.Call("GetStaticRotationSet", new Val[] { self, GetLocal(L, "cardName"), Val.Out(GetLocal(L, "CallFunc_GetStaticRotationSet_cardSet"), __v => L["CallFunc_GetStaticRotationSet_cardSet"] = __v) });
+    L_0084:
+        L["rotationSet"] = GetLocal(L, "CallFunc_GetStaticRotationSet_cardSet");
+    L_009F:
+        L["CallFunc_MakeTimespan_ReturnValue"] = H.Call("MakeTimespan", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CONST_GRACE_PERIOD_BEFORE_ROTATING_IN_DAYS"), Val.Of(0), Val.Of(0), Val.Of(0), Val.Of(0) });
+    L_00D8:
+        L["grace_period_timespan"] = GetLocal(L, "CallFunc_MakeTimespan_ReturnValue");
+    L_00F3:
+        L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
+    L_0110:
+        L["CallFunc_GetJsonObject_ReturnValue"] = H.Call("GetJsonObject", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of("dev_set_rotations"), Val.Out(GetLocal(L, "CallFunc_GetJsonObject_Value"), __v => L["CallFunc_GetJsonObject_Value"] = __v) });
+    L_0156:
+        if (!(GetLocal(L, "CallFunc_GetJsonObject_ReturnValue")).AsBool()) goto L_042D;
+    L_0164:
+        L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
+    L_0181:
+        L["CallFunc_GetJsonObject_ReturnValue"] = H.Call("GetJsonObject", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of("dev_set_rotations"), Val.Out(GetLocal(L, "CallFunc_GetJsonObject_Value"), __v => L["CallFunc_GetJsonObject_Value"] = __v) });
+    L_01C7:
+        L["CallFunc_ToString_ReturnValue"] = H.Call("ToString", new Val[] { self, GetLocal(L, "CallFunc_GetJsonObject_Value"), Val.Out(GetLocal(L, "CallFunc_ToString_OutJsonString"), __v => L["CallFunc_ToString_OutJsonString"] = __v) });
+    L_01ED:
+        if (!(GetLocal(L, "CallFunc_ToString_ReturnValue")).AsBool()) goto L_058F;
+    L_01FB:
+        L["CallFunc_Conv_StringToJsonObject_ReturnValue"] = H.Call("Conv_StringToJsonObject", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_ToString_OutJsonString") });
+    L_0220:
+        L["CallFunc_GetEnumeratorUserFriendlyName_ReturnValue_1"] = H.Call("GetEnumeratorUserFriendlyName", new Val[] { Val.Ref("KismetNodeHelperLibrary"), Val.Ref("ECardSetEnum"), GetLocal(L, "rotationSet") });
+    L_024E:
+        L["CallFunc_JsonHasField_ReturnValue"] = H.Call("JsonHasField", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_StringToJsonObject_ReturnValue"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue_1") });
+    L_0274:
+        if (!(GetLocal(L, "CallFunc_JsonHasField_ReturnValue")).AsBool()) goto L_058F;
+    L_0282:
+        L["CallFunc_Conv_StringToJsonObject_ReturnValue"] = H.Call("Conv_StringToJsonObject", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_ToString_OutJsonString") });
+    L_02A7:
+        _ = H.Call("getAntiCheatServerUTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC_2"), __v => L["CallFunc_getAntiCheatServerUTC_serverUTC_2"] = __v) });
+    L_02C7:
+        L["CallFunc_GetEnumeratorUserFriendlyName_ReturnValue_1"] = H.Call("GetEnumeratorUserFriendlyName", new Val[] { Val.Ref("KismetNodeHelperLibrary"), Val.Ref("ECardSetEnum"), GetLocal(L, "rotationSet") });
+    L_02F5:
+        L["CallFunc_Conv_JsonObjectToJsonValue_ReturnValue"] = H.Call("Conv_JsonObjectToJsonValue", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_StringToJsonObject_ReturnValue"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue_1") });
+    L_0323:
+        L["CallFunc_Conv_JsonValueToObject_ReturnValue"] = H.Call("Conv_JsonValueToObject", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_JsonObjectToJsonValue_ReturnValue") });
+    L_0348:
+        L["CallFunc_Conv_JsonObjectToJsonValue_ReturnValue_1"] = H.Call("Conv_JsonObjectToJsonValue", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_JsonValueToObject_ReturnValue"), Val.Of("date") });
+    L_0373:
+        L["CallFunc_Conv_JsonValueToString_ReturnValue"] = H.Call("Conv_JsonValueToString", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_JsonObjectToJsonValue_ReturnValue_1") });
+    L_0398:
+        _ = H.Call("exportedDateTimeStringToDateTime", new Val[] { self, GetLocal(L, "CallFunc_Conv_JsonValueToString_ReturnValue"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_exportedDateTimeStringToDateTime_dateTime"), __v => L["CallFunc_exportedDateTimeStringToDateTime_dateTime"] = __v) });
+    L_03C1:
+        L["CallFunc_Subtract_DateTimeTimespan_ReturnValue_1"] = H.Call("Subtract_DateTimeTimespan", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_exportedDateTimeStringToDateTime_dateTime"), GetLocal(L, "grace_period_timespan") });
+    L_03EF:
+        L["CallFunc_Greater_DateTimeDateTime_ReturnValue_1"] = H.Call("Greater_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC_2"), GetLocal(L, "CallFunc_Subtract_DateTimeTimespan_ReturnValue_1") });
+    L_0415:
+        L["toBeReservedSoon"] = GetLocal(L, "CallFunc_Greater_DateTimeDateTime_ReturnValue_1");
+    L_0428:
+        goto L_0679;
+    L_042D:
+        L["CallFunc_GetEnumeratorUserFriendlyName_ReturnValue"] = H.Call("GetEnumeratorUserFriendlyName", new Val[] { Val.Ref("KismetNodeHelperLibrary"), Val.Ref("ECardSetEnum"), GetLocal(L, "rotationSet") });
+    L_045B:
+        L["CallFunc_Conv_StringToName_ReturnValue"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue") });
+    L_0480:
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("DT_SetRotations"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+    L_04C5:
+        if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_057F;
+    L_04D3:
+        if (!(H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "final_date_set_7_31FD1A6448E0B756123BE1A10F83A4B0")).AsBool()) goto L_059F;
+    L_04EA:
+        _ = H.Call("getAntiCheatServerUTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC_1"), __v => L["CallFunc_getAntiCheatServerUTC_serverUTC_1"] = __v) });
+    L_050A:
+        L["CallFunc_Subtract_DateTimeTimespan_ReturnValue"] = H.Call("Subtract_DateTimeTimespan", new Val[] { Val.Ref("KismetMathLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "date_9_C317C66846B680A375660AAEE5D9905F"), GetLocal(L, "grace_period_timespan") });
+    L_0541:
+        L["CallFunc_Greater_DateTimeDateTime_ReturnValue"] = H.Call("Greater_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC_1"), GetLocal(L, "CallFunc_Subtract_DateTimeTimespan_ReturnValue") });
+    L_0567:
+        L["toBeReservedSoon"] = GetLocal(L, "CallFunc_Greater_DateTimeDateTime_ReturnValue");
+    L_057A:
+        goto L_0679;
+    L_057F:
+        L["toBeReservedSoon"] = Val.False;
+    L_058A:
+        goto L_0679;
+    L_058F:
+        L["toBeReservedSoon"] = Val.False;
+    L_059A:
+        goto L_0679;
+    L_059F:
+        _ = H.Call("getAntiCheatServerUTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC"), __v => L["CallFunc_getAntiCheatServerUTC_serverUTC"] = __v) });
+    L_05BF:
+        L["CallFunc_GetYear_ReturnValue"] = H.Call("GetYear", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_getAntiCheatServerUTC_serverUTC") });
+    L_05E4:
+        L["CallFunc_Subtract_DateTimeTimespan_ReturnValue"] = H.Call("Subtract_DateTimeTimespan", new Val[] { Val.Ref("KismetMathLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "date_9_C317C66846B680A375660AAEE5D9905F"), GetLocal(L, "grace_period_timespan") });
+    L_061B:
+        L["CallFunc_GetYear_ReturnValue_1"] = H.Call("GetYear", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Subtract_DateTimeTimespan_ReturnValue") });
+    L_0640:
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_GetYear_ReturnValue")).AsInt().CompareTo((GetLocal(L, "CallFunc_GetYear_ReturnValue_1")).AsInt()) > 0);
+    L_0666:
+        L["toBeReservedSoon"] = GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue");
+    L_0679:
         goto __halt;
-    L_02EE:
+    L_067B:
         goto __halt;
     __halt:
         __out_toBeReservedSoon?.Invoke(L["toBeReservedSoon"]);
@@ -6820,17 +7079,17 @@ public static Val IsFirstTutoriaMatchDone(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        _ = H.Call("GetKardsGameInstancePure", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstancePure", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), __v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
     L_0020:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "usa_level"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "usa_level")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0061:
-        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "britain_level"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of((H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "britain_level")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_00A2:
-        L["CallFunc_Greater_IntInt_ReturnValue_2"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "japan_level"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_2"] = Val.Of((H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "japan_level")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_00E3:
-        L["CallFunc_Greater_IntInt_ReturnValue_3"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "soviet_level"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_3"] = Val.Of((H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "soviet_level")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0124:
-        L["CallFunc_Greater_IntInt_ReturnValue_4"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "germany_level"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_4"] = Val.Of((H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "germany_level")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0165:
         L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool() || (GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue_4")).AsBool());
     L_018B:
@@ -6859,7 +7118,7 @@ public static Val IsMatchRunning(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        _ = H.Call("GetMatch", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetMatch_Match"] = __v) });
+        _ = H.Call("GetMatch", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetMatch_Match"), __v => L["CallFunc_GetMatch_Match"] = __v) });
     L_0020:
         L["CallFunc_EqualEqual_StriStri_ReturnValue"] = H.Call("EqualEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetMatch_Match"), "status"), Val.Of("running") });
     L_004F:
@@ -6870,68 +7129,6 @@ public static Val IsMatchRunning(IHost H, Val self, Val[] args)
     L_006C:
         goto __halt;
     __halt:
-        return __ret;
-}
-
-
-// ---- IsMouseOrFingerDown ----
-public static Val IsMouseOrFingerDown(IHost H, Val self, Val[] args)
-{
-        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
-        var __ef = new Stack<int>();
-        var __ret = Val.Nothing;
-        L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
-        var __out_isDown = args.Length > 1 ? args[1].As<Action<Val>>() : null;
-        L["isDown"] = args.Length > 1 ? args[1].In : Val.Nothing;
-    L_0000:
-        L["CallFunc_GetPlayerController_ReturnValue"] = H.Call("GetPlayerController", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Of(0) });
-    L_0022:
-        L["CallFunc_IsInputKeyDown_ReturnValue"] = H.Call("IsInputKeyDown", new Val[] { GetLocal(L, "CallFunc_GetPlayerController_ReturnValue"), H.MakeArray(new Val[] { Val.Name("LeftMouseButton") }) });
-    L_0067:
-        _ = H.Call("GetInputTouchState", new Val[] { GetLocal(L, "CallFunc_GetPlayerController_ReturnValue"), Val.Of(0), Val.Out(__v => L["CallFunc_GetInputTouchState_LocationX"] = __v), Val.Out(__v => L["CallFunc_GetInputTouchState_LocationY"] = __v), Val.Out(__v => L["CallFunc_GetInputTouchState_bIsCurrentlyPressed"] = __v) });
-    L_00A4:
-        L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsInputKeyDown_ReturnValue")).AsBool() || (GetLocal(L, "CallFunc_GetInputTouchState_bIsCurrentlyPressed")).AsBool());
-    L_00CA:
-        L["isDown"] = GetLocal(L, "CallFunc_BooleanOR_ReturnValue");
-    L_00DD:
-        goto __halt;
-    L_00DF:
-        goto __halt;
-    __halt:
-        __out_isDown?.Invoke(L["isDown"]);
-        return __ret;
-}
-
-
-// ---- IsMouseOrFingerUp ----
-public static Val IsMouseOrFingerUp(IHost H, Val self, Val[] args)
-{
-        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
-        var __ef = new Stack<int>();
-        var __ret = Val.Nothing;
-        L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
-        var __out_isUp = args.Length > 1 ? args[1].As<Action<Val>>() : null;
-        L["isUp"] = args.Length > 1 ? args[1].In : Val.Nothing;
-    L_0000:
-        L["CallFunc_GetPlayerController_ReturnValue"] = H.Call("GetPlayerController", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Of(0) });
-    L_0022:
-        L["CallFunc_IsInputKeyDown_ReturnValue"] = H.Call("IsInputKeyDown", new Val[] { GetLocal(L, "CallFunc_GetPlayerController_ReturnValue"), H.MakeArray(new Val[] { Val.Name("LeftMouseButton") }) });
-    L_0067:
-        _ = H.Call("GetInputTouchState", new Val[] { GetLocal(L, "CallFunc_GetPlayerController_ReturnValue"), Val.Of(0), Val.Out(__v => L["CallFunc_GetInputTouchState_LocationX"] = __v), Val.Out(__v => L["CallFunc_GetInputTouchState_LocationY"] = __v), Val.Out(__v => L["CallFunc_GetInputTouchState_bIsCurrentlyPressed"] = __v) });
-    L_00A4:
-        L["CallFunc_Not_PreBool_ReturnValue"] = H.Call("Not_PreBool", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_IsInputKeyDown_ReturnValue") });
-    L_00C1:
-        L["CallFunc_Not_PreBool_ReturnValue_1"] = H.Call("Not_PreBool", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetInputTouchState_bIsCurrentlyPressed") });
-    L_00DE:
-        L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Not_PreBool_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_Not_PreBool_ReturnValue_1")).AsBool());
-    L_0104:
-        L["isUp"] = GetLocal(L, "CallFunc_BooleanAND_ReturnValue");
-    L_0117:
-        goto __halt;
-    L_0119:
-        goto __halt;
-    __halt:
-        __out_isUp?.Invoke(L["isUp"]);
         return __ret;
 }
 
@@ -6956,13 +7153,13 @@ public static Val IsTablet(IHost H, Val self, Val[] args)
     L_0048:
         goto L_03D7;
     L_004D:
-        _ = H.Call("GetPlatformEnum", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlatformEnum_CurrentPlatform"] = __v) });
+        _ = H.Call("GetPlatformEnum", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlatformEnum_CurrentPlatform"), __v => L["CallFunc_GetPlatformEnum_CurrentPlatform"] = __v) });
     L_006D:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetPlatformEnum_CurrentPlatform"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetPlatformEnum_CurrentPlatform")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_008C:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_00CC;
     L_009A:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetPlatformEnum_CurrentPlatform"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetPlatformEnum_CurrentPlatform")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_00B9:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_00DC;
     L_00C7:
@@ -6974,9 +7171,9 @@ public static Val IsTablet(IHost H, Val self, Val[] args)
     L_00DC:
         L["CallFunc_GetViewportSize_ReturnValue"] = H.Call("GetViewportSize", new Val[] { Val.Ref("WidgetLayoutLibrary"), GetLocal(L, "__WorldContext") });
     L_0117:
-        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetViewportSize_ReturnValue"), Val.Out(__v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(__v => L["CallFunc_BreakVector2D_Y"] = __v) });
+        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetViewportSize_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_X"), __v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_Y"), __v => L["CallFunc_BreakVector2D_Y"] = __v) });
     L_013C:
-        L["CallFunc_EqualEqual_DoubleDouble_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BreakVector2D_Y"), Val.Of(0)) == 0);
+        L["CallFunc_EqualEqual_DoubleDouble_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_BreakVector2D_Y")).AsFloat().CompareTo((Val.Of(0)).AsFloat()) == 0);
     L_0162:
         if (!(GetLocal(L, "CallFunc_EqualEqual_DoubleDouble_ReturnValue")).AsBool()) goto L_0175;
     L_0170:
@@ -6984,15 +7181,15 @@ public static Val IsTablet(IHost H, Val self, Val[] args)
     L_0175:
         L["CallFunc_GetViewportSize_ReturnValue"] = H.Call("GetViewportSize", new Val[] { Val.Ref("WidgetLayoutLibrary"), GetLocal(L, "__WorldContext") });
     L_01B0:
-        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetViewportSize_ReturnValue"), Val.Out(__v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(__v => L["CallFunc_BreakVector2D_Y"] = __v) });
+        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetViewportSize_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_X"), __v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_Y"), __v => L["CallFunc_BreakVector2D_Y"] = __v) });
     L_01D5:
-        L["CallFunc_Less_DoubleDouble_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BreakVector2D_X"), GetLocal(L, "CallFunc_BreakVector2D_Y")) < 0);
+        L["CallFunc_Less_DoubleDouble_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_BreakVector2D_X")).AsFloat().CompareTo((GetLocal(L, "CallFunc_BreakVector2D_Y")).AsFloat()) < 0);
     L_01FB:
         if (!(GetLocal(L, "CallFunc_Less_DoubleDouble_ReturnValue")).AsBool()) goto L_0329;
     L_0209:
         L["CallFunc_GetViewportSize_ReturnValue"] = H.Call("GetViewportSize", new Val[] { Val.Ref("WidgetLayoutLibrary"), GetLocal(L, "__WorldContext") });
     L_0244:
-        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetViewportSize_ReturnValue"), Val.Out(__v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(__v => L["CallFunc_BreakVector2D_Y"] = __v) });
+        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetViewportSize_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_X"), __v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_Y"), __v => L["CallFunc_BreakVector2D_Y"] = __v) });
     L_0269:
         L["CallFunc_Divide_DoubleDouble_ReturnValue_1"] = (GetLocal(L, "CallFunc_BreakVector2D_X") / GetLocal(L, "CallFunc_BreakVector2D_Y"));
     L_0297:
@@ -7000,7 +7197,7 @@ public static Val IsTablet(IHost H, Val self, Val[] args)
     L_02B2:
         L["CallFunc_Greater_DoubleDouble_B_ImplicitCast"] = H.GetMember(Val.Ref("MobileCustomScalingRule"), "?");
     L_02E5:
-        L["CallFunc_Greater_DoubleDouble_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "evalPoint"), GetLocal(L, "CallFunc_Greater_DoubleDouble_B_ImplicitCast")) > 0);
+        L["CallFunc_Greater_DoubleDouble_ReturnValue"] = Val.Of((GetLocal(L, "evalPoint")).AsFloat().CompareTo((GetLocal(L, "CallFunc_Greater_DoubleDouble_B_ImplicitCast")).AsFloat()) > 0);
     L_030B:
         if (!(GetLocal(L, "CallFunc_Greater_DoubleDouble_ReturnValue")).AsBool()) goto L_00CC;
     L_0319:
@@ -7010,7 +7207,7 @@ public static Val IsTablet(IHost H, Val self, Val[] args)
     L_0329:
         L["CallFunc_GetViewportSize_ReturnValue"] = H.Call("GetViewportSize", new Val[] { Val.Ref("WidgetLayoutLibrary"), GetLocal(L, "__WorldContext") });
     L_0364:
-        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetViewportSize_ReturnValue"), Val.Out(__v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(__v => L["CallFunc_BreakVector2D_Y"] = __v) });
+        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetViewportSize_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_X"), __v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_Y"), __v => L["CallFunc_BreakVector2D_Y"] = __v) });
     L_0389:
         L["CallFunc_Divide_DoubleDouble_ReturnValue"] = (GetLocal(L, "CallFunc_BreakVector2D_Y") / GetLocal(L, "CallFunc_BreakVector2D_X"));
     L_03B7:
@@ -7039,11 +7236,11 @@ public static Val IsTargetArrowActive(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_GetAllActorsOfClass_OutActors"] = H.MakeArray(new Val[] {  });
     L_000B:
-        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_targetArrowRVX"), Val.Out(__v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
+        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("BP_targetArrowRVX"), Val.Out(GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), __v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
     L_0030:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors") });
     L_006B:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Length_ReturnValue"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_008D:
         L["isIt"] = GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue");
     L_00A0:
@@ -7052,6 +7249,50 @@ public static Val IsTargetArrowActive(IHost H, Val self, Val[] args)
         goto __halt;
     __halt:
         __out_isIt?.Invoke(L["isIt"]);
+        return __ret;
+}
+
+
+// ---- IsURLExternalKardsLink ----
+public static Val IsURLExternalKardsLink(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["SourceString"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
+    L_0000:
+        L["CallFunc_StartsWith_ReturnValue"] = H.Call("StartsWith", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "SourceString"), Val.Of("https://www.kards.com"), Val.Of(1) });
+    L_0036:
+        L["ReturnValue"] = GetLocal(L, "CallFunc_StartsWith_ReturnValue");
+    L_0049:
+        __ret = GetLocal(L, "ReturnValue");
+        goto __halt;
+    L_0053:
+        goto __halt;
+    __halt:
+        return __ret;
+}
+
+
+// ---- IsURLLocalKardsLink ----
+public static Val IsURLLocalKardsLink(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["SourceString"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
+    L_0000:
+        L["CallFunc_StartsWith_ReturnValue"] = H.Call("StartsWith", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "SourceString"), Val.Of("kards"), Val.Of(1) });
+    L_0026:
+        L["ReturnValue"] = GetLocal(L, "CallFunc_StartsWith_ReturnValue");
+    L_0039:
+        __ret = GetLocal(L, "ReturnValue");
+        goto __halt;
+    L_0043:
+        goto __halt;
+    __halt:
         return __ret;
 }
 
@@ -7073,281 +7314,235 @@ public static Val IsValidPack(IHost H, Val self, Val[] args)
         var __out_localizedPackName = args.Length > 5 ? args[5].As<Action<Val>>() : null;
         L["localizedPackName"] = args.Length > 5 ? args[5].In : Val.Nothing;
     L_0000:
-        __ef.Push(4005);
+        __ef.Push(3446);
     L_0005:
-        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "cardSet"), Val.Of("|"), GetLocal(L, "CallFunc_Split_LeftS"), GetLocal(L, "CallFunc_Split_RightS"), Val.Of(1), Val.Of(0) });
+        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "cardSet"), Val.Of("|"), Val.Out(GetLocal(L, "CallFunc_Split_LeftS"), __v => L["CallFunc_Split_LeftS"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS"), __v => L["CallFunc_Split_RightS"] = __v), Val.Of(1), Val.Of(0) });
     L_003B:
-        if (!(GetLocal(L, "CallFunc_Split_ReturnValue")).AsBool()) goto L_0E74;
+        if (!(GetLocal(L, "CallFunc_Split_ReturnValue")).AsBool()) goto L_0724;
     L_0049:
-        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "cardSet"), Val.Of("|"), GetLocal(L, "CallFunc_Split_LeftS"), GetLocal(L, "CallFunc_Split_RightS"), Val.Of(1), Val.Of(0) });
+        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "cardSet"), Val.Of("|"), Val.Out(GetLocal(L, "CallFunc_Split_LeftS"), __v => L["CallFunc_Split_LeftS"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS"), __v => L["CallFunc_Split_RightS"] = __v), Val.Of(1), Val.Of(0) });
     L_007F:
         L["CallFunc_Conv_StringToInt_ReturnValue"] = H.Call("Conv_StringToInt", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Split_LeftS") });
     L_00A4:
         L["size"] = GetLocal(L, "CallFunc_Conv_StringToInt_ReturnValue");
     L_00BF:
-        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "cardSet"), Val.Of("|"), GetLocal(L, "CallFunc_Split_LeftS"), GetLocal(L, "CallFunc_Split_RightS"), Val.Of(1), Val.Of(0) });
+        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "cardSet"), Val.Of("|"), Val.Out(GetLocal(L, "CallFunc_Split_LeftS"), __v => L["CallFunc_Split_LeftS"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS"), __v => L["CallFunc_Split_RightS"] = __v), Val.Of(1), Val.Of(0) });
     L_00F5:
         L["tmpSet"] = GetLocal(L, "CallFunc_Split_RightS");
     L_0110:
-        L["CallFunc_Split_ReturnValue_1"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of(":"), GetLocal(L, "CallFunc_Split_LeftS_1"), GetLocal(L, "CallFunc_Split_RightS_1"), Val.Of(1), Val.Of(0) });
+        L["CallFunc_Split_ReturnValue_1"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of(":"), Val.Out(GetLocal(L, "CallFunc_Split_LeftS_1"), __v => L["CallFunc_Split_LeftS_1"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS_1"), __v => L["CallFunc_Split_RightS_1"] = __v), Val.Of(1), Val.Of(0) });
     L_0146:
         if (!(GetLocal(L, "CallFunc_Split_ReturnValue_1")).AsBool()) goto L_01A5;
     L_0154:
-        L["CallFunc_Split_ReturnValue_1"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of(":"), GetLocal(L, "CallFunc_Split_LeftS_1"), GetLocal(L, "CallFunc_Split_RightS_1"), Val.Of(1), Val.Of(0) });
+        L["CallFunc_Split_ReturnValue_1"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of(":"), Val.Out(GetLocal(L, "CallFunc_Split_LeftS_1"), __v => L["CallFunc_Split_LeftS_1"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS_1"), __v => L["CallFunc_Split_RightS_1"] = __v), Val.Of(1), Val.Of(0) });
     L_018A:
         L["tmpSet"] = GetLocal(L, "CallFunc_Split_RightS_1");
     L_01A5:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Basic") });
-    L_01C9:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_01D7:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Expansion2019") });
-    L_0203:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_0211:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Basic;Expansion2019") });
-    L_0243:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_0251:
+    L_01D7:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_06CC;
+    L_01E5:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Expansion2019;Basic") });
-    L_0283:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_0291:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Breakthrough") });
-    L_02BC:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_02CA:
+    L_0217:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_06CC;
+    L_0225:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Breakthrough;Basic") });
-    L_02FB:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_0309:
+    L_0256:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_06CC;
+    L_0264:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Basic;Breakthrough") });
-    L_033A:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_0348:
+    L_0295:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_06CC;
+    L_02A3:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Breakthrough;Expansion2019") });
-    L_0381:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_038F:
+    L_02DC:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_06CC;
+    L_02EA:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Expansion2019;Breakthrough") });
-    L_03C8:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_03D6:
+    L_0323:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_06CC;
+    L_0331:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Basic;Expansion2019;Breakthrough") });
-    L_0415:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_0423:
+    L_0370:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_06CC;
+    L_037E:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Basic;Breakthrough;Expansion2019") });
-    L_0462:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_0470:
+    L_03BD:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_06CC;
+    L_03CB:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Expansion2019;Basic;Breakthrough") });
-    L_04AF:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_04BD:
+    L_040A:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_06CC;
+    L_0418:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Expansion2019;Breakthrough;Basic") });
-    L_04FC:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_050A:
+    L_0457:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_06CC;
+    L_0465:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Breakthrough;Expansion2019;Basic") });
-    L_0549:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_0557:
+    L_04A4:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_06CC;
+    L_04B2:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Breakthrough;Basic;Expansion2019") });
-    L_0596:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_05A4:
+    L_04F1:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_06CC;
+    L_04FF:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Britain") });
-    L_05CA:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_05D8:
+    L_0525:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_06CC;
+    L_0533:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Germany") });
-    L_05FE:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_060C:
+    L_0559:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_06CC;
+    L_0567:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Japan") });
-    L_0630:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_063E:
+    L_058B:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_06CC;
+    L_0599:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Soviet") });
-    L_0663:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_0671:
+    L_05BE:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_06CC;
+    L_05CC:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("USA") });
-    L_0693:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_06A1:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Legions") });
-    L_06C7:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_06D5:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Core") });
-    L_06F8:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_0706:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("BrothersInArms") });
-    L_0733:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_0741:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("WinterWar") });
-    L_0769:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_0777:
+    L_05EE:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_06CC;
+    L_05FC:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Allies") });
-    L_079C:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_07AA:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("CovertOps") });
-    L_07D2:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_07E0:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("BloodAndIron") });
-    L_080B:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_0819:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("NavalWarfare") });
-    L_0844:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_0852:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Homefront") });
-    L_087A:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_0888:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("OceaniaStorm") });
-    L_08B3:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_08C1:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "tmpSet"), Val.Of("Reserved") });
-    L_08E8:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0EAB;
-    L_08F6:
+    L_0621:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_06CC;
+    L_062F:
+        L["CallFunc_GetCardSetEnumFromString_ReturnValue"] = H.Call("GetCardSetEnumFromString", new Val[] { self, GetLocal(L, "tmpSet") });
+    L_0654:
+        L["CallFunc_CardSetEnumToRowName_ReturnValue"] = H.Call("CardSetEnumToRowName", new Val[] { self, GetLocal(L, "CallFunc_GetCardSetEnumFromString_ReturnValue") });
+    L_0679:
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("DT_CardSets"), GetLocal(L, "CallFunc_CardSetEnumToRowName_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+    L_06BE:
+        if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_075B;
+    L_06CC:
+        L["valid"] = Val.True;
+    L_06D7:
+        L["locked"] = Val.False;
+    L_06E2:
+        L["unlockDate"] = H.MakeArray(new Val[] { Val.Of(0L) });
+    L_070B:
+        L["localizedPackName"] = Val.Of("");
+    L_071F:
+        goto L_0D76;
+    L_0724:
+        L["size"] = Val.Of(5);
+    L_073B:
+        L["tmpSet"] = GetLocal(L, "cardSet");
+    L_0756:
+        goto L_0110;
+    L_075B:
         L["Temp_int_Loop_Counter_Variable"] = Val.Of(0);
-    L_090D:
+    L_0772:
         L["Temp_int_Array_Index_Variable"] = Val.Of(0);
-    L_0924:
+    L_0789:
         L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
-    L_0941:
+    L_07A6:
         L["CallFunc_GetJSONArray_Value"] = H.MakeArray(new Val[] {  });
-    L_094C:
-        _ = H.Call("GetJSONArray", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of("presale_packs"), Val.Out(__v => L["CallFunc_GetJSONArray_KeyExists"] = __v), Val.Out(__v => L["CallFunc_GetJSONArray_Value"] = __v) });
-    L_098D:
+    L_07B1:
+        _ = H.Call("GetJSONArray", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of("presale_packs"), Val.Out(GetLocal(L, "CallFunc_GetJSONArray_KeyExists"), __v => L["CallFunc_GetJSONArray_KeyExists"] = __v), Val.Out(GetLocal(L, "CallFunc_GetJSONArray_Value"), __v => L["CallFunc_GetJSONArray_Value"] = __v) });
+    L_07F2:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetJSONArray_Value") });
-    L_09C8:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
-    L_09EE:
-        if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_0F03;
-    L_09FC:
+    L_082D:
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
+    L_0853:
+        if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_0D23;
+    L_0861:
         L["Temp_int_Array_Index_Variable"] = GetLocal(L, "Temp_int_Loop_Counter_Variable");
-    L_0A17:
-        __ef.Push(3931);
-    L_0A1C:
+    L_087C:
+        __ef.Push(3289);
+    L_0881:
         L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
-    L_0A39:
+    L_089E:
         L["CallFunc_GetJSONArray_Value"] = H.MakeArray(new Val[] {  });
-    L_0A44:
-        _ = H.Call("GetJSONArray", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of("presale_packs"), Val.Out(__v => L["CallFunc_GetJSONArray_KeyExists"] = __v), Val.Out(__v => L["CallFunc_GetJSONArray_Value"] = __v) });
-    L_0A85:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetJSONArray_Value"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
-    L_0AC0:
+    L_08A9:
+        _ = H.Call("GetJSONArray", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of("presale_packs"), Val.Out(GetLocal(L, "CallFunc_GetJSONArray_KeyExists"), __v => L["CallFunc_GetJSONArray_KeyExists"] = __v), Val.Out(GetLocal(L, "CallFunc_GetJSONArray_Value"), __v => L["CallFunc_GetJSONArray_Value"] = __v) });
+    L_08EA:
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetJSONArray_Value"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
+    L_0925:
         L["CallFunc_Conv_JsonValueToObject_ReturnValue_2"] = H.Call("Conv_JsonValueToObject", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
-    L_0AE5:
-        L["CallFunc_Conv_JsonObjectToJsonValue_ReturnValue_3"] = H.Call("Conv_JsonObjectToJsonValue", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_JsonValueToObject_ReturnValue_2"), Val.Of("card_set") });
-    L_0B14:
-        L["CallFunc_Conv_JsonValueToString_ReturnValue_2"] = H.Call("Conv_JsonValueToString", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_JsonObjectToJsonValue_ReturnValue_3") });
-    L_0B39:
-        L["CallFunc_EqualEqual_StrStr_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "tmpSet"), GetLocal(L, "CallFunc_Conv_JsonValueToString_ReturnValue_2")) == 0);
-    L_0B5F:
+    L_094A:
+        L["CallFunc_Conv_JsonObjectToJsonValue_ReturnValue_2"] = H.Call("Conv_JsonObjectToJsonValue", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_JsonValueToObject_ReturnValue_2"), Val.Of("card_set") });
+    L_0979:
+        L["CallFunc_Conv_JsonValueToString_ReturnValue_1"] = H.Call("Conv_JsonValueToString", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_JsonObjectToJsonValue_ReturnValue_2") });
+    L_099E:
+        L["CallFunc_EqualEqual_StrStr_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "tmpSet"), GetLocal(L, "CallFunc_Conv_JsonValueToString_ReturnValue_1")) == 0);
+    L_09C4:
         if (!(GetLocal(L, "CallFunc_EqualEqual_StrStr_ReturnValue")).AsBool())
         {
             if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
             switch (__ef.Pop())
             {
-                case 3931: goto L_0F5B;
-                case 4005: goto L_0FA5;
+                case 3289: goto L_0CD9;
+                case 3446: goto L_0D76;
                 default: goto __halt;
             }
         }
-    L_0B69:
-        L["CallFunc_GetCurrentCulture_ReturnValue"] = H.Call("GetCurrentCulture", new Val[] { self });
-    L_0B85:
-        _ = H.Call("Get Language Enum From Culture String", new Val[] { self, GetLocal(L, "CallFunc_GetCurrentCulture_ReturnValue"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Language_Enum_From_Culture_String_language"] = __v) });
-    L_0BAE:
+    L_09CE:
         L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
-    L_0BCB:
-        _ = H.Call("GetCultureStringForLanguage", new Val[] { self, GetLocal(L, "CallFunc_Get_Language_Enum_From_Culture_String_language"), Val.Out(__v => L["CallFunc_GetCultureStringForLanguage_cultureString"] = __v) });
-    L_0BE7:
+    L_09EB:
         L["CallFunc_GetJSONArray_Value"] = H.MakeArray(new Val[] {  });
-    L_0BF2:
-        _ = H.Call("GetJSONArray", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of("presale_packs"), Val.Out(__v => L["CallFunc_GetJSONArray_KeyExists"] = __v), Val.Out(__v => L["CallFunc_GetJSONArray_Value"] = __v) });
-    L_0C33:
-        L["CallFunc_GetServerTime_ReturnValue"] = H.Call("GetServerTime", new Val[] { self });
-    L_0C4F:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetJSONArray_Value"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
-    L_0C8A:
+    L_09F6:
+        _ = H.Call("GetJSONArray", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of("presale_packs"), Val.Out(GetLocal(L, "CallFunc_GetJSONArray_KeyExists"), __v => L["CallFunc_GetJSONArray_KeyExists"] = __v), Val.Out(GetLocal(L, "CallFunc_GetJSONArray_Value"), __v => L["CallFunc_GetJSONArray_Value"] = __v) });
+    L_0A37:
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetJSONArray_Value"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
+    L_0A72:
         L["CallFunc_Conv_JsonValueToObject_ReturnValue"] = H.Call("Conv_JsonValueToObject", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
-    L_0CAF:
+    L_0A97:
         L["CallFunc_Conv_JsonObjectToJsonValue_ReturnValue"] = H.Call("Conv_JsonObjectToJsonValue", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_JsonValueToObject_ReturnValue"), Val.Of("unlock_date") });
-    L_0CE1:
-        L["CallFunc_Conv_JsonValueToString_ReturnValue"] = H.Call("Conv_JsonValueToString", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_JsonObjectToJsonValue_ReturnValue") });
-    L_0D06:
+    L_0AC9:
         L["CallFunc_Conv_JsonObjectToJsonValue_ReturnValue_1"] = H.Call("Conv_JsonObjectToJsonValue", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_JsonValueToObject_ReturnValue"), Val.Of("title") });
-    L_0D32:
-        L["CallFunc_DateTimeFromString_ReturnValue"] = H.Call("DateTimeFromString", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Conv_JsonValueToString_ReturnValue"), GetLocal(L, "CallFunc_DateTimeFromString_Result") });
-    L_0D58:
+    L_0AF5:
+        L["CallFunc_Conv_JsonValueToString_ReturnValue"] = H.Call("Conv_JsonValueToString", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_JsonObjectToJsonValue_ReturnValue") });
+    L_0B1A:
         L["CallFunc_Conv_JsonValueToObject_ReturnValue_1"] = H.Call("Conv_JsonValueToObject", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_JsonObjectToJsonValue_ReturnValue_1") });
-    L_0D7D:
+    L_0B3F:
+        L["CallFunc_DateTimeFromString_ReturnValue"] = H.Call("DateTimeFromString", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Conv_JsonValueToString_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_DateTimeFromString_Result"), __v => L["CallFunc_DateTimeFromString_Result"] = __v) });
+    L_0B65:
+        L["CallFunc_GetCurrentCulture_ReturnValue"] = H.Call("GetCurrentCulture", new Val[] { self });
+    L_0B81:
+        L["CallFunc_GetServerTime_ReturnValue"] = H.Call("GetServerTime", new Val[] { self });
+    L_0B9D:
+        _ = H.Call("Get Language Enum From Culture String", new Val[] { self, GetLocal(L, "CallFunc_GetCurrentCulture_ReturnValue"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Language_Enum_From_Culture_String_language"), __v => L["CallFunc_Get_Language_Enum_From_Culture_String_language"] = __v) });
+    L_0BC6:
         L["CallFunc_Less_DateTimeDateTime_ReturnValue"] = H.Call("Less_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetServerTime_ReturnValue"), GetLocal(L, "CallFunc_DateTimeFromString_Result") });
-    L_0DA3:
-        L["CallFunc_Conv_JsonObjectToJsonValue_ReturnValue_2"] = H.Call("Conv_JsonObjectToJsonValue", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_JsonValueToObject_ReturnValue_1"), GetLocal(L, "CallFunc_GetCultureStringForLanguage_cultureString") });
-    L_0DD1:
-        L["CallFunc_Conv_JsonValueToString_ReturnValue_1"] = H.Call("Conv_JsonValueToString", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_JsonObjectToJsonValue_ReturnValue_2") });
-    L_0DF6:
-        L["CallFunc_Conv_StringToText_ReturnValue"] = H.Call("Conv_StringToText", new Val[] { Val.Ref("KismetTextLibrary"), GetLocal(L, "CallFunc_Conv_JsonValueToString_ReturnValue_1") });
-    L_0E1B:
+    L_0BEC:
+        _ = H.Call("GetCultureStringForLanguage", new Val[] { self, GetLocal(L, "CallFunc_Get_Language_Enum_From_Culture_String_language"), Val.Out(GetLocal(L, "CallFunc_GetCultureStringForLanguage_cultureString"), __v => L["CallFunc_GetCultureStringForLanguage_cultureString"] = __v) });
+    L_0C08:
+        L["CallFunc_Conv_JsonObjectToJsonValue_ReturnValue_3"] = H.Call("Conv_JsonObjectToJsonValue", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_JsonValueToObject_ReturnValue_1"), GetLocal(L, "CallFunc_GetCultureStringForLanguage_cultureString") });
+    L_0C36:
+        L["CallFunc_Conv_JsonValueToString_ReturnValue_2"] = H.Call("Conv_JsonValueToString", new Val[] { Val.Ref("BlueprintJsonLibrary"), GetLocal(L, "CallFunc_Conv_JsonObjectToJsonValue_ReturnValue_3") });
+    L_0C5B:
+        L["CallFunc_Conv_StringToText_ReturnValue"] = H.Call("Conv_StringToText", new Val[] { Val.Ref("KismetTextLibrary"), GetLocal(L, "CallFunc_Conv_JsonValueToString_ReturnValue_2") });
+    L_0C80:
         L["valid"] = Val.True;
-    L_0E26:
+    L_0C8B:
         L["locked"] = GetLocal(L, "CallFunc_Less_DateTimeDateTime_ReturnValue");
-    L_0E39:
+    L_0C9E:
         L["unlockDate"] = GetLocal(L, "CallFunc_DateTimeFromString_Result");
-    L_0E54:
+    L_0CB9:
         L["localizedPackName"] = GetLocal(L, "CallFunc_Conv_StringToText_ReturnValue");
-    L_0E6F:
-        goto L_0FA5;
-    L_0E74:
-        L["size"] = Val.Of(5);
-    L_0E8B:
-        L["tmpSet"] = GetLocal(L, "cardSet");
-    L_0EA6:
-        goto L_0110;
-    L_0EAB:
-        L["valid"] = Val.True;
-    L_0EB6:
-        L["locked"] = Val.False;
-    L_0EC1:
-        L["unlockDate"] = H.MakeArray(new Val[] { Val.Of(0L) });
-    L_0EEA:
-        L["localizedPackName"] = Val.Of("");
-    L_0EFE:
-        goto L_0FA5;
-    L_0F03:
-        L["valid"] = Val.False;
-    L_0F0E:
-        L["locked"] = Val.False;
-    L_0F19:
-        L["unlockDate"] = H.MakeArray(new Val[] { Val.Of(0L) });
-    L_0F42:
-        L["localizedPackName"] = Val.Of("");
-    L_0F56:
-        goto L_0FA5;
-    L_0F5B:
+    L_0CD4:
+        goto L_0D76;
+    L_0CD9:
         L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "Temp_int_Loop_Counter_Variable") + Val.Of(1));
-    L_0F85:
+    L_0D03:
         L["Temp_int_Loop_Counter_Variable"] = GetLocal(L, "CallFunc_Add_IntInt_ReturnValue");
-    L_0FA0:
-        goto L_0924;
-    L_0FA5:
+    L_0D1E:
+        goto L_0789;
+    L_0D23:
+        L["valid"] = Val.False;
+    L_0D2E:
+        L["locked"] = Val.False;
+    L_0D39:
+        L["unlockDate"] = H.MakeArray(new Val[] { Val.Of(0L) });
+    L_0D62:
+        L["localizedPackName"] = Val.Of("");
+    L_0D76:
         goto __halt;
-    L_0FA7:
+    L_0D78:
         goto __halt;
     __halt:
         __out_valid?.Invoke(L["valid"]);
@@ -7371,76 +7566,62 @@ public static Val IsWidgetPressed(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_GetAbsoluteSize_ReturnValue"] = H.Call("GetAbsoluteSize", new Val[] { Val.Ref("SlateBlueprintLibrary"), GetLocal(L, "WidgetGeometry") });
     L_0025:
-        _ = H.Call("LocalToViewport", new Val[] { Val.Ref("SlateBlueprintLibrary"), GetLocal(L, "__WorldContext"), GetLocal(L, "WidgetGeometry"), H.MakeArray(new Val[] { Val.Of(0), Val.Of(0) }), Val.Out(__v => L["CallFunc_LocalToViewport_PixelPosition"] = __v), Val.Out(__v => L["CallFunc_LocalToViewport_ViewportPosition"] = __v) });
-    L_0073:
-        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetAbsoluteSize_ReturnValue"), Val.Out(__v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(__v => L["CallFunc_BreakVector2D_Y"] = __v) });
-    L_0098:
-        L["CallFunc_GetPlayerController_ReturnValue"] = H.Call("GetPlayerController", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Of(0) });
-    L_00BA:
-        L["CallFunc_IsInputKeyDown_ReturnValue"] = H.Call("IsInputKeyDown", new Val[] { GetLocal(L, "CallFunc_GetPlayerController_ReturnValue"), H.MakeArray(new Val[] { Val.Name("LeftMouseButton") }) });
-    L_00FF:
-        L["CallFunc_GetMousePosition_ReturnValue"] = H.Call("GetMousePosition", new Val[] { GetLocal(L, "CallFunc_GetPlayerController_ReturnValue"), GetLocal(L, "CallFunc_GetMousePosition_LocationX"), Val.Out(__v => L["CallFunc_GetMousePosition_LocationY"] = __v) });
-    L_013B:
-        _ = H.Call("GetInputTouchState", new Val[] { GetLocal(L, "CallFunc_GetPlayerController_ReturnValue"), Val.Of(0), Val.Out(__v => L["CallFunc_GetInputTouchState_LocationX"] = __v), Val.Out(__v => L["CallFunc_GetInputTouchState_LocationY"] = __v), Val.Out(__v => L["CallFunc_GetInputTouchState_bIsCurrentlyPressed"] = __v) });
-    L_0178:
-        L["CallFunc_MakeVector2D_X_ImplicitCast"] = GetLocal(L, "CallFunc_GetMousePosition_LocationX");
-    L_0195:
-        L["CallFunc_MakeVector2D_Y_ImplicitCast"] = GetLocal(L, "CallFunc_GetMousePosition_LocationY");
-    L_01B2:
-        L["CallFunc_MakeVector2D_ReturnValue"] = H.Call("MakeVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_MakeVector2D_X_ImplicitCast"), GetLocal(L, "CallFunc_MakeVector2D_Y_ImplicitCast") });
-    L_01E0:
-        L["CallFunc_MakeVector2D_X_ImplicitCast_1"] = GetLocal(L, "CallFunc_GetInputTouchState_LocationX");
-    L_01FD:
-        L["CallFunc_MakeVector2D_Y_ImplicitCast_1"] = GetLocal(L, "CallFunc_GetInputTouchState_LocationY");
-    L_021A:
-        L["CallFunc_MakeVector2D_ReturnValue_1"] = H.Call("MakeVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_MakeVector2D_X_ImplicitCast_1"), GetLocal(L, "CallFunc_MakeVector2D_Y_ImplicitCast_1") });
-    L_0248:
-        L["CallFunc_Subtract_Vector2DVector2D_ReturnValue"] = H.Call("Subtract_Vector2DVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_MakeVector2D_ReturnValue"), GetLocal(L, "CallFunc_LocalToViewport_PixelPosition") });
-    L_0276:
-        L["CallFunc_Subtract_Vector2DVector2D_ReturnValue_1"] = H.Call("Subtract_Vector2DVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_MakeVector2D_ReturnValue_1"), GetLocal(L, "CallFunc_LocalToViewport_PixelPosition") });
-    L_02A4:
-        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Subtract_Vector2DVector2D_ReturnValue"), Val.Out(__v => L["CallFunc_BreakVector2D_X_1"] = __v), Val.Out(__v => L["CallFunc_BreakVector2D_Y_1"] = __v) });
-    L_02C9:
-        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Subtract_Vector2DVector2D_ReturnValue_1"), Val.Out(__v => L["CallFunc_BreakVector2D_X_2"] = __v), Val.Out(__v => L["CallFunc_BreakVector2D_Y_2"] = __v) });
-    L_02EE:
-        L["CallFunc_LessEqual_DoubleDouble_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BreakVector2D_Y_1"), GetLocal(L, "CallFunc_BreakVector2D_Y")) <= 0);
-    L_0314:
-        L["CallFunc_LessEqual_DoubleDouble_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BreakVector2D_Y_2"), GetLocal(L, "CallFunc_BreakVector2D_Y")) <= 0);
-    L_033A:
-        L["CallFunc_GreaterEqual_DoubleDouble_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BreakVector2D_Y_2"), Val.Of(0)) >= 0);
-    L_0360:
-        L["CallFunc_LessEqual_DoubleDouble_ReturnValue_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BreakVector2D_X_2"), GetLocal(L, "CallFunc_BreakVector2D_X")) <= 0);
-    L_0386:
-        L["CallFunc_GreaterEqual_DoubleDouble_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BreakVector2D_X_2"), Val.Of(0)) >= 0);
-    L_03AC:
-        L["CallFunc_GreaterEqual_DoubleDouble_ReturnValue_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BreakVector2D_Y_1"), Val.Of(0)) >= 0);
-    L_03D2:
+        _ = H.Call("GetMouseOrTouchPos", new Val[] { Val.Ref("InputFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetMouseOrTouchPos_Position"), __v => L["CallFunc_GetMouseOrTouchPos_Position"] = __v), Val.Out(GetLocal(L, "CallFunc_GetMouseOrTouchPos_bHasValue"), __v => L["CallFunc_GetMouseOrTouchPos_bHasValue"] = __v) });
+    L_0064:
+        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetAbsoluteSize_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_X"), __v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_Y"), __v => L["CallFunc_BreakVector2D_Y"] = __v) });
+    L_0089:
+        _ = H.Call("IsTouchDown", new Val[] { Val.Ref("InputFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsTouchDown_isDown"), __v => L["CallFunc_IsTouchDown_isDown"] = __v) });
+    L_00BF:
+        _ = H.Call("IsMouseLeftButtonDown", new Val[] { Val.Ref("InputFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsMouseLeftButtonDown_isDown"), __v => L["CallFunc_IsMouseLeftButtonDown_isDown"] = __v) });
+    L_00F5:
+        _ = H.Call("LocalToViewport", new Val[] { Val.Ref("SlateBlueprintLibrary"), GetLocal(L, "__WorldContext"), GetLocal(L, "WidgetGeometry"), H.MakeArray(new Val[] { Val.Of(0), Val.Of(0) }), Val.Out(GetLocal(L, "CallFunc_LocalToViewport_PixelPosition"), __v => L["CallFunc_LocalToViewport_PixelPosition"] = __v), Val.Out(GetLocal(L, "CallFunc_LocalToViewport_ViewportPosition"), __v => L["CallFunc_LocalToViewport_ViewportPosition"] = __v) });
+    L_0143:
+        L["CallFunc_Subtract_Vector2DVector2D_ReturnValue"] = H.Call("Subtract_Vector2DVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetMouseOrTouchPos_Position"), GetLocal(L, "CallFunc_LocalToViewport_PixelPosition") });
+    L_0171:
+        L["CallFunc_Subtract_Vector2DVector2D_ReturnValue_1"] = H.Call("Subtract_Vector2DVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetMouseOrTouchPos_Position"), GetLocal(L, "CallFunc_LocalToViewport_PixelPosition") });
+    L_019F:
+        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Subtract_Vector2DVector2D_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_X_1"), __v => L["CallFunc_BreakVector2D_X_1"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_Y_1"), __v => L["CallFunc_BreakVector2D_Y_1"] = __v) });
+    L_01C4:
+        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Subtract_Vector2DVector2D_ReturnValue_1"), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_X_2"), __v => L["CallFunc_BreakVector2D_X_2"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_Y_2"), __v => L["CallFunc_BreakVector2D_Y_2"] = __v) });
+    L_01E9:
+        L["CallFunc_LessEqual_DoubleDouble_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_BreakVector2D_Y_1")).AsFloat().CompareTo((GetLocal(L, "CallFunc_BreakVector2D_Y")).AsFloat()) <= 0);
+    L_020F:
+        L["CallFunc_LessEqual_DoubleDouble_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_BreakVector2D_Y_2")).AsFloat().CompareTo((GetLocal(L, "CallFunc_BreakVector2D_Y")).AsFloat()) <= 0);
+    L_0235:
+        L["CallFunc_GreaterEqual_DoubleDouble_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_BreakVector2D_Y_2")).AsFloat().CompareTo((Val.Of(0)).AsFloat()) >= 0);
+    L_025B:
+        L["CallFunc_LessEqual_DoubleDouble_ReturnValue_2"] = Val.Of((GetLocal(L, "CallFunc_BreakVector2D_X_2")).AsFloat().CompareTo((GetLocal(L, "CallFunc_BreakVector2D_X")).AsFloat()) <= 0);
+    L_0281:
+        L["CallFunc_GreaterEqual_DoubleDouble_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_BreakVector2D_X_2")).AsFloat().CompareTo((Val.Of(0)).AsFloat()) >= 0);
+    L_02A7:
+        L["CallFunc_GreaterEqual_DoubleDouble_ReturnValue_2"] = Val.Of((GetLocal(L, "CallFunc_BreakVector2D_Y_1")).AsFloat().CompareTo((Val.Of(0)).AsFloat()) >= 0);
+    L_02CD:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_LessEqual_DoubleDouble_ReturnValue_2")).AsBool() && (GetLocal(L, "CallFunc_GreaterEqual_DoubleDouble_ReturnValue_1")).AsBool());
-    L_03F8:
-        L["CallFunc_LessEqual_DoubleDouble_ReturnValue_3"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BreakVector2D_X_1"), GetLocal(L, "CallFunc_BreakVector2D_X")) <= 0);
-    L_041E:
+    L_02F3:
+        L["CallFunc_LessEqual_DoubleDouble_ReturnValue_3"] = Val.Of((GetLocal(L, "CallFunc_BreakVector2D_X_1")).AsFloat().CompareTo((GetLocal(L, "CallFunc_BreakVector2D_X")).AsFloat()) <= 0);
+    L_0319:
         L["CallFunc_BooleanAND_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_GreaterEqual_DoubleDouble_ReturnValue")).AsBool());
-    L_0444:
-        L["CallFunc_GreaterEqual_DoubleDouble_ReturnValue_3"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BreakVector2D_X_1"), Val.Of(0)) >= 0);
-    L_046A:
+    L_033F:
+        L["CallFunc_GreaterEqual_DoubleDouble_ReturnValue_3"] = Val.Of((GetLocal(L, "CallFunc_BreakVector2D_X_1")).AsFloat().CompareTo((Val.Of(0)).AsFloat()) >= 0);
+    L_0365:
         L["CallFunc_BooleanAND_ReturnValue_2"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue_1")).AsBool() && (GetLocal(L, "CallFunc_LessEqual_DoubleDouble_ReturnValue_1")).AsBool());
-    L_0490:
+    L_038B:
         L["CallFunc_BooleanAND_ReturnValue_3"] = Val.Of((GetLocal(L, "CallFunc_LessEqual_DoubleDouble_ReturnValue_3")).AsBool() && (GetLocal(L, "CallFunc_GreaterEqual_DoubleDouble_ReturnValue_3")).AsBool());
-    L_04B6:
-        L["CallFunc_BooleanAND_ReturnValue_4"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue_2")).AsBool() && (GetLocal(L, "CallFunc_GetInputTouchState_bIsCurrentlyPressed")).AsBool());
-    L_04DC:
+    L_03B1:
+        L["CallFunc_BooleanAND_ReturnValue_4"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue_2")).AsBool() && (GetLocal(L, "CallFunc_IsTouchDown_isDown")).AsBool());
+    L_03D7:
         L["CallFunc_BooleanAND_ReturnValue_5"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue_3")).AsBool() && (GetLocal(L, "CallFunc_GreaterEqual_DoubleDouble_ReturnValue_2")).AsBool());
-    L_0502:
+    L_03FD:
         L["CallFunc_BooleanAND_ReturnValue_6"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue_5")).AsBool() && (GetLocal(L, "CallFunc_LessEqual_DoubleDouble_ReturnValue")).AsBool());
-    L_0528:
-        L["CallFunc_BooleanAND_ReturnValue_7"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue_6")).AsBool() && (GetLocal(L, "CallFunc_IsInputKeyDown_ReturnValue")).AsBool());
-    L_054E:
+    L_0423:
+        L["CallFunc_BooleanAND_ReturnValue_7"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue_6")).AsBool() && (GetLocal(L, "CallFunc_IsMouseLeftButtonDown_isDown")).AsBool());
+    L_0449:
         L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue_4")).AsBool() || (GetLocal(L, "CallFunc_BooleanAND_ReturnValue_7")).AsBool());
-    L_0574:
+    L_046F:
         L["IsPressed"] = GetLocal(L, "CallFunc_BooleanOR_ReturnValue");
-    L_0587:
+    L_0482:
         goto __halt;
-    L_0589:
+    L_0484:
         goto __halt;
     __halt:
         __out_IsPressed?.Invoke(L["IsPressed"]);
@@ -7458,7 +7639,7 @@ public static Val LastUnlockingNationPlayed(IHost H, Val self, Val[] args)
         var __out_nation = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["nation"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetMatchController", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetMatchController_MatchController"] = __v) });
+        _ = H.Call("GetMatchController", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetMatchController_MatchController"), __v => L["CallFunc_GetMatchController_MatchController"] = __v) });
     L_0020:
         L["nation"] = H.GetMember(GetLocal(L, "CallFunc_GetMatchController_MatchController"), "unlockingFactionsUsed");
     L_0051:
@@ -7483,7 +7664,7 @@ public static Val Load_Language_Settings_From_Save(IHost H, Val self, Val[] args
         var __out_hasSettings = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["hasSettings"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        L["CallFunc_LoadLanguageSettings_ReturnValue"] = H.Call("LoadLanguageSettings", new Val[] { self, GetLocal(L, "CallFunc_LoadLanguageSettings_SaveFileValid") });
+        L["CallFunc_LoadLanguageSettings_ReturnValue"] = H.Call("LoadLanguageSettings", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_LoadLanguageSettings_SaveFileValid"), __v => L["CallFunc_LoadLanguageSettings_SaveFileValid"] = __v) });
     L_0025:
         if (!(GetLocal(L, "CallFunc_LoadLanguageSettings_SaveFileValid")).AsBool()) goto L_005E;
     L_0033:
@@ -8167,7 +8348,7 @@ public static Val MapToJsonString(IHost H, Val self, Val[] args)
     L_0005:
         L["CallFunc_Map_Keys_Keys"] = H.MakeArray(new Val[] {  });
     L_0010:
-        _ = H.Call("Map_Keys", new Val[] { Val.Ref("BlueprintMapLibrary"), GetLocal(L, "stringToStringMap"), Val.Out(__v => L["CallFunc_Map_Keys_Keys"] = __v) });
+        _ = H.Call("Map_Keys", new Val[] { Val.Ref("BlueprintMapLibrary"), GetLocal(L, "stringToStringMap"), Val.Out(GetLocal(L, "CallFunc_Map_Keys_Keys"), __v => L["CallFunc_Map_Keys_Keys"] = __v) });
     L_0042:
         L["Temp_int_Loop_Counter_Variable"] = Val.Of(0);
     L_0059:
@@ -8175,7 +8356,7 @@ public static Val MapToJsonString(IHost H, Val self, Val[] args)
     L_0070:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_Map_Keys_Keys") });
     L_00AB:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00D1:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_01AB;
     L_00DF:
@@ -8183,9 +8364,9 @@ public static Val MapToJsonString(IHost H, Val self, Val[] args)
     L_00FA:
         __ef.Push(656);
     L_00FF:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_Map_Keys_Keys"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_Map_Keys_Keys"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_013A:
-        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), GetLocal(L, "stringToStringMap"), GetLocal(L, "CallFunc_Array_Get_Item"), GetLocal(L, "CallFunc_Map_Find_Value") });
+        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), GetLocal(L, "stringToStringMap"), GetLocal(L, "CallFunc_Array_Get_Item"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value"), __v => L["CallFunc_Map_Find_Value"] = __v) });
     L_017F:
         L["CallFunc_IsEmpty_ReturnValue_1"] = H.Call("IsEmpty", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Map_Find_Value") });
     L_019C:
@@ -8223,11 +8404,11 @@ public static Val MapToJsonString(IHost H, Val self, Val[] args)
     L_02D5:
         goto L_0070;
     L_02DA:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_Map_Keys_Keys"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_Map_Keys_Keys"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0315:
         L["CallFunc_Concat_StrStr_ReturnValue_2"] = H.Call("Concat_StrStr", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "_jsonString"), Val.Of("\"") });
     L_033D:
-        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), GetLocal(L, "stringToStringMap"), GetLocal(L, "CallFunc_Array_Get_Item"), GetLocal(L, "CallFunc_Map_Find_Value") });
+        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), GetLocal(L, "stringToStringMap"), GetLocal(L, "CallFunc_Array_Get_Item"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value"), __v => L["CallFunc_Map_Find_Value"] = __v) });
     L_0382:
         L["CallFunc_Concat_StrStr_ReturnValue_3"] = H.Call("Concat_StrStr", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Concat_StrStr_ReturnValue_2"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_03B0:
@@ -8269,27 +8450,27 @@ public static Val MaxInDeck(IHost H, Val self, Val[] args)
         var __out_maxCards = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["maxCards"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "rarity"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "rarity")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_001F:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0113;
     L_002D:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "rarity"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "rarity")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_004C:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_012F;
     L_005A:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "rarity"), Val.Of(2)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "rarity")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_0079:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_014B;
     L_0087:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "rarity"), Val.Of(3)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "rarity")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_00A6:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0167;
     L_00B4:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "rarity"), Val.Of(4)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "rarity")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_00D3:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0183;
     L_00E1:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "rarity"), Val.Of(5)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "rarity")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_0100:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0113;
     L_010E:
@@ -8338,7 +8519,7 @@ public static Val NotifyPlayer(IHost H, Val self, Val[] args)
         var __out_theWidget = args.Length > 7 ? args[7].As<Action<Val>>() : null;
         L["theWidget"] = args.Length > 7 ? args[7].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetLogic", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetLogic_Logic"] = __v) });
+        _ = H.Call("GetLogic", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetLogic_Logic"), __v => L["CallFunc_GetLogic_Logic"] = __v) });
     L_0020:
         if (!(H.GetMember(GetLocal(L, "CallFunc_GetLogic_Logic"), "hideStuffForCoolTrailer")).AsBool()) goto L_0049;
     L_0044:
@@ -8386,7 +8567,7 @@ public static Val PlaySoundEffect(IHost H, Val self, Val[] args)
         L["Sound"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        _ = H.Call("GetKardsGameInstance", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstance_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstance", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstance_instance"), __v => L["CallFunc_GetKardsGameInstance_instance"] = __v) });
     L_0020:
         L["CallFunc_MultiplyMultiply_FloatFloat_ReturnValue"] = H.Call("MultiplyMultiply_FloatFloat", new Val[] { Val.Ref("KismetMathLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstance_instance"), "audioEffectVolume"), Val.Of(1.600000023841858) });
     L_0064:
@@ -8394,7 +8575,7 @@ public static Val PlaySoundEffect(IHost H, Val self, Val[] args)
     L_00A8:
         L["volume"] = GetLocal(L, "CallFunc_Multiply_DoubleDouble_ReturnValue");
     L_00C3:
-        L["CallFunc_GreaterEqual_DoubleDouble_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "volume"), Val.Of(0.0020000000949949026)) >= 0);
+        L["CallFunc_GreaterEqual_DoubleDouble_ReturnValue"] = Val.Of((GetLocal(L, "volume")).AsFloat().CompareTo((Val.Of(0.0020000000949949026)).AsFloat()) >= 0);
     L_00E9:
         if (!(GetLocal(L, "CallFunc_GreaterEqual_DoubleDouble_ReturnValue")).AsBool()) goto L_0179;
     L_00F7:
@@ -8423,7 +8604,7 @@ public static Val PlaySoundEffectWithParams(IHost H, Val self, Val[] args)
         L["StartTime"] = args.Length > 4 ? args[4] : Val.Nothing;
         L["__WorldContext"] = args.Length > 5 ? args[5] : Val.Nothing;
     L_0000:
-        _ = H.Call("GetKardsGameInstance", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstance_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstance", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstance_instance"), __v => L["CallFunc_GetKardsGameInstance_instance"] = __v) });
     L_0020:
         L["CallFunc_MultiplyMultiply_FloatFloat_ReturnValue"] = H.Call("MultiplyMultiply_FloatFloat", new Val[] { Val.Ref("KismetMathLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstance_instance"), "audioEffectVolume"), Val.Of(1.600000023841858) });
     L_0064:
@@ -8431,7 +8612,7 @@ public static Val PlaySoundEffectWithParams(IHost H, Val self, Val[] args)
     L_00A8:
         L["volume"] = GetLocal(L, "CallFunc_Multiply_DoubleDouble_ReturnValue");
     L_00C3:
-        L["CallFunc_GreaterEqual_DoubleDouble_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "volume"), Val.Of(0.0020000000949949026)) >= 0);
+        L["CallFunc_GreaterEqual_DoubleDouble_ReturnValue"] = Val.Of((GetLocal(L, "volume")).AsFloat().CompareTo((Val.Of(0.0020000000949949026)).AsFloat()) >= 0);
     L_00E9:
         if (!(GetLocal(L, "CallFunc_GreaterEqual_DoubleDouble_ReturnValue")).AsBool()) goto L_01F6;
     L_00F7:
@@ -8546,7 +8727,7 @@ public static Val PrintRed(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_0178:
-        L["CallFunc_NotEqual_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "intParam1"), Val.Of(0)) != 0);
+        L["CallFunc_NotEqual_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "intParam1")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_019A:
         if (!(GetLocal(L, "CallFunc_NotEqual_IntInt_ReturnValue_1")).AsBool())
         {
@@ -8581,7 +8762,7 @@ public static Val PrintRed(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_0242:
-        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "intParam2"), Val.Of(0)) != 0);
+        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "intParam2")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_0264:
         if (!(GetLocal(L, "CallFunc_NotEqual_IntInt_ReturnValue")).AsBool())
         {
@@ -8780,7 +8961,7 @@ public static Val ReportError(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_0178:
-        L["CallFunc_NotEqual_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "intParam1"), Val.Of(0)) != 0);
+        L["CallFunc_NotEqual_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "intParam1")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_019A:
         if (!(GetLocal(L, "CallFunc_NotEqual_IntInt_ReturnValue_1")).AsBool())
         {
@@ -8815,7 +8996,7 @@ public static Val ReportError(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_0242:
-        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "intParam2"), Val.Of(0)) != 0);
+        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "intParam2")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_0264:
         if (!(GetLocal(L, "CallFunc_NotEqual_IntInt_ReturnValue")).AsBool())
         {
@@ -8883,19 +9064,19 @@ public static Val ResetDebugMode(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        _ = H.Call("GetMatchController", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetMatchController_MatchController"] = __v) });
+        _ = H.Call("GetMatchController", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetMatchController_MatchController"), __v => L["CallFunc_GetMatchController_MatchController"] = __v) });
     L_0020:
         if (!(H.GetMember(GetLocal(L, "CallFunc_GetMatchController_MatchController"), "unlockingIsTutorial")).AsBool()) goto L_0085;
     L_0044:
-        _ = H.Call("GetMatchController", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetMatchController_MatchController"] = __v) });
+        _ = H.Call("GetMatchController", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetMatchController_MatchController"), __v => L["CallFunc_GetMatchController_MatchController"] = __v) });
     L_0064:
         H.SetMember(GetLocal(L, "CallFunc_GetMatchController_MatchController"), "unlockingIsTutorial", Val.False);
     L_0085:
-        _ = H.Call("GetBPLevelParameters", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetBPLevelParameters_LevelParameters"] = __v) });
+        _ = H.Call("GetBPLevelParameters", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetBPLevelParameters_LevelParameters"), __v => L["CallFunc_GetBPLevelParameters_LevelParameters"] = __v) });
     L_00A5:
         if (!(H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetBPLevelParameters_LevelParameters"), "DebugParameters"), "Debug_2_76ECBA514DBE084732772595BF781C66")).AsBool()) goto L_011C;
     L_00D2:
-        _ = H.Call("GetBPLevelParameters", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetBPLevelParameters_LevelParameters"] = __v) });
+        _ = H.Call("GetBPLevelParameters", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetBPLevelParameters_LevelParameters"), __v => L["CallFunc_GetBPLevelParameters_LevelParameters"] = __v) });
     L_00F2:
         H.SetMember(H.GetMember(GetLocal(L, "CallFunc_GetBPLevelParameters_LevelParameters"), "DebugParameters"), "Debug_2_76ECBA514DBE084732772595BF781C66", Val.False);
     L_011C:
@@ -9259,7 +9440,7 @@ public static Val SetActorsHidden(IHost H, Val self, Val[] args)
     L_0005:
         L["CallFunc_GetAllActorsOfClass_OutActors"] = H.MakeArray(new Val[] {  });
     L_0010:
-        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), GetLocal(L, "ActorClass"), Val.Out(__v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
+        _ = H.Call("GetAllActorsOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), GetLocal(L, "ActorClass"), Val.Out(GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), __v => L["CallFunc_GetAllActorsOfClass_OutActors"] = __v) });
     L_0035:
         L["Temp_int_Loop_Counter_Variable"] = Val.Of(0);
     L_004C:
@@ -9267,7 +9448,7 @@ public static Val SetActorsHidden(IHost H, Val self, Val[] args)
     L_0063:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors") });
     L_009E:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00C4:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -9284,7 +9465,7 @@ public static Val SetActorsHidden(IHost H, Val self, Val[] args)
     L_00E9:
         __ef.Push(335);
     L_00EE:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActorsOfClass_OutActors"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0129:
         _ = H.Call("SetActorHiddenInGame", new Val[] { GetLocal(L, "CallFunc_Array_Get_Item"), Val.True });
     L_014E:
@@ -9319,7 +9500,7 @@ public static Val SetCurrentTournament(IHost H, Val self, Val[] args)
         L["TournamentID"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_0020:
         H.SetMember(H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "KnockoutStatus"), "currentTournamentID_27_F837C8A44A3BCF85D8E259BD72AA5168", GetLocal(L, "TournamentID"));
     L_005A:
@@ -9343,13 +9524,13 @@ public static Val shouldShowBalanceChanges(IHost H, Val self, Val[] args)
     L_0000:
         __ef.Push(787);
     L_0005:
-        _ = H.Call("GetDailyMissions", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDailyMissions_dailyMissions"] = __v) });
+        _ = H.Call("GetDailyMissions", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDailyMissions_dailyMissions"), __v => L["CallFunc_GetDailyMissions_dailyMissions"] = __v) });
     L_0025:
-        _ = H.Call("IsRecruitMissionsActive", new Val[] { GetLocal(L, "CallFunc_GetDailyMissions_dailyMissions"), Val.Out(__v => L["CallFunc_IsRecruitMissionsActive_IsRecruitMission"] = __v) });
+        _ = H.Call("IsRecruitMissionsActive", new Val[] { GetLocal(L, "CallFunc_GetDailyMissions_dailyMissions"), Val.Out(GetLocal(L, "CallFunc_IsRecruitMissionsActive_IsRecruitMission"), __v => L["CallFunc_IsRecruitMissionsActive_IsRecruitMission"] = __v) });
     L_0052:
         L["CallFunc_Not_PreBool_ReturnValue"] = H.Call("Not_PreBool", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_IsRecruitMissionsActive_IsRecruitMission") });
     L_006F:
-        _ = H.Call("HasFinishedTutorial", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_HasFinishedTutorial_hasFinished"] = __v) });
+        _ = H.Call("HasFinishedTutorial", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_HasFinishedTutorial_hasFinished"), __v => L["CallFunc_HasFinishedTutorial_hasFinished"] = __v) });
     L_008F:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Not_PreBool_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_HasFinishedTutorial_hasFinished")).AsBool());
     L_00B5:
@@ -9357,7 +9538,7 @@ public static Val shouldShowBalanceChanges(IHost H, Val self, Val[] args)
     L_00C3:
         L["CallFunc_GetDataTableRowNames_OutRowNames"] = H.MakeArray(new Val[] {  });
     L_00CE:
-        _ = H.Call("GetDataTableRowNames", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("BalancedCards"), Val.Out(__v => L["CallFunc_GetDataTableRowNames_OutRowNames"] = __v) });
+        _ = H.Call("GetDataTableRowNames", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("BalancedCards"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowNames_OutRowNames"), __v => L["CallFunc_GetDataTableRowNames_OutRowNames"] = __v) });
     L_00EA:
         L["Temp_int_Loop_Counter_Variable"] = Val.Of(0);
     L_0101:
@@ -9365,7 +9546,7 @@ public static Val shouldShowBalanceChanges(IHost H, Val self, Val[] args)
     L_0118:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetDataTableRowNames_OutRowNames") });
     L_0153:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_0179:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_02B9;
     L_0187:
@@ -9373,9 +9554,9 @@ public static Val shouldShowBalanceChanges(IHost H, Val self, Val[] args)
     L_01A2:
         __ef.Push(713);
     L_01A7:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetDataTableRowNames_OutRowNames"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetDataTableRowNames_OutRowNames"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_01E2:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("BalancedCards"), GetLocal(L, "CallFunc_Array_Get_Item"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("BalancedCards"), GetLocal(L, "CallFunc_Array_Get_Item"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
     L_0227:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool())
         {
@@ -9388,7 +9569,7 @@ public static Val shouldShowBalanceChanges(IHost H, Val self, Val[] args)
             }
         }
     L_0231:
-        _ = H.Call("GetKardsGameInstancePure", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstancePure", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), __v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
     L_0251:
         L["CallFunc_Less_DateTimeDateTime_ReturnValue"] = H.Call("Less_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "kardsPlayerInfo"), "last_logon_date"), H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "patched_date_4_EF412EBB404FDAD96A31819DF9CD525D") });
     L_029F:
@@ -9481,7 +9662,7 @@ public static Val SpawnSound(IHost H, Val self, Val[] args)
         var __out_soundSpawned = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["soundSpawned"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetKardsGameInstance", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstance_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstance", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstance_instance"), __v => L["CallFunc_GetKardsGameInstance_instance"] = __v) });
     L_0020:
         L["CallFunc_MultiplyMultiply_FloatFloat_ReturnValue"] = H.Call("MultiplyMultiply_FloatFloat", new Val[] { Val.Ref("KismetMathLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstance_instance"), "audioEffectVolume"), Val.Of(1.600000023841858) });
     L_0064:
@@ -9489,7 +9670,7 @@ public static Val SpawnSound(IHost H, Val self, Val[] args)
     L_00A8:
         L["volume"] = GetLocal(L, "CallFunc_Multiply_DoubleDouble_ReturnValue");
     L_00C3:
-        L["CallFunc_GreaterEqual_DoubleDouble_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "volume"), Val.Of(0.0020000000949949026)) >= 0);
+        L["CallFunc_GreaterEqual_DoubleDouble_ReturnValue"] = Val.Of((GetLocal(L, "volume")).AsFloat().CompareTo((Val.Of(0.0020000000949949026)).AsFloat()) >= 0);
     L_00E9:
         if (!(GetLocal(L, "CallFunc_GreaterEqual_DoubleDouble_ReturnValue")).AsBool()) goto L_019A;
     L_00F7:
@@ -9520,36 +9701,65 @@ public static Val StartDateAndEndDateValid(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["startDate"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["endDate"] = args.Length > 1 ? args[1] : Val.Nothing;
-        L["__WorldContext"] = args.Length > 2 ? args[2] : Val.Nothing;
-        var __out_isValid = args.Length > 3 ? args[3].As<Action<Val>>() : null;
-        L["isValid"] = args.Length > 3 ? args[3].In : Val.Nothing;
+        L["useClientTime"] = args.Length > 2 ? args[2] : Val.Nothing;
+        L["__WorldContext"] = args.Length > 3 ? args[3] : Val.Nothing;
+        var __out_isValid = args.Length > 4 ? args[4].As<Action<Val>>() : null;
+        L["isValid"] = args.Length > 4 ? args[4].In : Val.Nothing;
     L_0000:
-        _ = H.Call("Get Server UTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Server_UTC_serverUTC"] = __v) });
-    L_0020:
+        _ = H.Call("getTimeNowWithOverride", new Val[] { self, GetLocal(L, "useClientTime"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_getTimeNowWithOverride_timeNow"), __v => L["CallFunc_getTimeNowWithOverride_timeNow"] = __v) });
+    L_0029:
+        L["time_now"] = GetLocal(L, "CallFunc_getTimeNowWithOverride_timeNow");
+    L_0044:
         L["CallFunc_IsDateSet_ReturnValue"] = H.Call("IsDateSet", new Val[] { self, GetLocal(L, "endDate"), GetLocal(L, "__WorldContext") });
-    L_004A:
-        L["CallFunc_Greater_DateTimeDateTime_ReturnValue"] = H.Call("Greater_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC"), GetLocal(L, "startDate") });
-    L_0070:
-        L["CallFunc_Not_PreBool_ReturnValue"] = H.Call("Not_PreBool", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_IsDateSet_ReturnValue") });
-    L_008D:
+    L_006E:
         L["CallFunc_IsDateSet_ReturnValue_1"] = H.Call("IsDateSet", new Val[] { self, GetLocal(L, "startDate"), GetLocal(L, "__WorldContext") });
-    L_00B7:
-        _ = H.Call("Get Server UTC", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Server_UTC_serverUTC_1"] = __v) });
-    L_00D7:
-        L["CallFunc_Not_PreBool_ReturnValue_1"] = H.Call("Not_PreBool", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_IsDateSet_ReturnValue_1") });
-    L_00F4:
-        L["CallFunc_Less_DateTimeDateTime_ReturnValue"] = H.Call("Less_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC_1"), GetLocal(L, "endDate") });
-    L_011A:
-        L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Not_PreBool_ReturnValue_1")).AsBool() && (GetLocal(L, "CallFunc_Not_PreBool_ReturnValue")).AsBool());
-    L_0140:
-        L["CallFunc_BooleanAND_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_Greater_DateTimeDateTime_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_Less_DateTimeDateTime_ReturnValue")).AsBool());
-    L_0166:
-        L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool() || (GetLocal(L, "CallFunc_BooleanAND_ReturnValue_1")).AsBool());
-    L_018C:
-        L["isValid"] = GetLocal(L, "CallFunc_BooleanOR_ReturnValue");
-    L_019F:
+    L_0098:
+        L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsDateSet_ReturnValue_1")).AsBool() && (GetLocal(L, "CallFunc_IsDateSet_ReturnValue")).AsBool());
+    L_00BE:
+        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool()) goto L_040B;
+    L_00CC:
+        L["CallFunc_GetYear_ReturnValue_1"] = H.Call("GetYear", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "time_now") });
+    L_00F1:
+        _ = H.Call("BreakDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "endDate"), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Year_1"), __v => L["CallFunc_BreakDateTime_Year_1"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Month_1"), __v => L["CallFunc_BreakDateTime_Month_1"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Day_1"), __v => L["CallFunc_BreakDateTime_Day_1"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Hour_1"), __v => L["CallFunc_BreakDateTime_Hour_1"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Minute_1"), __v => L["CallFunc_BreakDateTime_Minute_1"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Second_1"), __v => L["CallFunc_BreakDateTime_Second_1"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Millisecond_1"), __v => L["CallFunc_BreakDateTime_Millisecond_1"] = __v) });
+    L_0143:
+        L["CallFunc_MakeDateTime_ReturnValue_1"] = H.Call("MakeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetYear_ReturnValue_1"), GetLocal(L, "CallFunc_BreakDateTime_Month_1"), GetLocal(L, "CallFunc_BreakDateTime_Day_1"), GetLocal(L, "CallFunc_BreakDateTime_Hour_1"), GetLocal(L, "CallFunc_BreakDateTime_Minute_1"), GetLocal(L, "CallFunc_BreakDateTime_Second_1"), GetLocal(L, "CallFunc_BreakDateTime_Millisecond_1") });
+    L_019E:
+        L["modified_end_date"] = GetLocal(L, "CallFunc_MakeDateTime_ReturnValue_1");
+    L_01B9:
+        L["CallFunc_GetYear_ReturnValue"] = H.Call("GetYear", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "time_now") });
+    L_01DE:
+        _ = H.Call("BreakDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "startDate"), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Year"), __v => L["CallFunc_BreakDateTime_Year"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Month"), __v => L["CallFunc_BreakDateTime_Month"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Day"), __v => L["CallFunc_BreakDateTime_Day"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Hour"), __v => L["CallFunc_BreakDateTime_Hour"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Minute"), __v => L["CallFunc_BreakDateTime_Minute"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Second"), __v => L["CallFunc_BreakDateTime_Second"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakDateTime_Millisecond"), __v => L["CallFunc_BreakDateTime_Millisecond"] = __v) });
+    L_0230:
+        L["CallFunc_MakeDateTime_ReturnValue"] = H.Call("MakeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetYear_ReturnValue"), GetLocal(L, "CallFunc_BreakDateTime_Month"), GetLocal(L, "CallFunc_BreakDateTime_Day"), GetLocal(L, "CallFunc_BreakDateTime_Hour"), GetLocal(L, "CallFunc_BreakDateTime_Minute"), GetLocal(L, "CallFunc_BreakDateTime_Second"), GetLocal(L, "CallFunc_BreakDateTime_Millisecond") });
+    L_028B:
+        L["modified_start_date"] = GetLocal(L, "CallFunc_MakeDateTime_ReturnValue");
+    L_02A6:
+        L["CallFunc_GreaterEqual_DateTimeDateTime_ReturnValue"] = H.Call("GreaterEqual_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "time_now"), GetLocal(L, "modified_start_date") });
+    L_02CC:
+        L["CallFunc_Greater_DateTimeDateTime_ReturnValue"] = H.Call("Greater_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "modified_start_date"), GetLocal(L, "modified_end_date") });
+    L_02F2:
+        L["CallFunc_LessEqual_DateTimeDateTime_ReturnValue"] = H.Call("LessEqual_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "time_now"), GetLocal(L, "modified_end_date") });
+    L_0318:
+        L["CallFunc_Not_PreBool_ReturnValue"] = H.Call("Not_PreBool", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Greater_DateTimeDateTime_ReturnValue") });
+    L_0335:
+        L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_LessEqual_DateTimeDateTime_ReturnValue")).AsBool() || (GetLocal(L, "CallFunc_GreaterEqual_DateTimeDateTime_ReturnValue")).AsBool());
+    L_035B:
+        L["CallFunc_BooleanAND_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_LessEqual_DateTimeDateTime_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_GreaterEqual_DateTimeDateTime_ReturnValue")).AsBool());
+    L_0381:
+        L["CallFunc_BooleanAND_ReturnValue_2"] = Val.Of((GetLocal(L, "CallFunc_Greater_DateTimeDateTime_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_BooleanOR_ReturnValue")).AsBool());
+    L_03A7:
+        L["CallFunc_BooleanAND_ReturnValue_3"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue_1")).AsBool() && (GetLocal(L, "CallFunc_Not_PreBool_ReturnValue")).AsBool());
+    L_03CD:
+        L["CallFunc_BooleanOR_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue_3")).AsBool() || (GetLocal(L, "CallFunc_BooleanAND_ReturnValue_2")).AsBool());
+    L_03F3:
+        L["isValid"] = GetLocal(L, "CallFunc_BooleanOR_ReturnValue_1");
+    L_0406:
+        goto L_0416;
+    L_040B:
+        L["isValid"] = Val.True;
+    L_0416:
         goto __halt;
-    L_01A1:
+    L_0418:
         goto __halt;
     __halt:
         __out_isValid?.Invoke(L["isValid"]);
@@ -9604,7 +9814,7 @@ public static Val StartMatch(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_01B8:
-        _ = H.Call("GetLevelManager", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetLevelManager_levelManager"] = __v) });
+        _ = H.Call("GetLevelManager", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetLevelManager_levelManager"), __v => L["CallFunc_GetLevelManager_levelManager"] = __v) });
     L_01D8:
         _ = H.Call("ChangeLevel", new Val[] { GetLocal(L, "CallFunc_GetLevelManager_levelManager"), Val.Name("Battle"), Val.True, Val.False });
     L_020B:
@@ -9635,7 +9845,7 @@ public static Val SupplyLineLocationFromSide(IHost H, Val self, Val[] args)
         var __out_location = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["location"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "side"), Val.Of(1)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((GetLocal(L, "side")).AsInt().CompareTo((Val.Of(1)).AsInt()) == 0);
     L_001F:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_0046;
     L_002D:
@@ -9669,6 +9879,7 @@ public static class Registry
         ["DestroyAllWidgetOfClass"] = DestroyAllWidgetOfClass,
         ["DidStuff"] = DidStuff,
         ["ErrorWithStackTrace"] = ErrorWithStackTrace,
+        ["exportedDateTimeStringToDateTime"] = exportedDateTimeStringToDateTime,
         ["FactionStringToEnum"] = FactionStringToEnum,
         ["Get Card Set Name From String"] = Get_Card_Set_Name_From_String,
         ["Get Is Server Config"] = Get_Is_Server_Config,
@@ -9694,6 +9905,7 @@ public static class Registry
         ["GetCurrentFactionLevel"] = GetCurrentFactionLevel,
         ["GetDailyMissions"] = GetDailyMissions,
         ["GetDeckBP"] = GetDeckBP,
+        ["getDefaultCardbackNameFromFaction"] = getDefaultCardbackNameFromFaction,
         ["GetDSession"] = GetDSession,
         ["GetEnterPlaySound"] = GetEnterPlaySound,
         ["GetEquipmentBP"] = GetEquipmentBP,
@@ -9734,6 +9946,8 @@ public static class Registry
         ["GetServerLocalizationString"] = GetServerLocalizationString,
         ["GetStarterTutorialFaction"] = GetStarterTutorialFaction,
         ["GetTargetPointByTag"] = GetTargetPointByTag,
+        ["getTimeNowWithOverride"] = getTimeNowWithOverride,
+        ["getTimeSinceLastRotation"] = getTimeSinceLastRotation,
         ["GetTournamentByID"] = GetTournamentByID,
         ["GetTournamentDiamondPrice"] = GetTournamentDiamondPrice,
         ["GetTournamentGoldPrice"] = GetTournamentGoldPrice,
@@ -9755,10 +9969,10 @@ public static class Registry
         ["IsDateSet"] = IsDateSet,
         ["IsFirstTutoriaMatchDone"] = IsFirstTutoriaMatchDone,
         ["IsMatchRunning"] = IsMatchRunning,
-        ["IsMouseOrFingerDown"] = IsMouseOrFingerDown,
-        ["IsMouseOrFingerUp"] = IsMouseOrFingerUp,
         ["IsTablet"] = IsTablet,
         ["IsTargetArrowActive"] = IsTargetArrowActive,
+        ["IsURLExternalKardsLink"] = IsURLExternalKardsLink,
+        ["IsURLLocalKardsLink"] = IsURLLocalKardsLink,
         ["IsValidPack"] = IsValidPack,
         ["IsWidgetPressed"] = IsWidgetPressed,
         ["LastUnlockingNationPlayed"] = LastUnlockingNationPlayed,

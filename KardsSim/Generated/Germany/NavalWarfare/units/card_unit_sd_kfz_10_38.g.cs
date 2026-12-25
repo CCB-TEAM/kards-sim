@@ -36,9 +36,9 @@ public static Val ExecuteUbergraph_card_unit_sd_kfz_10_38(IHost H, Val self, Val
     L_000A:
         _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
     L_001D:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_changedAmount"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_changedAmount")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_003F:
-        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_instigatorID"), H.GetMember(self, "cardID")) != 0);
+        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_instigatorID")).AsInt().CompareTo((H.GetMember(self, "cardID")).AsInt()) != 0);
     L_0065:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_NotEqual_IntInt_ReturnValue")).AsBool());
     L_008B:
@@ -73,9 +73,9 @@ public static Val OnAfterChangeAttack(IHost H, Val self, Val[] args)
         L["changedAmount"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["instigatorID"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_changedAmount", GetLocal(L, "changedAmount"));
+        H.SetVar(self, "K2Node_Event_changedAmount", GetLocal(L, "changedAmount"));
     L_0012:
-        H.SetVar("K2Node_Event_instigatorID", GetLocal(L, "instigatorID"));
+        H.SetVar(self, "K2Node_Event_instigatorID", GetLocal(L, "instigatorID"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_sd_kfz_10_38", new Val[] { self, Val.Of(10) });
     L_0033:

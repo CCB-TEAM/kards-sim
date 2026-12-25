@@ -28,60 +28,74 @@ public static Val ExecuteUbergraph_BP_EntryPointActor(IHost H, Val self, Val[] a
         var __ret = Val.Nothing;
         L["EntryPoint"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.Log("[transpiler] ComputedJump 目标集为空");
-        goto __halt;
+        switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
+        {
+            case 734: goto L_02DE;
+            default: goto __halt;
+        }
     L_000A:
-        L["CallFunc_GetComponentByClass_ReturnValue"] = H.Call("GetComponentByClass", new Val[] { self, H.GetMember(self, "EntryPointBP_ClassReference") });
-    L_0035:
-        L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "CallFunc_GetComponentByClass_ReturnValue") });
+        _ = H.Call("PrintString", new Val[] { Val.Ref("KismetSystemLibrary"), self, Val.Of("VALID"), Val.True, Val.True, H.MakeArray(new Val[] { Val.Of(0f), Val.Of(0.66f), Val.Of(1f), Val.Of(1f) }), Val.Of(2f), Val.Name("None") });
     L_0052:
-        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_0110;
-    L_0060:
-        L["CallFunc_GetComponentByClass_ReturnValue_1"] = H.Call("GetComponentByClass", new Val[] { self, H.GetMember(self, "EntryPointBP_ClassReference") });
-    L_008B:
-        H.SetMember(self, "EntryPointBP_ObjectReference", GetLocal(L, "CallFunc_GetComponentByClass_ReturnValue_1"));
-    L_009E:
-        L["CallFunc_GetActorOfClass_ReturnValue"] = H.Call("GetActorOfClass", new Val[] { Val.Ref("GameplayStatics"), self, Val.Ref("ModActor") });
-    L_00BC:
-        L["CallFunc_IsValid_ReturnValue_1"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "CallFunc_GetActorOfClass_ReturnValue") });
-    L_00D9:
-        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue_1")).AsBool()) goto L_01A6;
-    L_00E7:
-        _ = H.Call("ParentBeginPlay", new Val[] { GetLocal(L, "CallFunc_GetActorOfClass_ReturnValue") });
-    L_010B:
-        goto L_0317;
-    L_0110:
-        L["CallFunc_AddComponentByClass_ReturnValue"] = H.Call("AddComponentByClass", new Val[] { self, H.GetMember(self, "EntryPointBP_ClassReference"), Val.False, Val.Ref(new Vec3(0, 0, 0)), Val.False });
-    L_018E:
         H.SetMember(self, "EntryPointBP_ObjectReference", GetLocal(L, "CallFunc_AddComponentByClass_ReturnValue"));
-    L_01A1:
-        goto L_01A6;
-    L_01A6:
-        L["CallFunc_MakeTransform_ReturnValue"] = H.Call("MakeTransform", new Val[] { Val.Ref("KismetMathLibrary"), Val.Ref(new Vec3(0, 0, 0)), Val.Ref(new Vec3(0, 0, 0)), Val.Ref(new Vec3(1, 1, 1)) });
-    L_020D:
-        L["CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue"] = H.Call("BeginDeferredActorSpawnFromClass", new Val[] { Val.Ref("GameplayStatics"), self, Val.Ref("ModActor"), GetLocal(L, "CallFunc_MakeTransform_ReturnValue"), Val.Of(1), Val.Nothing, Val.Of(0) });
-    L_0239:
-        L["CallFunc_MakeTransform_ReturnValue"] = H.Call("MakeTransform", new Val[] { Val.Ref("KismetMathLibrary"), Val.Ref(new Vec3(0, 0, 0)), Val.Ref(new Vec3(0, 0, 0)), Val.Ref(new Vec3(1, 1, 1)) });
-    L_02A0:
-        L["CallFunc_FinishSpawningActor_ReturnValue"] = H.Call("FinishSpawningActor", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue"), GetLocal(L, "CallFunc_MakeTransform_ReturnValue"), Val.Of(0) });
-    L_02C8:
-        L["CallFunc_IsValid_ReturnValue_2"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "CallFunc_FinishSpawningActor_ReturnValue") });
-    L_02E5:
-        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue_2")).AsBool()) goto L_0317;
-    L_02F3:
-        _ = H.Call("ParentBeginPlay", new Val[] { GetLocal(L, "CallFunc_FinishSpawningActor_ReturnValue") });
-    L_0317:
+    L_0065:
+        L["K2Node_DynamicCast_AsBP_Entry_Point_Base_Component"] = H.GetMember(self, "EntryPointBP_ObjectReference");
+    L_0089:
+        L["K2Node_DynamicCast_bSuccess"] = GetLocal(L, "K2Node_DynamicCast_AsBP_Entry_Point_Base_Component");
+    L_00A6:
+        if (!(GetLocal(L, "K2Node_DynamicCast_bSuccess")).AsBool()) goto L_019E;
+    L_00B4:
+        H.SetMember(GetLocal(L, "K2Node_DynamicCast_AsBP_Entry_Point_Base_Component"), "LevelName", H.GetMember(self, "levelName"));
+    L_00E5:
+        L["CallFunc_Concat_StrStr_ReturnValue"] = H.Call("Concat_StrStr", new Val[] { Val.Ref("KismetStringLibrary"), Val.Of("Checkup: "), H.GetMember(GetLocal(L, "CallFunc_AddComponentByClass_ReturnValue"), "LevelName") });
+    L_012B:
+        _ = H.Call("PrintString", new Val[] { Val.Ref("KismetSystemLibrary"), self, GetLocal(L, "CallFunc_Concat_StrStr_ReturnValue"), Val.True, Val.True, H.MakeArray(new Val[] { Val.Of(0f), Val.Of(0.66f), Val.Of(1f), Val.Of(1f) }), Val.Of(2f), Val.Name("None") });
+    L_0175:
+        _ = H.Call("Init", new Val[] { GetLocal(L, "K2Node_DynamicCast_AsBP_Entry_Point_Base_Component") });
+    L_0199:
+        goto L_0427;
+    L_019E:
+        _ = H.Call("PrintString", new Val[] { Val.Ref("KismetSystemLibrary"), self, Val.Of("CAST FAIL"), Val.True, Val.True, H.MakeArray(new Val[] { Val.Of(0f), Val.Of(0.66f), Val.Of(1f), Val.Of(1f) }), Val.Of(2f), Val.Name("None") });
+    L_01EA:
+        goto L_0427;
+    L_01EF:
+        L["CallFunc_AddComponentByClass_ReturnValue"] = H.Call("AddComponentByClass", new Val[] { self, H.GetMember(self, "EntryPointBP_ClassReference"), Val.False, Val.Ref(new Vec3(0, 0, 0)), Val.False });
+    L_025F:
+        L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "CallFunc_AddComponentByClass_ReturnValue") });
+    L_027C:
+        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_028F;
+    L_028A:
+        goto L_000A;
+    L_028F:
+        _ = H.Call("PrintString", new Val[] { Val.Ref("KismetSystemLibrary"), self, Val.Of("INVALID"), Val.True, Val.True, H.MakeArray(new Val[] { Val.Of(0f), Val.Of(0.66f), Val.Of(1f), Val.Of(1f) }), Val.Of(2f), Val.Name("None") });
+    L_02D9:
+        goto L_0427;
+    L_02DE:
+        L["CallFunc_GetClassDisplayName_ReturnValue"] = H.Call("GetClassDisplayName", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetMember(self, "EntryPointBP_ClassReference") });
+    L_0303:
+        L["CallFunc_Concat_StrStr_ReturnValue_1"] = H.Call("Concat_StrStr", new Val[] { Val.Ref("KismetStringLibrary"), Val.Of("Setup: "), GetLocal(L, "CallFunc_GetClassDisplayName_ReturnValue") });
+    L_0331:
+        L["CallFunc_Concat_StrStr_ReturnValue_2"] = H.Call("Concat_StrStr", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Concat_StrStr_ReturnValue_1"), Val.Of("and levelName: ") });
+    L_0367:
+        L["CallFunc_Concat_StrStr_ReturnValue_3"] = H.Call("Concat_StrStr", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Concat_StrStr_ReturnValue_2"), H.GetMember(self, "levelName") });
+    L_0395:
+        _ = H.Call("PrintString", new Val[] { Val.Ref("KismetSystemLibrary"), self, GetLocal(L, "CallFunc_Concat_StrStr_ReturnValue_3"), Val.True, Val.True, H.MakeArray(new Val[] { Val.Of(0f), Val.Of(0.66f), Val.Of(1f), Val.Of(1f) }), Val.Of(2f), Val.Name("None") });
+    L_03DF:
+        L["CallFunc_GetComponentByClass_ReturnValue"] = H.Call("GetComponentByClass", new Val[] { self, H.GetMember(self, "EntryPointBP_ClassReference") });
+    L_03FC:
+        L["CallFunc_IsValid_ReturnValue_1"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "CallFunc_GetComponentByClass_ReturnValue") });
+    L_0419:
+        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue_1")).AsBool()) goto L_01EF;
+    L_0427:
         goto __halt;
-    L_0319:
+    L_0429:
         goto __halt;
     __halt:
         return __ret;
     __dispatch:
         switch ((int)L["EntryPoint"].AsInt())
         {
-            case 384: // ReceiveBeginPlay
-                H.Log("[dispatch] 入口 384 越界");
-                goto __halt;
+            case 734: // ReceiveBeginPlay
+                goto L_02DE;
             default:
                 goto __halt;
         }
@@ -95,7 +109,7 @@ public static Val ReceiveBeginPlay(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
     L_0000:
-        _ = H.Call("ExecuteUbergraph_BP_EntryPointActor", new Val[] { self, Val.Of(384) });
+        _ = H.Call("ExecuteUbergraph_BP_EntryPointActor", new Val[] { self, Val.Of(734) });
     L_000F:
         goto __halt;
     L_0011:

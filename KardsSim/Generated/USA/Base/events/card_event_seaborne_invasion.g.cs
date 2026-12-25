@@ -28,13 +28,13 @@ public static Val ExecuteUbergraph_card_event_seaborne_invasion(IHost H, Val sel
         var __ret = Val.Nothing;
         L["EntryPoint"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        __ef.Push(594);
+        __ef.Push(596);
     L_0005:
         switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
         {
             case 210: goto L_00D2;
-            case 589: goto L_024D;
-            case 594: goto L_0252;
+            case 591: goto L_024F;
+            case 596: goto L_0254;
             default: goto __halt;
         }
     L_000F:
@@ -52,7 +52,7 @@ public static Val ExecuteUbergraph_card_event_seaborne_invasion(IHost H, Val sel
             switch (__ef.Pop())
             {
                 case 210: goto L_00D2;
-                case 594: goto L_0252;
+                case 596: goto L_0254;
                 default: goto __halt;
             }
         }
@@ -63,7 +63,7 @@ public static Val ExecuteUbergraph_card_event_seaborne_invasion(IHost H, Val sel
         switch (__ef.Pop())
         {
             case 210: goto L_00D2;
-            case 594: goto L_0252;
+            case 596: goto L_0254;
             default: goto __halt;
         }
     L_00D2:
@@ -77,7 +77,7 @@ public static Val ExecuteUbergraph_card_event_seaborne_invasion(IHost H, Val sel
         switch (__ef.Pop())
         {
             case 210: goto L_00D2;
-            case 594: goto L_0252;
+            case 596: goto L_0254;
             default: goto __halt;
         }
     L_012A:
@@ -93,35 +93,35 @@ public static Val ExecuteUbergraph_card_event_seaborne_invasion(IHost H, Val sel
             switch (__ef.Pop())
             {
                 case 210: goto L_00D2;
-                case 594: goto L_0252;
+                case 596: goto L_0254;
                 default: goto __halt;
             }
         }
     L_0194:
-        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.True, GetLocal(L, "CallFunc_getTwoCardsFromPossibleCards_cardNameA"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID"] = __v) });
-    L_01F0:
-        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.True, GetLocal(L, "CallFunc_getTwoCardsFromPossibleCards_cardNameB"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable_1"), __v => L["Temp_text_Variable_1"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID_1"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID_1"] = __v) });
-    L_024C:
+        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.True, GetLocal(L, "CallFunc_getTwoCardsFromPossibleCards_cardNameA"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID"] = __v), Val.True });
+    L_01F1:
+        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.True, GetLocal(L, "CallFunc_getTwoCardsFromPossibleCards_cardNameB"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable_1"), __v => L["Temp_text_Variable_1"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID_1"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID_1"] = __v), Val.True });
+    L_024E:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
             case 210: goto L_00D2;
-            case 594: goto L_0252;
+            case 596: goto L_0254;
             default: goto __halt;
         }
-    L_024D:
+    L_024F:
         goto L_000F;
-    L_0252:
-        goto __halt;
     L_0254:
+        goto __halt;
+    L_0256:
         goto __halt;
     __halt:
         return __ret;
     __dispatch:
         switch ((int)L["EntryPoint"].AsInt())
         {
-            case 589: // OnPlayedFromHand
-                goto L_024D;
+            case 591: // OnPlayedFromHand
+                goto L_024F;
             default:
                 goto __halt;
         }
@@ -154,7 +154,7 @@ public static Val findPairOfUnits(IHost H, Val self, Val[] args)
     L_0033:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "possibleCards") });
     L_006E:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_0094:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_01DA;
     L_00A2:
@@ -166,7 +166,7 @@ public static Val findPairOfUnits(IHost H, Val self, Val[] args)
     L_00FD:
         _ = H.Call("getAndDecryptAttack", new Val[] { GetLocal(L, "CallFunc_Array_Get_Item"), Val.Out(GetLocal(L, "CallFunc_getAndDecryptAttack_decryptedAttack"), __v => L["CallFunc_getAndDecryptAttack_decryptedAttack"] = __v) });
     L_0126:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getAndDecryptAttack_decryptedAttack"), GetLocal(L, "inputRandomAttack")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_getAndDecryptAttack_decryptedAttack")).AsInt().CompareTo((GetLocal(L, "inputRandomAttack")).AsInt()) == 0);
     L_014C:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_03EC;
     L_015A:
@@ -222,7 +222,7 @@ public static Val findPairOfUnits(IHost H, Val self, Val[] args)
     L_0450:
         L["CallFunc_Subtract_IntInt_ReturnValue"] = (H.GetMember(self, "chosenMaxAttack") - GetLocal(L, "inputRandomAttack"));
     L_047E:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getAndDecryptAttack_decryptedAttack"), GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_getAndDecryptAttack_decryptedAttack")).AsInt().CompareTo((GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue")).AsInt()) == 0);
     L_04A4:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue_1")).AsBool())
         {
@@ -281,7 +281,7 @@ public static Val getPossibleCardsFromStaticCards(IHost H, Val self, Val[] args)
     L_00A0:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActiveStaticCards_cards") });
     L_00DB:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_0101:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_02ED;
     L_010F:
@@ -295,9 +295,9 @@ public static Val getPossibleCardsFromStaticCards(IHost H, Val self, Val[] args)
     L_0193:
         _ = H.Call("getAndDecryptAttack", new Val[] { GetLocal(L, "CallFunc_Array_Get_Item"), Val.Out(GetLocal(L, "CallFunc_getAndDecryptAttack_decryptedAttack"), __v => L["CallFunc_getAndDecryptAttack_decryptedAttack"] = __v) });
     L_01BC:
-        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getAndDecryptAttack_decryptedAttack"), H.GetMember(self, "chosenMaxAttack")) <= 0);
+        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_getAndDecryptAttack_decryptedAttack")).AsInt().CompareTo((H.GetMember(self, "chosenMaxAttack")).AsInt()) <= 0);
     L_01E2:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "faction"), Val.Of(5)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "faction")).AsInt().CompareTo((Val.Of(5)).AsInt()) == 0);
     L_0217:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_IsInfantry_isIt")).AsBool());
     L_023D:
@@ -367,7 +367,7 @@ public static Val getTwoCardsFromPossibleCards(IHost H, Val self, Val[] args)
     L_000A:
         L["Temp_int_Variable"] = Val.Of(0);
     L_0021:
-        L["CallFunc_LessEqual_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Variable"), H.GetMember(self, "chosenMaxAttack")) <= 0);
+        L["CallFunc_LessEqual_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "Temp_int_Variable")).AsInt().CompareTo((H.GetMember(self, "chosenMaxAttack")).AsInt()) <= 0);
     L_0047:
         if (!(GetLocal(L, "CallFunc_LessEqual_IntInt_ReturnValue_1")).AsBool())
         {
@@ -408,7 +408,7 @@ public static Val getTwoCardsFromPossibleCards(IHost H, Val self, Val[] args)
     L_00EC:
         L["CallFunc_Not_PreBool_ReturnValue"] = H.Call("Not_PreBool", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "Temp_bool_Variable") });
     L_0109:
-        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Variable_1"), GetLocal(L, "CallFunc_Divide_IntInt_ReturnValue")) <= 0);
+        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Variable_1")).AsInt().CompareTo((GetLocal(L, "CallFunc_Divide_IntInt_ReturnValue")).AsInt()) <= 0);
     L_012F:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Not_PreBool_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_LessEqual_IntInt_ReturnValue")).AsBool());
     L_0155:
@@ -542,13 +542,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
-        _ = H.Call("ExecuteUbergraph_card_event_seaborne_invasion", new Val[] { self, Val.Of(589) });
-    L_0021:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
+        _ = H.Call("ExecuteUbergraph_card_event_seaborne_invasion", new Val[] { self, Val.Of(591) });
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

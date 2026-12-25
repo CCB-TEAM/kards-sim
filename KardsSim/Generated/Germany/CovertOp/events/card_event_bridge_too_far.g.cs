@@ -28,15 +28,15 @@ public static Val ExecuteUbergraph_card_event_bridge_too_far(IHost H, Val self, 
         var __ret = Val.Nothing;
         L["EntryPoint"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        __ef.Push(934);
+        __ef.Push(935);
     L_0005:
         switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
         {
             case 197: goto L_00C5;
             case 502: goto L_01F6;
             case 677: goto L_02A5;
-            case 839: goto L_0347;
-            case 934: goto L_03A6;
+            case 840: goto L_0348;
+            case 935: goto L_03A7;
             default: goto __halt;
         }
     L_000F:
@@ -46,15 +46,15 @@ public static Val ExecuteUbergraph_card_event_bridge_too_far(IHost H, Val self, 
     L_002F:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCardsInFrontline_cards"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_006A:
-        L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "frontlineCards"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardID") });
+        L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetContainer(self, "frontlineCards"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardID") });
     L_00C4:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
             case 197: goto L_00C5;
             case 677: goto L_02A5;
-            case 839: goto L_0347;
-            case 934: goto L_03A6;
+            case 840: goto L_0348;
+            case 935: goto L_03A7;
             default: goto __halt;
         }
     L_00C5:
@@ -64,7 +64,7 @@ public static Val ExecuteUbergraph_card_event_bridge_too_far(IHost H, Val self, 
     L_010A:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCardsInFrontline_cards") });
     L_0145:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_016B:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_017E;
     L_0179:
@@ -77,8 +77,8 @@ public static Val ExecuteUbergraph_card_event_bridge_too_far(IHost H, Val self, 
         {
             case 197: goto L_00C5;
             case 677: goto L_02A5;
-            case 839: goto L_0347;
-            case 934: goto L_03A6;
+            case 840: goto L_0348;
+            case 935: goto L_03A7;
             default: goto __halt;
         }
     L_01BE:
@@ -99,8 +99,8 @@ public static Val ExecuteUbergraph_card_event_bridge_too_far(IHost H, Val self, 
             {
                 case 197: goto L_00C5;
                 case 677: goto L_02A5;
-                case 839: goto L_0347;
-                case 934: goto L_03A6;
+                case 840: goto L_0348;
+                case 935: goto L_03A7;
                 default: goto __halt;
             }
         }
@@ -111,7 +111,7 @@ public static Val ExecuteUbergraph_card_event_bridge_too_far(IHost H, Val self, 
     L_0258:
         __ef.Push(677);
     L_025D:
-        __ef.Push(839);
+        __ef.Push(840);
     L_0262:
         _ = H.Call("IsLocationFull", new Val[] { H.GetMember(self, "cardFunction"), Val.Of(7), Val.Out(GetLocal(L, "CallFunc_IsLocationFull_isFull"), __v => L["CallFunc_IsLocationFull_isFull"] = __v) });
     L_0291:
@@ -122,8 +122,8 @@ public static Val ExecuteUbergraph_card_event_bridge_too_far(IHost H, Val self, 
         {
             case 197: goto L_00C5;
             case 677: goto L_02A5;
-            case 839: goto L_0347;
-            case 934: goto L_03A6;
+            case 840: goto L_0348;
+            case 935: goto L_03A7;
             default: goto __halt;
         }
     L_02A5:
@@ -133,22 +133,22 @@ public static Val ExecuteUbergraph_card_event_bridge_too_far(IHost H, Val self, 
     L_02E1:
         goto L_01DA;
     L_02E6:
-        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.True, Val.Name("card_unit_panzer_iii_j"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID"] = __v) });
-    L_0346:
+        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.True, Val.Name("card_unit_panzer_iii_j"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID"] = __v), Val.True });
+    L_0347:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
             case 197: goto L_00C5;
             case 677: goto L_02A5;
-            case 839: goto L_0347;
-            case 934: goto L_03A6;
+            case 840: goto L_0348;
+            case 935: goto L_03A7;
             default: goto __halt;
         }
-    L_0347:
+    L_0348:
         _ = H.Call("GetOppositeSide", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide"), __v => L["CallFunc_GetOppositeSide_oppositeSide"] = __v) });
-    L_035A:
+    L_035B:
         _ = H.Call("DoesSideControlTheFrontline", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide"), Val.Out(GetLocal(L, "CallFunc_DoesSideControlTheFrontline_doesHe"), __v => L["CallFunc_DoesSideControlTheFrontline_doesHe"] = __v) });
-    L_0390:
+    L_0391:
         if (!(GetLocal(L, "CallFunc_DoesSideControlTheFrontline_doesHe")).AsBool())
         {
             if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
@@ -156,26 +156,26 @@ public static Val ExecuteUbergraph_card_event_bridge_too_far(IHost H, Val self, 
             {
                 case 197: goto L_00C5;
                 case 677: goto L_02A5;
-                case 839: goto L_0347;
-                case 934: goto L_03A6;
+                case 840: goto L_0348;
+                case 935: goto L_03A7;
                 default: goto __halt;
             }
         }
-    L_039A:
+    L_039B:
         H.SetMember(self, "canNotAddToFrontline", Val.True);
-    L_03A5:
+    L_03A6:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
             case 197: goto L_00C5;
             case 677: goto L_02A5;
-            case 839: goto L_0347;
-            case 934: goto L_03A6;
+            case 840: goto L_0348;
+            case 935: goto L_03A7;
             default: goto __halt;
         }
-    L_03A6:
+    L_03A7:
         goto __halt;
-    L_03A8:
+    L_03A9:
         goto __halt;
     __halt:
         return __ret;
@@ -198,7 +198,7 @@ public static Val OnEndOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_event_bridge_too_far", new Val[] { self, Val.Of(502) });
     L_0021:

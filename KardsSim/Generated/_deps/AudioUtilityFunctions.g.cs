@@ -31,11 +31,11 @@ public static Val GetMusicForFaction(IHost H, Val self, Val[] args)
         L["__WorldContext"] = args.Length > 2 ? args[2] : Val.Nothing;
         var __out_OutFactionMusic = args.Length > 3 ? args[3].As<Action<Val>>() : null;
         L["OutFactionMusic"] = args.Length > 3 ? args[3].In : Val.Nothing;
-    L["LocalApprovedMusic"] = H.MakeArray(new Val[] { });
+        L["LocalApprovedMusic"] = H.MakeArray(new Val[] { });
     L_0000:
         __ef.Push(2891);
     L_0005:
-        _ = H.Call("IsStreamerMode", new Val[] { Val.Ref("SaveUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_IsStreamerMode_OutIsStreamerMode"] = __v) });
+        _ = H.Call("IsStreamerMode", new Val[] { Val.Ref("SaveUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsStreamerMode_OutIsStreamerMode"), __v => L["CallFunc_IsStreamerMode_OutIsStreamerMode"] = __v) });
     L_003B:
         L["CallFunc_Not_PreBool_ReturnValue"] = H.Call("Not_PreBool", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_IsStreamerMode_OutIsStreamerMode") });
     L_0058:
@@ -45,17 +45,17 @@ public static Val GetMusicForFaction(IHost H, Val self, Val[] args)
     L_0094:
         L["CallFunc_Conv_StringToName_ReturnValue_1"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue_2") });
     L_00B9:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue_2"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), GetLocal(L, "InDT_BattleMusic"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue_1"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow_2"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue_2"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), GetLocal(L, "InDT_BattleMusic"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue_1"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_2"), __v => L["CallFunc_GetDataTableRowFromName_OutRow_2"] = __v) });
     L_00FE:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue_2")).AsBool()) goto L_059B;
     L_010C:
-        _ = H.Call("GetRandomMusicFromFBattleMusic", new Val[] { self, GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_2"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetRandomMusicFromFBattleMusic_OutSoundWave"] = __v) });
+        _ = H.Call("GetRandomMusicFromFBattleMusic", new Val[] { self, GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_2"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetRandomMusicFromFBattleMusic_OutSoundWave"), __v => L["CallFunc_GetRandomMusicFromFBattleMusic_OutSoundWave"] = __v) });
     L_0135:
         L["OutFactionMusic"] = GetLocal(L, "CallFunc_GetRandomMusicFromFBattleMusic_OutSoundWave");
     L_0150:
         goto L_0B4B;
     L_0155:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), GetLocal(L, "InDT_BattleMusic"), Val.Name("Copyright"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), GetLocal(L, "InDT_BattleMusic"), Val.Name("Copyright"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
     L_019E:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_0529;
     L_01AC:
@@ -65,7 +65,7 @@ public static Val GetMusicForFaction(IHost H, Val self, Val[] args)
     L_01FE:
         L["CallFunc_Conv_StringToName_ReturnValue"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue_1") });
     L_0223:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue_1"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), GetLocal(L, "InDT_BattleMusic"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow_1"] = __v) });
+        L["CallFunc_GetDataTableRowFromName_ReturnValue_1"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), GetLocal(L, "InDT_BattleMusic"), GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_1"), __v => L["CallFunc_GetDataTableRowFromName_OutRow_1"] = __v) });
     L_0268:
         if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue_1")).AsBool())
         {
@@ -85,7 +85,7 @@ public static Val GetMusicForFaction(IHost H, Val self, Val[] args)
     L_02A0:
         L["CallFunc_Array_Length_ReturnValue_2"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_1"), "FactionMusic_31_4905A4A44780E08402AB148FEA5F9E25") });
     L_02E4:
-        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable_1"), GetLocal(L, "CallFunc_Array_Length_ReturnValue_2")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable_1")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue_2")).AsInt()) < 0);
     L_030A:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue_1")).AsBool()) goto L_0606;
     L_0318:
@@ -99,7 +99,7 @@ public static Val GetMusicForFaction(IHost H, Val self, Val[] args)
     L_0366:
         L["CallFunc_Array_Length_ReturnValue_1"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "LocalCopyrightMusic") });
     L_03A1:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")).AsInt()) < 0);
     L_03C7:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -117,9 +117,9 @@ public static Val GetMusicForFaction(IHost H, Val self, Val[] args)
     L_03EC:
         __ef.Push(2817);
     L_03F1:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "LocalCopyrightMusic"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "LocalCopyrightMusic"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_042C:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_1"), "FactionMusic_31_4905A4A44780E08402AB148FEA5F9E25"), GetLocal(L, "Temp_int_Array_Index_Variable_1"), Val.Out(__v => L["CallFunc_Array_Get_Item_1"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_1"), "FactionMusic_31_4905A4A44780E08402AB148FEA5F9E25"), GetLocal(L, "Temp_int_Array_Index_Variable_1"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item_1"), __v => L["CallFunc_Array_Get_Item_1"] = __v) });
     L_0470:
         L["CallFunc_NotEqual_SoftObjectReference_ReturnValue"] = H.Call("NotEqual_SoftObjectReference", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "CallFunc_Array_Get_Item"), GetLocal(L, "CallFunc_Array_Get_Item_1") });
     L_0496:
@@ -135,7 +135,7 @@ public static Val GetMusicForFaction(IHost H, Val self, Val[] args)
             }
         }
     L_04A0:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_1"), "FactionMusic_31_4905A4A44780E08402AB148FEA5F9E25"), GetLocal(L, "Temp_int_Array_Index_Variable_1"), Val.Out(__v => L["CallFunc_Array_Get_Item_1"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_1"), "FactionMusic_31_4905A4A44780E08402AB148FEA5F9E25"), GetLocal(L, "Temp_int_Array_Index_Variable_1"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item_1"), __v => L["CallFunc_Array_Get_Item_1"] = __v) });
     L_04E4:
         L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "LocalApprovedMusic"), GetLocal(L, "CallFunc_Array_Get_Item_1") });
     L_0528:
@@ -160,11 +160,11 @@ public static Val GetMusicForFaction(IHost H, Val self, Val[] args)
     L_0606:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "LocalApprovedMusic") });
     L_0641:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Length_ReturnValue"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0663:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0A30;
     L_0671:
-        _ = H.Call("Array_Random", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "LocalApprovedMusic"), Val.Out(__v => L["CallFunc_Array_Random_OutItem"] = __v), Val.Out(__v => L["CallFunc_Array_Random_OutIndex"] = __v) });
+        _ = H.Call("Array_Random", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "LocalApprovedMusic"), Val.Out(GetLocal(L, "CallFunc_Array_Random_OutItem"), __v => L["CallFunc_Array_Random_OutItem"] = __v), Val.Out(GetLocal(L, "CallFunc_Array_Random_OutIndex"), __v => L["CallFunc_Array_Random_OutIndex"] = __v) });
     L_06AC:
         L["SelectedApprovedMusic"] = GetLocal(L, "CallFunc_Array_Random_OutItem");
     L_06C7:
@@ -172,36 +172,50 @@ public static Val GetMusicForFaction(IHost H, Val self, Val[] args)
     L_06F5:
         L["CallFunc_Conv_StringToText_ReturnValue"] = H.Call("Conv_StringToText", new Val[] { Val.Ref("KismetTextLibrary"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue") });
     L_071A:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentName", Val.Of("faction"));
     L_073E:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueType", Val.Of(4));
     L_075B:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValue", GetLocal(L, "CallFunc_Conv_StringToText_ReturnValue"));
     L_077F:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueInt", Val.Of(0L));
     L_07A3:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueFloat", Val.Of(0f));
     L_07C3:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueDouble", Val.Of(0));
     L_07E7:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueGender", Val.Of(0));
     L_0804:
         L["CallFunc_Conv_SoftObjectReferenceToString_ReturnValue"] = H.Call("Conv_SoftObjectReferenceToString", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "SelectedApprovedMusic") });
     L_0829:
         L["CallFunc_Conv_StringToText_ReturnValue_1"] = H.Call("Conv_StringToText", new Val[] { Val.Ref("KismetTextLibrary"), GetLocal(L, "CallFunc_Conv_SoftObjectReferenceToString_ReturnValue") });
     L_084E:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentName", Val.Of("music"));
     L_0870:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueType", Val.Of(4));
     L_088D:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValue", GetLocal(L, "CallFunc_Conv_StringToText_ReturnValue_1"));
     L_08B1:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueInt", Val.Of(0L));
     L_08D5:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueFloat", Val.Of(0f));
     L_08F5:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueDouble", Val.Of(0));
     L_0919:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueGender", Val.Of(0));
     L_0936:
         L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1") });
@@ -279,11 +293,11 @@ public static Val GetRandomMusicFromFBattleMusic(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "InFBattleMusic"), "FactionMusic_31_4905A4A44780E08402AB148FEA5F9E25") });
     L_0044:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Length_ReturnValue"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0066:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0451;
     L_0074:
-        _ = H.Call("Array_Random", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "InFBattleMusic"), "FactionMusic_31_4905A4A44780E08402AB148FEA5F9E25"), Val.Out(__v => L["CallFunc_Array_Random_OutItem"] = __v), Val.Out(__v => L["CallFunc_Array_Random_OutIndex"] = __v) });
+        _ = H.Call("Array_Random", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "InFBattleMusic"), "FactionMusic_31_4905A4A44780E08402AB148FEA5F9E25"), Val.Out(GetLocal(L, "CallFunc_Array_Random_OutItem"), __v => L["CallFunc_Array_Random_OutItem"] = __v), Val.Out(GetLocal(L, "CallFunc_Array_Random_OutIndex"), __v => L["CallFunc_Array_Random_OutIndex"] = __v) });
     L_00B8:
         L["LocalSelectedMusic"] = GetLocal(L, "CallFunc_Array_Random_OutItem");
     L_00D3:
@@ -291,36 +305,50 @@ public static Val GetRandomMusicFromFBattleMusic(IHost H, Val self, Val[] args)
     L_010A:
         L["CallFunc_Conv_StringToText_ReturnValue_1"] = H.Call("Conv_StringToText", new Val[] { Val.Ref("KismetTextLibrary"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue_1") });
     L_012F:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentName", Val.Of("faction"));
     L_0153:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueType", Val.Of(4));
     L_0170:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValue", GetLocal(L, "CallFunc_Conv_StringToText_ReturnValue_1"));
     L_0194:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueInt", Val.Of(0L));
     L_01B8:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueFloat", Val.Of(0f));
     L_01D8:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueDouble", Val.Of(0));
     L_01FC:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueGender", Val.Of(0));
     L_0219:
         L["CallFunc_Conv_SoftObjectReferenceToString_ReturnValue"] = H.Call("Conv_SoftObjectReferenceToString", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "LocalSelectedMusic") });
     L_023E:
         L["CallFunc_Conv_StringToText_ReturnValue_2"] = H.Call("Conv_StringToText", new Val[] { Val.Ref("KismetTextLibrary"), GetLocal(L, "CallFunc_Conv_SoftObjectReferenceToString_ReturnValue") });
     L_0263:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentName", Val.Of("music"));
     L_0285:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueType", Val.Of(4));
     L_02A2:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValue", GetLocal(L, "CallFunc_Conv_StringToText_ReturnValue_2"));
     L_02C6:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueInt", Val.Of(0L));
     L_02EA:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueFloat", Val.Of(0f));
     L_030A:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueDouble", Val.Of(0));
     L_032E:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueGender", Val.Of(0));
     L_034B:
         L["K2Node_MakeArray_Array_1"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2") });
@@ -339,18 +367,25 @@ public static Val GetRandomMusicFromFBattleMusic(IHost H, Val self, Val[] args)
     L_0488:
         L["CallFunc_Conv_StringToText_ReturnValue"] = H.Call("Conv_StringToText", new Val[] { Val.Ref("KismetTextLibrary"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue") });
     L_04AD:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentName", Val.Of("faction"));
     L_04D1:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueType", Val.Of(4));
     L_04EE:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValue", GetLocal(L, "CallFunc_Conv_StringToText_ReturnValue"));
     L_0512:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueInt", Val.Of(0L));
     L_0536:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueFloat", Val.Of(0f));
     L_0556:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueDouble", Val.Of(0));
     L_057A:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueGender", Val.Of(0));
     L_0597:
         L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData") });
@@ -380,7 +415,7 @@ public static Val InitializeAudioSystem(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        _ = H.Call("LoadAudioSettings", new Val[] { self, Val.Out(__v => L["CallFunc_LoadAudioSettings_MasterVolume"] = __v), Val.Out(__v => L["CallFunc_LoadAudioSettings_MusicVolume"] = __v), Val.Out(__v => L["CallFunc_LoadAudioSettings_EffectVolume"] = __v), Val.Out(__v => L["CallFunc_LoadAudioSettings_SaveFileValid"] = __v) });
+        _ = H.Call("LoadAudioSettings", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_LoadAudioSettings_MasterVolume"), __v => L["CallFunc_LoadAudioSettings_MasterVolume"] = __v), Val.Out(GetLocal(L, "CallFunc_LoadAudioSettings_MusicVolume"), __v => L["CallFunc_LoadAudioSettings_MusicVolume"] = __v), Val.Out(GetLocal(L, "CallFunc_LoadAudioSettings_EffectVolume"), __v => L["CallFunc_LoadAudioSettings_EffectVolume"] = __v), Val.Out(GetLocal(L, "CallFunc_LoadAudioSettings_SaveFileValid"), __v => L["CallFunc_LoadAudioSettings_SaveFileValid"] = __v) });
     L_002E:
         L["CallFunc_Set_Master_Volume_Volume_ImplicitCast"] = GetLocal(L, "CallFunc_LoadAudioSettings_MasterVolume");
     L_004B:
@@ -411,11 +446,11 @@ public static Val PlayMusicFromMusicManager(IHost H, Val self, Val[] args)
         L["audioComponent"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        _ = H.Call("GetMusicManager", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetMusicManager_musicManager"] = __v) });
+        _ = H.Call("GetMusicManager", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetMusicManager_musicManager"), __v => L["CallFunc_GetMusicManager_musicManager"] = __v) });
     L_0020:
         H.SetMember(GetLocal(L, "CallFunc_GetMusicManager_musicManager"), "audioComponent", GetLocal(L, "audioComponent"));
     L_0049:
-        _ = H.Call("GetMusicManager", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetMusicManager_musicManager"] = __v) });
+        _ = H.Call("GetMusicManager", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetMusicManager_musicManager"), __v => L["CallFunc_GetMusicManager_musicManager"] = __v) });
     L_0069:
         _ = H.Call("PlayMusic", new Val[] { GetLocal(L, "CallFunc_GetMusicManager_musicManager") });
     L_008D:
@@ -444,7 +479,7 @@ public static Val Set_Master_Volume(IHost H, Val self, Val[] args)
     L_0072:
         _ = H.Call("PopSoundMixModifier", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("MasterSoundMix") });
     L_008E:
-        _ = H.Call("GetKardsGameInstancePure", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstancePure", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), __v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
     L_00C4:
         H.SetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "audioMasterVolume", GetLocal(L, "Volume"));
     L_00F5:
@@ -473,7 +508,7 @@ public static Val SetEffectVolume(IHost H, Val self, Val[] args)
     L_0072:
         _ = H.Call("PopSoundMixModifier", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("MasterSoundMix") });
     L_008E:
-        _ = H.Call("GetKardsGameInstancePure", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstancePure", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), __v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
     L_00C4:
         H.SetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "audioEffectVolume", GetLocal(L, "Volume"));
     L_00F5:
@@ -502,7 +537,7 @@ public static Val SetMusicVolume(IHost H, Val self, Val[] args)
     L_0072:
         _ = H.Call("PopSoundMixModifier", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("MasterSoundMix") });
     L_008E:
-        _ = H.Call("GetKardsGameInstancePure", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstancePure", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), __v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
     L_00C4:
         H.SetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "audioMusicVolume", GetLocal(L, "Volume"));
     L_00F5:
@@ -526,13 +561,13 @@ public static Val StartMusicOnVolumeChange(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_NearlyEqual_FloatFloat_ReturnValue"] = H.Call("NearlyEqual_FloatFloat", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "Old Volume"), Val.Of(0), Val.Of(0.0001) });
     L_002F:
-        L["CallFunc_Greater_DoubleDouble_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "New Volume"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_DoubleDouble_ReturnValue"] = Val.Of((GetLocal(L, "New Volume")).AsFloat().CompareTo((Val.Of(0)).AsFloat()) > 0);
     L_0055:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_NearlyEqual_FloatFloat_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_Greater_DoubleDouble_ReturnValue")).AsBool());
     L_007B:
         if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool()) goto L_00CD;
     L_0089:
-        _ = H.Call("GetMusicManager", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetMusicManager_musicManager"] = __v) });
+        _ = H.Call("GetMusicManager", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetMusicManager_musicManager"), __v => L["CallFunc_GetMusicManager_musicManager"] = __v) });
     L_00A9:
         _ = H.Call("PlayMusic", new Val[] { GetLocal(L, "CallFunc_GetMusicManager_musicManager") });
     L_00CD:

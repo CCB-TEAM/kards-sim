@@ -50,7 +50,7 @@ public static Val ExecuteUbergraph_card_unit_37mm_m1_aa_gun(IHost H, Val self, V
     L_00A6:
         H.SetMember(self, "attackDifference", GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue"));
     L_00C1:
-        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "attackDifference"), Val.Of(0)) != 0);
+        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(self, "attackDifference")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_00E3:
         if (!(GetLocal(L, "CallFunc_NotEqual_IntInt_ReturnValue")).AsBool())
         {
@@ -73,7 +73,7 @@ public static Val ExecuteUbergraph_card_unit_37mm_m1_aa_gun(IHost H, Val self, V
             default: goto __halt;
         }
     L_0139:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "defenderCard"), "attackBuff"), Val.Of(0)) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(self, "defenderCard"), "attackBuff")).AsInt().CompareTo((Val.Of(0)).AsInt()) == 0);
     L_0171:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_0180;
     L_017F:
@@ -117,7 +117,7 @@ public static Val ExecuteUbergraph_card_unit_37mm_m1_aa_gun(IHost H, Val self, V
     L_0321:
         goto L_004F;
     L_0326:
-        H.SetMember(self, "defenderCard", H.GetVar("K2Node_Event_defenderCard"));
+        H.SetMember(self, "defenderCard", H.GetVar(self, "K2Node_Event_defenderCard"));
     L_0339:
         _ = H.Call("IsUnit", new Val[] { H.GetMember(self, "defenderCard"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt"), __v => L["CallFunc_IsUnit_isIt"] = __v) });
     L_0362:
@@ -158,7 +158,7 @@ public static Val OnBeforeAttack(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["defenderCard"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
+        H.SetVar(self, "K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_37mm_m1_aa_gun", new Val[] { self, Val.Of(806) });
     L_0021:
