@@ -271,10 +271,14 @@ public sealed class Emitter
                 case EX_LocalVirtualFunction v: fname = v.VirtualFunctionName.ToString(); ps = v.Parameters; break;
                 case EX_VirtualFunction v: fname = v.VirtualFunctionName.ToString(); ps = v.Parameters; break;
             }
-            if (fname is not null && ContainerMutators.Contains(fname) && ps is { Length: > 0 }
-                && ps[0] is EX_LocalVariable lv)
+            if (fname is not null && ContainerMutators.Contains(fname) && ps is { Length: > 0 })
             {
-                var n = PropPath(lv.Variable);
+                var n = ps[0] switch
+                {
+                    EX_LocalOutVariable output => PropPath(output.Variable),
+                    EX_LocalVariable local => PropPath(local.Variable),
+                    _ => null
+                };
                 // 持久帧槽位是跨函数共享的另一块存储，不走 L 字典
                 if (!string.IsNullOrEmpty(n) && n != "?" && !IsPersistentFrame(n)) names.Add(n);
             }
@@ -365,7 +369,7 @@ public sealed class Emitter
             case EX_LetBool l: Assign(l.VariableExpression, l.AssignmentExpression); return;
             case EX_LetWeakObjPtr l: Assign(l.VariableExpression, l.AssignmentExpression); return;
             case EX_LetValueOnPersistentFrame l:
-                Line($"H.SetVar(\"{Esc(PropPath(l.DestinationProperty))}\", {Val(l.AssignmentExpression)});");
+                Line($"H.SetVar(self, \"{Esc(PropPath(l.DestinationProperty))}\", {Val(l.AssignmentExpression)});");
                 return;
 
             case EX_Assert a:
@@ -544,7 +548,7 @@ public sealed class Emitter
                 // 两边必须一致，否则写进去的值读不到（这正是事件参数恒为空的原因）。
                 var n = PropPath(lv.Variable);
                 Line(IsPersistentFrame(n)
-                    ? $"H.SetVar(\"{Esc(n)}\", {v});"
+                    ? $"H.SetVar(self, \"{Esc(n)}\", {v});"
                     : $"L[\"{Esc(n)}\"] = {v};");
                 return;
             }
@@ -560,6 +564,14 @@ public sealed class Emitter
                 Line($"H.SetMember({Val(ctx.ObjectExpression)}, \"{Esc(MemberName(ctx.ContextExpression))}\", {v});");
                 return;
             case EX_StructMemberContext smc:
+                // Struct locals are zero-initialized by UE before their first member write.
+                // Allocate the container only if the value wasn't assigned by a prior node.
+                if (smc.StructExpression is EX_LocalVariable record)
+                {
+                    var local = PropPath(record.Variable);
+                    if (!IsPersistentFrame(local))
+                        Line($"if (GetLocal(L, \"{Esc(local)}\").IsNothing) L[\"{Esc(local)}\"] = Val.Ref(new KObj(\"Struct\"));");
+                }
                 Line($"H.SetMember({Val(smc.StructExpression)}, \"{Esc(PropPath(smc.StructMemberExpression))}\", {v});");
                 return;
             case EX_ArrayGetByRef arr:
@@ -614,7 +626,7 @@ public sealed class Emitter
             {
                 var n = PropPath(v.Variable);
                 return IsPersistentFrame(n)
-                    ? $"H.GetVar(\"{Esc(n)}\")"
+                    ? $"H.GetVar(self, \"{Esc(n)}\")"
                     : $"GetLocal(L, \"{Esc(n)}\")";
             }
             case EX_LocalOutVariable v: return $"GetLocal(L, \"{Esc(PropPath(v.Variable))}\")";
@@ -723,11 +735,14 @@ public sealed class Emitter
 
         var args = new List<string>();
         args.Add(receiverExpr ?? DefaultReceiver(idx));
-        var mods = ParamMods(idx, ps?.Length ?? 0, byName);
+        var mods = ParamMods(idx, ps?.Length ?? 0, byName, receiverExpr);
         for (var i = 0; i < (ps?.Length ?? 0); i++)
         {
             var isOut = mods is not null && i < mods.Length && mods[i] == "out";
-            args.Add(isOut ? OutArg(ps[i]) : Val(ps[i]));
+            if (i == 0 && ContainerMutators.Contains(name) && ps[i] is EX_InstanceVariable field)
+                args.Add($"H.GetContainer(self, \"{Esc(PropPath(field.Variable))}\")");
+            else
+                args.Add(isOut ? OutArg(ps[i]) : Val(ps[i]));
         }
         return $"H.Call({Str(name)}, new Val[] {{ {string.Join(", ", args)} }})";
     }
@@ -841,38 +856,38 @@ public sealed class Emitter
     /// </summary>
     private static readonly Dictionary<string, string> ValueCmp = new(StringComparer.Ordinal)
     {
-        ["EqualEqual_IntInt"] = "Val.Of(Val.Cmp({0}, {1}) == 0)",
-        ["EqualEqual_ByteByte"] = "Val.Of(Val.Cmp({0}, {1}) == 0)",
-        ["EqualEqual_BoolBool"] = "Val.Of(Val.Cmp({0}, {1}) == 0)",
-        ["EqualEqual_FloatFloat"] = "Val.Of(Val.Cmp({0}, {1}) == 0)",
-        ["EqualEqual_DoubleDouble"] = "Val.Of(Val.Cmp({0}, {1}) == 0)",
+        ["EqualEqual_IntInt"] = "Val.Of(({0}).AsInt().CompareTo(({1}).AsInt()) == 0)",
+        ["EqualEqual_ByteByte"] = "Val.Of(({0}).AsInt().CompareTo(({1}).AsInt()) == 0)",
+        ["EqualEqual_BoolBool"] = "Val.Of(({0}).AsBool().CompareTo(({1}).AsBool()) == 0)",
+        ["EqualEqual_FloatFloat"] = "Val.Of(({0}).AsFloat().CompareTo(({1}).AsFloat()) == 0)",
+        ["EqualEqual_DoubleDouble"] = "Val.Of(({0}).AsFloat().CompareTo(({1}).AsFloat()) == 0)",
         ["EqualEqual_StrStr"] = "Val.Of(Val.Cmp({0}, {1}) == 0)",
         ["EqualEqual_NameName"] = "Val.Of(Val.Cmp({0}, {1}) == 0)",
         ["EqualEqual_ObjectObject"] = "Val.Of(Val.Cmp({0}, {1}) == 0)",
         ["EqualEqual_ClassClass"] = "Val.Of(Val.Cmp({0}, {1}) == 0)",
         ["EqualEqual_InterfaceInterface"] = "Val.Of(Val.Cmp({0}, {1}) == 0)",
-        ["NotEqual_IntInt"] = "Val.Of(Val.Cmp({0}, {1}) != 0)",
-        ["NotEqual_ByteByte"] = "Val.Of(Val.Cmp({0}, {1}) != 0)",
-        ["NotEqual_BoolBool"] = "Val.Of(Val.Cmp({0}, {1}) != 0)",
-        ["NotEqual_FloatFloat"] = "Val.Of(Val.Cmp({0}, {1}) != 0)",
-        ["NotEqual_DoubleDouble"] = "Val.Of(Val.Cmp({0}, {1}) != 0)",
+        ["NotEqual_IntInt"] = "Val.Of(({0}).AsInt().CompareTo(({1}).AsInt()) != 0)",
+        ["NotEqual_ByteByte"] = "Val.Of(({0}).AsInt().CompareTo(({1}).AsInt()) != 0)",
+        ["NotEqual_BoolBool"] = "Val.Of(({0}).AsBool().CompareTo(({1}).AsBool()) != 0)",
+        ["NotEqual_FloatFloat"] = "Val.Of(({0}).AsFloat().CompareTo(({1}).AsFloat()) != 0)",
+        ["NotEqual_DoubleDouble"] = "Val.Of(({0}).AsFloat().CompareTo(({1}).AsFloat()) != 0)",
         ["NotEqual_StrStr"] = "Val.Of(Val.Cmp({0}, {1}) != 0)",
         ["NotEqual_NameName"] = "Val.Of(Val.Cmp({0}, {1}) != 0)",
         ["NotEqual_ObjectObject"] = "Val.Of(Val.Cmp({0}, {1}) != 0)",
         ["NotEqual_ClassClass"] = "Val.Of(Val.Cmp({0}, {1}) != 0)",
         ["NotEqual_InterfaceInterface"] = "Val.Of(Val.Cmp({0}, {1}) != 0)",
-        ["Greater_IntInt"] = "Val.Of(Val.Cmp({0}, {1}) > 0)",
-        ["Greater_FloatFloat"] = "Val.Of(Val.Cmp({0}, {1}) > 0)",
-        ["Greater_DoubleDouble"] = "Val.Of(Val.Cmp({0}, {1}) > 0)",
-        ["Less_IntInt"] = "Val.Of(Val.Cmp({0}, {1}) < 0)",
-        ["Less_FloatFloat"] = "Val.Of(Val.Cmp({0}, {1}) < 0)",
-        ["Less_DoubleDouble"] = "Val.Of(Val.Cmp({0}, {1}) < 0)",
-        ["GreaterEqual_IntInt"] = "Val.Of(Val.Cmp({0}, {1}) >= 0)",
-        ["GreaterEqual_FloatFloat"] = "Val.Of(Val.Cmp({0}, {1}) >= 0)",
-        ["GreaterEqual_DoubleDouble"] = "Val.Of(Val.Cmp({0}, {1}) >= 0)",
-        ["LessEqual_IntInt"] = "Val.Of(Val.Cmp({0}, {1}) <= 0)",
-        ["LessEqual_FloatFloat"] = "Val.Of(Val.Cmp({0}, {1}) <= 0)",
-        ["LessEqual_DoubleDouble"] = "Val.Of(Val.Cmp({0}, {1}) <= 0)",
+        ["Greater_IntInt"] = "Val.Of(({0}).AsInt().CompareTo(({1}).AsInt()) > 0)",
+        ["Greater_FloatFloat"] = "Val.Of(({0}).AsFloat().CompareTo(({1}).AsFloat()) > 0)",
+        ["Greater_DoubleDouble"] = "Val.Of(({0}).AsFloat().CompareTo(({1}).AsFloat()) > 0)",
+        ["Less_IntInt"] = "Val.Of(({0}).AsInt().CompareTo(({1}).AsInt()) < 0)",
+        ["Less_FloatFloat"] = "Val.Of(({0}).AsFloat().CompareTo(({1}).AsFloat()) < 0)",
+        ["Less_DoubleDouble"] = "Val.Of(({0}).AsFloat().CompareTo(({1}).AsFloat()) < 0)",
+        ["GreaterEqual_IntInt"] = "Val.Of(({0}).AsInt().CompareTo(({1}).AsInt()) >= 0)",
+        ["GreaterEqual_FloatFloat"] = "Val.Of(({0}).AsFloat().CompareTo(({1}).AsFloat()) >= 0)",
+        ["GreaterEqual_DoubleDouble"] = "Val.Of(({0}).AsFloat().CompareTo(({1}).AsFloat()) >= 0)",
+        ["LessEqual_IntInt"] = "Val.Of(({0}).AsInt().CompareTo(({1}).AsInt()) <= 0)",
+        ["LessEqual_FloatFloat"] = "Val.Of(({0}).AsFloat().CompareTo(({1}).AsFloat()) <= 0)",
+        ["LessEqual_DoubleDouble"] = "Val.Of(({0}).AsFloat().CompareTo(({1}).AsFloat()) <= 0)",
         ["BooleanAND"] = "Val.Of(({0}).AsBool() && ({1}).AsBool())",
         ["BooleanOR"] = "Val.Of(({0}).AsBool() || ({1}).AsBool())",
         ["Not_PreBool"] = "Val.Of(!({0}).AsBool())",
@@ -917,7 +932,19 @@ public sealed class Emitter
     private string BoolFromOp(string name, KismetExpression[] ps)
     {
         if (BoolCmp.TryGetValue(name, out var cmpOp) && ps.Length == 2)
-            return $"Val.Cmp({Val(ps[0])}, {Val(ps[1])}) {cmpOp} 0";
+        {
+            // Blueprints default an unset numeric local to zero, including in jump predicates.
+            var cast = name.Split('_').Last() switch
+            {
+                "IntInt" or "ByteByte" => "AsInt",
+                "BoolBool" => "AsBool",
+                "FloatFloat" or "DoubleDouble" => "AsFloat",
+                _ => null
+            };
+            return cast == null
+                ? $"Val.Cmp({Val(ps[0])}, {Val(ps[1])}) {cmpOp} 0"
+                : $"({Val(ps[0])}).{cast}().CompareTo(({Val(ps[1])}).{cast}()) {cmpOp} 0";
+        }
         if (BoolArith.TryGetValue(name, out var ar) && ps.Length == 2)
             return $"({Val(ps[0])} {ar} {Val(ps[1])}).AsBool()";
         switch (name)
@@ -1040,9 +1067,15 @@ public sealed class Emitter
     /// 第 2 条是必需的：<c>Array_Get(Array, Index, out Item)</c> 这类取值调用若少了 out，
     /// 结果永远传不回来，效果「跑了但什么都没发生」。
     /// </summary>
-    private string[] ParamMods(FPackageIndex idx, int n, string byName = null)
+    private string[] ParamMods(FPackageIndex idx, int n, string byName, string receiver)
     {
         if (n == 0) return null;
+
+        // EX_VirtualFunction 没有 import 索引。先确定外部接收者，防止命中
+        // 调用方自身的同名函数（两个 GetLocationCardBySide 的 out 位置不同）。
+        if (receiver?.EndsWith(", \"GameStateRef\")", StringComparison.Ordinal) == true &&
+            _bp?.Mods("BP_GameState_Battle", byName ?? ResolveFn(idx), n) is { } onState)
+            return onState;
 
         // 1. 本资产导出：原生标志位
         //
@@ -1072,6 +1105,14 @@ public sealed class Emitter
         // 2a. 蓝图资产自身：cardFunction.* 是 BP_CardFunctions 里的函数，
         //     CardFunctionsStub.h 只声明了一部分，这里带着原生 CPF_OutParm，最权威。
         var name = byName ?? ResolveFn(idx);
+        var owner = DeclaringClass(idx);
+        if (_bp?.Mods(owner, name, n) is { } exact) return exact;
+
+        // 1.61 交付包只收录了 BP_BoardCard.IsLocation(card) 的导出签名。
+        // BaseCardObject 的 96 个导入调用均写入 CallFunc_IsLocation_isIt。
+        if (owner == "BaseCardObject" && name == "IsLocation" && n == 1)
+            return ["out"];
+
         if (_bp is not null)
         {
             var b = _bp.Mods(name, n);
