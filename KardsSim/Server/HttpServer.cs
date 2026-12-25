@@ -24,6 +24,7 @@ public sealed class HttpServer
     private readonly string _prefix;
     private readonly Dictionary<string, Session> _sessions = new();
     private int _nextId = 1;
+    private readonly TrainingApi _training = new();
 
     private sealed class Session
     {
@@ -151,7 +152,7 @@ public sealed class HttpServer
     private static string Reason(int code) => code switch
     {
         200 => "OK", 400 => "Bad Request", 404 => "Not Found",
-        405 => "Method Not Allowed", 500 => "Internal Server Error", _ => "OK",
+        405 => "Method Not Allowed", 409 => "Conflict", 500 => "Internal Server Error", _ => "OK",
     };
 
     /// <summary>路由：返回 (状态码, JSON)。所有端点的唯一入口。</summary>
@@ -163,6 +164,8 @@ public sealed class HttpServer
         try
         {
             if (method == "OPTIONS") return (200, "{}");
+            if (p == "/ai" || p.StartsWith("/ai/", StringComparison.Ordinal))
+                return _training.Route(method, p, body);
             if (method == "GET" && p == "/") return (200, J(Info()));
             if (method == "GET" && p == "/cards") return (200, J(Cards(query)));
             if (method == "GET" && p.StartsWith("/cards/")) return Card(Uri.UnescapeDataString(p[7..]));
@@ -214,6 +217,12 @@ public sealed class HttpServer
         endpoints = new[]
         {
             "GET  /",
+            "GET  /ai",
+            "POST /ai/games",
+            "GET  /ai/games/{sessionId}",
+            "POST /ai/games/{sessionId}/step",
+            "POST /ai/games/{sessionId}/reset",
+            "DELETE /ai/games/{sessionId}",
             "GET  /cards?q=&limit=&set=&pool=&code=&collectible=true",
             "GET  /cards/{name}",
             "GET  /stats",
