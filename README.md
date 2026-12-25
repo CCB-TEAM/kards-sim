@@ -1,9 +1,24 @@
 # kards-sim
 
-KARDS 本地对局模拟器：把客户端蓝图**直接转译成 C#**，用它来训练 / 评测 AI。
+KARDS 本地对局模拟器，供 AI 自对弈训练、评测和规则回归使用。当前卡库对应 **1.61.244「战火号召」**，
+共 2,120 条记录，其中本扩展有 95 张可收集牌和 2 张总部。
 
-不是「读卡面文本猜效果」，而是把游戏自己的 Kismet 字节码逐条翻译成 C# 控制流，
-所以卡牌逻辑与客户端一致，没有猜测成分。
+卡牌蓝图由 `KardsTranspiler` 将 Kismet 字节码直接转译为 C#。原生 C++ 函数、对局流程和部分界面选择由模拟器实现。
+已验证范围和待核对的行为见[验证结果与限制](#验证结果与限制)。
+
+## AI 接入
+
+在仓库根目录用 .NET 10 运行 `dotnet run --project KardsSim -c Release`，默认地址为 `http://127.0.0.1:8642`。
+
+| 操作 | 请求 | JSON 请求体 |
+|---|---|---|
+| 建局 | `POST /ai/games` | `{"seed":16100,"leftDeck":"ger-fin","rightDeck":"bri-anz"}` |
+| 推进 | `POST /ai/games/{sessionId}/step` | `{"revision":0,"slot":0}` |
+| 释放 | `DELETE /ai/games/{sessionId}` | 无 |
+
+按 `currentSide` 选择决策方，用 204 维 `state`、可见手牌和场面给 `actions` 评分。每步传回**本次响应**的 `revision` 和选中的 `slot`。
+换牌、站位及待决选择也在候选中。收到 `409` 时用 `GET /ai/games/{sessionId}` 读取最新观测。
+`done=true` 时，`reward` 从刚行动的 `actor` 视角给出胜负分（胜 1、负 −1、平 0），`diagnostics` 记录未处理效果、未实现调用和缺表计数。
 
 ---
 
@@ -13,7 +28,7 @@ KARDS 本地对局模拟器：把客户端蓝图**直接转译成 C#**，用它�
 |---|---|
 | `KismetDecompiler`（另一个仓库） | 补出反编译器的控制流边界（`EX_ComputedJump` 分发入口） |
 | `KardsTranspiler` | **Kismet AST → C#**，一个函数一个静态方法，一条语句一个 label |
-| `KardsSim/Generated` | 1670 个资产的直译产物，约 37 万行 |
+| `KardsSim/Generated` | 1,887 个含函数的蓝图资产及函数索引，共 1,888 个 `.g.cs` 文件 |
 | `KardsSim/Kismet` | 运行时：`IHost` 接口 + 值模型 + 纯函数/引擎库实现 |
 | `KardsSim/Bridge` | 把直译产物接到游戏引擎（这是「hook 缝」） |
 | `KardsSim/Engine` | 对局规则、动作合法性、回合流程 |
@@ -35,18 +50,19 @@ KARDS 本地对局模拟器：把客户端蓝图**直接转译成 C#**，用它�
 ```
 KardsTranspiler/           Kismet AST → C#。核心是 Emitter.cs
 KardsSim/
-  Generated/               直译产物（1670 个 .g.cs，已入库，克隆即可编译）
+  Generated/               直译产物与索引（已入库，克隆即可编译）
   Kismet/                  IHost / Val / KObj / Host（纯函数 + 引擎库）
   Bridge/
     EngineHost.cs          分派器：原语 → 转译产物递归
     CardDispatch.cs        触发器 → 卡牌事件函数
   Core/                    GameState / CardDef / 枚举 / RNG / DeckCode（卡组码解析）
   Engine/                  对局规则、动作、伤害、回合
-  Server/HttpServer.cs     HTTP 接口（给不同 AI 后端用）
+  Server/                  HTTP 服务、调试接口和训练接口
   Ai/Encoder.cs            状态/动作编码
 KardsDataExtract/          从资产里抽 cards.json
 tools/gen-deckcodes.ps1    从私服数据表生成 deckcodes.json
-cards.json                 1906 张卡的定义（运行时需要）
+validation/                训练接口的 HTTP 重放测试及固定决策序列
+cards.json                 2,120 条卡牌定义（运行时需要）
 deckcodes.json             卡组码里 2 字符代码 -> 卡牌 id（2499 条，运行时需要）
 decks.json                 22 套社区推荐卡组预设（卡组码）
 ```
@@ -61,10 +77,14 @@ dotnet build KardsSim/KardsSim.csproj -c Release
 
 `Generated/` 已在仓库里，直接编译即可，**不需要游戏资产**。
 
-想跳过生成代码编译（只调引擎）：
+回归检查使用同一份 Release 构建。HTTP 重放脚本只依赖 Python 3 标准库，会在本机临时端口启动服务。
 
 ```bash
-dotnet build KardsSim/KardsSim.csproj -c Release -p:SkipGenerated=true
+dotnet run --project KardsSim -c Release --no-build -- --mode tests
+dotnet run --project KardsSim -c Release --no-build -- --mode repro1
+dotnet run --project KardsSim -c Release --no-build -- --mode smoke --cta
+dotnet run --project KardsSim -c Release --no-build -- --mode smoke --standard
+python validation/client_http.py
 ```
 
 ---
@@ -94,7 +114,10 @@ dotnet run --project KardsSim -c Release -- --mode selfplay --games 200 \
 
 ---
 
-## HTTP 接口（给 AI 后端）
+## HTTP 接口（调试）
+
+下文的 `/games` 返回双方信息，适合复盘和调试。训练时使用[决策方视角的接口](#ai-接入)。
+两套接口的会话独立，`/games` 的全局动作下标和 `/ai/games` 的候选位置 `slot` 不能互换。
 
 ```bash
 # 默认 http://127.0.0.1:8642/
@@ -157,7 +180,7 @@ curl -s -X POST http://127.0.0.1:8642/games \
      -H 'content-type: application/json' \
      -d '{"seed":42}'
 # → {"sessionId":"1a2bf118b","turn":1,"currentSide":"Left","done":false,
-#    "state":[...204 个数...],"stateSize":204,"actionSize":299,
+#    "state":[...204 个数...],"stateSize":204,"actionSize":22730,
 #    "legalIndices":[290],"left":{...},"right":{...},
 #    "frontline":{"owner":"None","count":0,"cards":[]},
 #    "legalActions":[{"text":"EndTurn","Type":"EndTurn",
@@ -202,10 +225,12 @@ curl -s -X POST http://127.0.0.1:8642/games/1a2bf118b/step \
 [场地：只有一条前线](#场地只有一条前线双方抢夺)），所以这里不需要「己方前线 /
 敌方前线」两份 —— 现在是谁占着，看全局量里的**前线归属**。
 
-**手牌内容不在状态向量里**（只有张数与平均费用），对手手牌同理 —— 它本来就是隐藏信息，
-要打某张牌得先看 `left.hand[i]`（自己的）并记下它的 `handIndex`。
+`/games` 的状态向量包含双方的手牌张数和平均费用。`/ai/games` 在决策方视角下将对手手牌平均费用置零，
+并隐藏未公开的手牌和暗牌信息。
 
-### 动作空间（299 维，`actionSize`）
+### 动作空间（`/games` 的 `actionSize`）
+
+1.61 版本的调试接口保留原有的 0–298 号动作，完整掩码长度为 22,730。请按响应的 `actionSize` 分配空间。
 
 ```
 0..159     出牌区：handIndex × 32 + 目标槽 × 2 + 三选一分支
@@ -216,40 +241,32 @@ curl -s -X POST http://127.0.0.1:8642/games/1a2bf118b/step \
              槽内 0..9 = 攻击敌方前线/支援的目标槽，10 = 打 HQ，
              11 = MoveToFrontline，12 = MoveToSupport
 290        EndTurn
-291..298   待决选择的候选（下标 291 + 候选序号）
+291..299   待决选择的前 9 个候选
+300..427   第 6–9 张手牌的常规出牌
+428..      总部目标、双目标、换牌、额外候选和指定站位等动作
 ```
 
-`GET /legal` 与观测里的 `legalIndices` 是**同一套下标**；`mask` 是 299 长的 0/1 数组，
-可以直接当策略网络的合法动作掩码。同一个下标恒对应同一语义（同一帧内）。
-出牌区的下标可以反推：`handIndex = index / 32`、`目标槽 = index % 32 / 2`、`分支 = index % 2`。
+`GET /games/{id}/legal` 的 `indices` 与观测中的 `legalIndices` 对齐。
+`mask` 的非零位置是可执行的全局下标，具体编码见 [Encoder.cs](KardsSim/Ai/Encoder.cs)。
 
 出牌目标槽里**前线也只有一份**：前线被谁占着是唯一状态，分「己方前线 / 敌方前线」
 两套槽位必然有一套恒空。攻击目标槽同理（敌方占着前线时，第 0..4 格就是那些单位）。
 
 ### 合法动作怎么读（`actions` / `indices` / `mask` / `allActions`）
 
-`GET /legal` 与观测里的动作列表**按下标一一对应**：
+`GET /games/{id}/legal` 与观测里的动作列表**按下标一一对应**：
 
 | 字段 | 含义 |
 |---|---|
 | `indices[i]` | 第 i 个合法动作在动作空间里的下标（`/legal` 的 `indices`、观测的 `legalIndices`） |
 | `actions[i]` / `legalActions[i]` | 与 `indices[i]` 对应的同一个动作（`text` 可读形式 + `Type`/`SourceId`/`TargetId`/`HandIndex`） |
 | `mask` | 长度 = `actionSize` 的 0/1 数组，非零个数 = `indices` 个数，可直接当策略网络的合法动作掩码 |
-| `allActions` | **原始**合法动作（只有可读文本）。它会比 `indices` 长：出牌区只编码 5 张手牌，手牌第 6 张起的出牌没有槽位 |
+| `allActions` | 全部合法动作的可读文本 |
 
 三条不变量（`--mode tests` 的 `HttpActionListIsAligned` 用真的 HTTP 路由验过）：
 `actions.Length == indices.Length`、`mask.Length == actionSize`、`mask` 非零个数 `== indices.Length`。
 
-**手牌超过 5 张时**：第 6 张起仍然**打得出去**，只是没有下标
-（动作空间是给模型用的稠密编码，不是引擎的能力边界）—— 用动作对象即可：
-
-```bash
-curl -s -X POST .../games/{id}/step -H 'content-type: application/json' \
-     -d '{"action":{"type":"PlayCard","handIndex":5}}'      # 实测 ok=true
-```
-
-想把这 4 张也纳入动作空间就得把出牌区从 5 张手牌扩到 9 张（`PlayBlock` 160 → 288），
-`actionSize` 会跟着从 299 变到 427。**当前没有改**，因为已经按 299 训练/对接的一方会受影响。
+对第 6–9 张手牌、双目标和站位动作，同样可直接向 `/games/{id}/step` 提交 `{"index": …}`。
 
 ### 抉择预览（`pendingChoice`）
 
@@ -348,6 +365,7 @@ curl -s -X POST .../games/{id}/step -H 'content-type: application/json' \
 | `deckcodes.json` | 2 字符代码 → 卡牌资产名（数组 = 一码多卡），2499 条 | 私服参考实现自带的客户端数据表 `library/deckCodeIDsTable2.json`；`pwsh tools/gen-deckcodes.ps1` 重新生成 |
 | `decks.json` | 22 套社区推荐卡组（短名 + 名字 + 卡组码） | 用户提供的推荐列表，原样保留卡组码 |
 | `cards.json` | 卡牌定义 | 客户端资产导出（`KardsDataExtract`） |
+| `KardsSim/Core/call-to-arms.json` | 1.61 卡组码补充、别名和轮换信息 | 作为资源嵌入模拟器 |
 
 代码：`Core/DeckCode.cs`（解析）、`Core/DeckPresets.cs`（预设）、
 `Core/GameState.cs` 的 `DeckLists.Resolve`（卡组串入口）、`DeckAudit.cs`（审计）。
@@ -378,40 +396,10 @@ HTTP：`GET /decks`（清单 + 覆盖度）、`GET /decks/{key|名字|#序号}`�
 （每种卡组只打一次），**不抛异常也不静默** —— 训练脚本想要严格模式，
 先读 `GET /decks` 的 `complete` 字段。
 
-### 22 套推荐卡组的覆盖度（本卡库现状）
+### 预设卡组覆盖
 
-22 套里 **6 套能完整还原 39 张**，其余缺 1~4 张牌 ——
-缺的原因是**本仓库的卡牌导出不全**（`_input/Cards` 里没有那些 `_bal` 平衡版资产），
-不是解析错误：所有 22 套的代码都能解析、没有未知代码、没有超过 4 张。
-
-| # | 短名 | 名字 | 主+盟 | 张数 | 缺的牌 |
-|---|---|---|---|---|---|
-| 7 | `jp-pol-boom` | 日波炸槽 | Japan+Poland | **39/39** | — |
-| 17 | `ger-usa` | 无名德美 | Germany+USA | **39/39** | — |
-| 18 | `bri-jp` | 无名英日 | Britain+Japan | **39/39** | — |
-| 19 | `bri-usa-2` | 无名英美 | Britain+USA | **39/39** | — |
-| 20 | `jp-usa` | 无名日美 | Japan+USA | **39/39** | — |
-| 22 | `bri-fin` | 无名英芬 | Britain+Finland | **39/39** | — |
-| 14 | `usa-anz-ramp` | 美澳跳 | USA+Anzac | 37/39 | `card_event_repel_the_attack` |
-| 21 | `jp-fra` | 无名日法 | Japan+France | 37/39 | `card_unit_j2m_raiden` |
-| 13 | `sov-selfharm` | 自残苏 | Soviet+Poland | 36/39 | `card_unit_28th_infantry_regiment` |
-| 3 | `ger-fin-cars` | 德芬车 | Germany+Finland | 35/39 | `card_unit_14_panzergrenadier`、`card_event_tank_wedge` |
-| 4 | `ger-anz-vet` | 德澳老兵 | Germany+Anzac | 35/39 | 同上 |
-| 8 | `jp-anz-aggro` | 日澳快攻 | Japan+Anzac | 35/39 | `card_event_repel_the_attack`、`card_event_ferocious_assault` |
-| 12 | `sov-anz-mid` | 苏澳中速 | Soviet+Anzac | 35/39 | `card_event_repel_the_attack`、`card_unit_stz_5_katyusha` |
-| 15 | `usa-bri-ramp` | 美英跳 | USA+Britain | 35/39 | `card_unit_2nd_west_africa` |
-| 9 | `jp-pol-intel-sid` | Sid日波情报 | Japan+Poland | 34/39 | `card_event_ferocious_assault`、`card_unit_1st_recon` |
-| 6 | `bri-usa-mice` | 米色团 | Britain+USA | 33/39 | `card_unit_yokosuka_e14y_bal`、`card_unit_2nd_west_africa` |
-| 10 | `jp-pol-intel` | 日波情报 | Japan+Poland | 33/39 | `card_event_ferocious_assault`、`card_unit_1st_recon` |
-| 16 | `usa-anz-aggro` | 美澳极限快 | USA+Anzac | 33/39 | `card_unit_4th_brigade_nz`、`card_unit_7th_brigade_anzac` |
-| 1 | `ger-fin` | 无名德芬 | Germany+Finland | 32/39 | `card_unit_panther_a_zimm`、`card_event_tank_wedge`、`card_unit_30_infantry_regiment` |
-| 5 | `bri-sov` | 英苏中立 | Britain+Soviet | 32/39 | `card_unit_the_holy_boys`、`card_unit_stz_5_katyusha`、`card_unit_2nd_west_africa` |
-| 11 | `sov-bri-demo` | 苏英爆破 | Soviet+Britain | 32/39 | 同上 |
-| 2 | `bri-anz` | 无名英澳 | Britain+Anzac | 30/39 | `card_event_repel_the_attack`、`card_event_the_rock_of_gibraltar`、`card_event_pams`、`card_unit_2nd_west_africa` |
-
-把缺牌补齐的路子：把客户端完整的 `Content/Blueprints/Cards` 重新导出到
-`_input/Cards`（比现在这份多 600 来个资产），再跑 `KardsDataExtract` +
-`KardsTranspiler`，然后 `--mode decks` 应该全绿。
+`--mode decks` 可完整还原全部 22 套预设，每套 39 张，另计总部。
+部分预设含预备卡。审计输出会单独列出当前现役卡池之外的牌，构建标准模式训练集时请按卡池筛选。
 
 ---
 
@@ -460,7 +448,7 @@ not_enough_range  ⟺  defender.location != 7   // 7 = 前线
 
 | 模式 | 查什么 | 为什么需要 |
 |---|---|---|
-| `decks` | 卡组码解析：22 套推荐卡组逐条对账（张数/缺牌/一码多卡/超 4 张） | 训练前确认「哪些卡组这套模拟器能打完整」；缺牌是导出不全，不是引擎问题 |
+| `decks` | 卡组码解析：22 套推荐卡组逐条对账（张数/缺牌/一码多卡/超 4 张） | 核对构筑完整性和卡池归属 |
 | `apicheck` | 静态全扫 `H.Call` 的所有目标，判断有没有地方接 | 不依赖采样运气；能区分「卡牌逻辑可达」和「仅 UI 可达」 |
 | `smoke` | 逐卡强制触发它注册的**每一个**触发点 | 自对弈抽不到的卡在这里一定被跑到 |
 | `triggerhits` | 运行期实测每个触发点命中多少次 | 「引擎发了」不等于「有卡接住」，静态审计看不出发空跑 |
@@ -485,18 +473,12 @@ not_enough_range  ⟺  defender.location != 7   // 7 = 前线
 两种都表现为「效果跑了但什么都没发生」：不抛异常、不进 `Unhandled`、
 自对弈的「未实现调用 0%」照样是绿的。
 
-### 为什么需要多个而不是一个
+### 如何解读覆盖结果
 
-这三个层次会给出**互相矛盾**的结论，而这正是它们的价值：
+`triggers` 检查事件是否存在分派入口，`triggerhits` 统计实际对局中发生过的事件，`smoke` 主动触发卡牌效果。
+未命中可能只是对局中没有出现相应场景。演练通过也不能证明数值和事件顺序完全正确。
 
-- **静态覆盖**说 61/61 完整 —— 因为它只扫 `Fire(Trigger.X)` 字面量，
-  包括那些**从来没被调用过**的辅助函数。本轮就是这么抓出 23 个死包装函数的。
-- **运行期命中**说 34 个触发点空跑 —— 但其中大多数只是随机对局没抽到对应卡。
-- **smoke** 才能分辨：强制触发后 0 异常 0 未实现，说明分派是通的，空跑纯粹是采样问题。
-
-`apicheck` 把 2814 个调用目标分成两类：**卡牌逻辑可达**（从卡牌 ubergraph 或
-`BP_CardFunctions` / `BP_GameState_Battle` 发起）和**仅 UI / 平台可达**。
-前者是 0 —— 这才是「完备」的可验证定义。
+`apicheck` 静态分析生成代码的调用目标。它会包含界面、平台和可选事件的引用，不能将未匹配的函数数直接当作失效卡数。
 
 ---
 
@@ -573,23 +555,19 @@ Execute*Events  →  逐个调响应卡的事件函数
 
 ---
 
-## 状态
+## 验证结果与限制
 
-- 1671 个资产 / 6434 个函数，**0 空体**，1 处未支持节点（`BP_EntryPointActor`，非战斗逻辑）
-- 47.5 万行直译代码 **0 错误编译通过**
-- 自对弈 150 局：**0 异常 / 0 卡死 / 0 非法动作 / 0 未实现调用**
-- 全卡 1638 张强制演练：**0 异常 / 0 未实现调用**
-- 触发点覆盖 **61/61**（卡牌注册的触发点，引擎全部会发）
-- 宿主 API：卡牌逻辑可达的缺口 **0 个**（另外 424 个仅 UI / 平台可达，无头模拟不会走到）
-- 动作空间：出牌 = 手牌 × 目标 × 三选一分支，另有抉择区与 EndTurn，
-  棋盘编码成 **1 条共享前线 + 2 条支援线**，`stateSize=204`、`actionSize=299`
-- 卡组：卡组码解析已接入（`%%…` / 预设名 / id 列表三种写法），显式卡组按 **39 张**发牌；
-  22 套社区推荐卡组里 **6 套能完整还原**，其余缺 1~4 张（本仓库卡牌导出不全，见「卡组码」一节）
-- 已知未做：没有 UI 就无法复现的选择点 —— 部分卡（如 `card_unit_hampshire_regiment`）
-  的 Develop 结果在客户端是**UI 直接做的**，它们没有自己的 `OnHandTargetSelected`，
-  无头模拟里选择能被发起和结算，但效果不落地
-- 已修：by-ref 形参被当成纯 out（曾经 48 处 / 40 个函数，`--mode byref` 现在 **0**）
-- 已修：撤退（效果驱动的位移接回引擎，含「支援线满改回手牌」那一支）
+| 检查 | 1.61.244 结果 |
+|---|---|
+| 转译 | 预扫描 2,213 个包，生成 1,887 个资产的 9,218 个函数，失败、空函数体、未支持节点均为 0 |
+| 回归 | `--mode tests` 通过 341 项，`--mode repro1` 通过 21 项，包含击杀后升级老兵、总部伤害、闪击及同时阵亡 |
+| 强制触发 | `--mode smoke --cta` 的 95 张扩展牌及 `--mode smoke --standard` 的 833 张含函数现役牌均无异常、无未实现调用 |
+| HTTP 训练接口 | 12 局固定决策序列共 1,496 步，覆盖换牌、目标选择、隐藏信息、过期观测、奖励、重置和会话释放 |
+
+- 822 个 UHT 签名参与解析。仍有 16 个调用目标的参数方向未知，8 个签名与实参数量不符。
+- 全资产 `--mode smoke` 检查 1,804 张牌。特殊模式 `card_brawl_test1` 的 16 种依赖尚未实现，该命令返回 1。
+  战役总部使用的 `CampaignOnEndOfGame` 也缺少分派入口。
+- `bW`（LAND OF THE FREE）的卡面描述为减费。蓝图按指挥点槽数增加轰炸机费用，模拟器保留蓝图行为，仍需实机核对。
 
 ---
 
@@ -701,15 +679,15 @@ MakeCardRetreat → ApplyMakeCardRetreat
 
 ## 重新生成直译产物
 
-需要游戏资产（`.../Content/Blueprints/Cards` 全量导出 + `m.usmap`）：
+仅在重新转译时需要同版本的蓝图导出、依赖、映射和 UHT 头文件。以下命令假设它们位于 `_input/`。
 
 ```bash
 dotnet run --project KardsTranspiler -c Release -- \
-  --in  <Cards 目录> \
-  --usmap <m.usmap> \
-  --out KardsSim/KardsSim/Generated \
-  --sigdeps <依赖蓝图目录>
+  --in _input/Cards --sigdeps _input/Logic --usmap _input/kards.usmap \
+  --uht _input/uht --out KardsSim/Generated
 ```
+
+可另用 `dotnet run --project KardsSim -c Release -- --mode paramaudit --uht _input/uht` 检查宿主输出参数。
 
 `--sigdeps` 指向 `BP_GameState_Battle` + `Library/*` 等**卡牌目录之外**的蓝图。
 它们不只是签名来源，**也要一起转译**——否则宿主按名字找不到 `GetXxx`，
@@ -725,8 +703,8 @@ dotnet run --project KardsTranspiler -c Release -- \
 
 这是最容易错的地方，做成了四级回退：
 
-1. 声明资产自己的 `FunctionExport.LoadedProperties`（有 `CPF_OutParm` / `CPF_ConstParm` 原生标志）——最权威
-2. 跨资产蓝图扫描，按函数名索引（`EX_LocalVirtualFunction` / `EX_VirtualFunction` 只带名字、不带 `FPackageIndex`）
+1. 从声明资产的 `FunctionExport.LoadedProperties` 读取 `CPF_OutParm` / `CPF_ConstParm`，并按声明类和函数名匹配签名。
+2. 无法确定声明类的调用再使用跨资产的函数名索引。
 3. UHT 头文件里 `T&` vs `const T&`
 4. `EngineLibraryParams` 里给引擎库手写的表
 
@@ -736,27 +714,9 @@ dotnet run --project KardsTranspiler -c Release -- \
 
 ---
 
-
-## 状态
-
-- 1671 个资产 / 6434 个函数，**0 空体**，1 处未支持节点（`BP_EntryPointActor` 的
-  ubergraph，非战斗逻辑）
-- 47.5 万行直译代码 **0 错误编译通过**
-- 自对弈 150 局：**0 异常 / 0 卡死 / 0 非法动作**，宿主未实现调用 **0%**
-- 单卡机制验证（`--mode tests`）**153/153 通过**：Intel、事件载荷、老兵升级、Blitz、
-  数据表、三选一、CDO 标志位、移动/攻击二选一、指挥点槽 24、反制指令、二段式抉择、
-  持续站场光环的加/撤与跟随移动（`card_unit_flaming_matilda_anzac`）、
-  「前线只有一条且要抢」「射程 1 上前线才够得到敌方支援线」、
-  「本回合 +N 攻击」到期撤销、by-ref 修复后随机目标真的取得到牌，撤退（引擎列表真的跟着变）、
-  HTTP 侧动作列表按下标对齐（用真路由跑），以及卡组码这一批：
-  组号即倍数 / 大小写敏感的码表 / `~` 截断 / 老写法的 HQ 借位 / 一码多卡按阵营挑 /
-  缺牌如实报告 / 22 套预设都能解析
-
----
-
 ## 出牌效果是怎么接上的（本轮补的关键一环）
 
-卡牌效果的主入口叫 `OnPlayedFromHand`（1638 张卡里 **942 张**有它），
+卡牌效果的主入口叫 `OnPlayedFromHand`，
 但它**不是** `ERegisteredCardFunction` 的成员，所以按 Trigger 枚举名找函数的触发分发
 永远找不到它。客户端走的是 `BP_CardFunctions.CardPlayedFromHand` → `OnPlayedFromHand`；
 无头模拟里出牌流程是引擎自己实现的，就必须自己补这一步。
@@ -869,8 +829,8 @@ dotnet run --project KardsTranspiler -c Release -- \
 
 | 选择 | 机制 | 现状 |
 |---|---|---|
-| 出牌目标 | 卡自己的 `CanPlayFromHand` + CDO 的 `selectTargetOnPlayedFromHand`（401 张） | **是动作**（`GameAction.TargetId`） |
-| 三选一 | 卡上的 `ChooseOne` 成员决定分支（48 张，各 2 支） | **是动作**（`GameAction.ChoiceIndex`） |
+| 出牌目标 | 卡自己的 `CanPlayFromHand` 与 CDO 的 `selectTargetOnPlayedFromHand` | `GameAction.TargetId`、`SecondTargetId` |
+| 出牌分支 | 卡上的 `ChooseOne` 成员决定分支 | `GameAction.ChoiceIndex` |
 | Develop / 选手牌 | UI 往返：`NotifySelectCardToDrawPending` 通知 → `OnHandTargetSelected` 回调 | **是动作**（二段式，见下） |
 
 前两类是**出牌前**就能定的：卡牌逻辑同步执行，没有挂起/恢复机制
@@ -898,6 +858,3 @@ HTTP 侧有**抉择预览**：`GET /games/{id}/state` 会给出
 AI 训练，请勿再分发。游戏资产本身（`_input/`）不入库。
 `deckcodes.json` 的原始数据表来自私服参考实现（fyserver）自带的客户端数据导出，
 `decks.json` 里的卡组码来自社区推荐列表 —— 都只作本地模拟用。
-
-
-
