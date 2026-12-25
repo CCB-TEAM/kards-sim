@@ -43,11 +43,11 @@ public static Val CanPlayFromHand(IHost H, Val self, Val[] args)
     L_0045:
         _ = H.Call("EnumCompareFaction", new Val[] { self, H.GetMember(GetLocal(L, "CallFunc_GetTargetedCard_card"), "faction"), Val.Of(1), Val.Out(GetLocal(L, "CallFunc_EnumCompareFaction_Branches"), __v => L["CallFunc_EnumCompareFaction_Branches"] = __v) });
     L_0079:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareFaction_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareFaction_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_0098:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0142;
     L_00A6:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareFaction_Branches"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareFaction_Branches")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_00C5:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_00D8;
     L_00D3:
@@ -115,47 +115,47 @@ public static Val ExecuteUbergraph_card_event_second_front(IHost H, Val self, Va
         switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
         {
             case 10: goto L_000A;
-            case 2481: goto L_09B1;
+            case 2485: goto L_09B5;
             default: goto __halt;
         }
     L_000A:
-        L["CallFunc_Conv_NameToString_ReturnValue"] = H.Call("Conv_NameToString", new Val[] { Val.Ref("KismetStringLibrary"), H.GetMember(H.GetVar("K2Node_Event_targetCard"), "name") });
+        L["CallFunc_Conv_NameToString_ReturnValue"] = H.Call("Conv_NameToString", new Val[] { Val.Ref("KismetStringLibrary"), H.GetMember(H.GetVar(self, "K2Node_Event_targetCard"), "name") });
     L_0045:
         _ = H.Call("JSON_SetString", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("unitRemoved"), GetLocal(L, "CallFunc_Conv_NameToString_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_JSON_SetString_found"), __v => L["CallFunc_JSON_SetString_found"] = __v) });
     L_0089:
-        L["CallFunc_GetEnumeratorUserFriendlyName_ReturnValue"] = H.Call("GetEnumeratorUserFriendlyName", new Val[] { Val.Ref("KismetNodeHelperLibrary"), Val.Ref("EFactionEnum"), H.GetMember(H.GetVar("K2Node_Event_targetCard"), "salvageFaction") });
+        L["CallFunc_GetEnumeratorUserFriendlyName_ReturnValue"] = H.Call("GetEnumeratorUserFriendlyName", new Val[] { Val.Ref("KismetNodeHelperLibrary"), Val.Ref("EFactionEnum"), H.GetMember(H.GetVar(self, "K2Node_Event_targetCard"), "salvageFaction") });
     L_00CD:
         _ = H.Call("JSON_SetString", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("salvage_faction"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_JSON_SetString_found_1"), __v => L["CallFunc_JSON_SetString_found_1"] = __v) });
     L_0115:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetVar("K2Node_Event_targetCard"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetVar(self, "K2Node_Event_targetCard"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_0151:
         _ = H.Call("JSON_SetBool", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("myUnit"), GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_JSON_SetBool_found"), __v => L["CallFunc_JSON_SetBool_found"] = __v) });
     L_0190:
-        _ = H.Call("RemoveCardFromBoard", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(H.GetVar("K2Node_Event_targetCard"), "cardID"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_RemoveCardFromBoard_qqq"), __v => L["CallFunc_RemoveCardFromBoard_qqq"] = __v) });
+        _ = H.Call("RemoveCardFromBoard", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(H.GetVar(self, "K2Node_Event_targetCard"), "cardID"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_RemoveCardFromBoard_qqq"), __v => L["CallFunc_RemoveCardFromBoard_qqq"] = __v) });
     L_01E5:
         _ = H.Call("PersistCustomFields", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "cardID"), Val.False });
     L_0213:
-        goto L_09B6;
+        goto L_09BA;
     L_0218:
         _ = H.Call("IsSideActive", new Val[] { self, H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_IsSideActive_active"), __v => L["CallFunc_IsSideActive_active"] = __v) });
     L_0234:
         if (!(GetLocal(L, "CallFunc_IsSideActive_active")).AsBool()) goto L_0247;
     L_0242:
-        goto L_09B6;
+        goto L_09BA;
     L_0247:
         _ = H.Call("GetTurnNumber", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(GetLocal(L, "CallFunc_GetTurnNumber_turnNumber"), __v => L["CallFunc_GetTurnNumber_turnNumber"] = __v) });
     L_0274:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetTurnNumber_turnNumber"), H.GetMember(self, "enterPlayOnTurn")) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_GetTurnNumber_turnNumber")).AsInt().CompareTo((H.GetMember(self, "enterPlayOnTurn")).AsInt()) > 0);
     L_029A:
-        if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_09B6;
+        if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_09BA;
     L_02A8:
         _ = H.Call("JSON_GetString", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("unitRemoved"), Val.Out(GetLocal(L, "CallFunc_JSON_GetString_value"), __v => L["CallFunc_JSON_GetString_value"] = __v), Val.Out(GetLocal(L, "CallFunc_JSON_GetString_found"), __v => L["CallFunc_JSON_GetString_found"] = __v) });
     L_02EC:
-        if (!(GetLocal(L, "CallFunc_JSON_GetString_found")).AsBool()) goto L_09B6;
+        if (!(GetLocal(L, "CallFunc_JSON_GetString_found")).AsBool()) goto L_09BA;
     L_02FA:
         _ = H.Call("JSON_GetBool", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("myUnit"), Val.Out(GetLocal(L, "CallFunc_JSON_GetBool_value"), __v => L["CallFunc_JSON_GetBool_value"] = __v), Val.Out(GetLocal(L, "CallFunc_JSON_GetBool_found"), __v => L["CallFunc_JSON_GetBool_found"] = __v) });
     L_0339:
-        if (!(GetLocal(L, "CallFunc_JSON_GetBool_value")).AsBool()) goto L_06F4;
+        if (!(GetLocal(L, "CallFunc_JSON_GetBool_value")).AsBool()) goto L_06F6;
     L_0347:
         _ = H.Call("JSON_GetString", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("salvage_faction"), Val.Out(GetLocal(L, "CallFunc_JSON_GetString_value_1"), __v => L["CallFunc_JSON_GetString_value_1"] = __v), Val.Out(GetLocal(L, "CallFunc_JSON_GetString_found_1"), __v => L["CallFunc_JSON_GetString_found_1"] = __v) });
     L_038F:
@@ -169,68 +169,68 @@ public static Val ExecuteUbergraph_card_event_second_front(IHost H, Val self, Va
     L_0400:
         L["CallFunc_GetFactionEnum_ReturnValue"] = H.Call("GetFactionEnum", new Val[] { self, GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue_1") });
     L_0425:
-        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable_3"), __v => L["Temp_text_Variable_3"] = __v), Val.False, Val.Of(-1), Val.Switch(GetLocal(L, "Temp_bool_Variable"), new[] { ValueTuple.Create(Val.False, GetLocal(L, "Temp_byte_Variable")), ValueTuple.Create(Val.True, GetLocal(L, "CallFunc_GetFactionEnum_ReturnValue")) }, GetLocal(L, "K2Node_Select_Default")), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardOnBattlefield_spawnedCardID_1"), __v => L["CallFunc_SpawnCardOnBattlefield_spawnedCardID_1"] = __v) });
-    L_04B4:
+        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable_3"), __v => L["Temp_text_Variable_3"] = __v), Val.False, Val.Of(-1), Val.Switch(GetLocal(L, "Temp_bool_Variable"), new[] { ValueTuple.Create(Val.False, GetLocal(L, "Temp_byte_Variable")), ValueTuple.Create(Val.True, GetLocal(L, "CallFunc_GetFactionEnum_ReturnValue")) }, GetLocal(L, "K2Node_Select_Default")), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardOnBattlefield_spawnedCardID_1"), __v => L["CallFunc_SpawnCardOnBattlefield_spawnedCardID_1"] = __v), Val.False });
+    L_04B5:
         L["Temp_byte_Variable"] = Val.Of(0);
-    L_04C8:
+    L_04C9:
         L["CallFunc_Conv_StringToName_ReturnValue"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_JSON_GetString_value") });
-    L_04ED:
+    L_04EE:
         L["Temp_bool_Variable"] = GetLocal(L, "CallFunc_JSON_GetString_found_1");
-    L_0500:
+    L_0501:
         L["CallFunc_Conv_StringToName_ReturnValue_1"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_JSON_GetString_value_1") });
-    L_0525:
+    L_0526:
         L["CallFunc_GetFactionEnum_ReturnValue"] = H.Call("GetFactionEnum", new Val[] { self, GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue_1") });
-    L_054A:
-        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable_2"), __v => L["Temp_text_Variable_2"] = __v), Val.False, Val.Of(-1), Val.Switch(GetLocal(L, "Temp_bool_Variable"), new[] { ValueTuple.Create(Val.False, GetLocal(L, "Temp_byte_Variable")), ValueTuple.Create(Val.True, GetLocal(L, "CallFunc_GetFactionEnum_ReturnValue")) }, GetLocal(L, "K2Node_Select_Default")), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardOnBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardOnBattlefield_spawnedCardID"] = __v) });
-    L_05D9:
+    L_054B:
+        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable_2"), __v => L["Temp_text_Variable_2"] = __v), Val.False, Val.Of(-1), Val.Switch(GetLocal(L, "Temp_bool_Variable"), new[] { ValueTuple.Create(Val.False, GetLocal(L, "Temp_byte_Variable")), ValueTuple.Create(Val.True, GetLocal(L, "CallFunc_GetFactionEnum_ReturnValue")) }, GetLocal(L, "K2Node_Select_Default")), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardOnBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardOnBattlefield_spawnedCardID"] = __v), Val.True });
+    L_05DB:
         _ = H.Call("JSON_Clear", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("unitRemoved"), Val.Out(GetLocal(L, "CallFunc_JSON_Clear_found"), __v => L["CallFunc_JSON_Clear_found"] = __v) });
-    L_0614:
+    L_0616:
         _ = H.Call("JSON_Clear", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("salvage_faction"), Val.Out(GetLocal(L, "CallFunc_JSON_Clear_found_1"), __v => L["CallFunc_JSON_Clear_found_1"] = __v) });
-    L_0653:
+    L_0655:
         _ = H.Call("JSON_Clear", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("myUnit"), Val.Out(GetLocal(L, "CallFunc_JSON_Clear_found_2"), __v => L["CallFunc_JSON_Clear_found_2"] = __v) });
-    L_0689:
+    L_068B:
         _ = H.Call("PersistCustomFields", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "cardID"), Val.False });
-    L_06B7:
+    L_06B9:
         _ = H.Call("AddToBattleLog", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "cardID"), H.GetMember(self, "cardID"), Val.False, Val.True });
-    L_06EF:
-        goto L_09B6;
-    L_06F4:
+    L_06F1:
+        goto L_09BA;
+    L_06F6:
         _ = H.Call("JSON_GetString", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("salvage_faction"), Val.Out(GetLocal(L, "CallFunc_JSON_GetString_value_2"), __v => L["CallFunc_JSON_GetString_value_2"] = __v), Val.Out(GetLocal(L, "CallFunc_JSON_GetString_found_2"), __v => L["CallFunc_JSON_GetString_found_2"] = __v) });
-    L_073C:
+    L_073E:
         L["Temp_byte_Variable_1"] = Val.Of(0);
-    L_0750:
+    L_0752:
         L["CallFunc_Conv_StringToName_ReturnValue"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_JSON_GetString_value") });
-    L_0775:
+    L_0777:
         _ = H.Call("GetOppositeSide", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide"), __v => L["CallFunc_GetOppositeSide_oppositeSide"] = __v) });
-    L_0788:
+    L_078A:
         L["CallFunc_Conv_StringToName_ReturnValue_2"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_JSON_GetString_value_2") });
-    L_07AD:
+    L_07AF:
         L["Temp_bool_Variable_1"] = GetLocal(L, "CallFunc_JSON_GetString_found_2");
-    L_07C0:
+    L_07C2:
         L["CallFunc_GetFactionEnum_ReturnValue_1"] = H.Call("GetFactionEnum", new Val[] { self, GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue_2") });
-    L_07E5:
-        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide"), Val.False, GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Switch(GetLocal(L, "Temp_bool_Variable_1"), new[] { ValueTuple.Create(Val.False, GetLocal(L, "Temp_byte_Variable_1")), ValueTuple.Create(Val.True, GetLocal(L, "CallFunc_GetFactionEnum_ReturnValue_1")) }, GetLocal(L, "K2Node_Select_Default_1")), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardOnBattlefield_spawnedCardID_2"), __v => L["CallFunc_SpawnCardOnBattlefield_spawnedCardID_2"] = __v) });
-    L_0874:
+    L_07E7:
+        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide"), Val.False, GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Switch(GetLocal(L, "Temp_bool_Variable_1"), new[] { ValueTuple.Create(Val.False, GetLocal(L, "Temp_byte_Variable_1")), ValueTuple.Create(Val.True, GetLocal(L, "CallFunc_GetFactionEnum_ReturnValue_1")) }, GetLocal(L, "K2Node_Select_Default_1")), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardOnBattlefield_spawnedCardID_2"), __v => L["CallFunc_SpawnCardOnBattlefield_spawnedCardID_2"] = __v), Val.False });
+    L_0877:
         L["Temp_byte_Variable_1"] = Val.Of(0);
-    L_0888:
+    L_088B:
         L["CallFunc_Conv_StringToName_ReturnValue"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_JSON_GetString_value") });
-    L_08AD:
+    L_08B0:
         _ = H.Call("GetOppositeSide", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide_1"), __v => L["CallFunc_GetOppositeSide_oppositeSide_1"] = __v) });
-    L_08C0:
+    L_08C3:
         L["CallFunc_Conv_StringToName_ReturnValue_2"] = H.Call("Conv_StringToName", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_JSON_GetString_value_2") });
-    L_08E5:
+    L_08E8:
         L["Temp_bool_Variable_1"] = GetLocal(L, "CallFunc_JSON_GetString_found_2");
-    L_08F8:
+    L_08FB:
         L["CallFunc_GetFactionEnum_ReturnValue_1"] = H.Call("GetFactionEnum", new Val[] { self, GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue_2") });
-    L_091D:
-        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide_1"), Val.False, GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable_1"), __v => L["Temp_text_Variable_1"] = __v), Val.False, Val.Of(-1), Val.Switch(GetLocal(L, "Temp_bool_Variable_1"), new[] { ValueTuple.Create(Val.False, GetLocal(L, "Temp_byte_Variable_1")), ValueTuple.Create(Val.True, GetLocal(L, "CallFunc_GetFactionEnum_ReturnValue_1")) }, GetLocal(L, "K2Node_Select_Default_1")), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardOnBattlefield_spawnedCardID_3"), __v => L["CallFunc_SpawnCardOnBattlefield_spawnedCardID_3"] = __v) });
-    L_09AC:
-        goto L_05D9;
-    L_09B1:
+    L_0920:
+        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide_1"), Val.False, GetLocal(L, "CallFunc_Conv_StringToName_ReturnValue"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable_1"), __v => L["Temp_text_Variable_1"] = __v), Val.False, Val.Of(-1), Val.Switch(GetLocal(L, "Temp_bool_Variable_1"), new[] { ValueTuple.Create(Val.False, GetLocal(L, "Temp_byte_Variable_1")), ValueTuple.Create(Val.True, GetLocal(L, "CallFunc_GetFactionEnum_ReturnValue_1")) }, GetLocal(L, "K2Node_Select_Default_1")), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardOnBattlefield_spawnedCardID_3"), __v => L["CallFunc_SpawnCardOnBattlefield_spawnedCardID_3"] = __v), Val.True });
+    L_09B0:
+        goto L_05DB;
+    L_09B5:
         goto L_0218;
-    L_09B6:
+    L_09BA:
         goto __halt;
-    L_09B8:
+    L_09BC:
         goto __halt;
     __halt:
         return __ret;
@@ -239,8 +239,8 @@ public static Val ExecuteUbergraph_card_event_second_front(IHost H, Val self, Va
         {
             case 10: // OnPlayedFromHand
                 goto L_000A;
-            case 2481: // OnEndOfTurn
-                goto L_09B1;
+            case 2485: // OnEndOfTurn
+                goto L_09B5;
             default:
                 goto __halt;
         }
@@ -255,9 +255,9 @@ public static Val OnEndOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
-        _ = H.Call("ExecuteUbergraph_card_event_second_front", new Val[] { self, Val.Of(2481) });
+        _ = H.Call("ExecuteUbergraph_card_event_second_front", new Val[] { self, Val.Of(2485) });
     L_0021:
         goto __halt;
     L_0023:
@@ -274,13 +274,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_second_front", new Val[] { self, Val.Of(10) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

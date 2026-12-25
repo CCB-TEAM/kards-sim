@@ -43,11 +43,11 @@ public static Val CanPlayFromHand(IHost H, Val self, Val[] args)
     L_0045:
         _ = H.Call("EnumCompareCardLocation", new Val[] { self, H.GetMember(GetLocal(L, "CallFunc_GetTargetedCard_card"), "location"), Val.Of(5), Val.Out(GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches_1"), __v => L["CallFunc_EnumCompareCardLocation_Branches_1"] = __v) });
     L_0079:
-        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches_1"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches_1")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_0098:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_1")).AsBool()) goto L_013B;
     L_00A6:
-        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches_1"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches_1")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_00C5:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_1")).AsBool()) goto L_04E1;
     L_00D3:
@@ -73,7 +73,7 @@ public static Val CanPlayFromHand(IHost H, Val self, Val[] args)
     L_0192:
         _ = H.Call("IsUnit", new Val[] { GetLocal(L, "CallFunc_GetTargetedCard_card"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt_1"), __v => L["CallFunc_IsUnit_isIt_1"] = __v) });
     L_01BB:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_GetTargetedCard_card"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_GetTargetedCard_card"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_01F7:
         L["CallFunc_BooleanAND_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_IsUnit_isIt_1")).AsBool() && (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_1")).AsBool());
     L_021D:
@@ -133,7 +133,7 @@ public static Val CanPlayFromHand(IHost H, Val self, Val[] args)
     L_0443:
         _ = H.Call("IsUnit", new Val[] { GetLocal(L, "CallFunc_GetTargetedCard_card"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt"), __v => L["CallFunc_IsUnit_isIt"] = __v) });
     L_046C:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_GetTargetedCard_card"), "side"), GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_GetTargetedCard_card"), "side")).AsInt().CompareTo((GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide")).AsInt()) == 0);
     L_04A8:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsUnit_isIt")).AsBool() && (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool());
     L_04CE:
@@ -143,11 +143,11 @@ public static Val CanPlayFromHand(IHost H, Val self, Val[] args)
     L_04E1:
         _ = H.Call("EnumCompareCardLocation", new Val[] { self, H.GetMember(GetLocal(L, "CallFunc_GetTargetedCard_card"), "location"), Val.Of(6), Val.Out(GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches"), __v => L["CallFunc_EnumCompareCardLocation_Branches"] = __v) });
     L_0515:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_0534:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_013B;
     L_0542:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_0561:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0574;
     L_056F:
@@ -190,7 +190,7 @@ public static Val ExecuteUbergraph_card_event_chasing_shadows(IHost H, Val self,
             default: goto __halt;
         }
     L_000A:
-        _ = H.Call("MoveUnitFromSupportToFrontLine", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar("K2Node_Event_targetCard"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_MoveUnitFromSupportToFrontLine_qqq"), __v => L["CallFunc_MoveUnitFromSupportToFrontLine_qqq"] = __v) });
+        _ = H.Call("MoveUnitFromSupportToFrontLine", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar(self, "K2Node_Event_targetCard"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_MoveUnitFromSupportToFrontLine_qqq"), __v => L["CallFunc_MoveUnitFromSupportToFrontLine_qqq"] = __v) });
     L_0049:
         goto __halt;
     L_004B:
@@ -215,13 +215,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_chasing_shadows", new Val[] { self, Val.Of(10) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

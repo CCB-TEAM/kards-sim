@@ -43,11 +43,11 @@ public static Val CanPlayFromHand(IHost H, Val self, Val[] args)
     L_0045:
         _ = H.Call("EnumCompareCardLocation", new Val[] { self, H.GetMember(GetLocal(L, "CallFunc_GetTargetedCard_card"), "location"), Val.Of(7), Val.Out(GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches"), __v => L["CallFunc_EnumCompareCardLocation_Branches"] = __v) });
     L_0079:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_0098:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0143;
     L_00A6:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_00C5:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_00D8;
     L_00D3:
@@ -111,27 +111,27 @@ public static Val ExecuteUbergraph_card_event_supply_shipment_cam1(IHost H, Val 
     L_0014:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "activeUpgrades"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_004F:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(1)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_0071:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0240;
     L_007F:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(2)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_00A1:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_02BF;
     L_00AF:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(3)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_00D1:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_033E;
     L_00DF:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(4)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_0101:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_035E;
     L_010F:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(5)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_0131:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0563;
     L_013F:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(6)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(6)).AsInt()) != 0);
     L_0161:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_060B;
     L_016F:
@@ -149,7 +149,7 @@ public static Val ExecuteUbergraph_card_event_supply_shipment_cam1(IHost H, Val 
     L_01B5:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "activeUpgrades") });
     L_01F0:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_0216:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -310,7 +310,7 @@ public static Val ExecuteUbergraph_card_event_supply_shipment_cam1(IHost H, Val 
     L_0821:
         goto L_01B5;
     L_0826:
-        H.SetMember(self, "tempCard", H.GetVar("K2Node_Event_targetCard"));
+        H.SetMember(self, "tempCard", H.GetVar(self, "K2Node_Event_targetCard"));
     L_0839:
         _ = H.Call("HasCampaignUpgrade", new Val[] { self, Val.Of(5), Val.Out(GetLocal(L, "CallFunc_HasCampaignUpgrade_doesIt_4"), __v => L["CallFunc_HasCampaignUpgrade_doesIt_4"] = __v) });
     L_0851:
@@ -416,13 +416,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_supply_shipment_cam1", new Val[] { self, Val.Of(2086) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

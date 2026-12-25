@@ -34,7 +34,7 @@ public static Val ExecuteUbergraph_card_event_enemy_spotted(IHost H, Val self, V
             default: goto __halt;
         }
     L_000A:
-        _ = H.Call("GetCardFromID", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar("K2Node_Event_instigator"), Val.Out(GetLocal(L, "CallFunc_GetCardFromID_card"), __v => L["CallFunc_GetCardFromID_card"] = __v) });
+        _ = H.Call("GetCardFromID", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar(self, "K2Node_Event_instigator"), Val.Out(GetLocal(L, "CallFunc_GetCardFromID_card"), __v => L["CallFunc_GetCardFromID_card"] = __v) });
     L_0040:
         _ = H.Call("ShouldGotchaTrigger", new Val[] { self, GetLocal(L, "CallFunc_GetCardFromID_card"), Val.Out(GetLocal(L, "CallFunc_ShouldGotchaTrigger_shouldIt"), __v => L["CallFunc_ShouldGotchaTrigger_shouldIt"] = __v) });
     L_005C:
@@ -42,11 +42,11 @@ public static Val ExecuteUbergraph_card_event_enemy_spotted(IHost H, Val self, V
     L_006A:
         _ = H.Call("GetOppositeSide", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide"), __v => L["CallFunc_GetOppositeSide_oppositeSide"] = __v) });
     L_007D:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_newSide"), GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_newSide")).AsInt().CompareTo((GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide")).AsInt()) == 0);
     L_00A3:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_0135;
     L_00B1:
-        _ = H.Call("GotchaTriggered", new Val[] { H.GetMember(self, "cardFunction"), self, H.GetVar("K2Node_Event_instigator"), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_GotchaTriggered_qqq"), __v => L["CallFunc_GotchaTriggered_qqq"] = __v) });
+        _ = H.Call("GotchaTriggered", new Val[] { H.GetMember(self, "cardFunction"), self, H.GetVar(self, "K2Node_Event_instigator"), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_GotchaTriggered_qqq"), __v => L["CallFunc_GotchaTriggered_qqq"] = __v) });
     L_00EA:
         _ = H.Call("DrawCardsFromDeckBySide", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "cardID"), H.GetMember(self, "side"), Val.Of(3), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_DrawCardsFromDeckbySide_cardsIDs"), __v => L["CallFunc_DrawCardsFromDeckbySide_cardsIDs"] = __v), Val.Of(0.4f) });
     L_0135:
@@ -76,11 +76,11 @@ public static Val OnFrontlineOwnershipChange(IHost H, Val self, Val[] args)
         L["oldSide"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["newSide"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_instigator", GetLocal(L, "instigator"));
+        H.SetVar(self, "K2Node_Event_instigator", GetLocal(L, "instigator"));
     L_0012:
-        H.SetVar("K2Node_Event_oldSide", GetLocal(L, "oldSide"));
+        H.SetVar(self, "K2Node_Event_oldSide", GetLocal(L, "oldSide"));
     L_0024:
-        H.SetVar("K2Node_Event_newSide", GetLocal(L, "newSide"));
+        H.SetVar(self, "K2Node_Event_newSide", GetLocal(L, "newSide"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_event_enemy_spotted", new Val[] { self, Val.Of(10) });
     L_0045:

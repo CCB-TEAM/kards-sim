@@ -40,7 +40,7 @@ public static Val ExecuteUbergraph_card_unit_kv_1_1941(IHost H, Val self, Val[] 
     L_002B:
         _ = H.Call("GetOppositeSide", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide_1"), __v => L["CallFunc_GetOppositeSide_oppositeSide_1"] = __v) });
     L_003E:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_drawnSide"), GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide_1")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_drawnSide")).AsInt().CompareTo((GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide_1")).AsInt()) == 0);
     L_0064:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_010B;
     L_0072:
@@ -76,11 +76,11 @@ public static Val OnOtherCardDrawnFromDeck(IHost H, Val self, Val[] args)
         L["StartOfTurnDraw"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["drawnSide"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_drawnCardID", GetLocal(L, "drawnCardID"));
+        H.SetVar(self, "K2Node_Event_drawnCardID", GetLocal(L, "drawnCardID"));
     L_0012:
-        H.SetVar("K2Node_Event_StartOfTurnDraw", GetLocal(L, "StartOfTurnDraw"));
+        H.SetVar(self, "K2Node_Event_StartOfTurnDraw", GetLocal(L, "StartOfTurnDraw"));
     L_0024:
-        H.SetVar("K2Node_Event_drawnSide", GetLocal(L, "drawnSide"));
+        H.SetVar(self, "K2Node_Event_drawnSide", GetLocal(L, "drawnSide"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_unit_kv_1_1941", new Val[] { self, Val.Of(10) });
     L_0045:

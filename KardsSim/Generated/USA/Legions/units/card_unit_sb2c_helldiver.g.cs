@@ -34,9 +34,9 @@ public static Val ExecuteUbergraph_card_unit_sb2c_helldiver(IHost H, Val self, V
             default: goto __halt;
         }
     L_000A:
-        L["CallFunc_Not_PreBool_ReturnValue"] = H.Call("Not_PreBool", new Val[] { Val.Ref("KismetMathLibrary"), H.GetVar("K2Node_Event_isNegativeGain") });
+        L["CallFunc_Not_PreBool_ReturnValue"] = H.Call("Not_PreBool", new Val[] { Val.Ref("KismetMathLibrary"), H.GetVar(self, "K2Node_Event_isNegativeGain") });
     L_0027:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_sideGaining"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_sideGaining")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_004D:
         _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
     L_0060:
@@ -44,20 +44,12 @@ public static Val ExecuteUbergraph_card_unit_sb2c_helldiver(IHost H, Val self, V
     L_0086:
         L["CallFunc_BooleanAND_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_Not_PreBool_ReturnValue")).AsBool());
     L_00AC:
-        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue_1")).AsBool()) goto L_01B7;
+        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue_1")).AsBool()) goto L_011B;
     L_00BA:
-        _ = H.Call("GetCardsInHandBySide", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_GetCardsInHandBySide_cards"), __v => L["CallFunc_GetCardsInHandBySide_cards"] = __v) });
-    L_00F0:
-        L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCardsInHandBySide_cards") });
-    L_012B:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Length_ReturnValue"), Val.Of(9)) < 0);
-    L_014D:
-        if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_01B7;
-    L_015B:
-        _ = H.Call("SpawnCardInHandBySide", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.Name("card_unit_sb2c_helldiver"), H.GetMember(self, "cardID"), Val.True, Val.False, Val.False, Val.Of(""), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_SpawnCardinHandbySide_spawnedCardID"), __v => L["CallFunc_SpawnCardinHandbySide_spawnedCardID"] = __v) });
-    L_01B7:
+        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, Val.Name("card_unit_sb2c_helldiver"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.True, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardOnBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardOnBattlefield_spawnedCardID"] = __v), Val.True });
+    L_011B:
         goto __halt;
-    L_01B9:
+    L_011D:
         goto __halt;
     __halt:
         return __ret;
@@ -82,11 +74,11 @@ public static Val OnAfterExtraKreditSlotGain(IHost H, Val self, Val[] args)
         L["sideGaining"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["isNegativeGain"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardGivingKredit", GetLocal(L, "cardGivingKredit"));
+        H.SetVar(self, "K2Node_Event_cardGivingKredit", GetLocal(L, "cardGivingKredit"));
     L_0012:
-        H.SetVar("K2Node_Event_sideGaining", GetLocal(L, "sideGaining"));
+        H.SetVar(self, "K2Node_Event_sideGaining", GetLocal(L, "sideGaining"));
     L_0024:
-        H.SetVar("K2Node_Event_isNegativeGain", GetLocal(L, "isNegativeGain"));
+        H.SetVar(self, "K2Node_Event_isNegativeGain", GetLocal(L, "isNegativeGain"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_unit_sb2c_helldiver", new Val[] { self, Val.Of(10) });
     L_0045:

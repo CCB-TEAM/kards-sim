@@ -128,9 +128,9 @@ public static Val ExecuteUbergraph_card_event_romanian_bridgehead(IHost H, Val s
     L_02A2:
         if (!(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool()) goto L_0313;
     L_02B0:
-        L["CallFunc_Subtract_IntInt_ReturnValue"] = (H.GetVar("K2Node_Event_turnnumber") - H.GetMember(self, "enterPlayOnTurn"));
+        L["CallFunc_Subtract_IntInt_ReturnValue"] = (H.GetVar(self, "K2Node_Event_turnnumber") - H.GetMember(self, "enterPlayOnTurn"));
     L_02DE:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue"), Val.Of(2)) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue")).AsInt().CompareTo((Val.Of(2)).AsInt()) == 0);
     L_0300:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue_1")).AsBool()) goto L_0184;
     L_030E:
@@ -150,7 +150,7 @@ public static Val ExecuteUbergraph_card_event_romanian_bridgehead(IHost H, Val s
     L_0416:
         if (!(GetLocal(L, "CallFunc_JSON_GetInt_found_1")).AsBool()) goto L_05D6;
     L_0424:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_JSON_GetInt_value_1"), H.GetVar("K2Node_Event_resetCardID")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_JSON_GetInt_value_1")).AsInt().CompareTo((H.GetVar(self, "K2Node_Event_resetCardID")).AsInt()) == 0);
     L_044A:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_05D6;
     L_0458:
@@ -166,7 +166,7 @@ public static Val ExecuteUbergraph_card_event_romanian_bridgehead(IHost H, Val s
     L_0554:
         goto L_0381;
     L_0559:
-        H.SetMember(self, "tempCard", H.GetVar("K2Node_Event_targetCard"));
+        H.SetMember(self, "tempCard", H.GetVar(self, "K2Node_Event_targetCard"));
     L_056C:
         L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetMember(self, "tempCard") });
     L_0589:
@@ -174,7 +174,7 @@ public static Val ExecuteUbergraph_card_event_romanian_bridgehead(IHost H, Val s
     L_0597:
         goto L_04C6;
     L_059C:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "enterPlayOnTurn"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((H.GetMember(self, "enterPlayOnTurn")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_05BE:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_05D6;
     L_05CC:
@@ -210,7 +210,7 @@ public static Val OnEndOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_event_romanian_bridgehead", new Val[] { self, Val.Of(1489) });
     L_0021:
@@ -231,9 +231,9 @@ public static Val OnOtherCardReset(IHost H, Val self, Val[] args)
         L["cardReset"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["resetCardID"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardReset", GetLocal(L, "cardReset"));
+        H.SetVar(self, "K2Node_Event_cardReset", GetLocal(L, "cardReset"));
     L_0012:
-        H.SetVar("K2Node_Event_resetCardID", GetLocal(L, "resetCardID"));
+        H.SetVar(self, "K2Node_Event_resetCardID", GetLocal(L, "resetCardID"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_romanian_bridgehead", new Val[] { self, Val.Of(978) });
     L_0033:
@@ -252,13 +252,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_romanian_bridgehead", new Val[] { self, Val.Of(1369) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

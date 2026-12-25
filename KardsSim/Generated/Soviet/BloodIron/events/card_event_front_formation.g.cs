@@ -30,47 +30,47 @@ public static Val ExecuteUbergraph_card_event_front_formation(IHost H, Val self,
     L_0000:
         switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
         {
-            case 287: goto L_011F;
-            case 430: goto L_01AE;
+            case 288: goto L_0120;
+            case 431: goto L_01AF;
             default: goto __halt;
         }
     L_000A:
         _ = H.Call("IsSideActive", new Val[] { self, H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_IsSideActive_active"), __v => L["CallFunc_IsSideActive_active"] = __v) });
     L_0026:
-        if (!(GetLocal(L, "CallFunc_IsSideActive_active")).AsBool()) goto L_01E3;
+        if (!(GetLocal(L, "CallFunc_IsSideActive_active")).AsBool()) goto L_01E4;
     L_0034:
         _ = H.Call("GetLocationCardBySide", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(GetLocal(L, "CallFunc_GetLocationCardBySide_card_1"), __v => L["CallFunc_GetLocationCardBySide_card_1"] = __v), Val.Out(GetLocal(L, "CallFunc_GetLocationCardBySide_locationCardID_1"), __v => L["CallFunc_GetLocationCardBySide_locationCardID_1"] = __v), H.GetMember(self, "side") });
     L_0073:
         _ = H.Call("DamageCard", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "CallFunc_GetLocationCardBySide_card_1"), Val.Of(1), H.GetMember(self, "cardID"), Val.False, Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_DamageCard_targetDestroyed"), __v => L["CallFunc_DamageCard_targetDestroyed"] = __v) });
     L_00BA:
-        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, Val.Name("card_unit_t_34eot"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardOnBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardOnBattlefield_spawnedCardID"] = __v) });
-    L_011A:
-        goto L_01E3;
-    L_011F:
+        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, Val.Name("card_unit_t_34eot"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardOnBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardOnBattlefield_spawnedCardID"] = __v), Val.True });
+    L_011B:
+        goto L_01E4;
+    L_0120:
         _ = H.Call("GetLocationCardBySide", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(GetLocal(L, "CallFunc_GetLocationCardBySide_card"), __v => L["CallFunc_GetLocationCardBySide_card"] = __v), Val.Out(GetLocal(L, "CallFunc_GetLocationCardBySide_locationCardID"), __v => L["CallFunc_GetLocationCardBySide_locationCardID"] = __v), H.GetMember(self, "side") });
-    L_015E:
+    L_015F:
         _ = H.Call("CustomAbilityAdd", new Val[] { H.GetMember(self, "cardFunction"), Val.Of("trigger"), GetLocal(L, "CallFunc_GetLocationCardBySide_locationCardID"), H.GetMember(self, "cardID"), Val.False, Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_CustomAbilityAdd_qqq"), __v => L["CallFunc_CustomAbilityAdd_qqq"] = __v) });
-    L_01A9:
-        goto L_01E3;
-    L_01AE:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "enterPlayOnTurn"), Val.Of(0)) > 0);
-    L_01D0:
-        if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_01E3;
-    L_01DE:
+    L_01AA:
+        goto L_01E4;
+    L_01AF:
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((H.GetMember(self, "enterPlayOnTurn")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
+    L_01D1:
+        if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_01E4;
+    L_01DF:
         goto L_000A;
-    L_01E3:
+    L_01E4:
         goto __halt;
-    L_01E5:
+    L_01E6:
         goto __halt;
     __halt:
         return __ret;
     __dispatch:
         switch ((int)L["EntryPoint"].AsInt())
         {
-            case 287: // OnPlayedFromHand
-                goto L_011F;
-            case 430: // OnStartOfTurn
-                goto L_01AE;
+            case 288: // OnPlayedFromHand
+                goto L_0120;
+            case 431: // OnStartOfTurn
+                goto L_01AF;
             default:
                 goto __halt;
         }
@@ -84,13 +84,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
-        _ = H.Call("ExecuteUbergraph_card_event_front_formation", new Val[] { self, Val.Of(287) });
-    L_0021:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
+        _ = H.Call("ExecuteUbergraph_card_event_front_formation", new Val[] { self, Val.Of(288) });
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;
@@ -105,9 +108,9 @@ public static Val OnStartOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
-        _ = H.Call("ExecuteUbergraph_card_event_front_formation", new Val[] { self, Val.Of(430) });
+        _ = H.Call("ExecuteUbergraph_card_event_front_formation", new Val[] { self, Val.Of(431) });
     L_0021:
         goto __halt;
     L_0023:

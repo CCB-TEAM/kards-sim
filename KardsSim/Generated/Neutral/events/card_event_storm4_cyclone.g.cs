@@ -28,78 +28,34 @@ public static Val ExecuteUbergraph_card_event_storm4_cyclone(IHost H, Val self, 
         var __ret = Val.Nothing;
         L["EntryPoint"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        __ef.Push(587);
-    L_0005:
         switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
         {
-            case 170: goto L_00AA;
-            case 507: goto L_01FB;
-            case 587: goto L_024B;
+            case 10: goto L_000A;
             default: goto __halt;
         }
-    L_000F:
-        __ef.Push(170);
-    L_0014:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCardsOnBoardBySide_cards"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
-    L_004F:
-        L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "cardsToDamage"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardID") });
-    L_00A9:
-        if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
-        switch (__ef.Pop())
-        {
-            case 170: goto L_00AA;
-            case 587: goto L_024B;
-            default: goto __halt;
-        }
-    L_00AA:
-        L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "Temp_int_Loop_Counter_Variable") + Val.Of(1));
-    L_00D4:
-        L["Temp_int_Loop_Counter_Variable"] = GetLocal(L, "CallFunc_Add_IntInt_ReturnValue");
-    L_00EF:
-        L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCardsOnBoardBySide_cards") });
-    L_012A:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
-    L_0150:
-        if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_017E;
-    L_015E:
-        L["Temp_int_Array_Index_Variable"] = GetLocal(L, "Temp_int_Loop_Counter_Variable");
-    L_0179:
-        goto L_000F;
-    L_017E:
-        _ = H.Call("DamageMultipleCards", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "cardsToDamage"), Val.Of(2), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_DamageMultipleCards_cardsDestroyed"), __v => L["CallFunc_DamageMultipleCards_cardsDestroyed"] = __v) });
-    L_01C2:
-        if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
-        switch (__ef.Pop())
-        {
-            case 170: goto L_00AA;
-            case 587: goto L_024B;
-            default: goto __halt;
-        }
-    L_01C3:
-        L["Temp_int_Array_Index_Variable"] = Val.Of(0);
-    L_01DA:
-        goto L_00EF;
-    L_01DF:
-        L["Temp_int_Loop_Counter_Variable"] = Val.Of(0);
-    L_01F6:
-        goto L_01C3;
-    L_01FB:
-        _ = H.Call("GetOppositeSide", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide"), __v => L["CallFunc_GetOppositeSide_oppositeSide"] = __v) });
-    L_020E:
-        _ = H.Call("GetCardsOnBoardBySide", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide"), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_GetCardsOnBoardBySide_cards"), __v => L["CallFunc_GetCardsOnBoardBySide_cards"] = __v) });
-    L_0246:
-        goto L_01DF;
-    L_024B:
+    L_000A:
+        H.SetMember(self, "damageToHQ", Val.Of(0));
+    L_0021:
+        _ = H.Call("DrawCardsFromDeckBySide", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "cardID"), H.GetMember(self, "side"), Val.Of(3), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_DrawCardsFromDeckBySide_cardsIDs"), __v => L["CallFunc_DrawCardsFromDeckBySide_cardsIDs"] = __v), Val.Of(0.4f) });
+    L_006C:
+        _ = H.Call("GetCardsInHandBySide", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_GetCardsInHandBySide_cards"), __v => L["CallFunc_GetCardsInHandBySide_cards"] = __v) });
+    L_00A2:
+        _ = H.Call("GetLocationCardBySide", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(GetLocal(L, "CallFunc_GetLocationCardBySide_card"), __v => L["CallFunc_GetLocationCardBySide_card"] = __v), Val.Out(GetLocal(L, "CallFunc_GetLocationCardBySide_locationCardID"), __v => L["CallFunc_GetLocationCardBySide_locationCardID"] = __v), H.GetMember(self, "side") });
+    L_00E1:
+        L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCardsInHandBySide_cards") });
+    L_011C:
+        _ = H.Call("DamageCard", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "CallFunc_GetLocationCardBySide_card"), GetLocal(L, "CallFunc_Array_Length_ReturnValue"), H.GetMember(self, "cardID"), Val.False, Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_DamageCard_targetDestroyed"), __v => L["CallFunc_DamageCard_targetDestroyed"] = __v) });
+    L_0167:
         goto __halt;
-    L_024D:
+    L_0169:
         goto __halt;
     __halt:
         return __ret;
     __dispatch:
         switch ((int)L["EntryPoint"].AsInt())
         {
-            case 507: // OnPlayedFromHand
-                goto L_01FB;
+            case 10: // OnPlayedFromHand
+                goto L_000A;
             default:
                 goto __halt;
         }
@@ -113,13 +69,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
-        _ = H.Call("ExecuteUbergraph_card_event_storm4_cyclone", new Val[] { self, Val.Of(507) });
-    L_0021:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
+        _ = H.Call("ExecuteUbergraph_card_event_storm4_cyclone", new Val[] { self, Val.Of(10) });
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

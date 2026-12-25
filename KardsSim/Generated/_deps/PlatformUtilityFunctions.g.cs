@@ -28,11 +28,11 @@ public static Val AddDebugThrobber(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        _ = H.Call("IsDebugANR", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_IsDebugANR_OutIsDebugANR"] = __v) });
+        _ = H.Call("IsDebugANR", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsDebugANR_OutIsDebugANR"), __v => L["CallFunc_IsDebugANR_OutIsDebugANR"] = __v) });
     L_0020:
         if (!(GetLocal(L, "CallFunc_IsDebugANR_OutIsDebugANR")).AsBool()) goto L_006D;
     L_002E:
-        _ = H.Call("CreatePopup", new Val[] { Val.Ref("PopupUtilityFunctions"), Val.Ref("W_DebugThrobber"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_CreatePopup_OutUserWidget"] = __v) });
+        _ = H.Call("CreatePopup", new Val[] { Val.Ref("PopupUtilityFunctions"), Val.Ref("W_DebugThrobber"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_CreatePopup_OutUserWidget"), __v => L["CallFunc_CreatePopup_OutUserWidget"] = __v) });
     L_006D:
         goto __halt;
     L_006F:
@@ -52,98 +52,106 @@ public static Val GetAndroidProvider(IHost H, Val self, Val[] args)
         var __out_OutAndroidProvider = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["OutAndroidProvider"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetVersionInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetVersionInfo_Version"] = __v) });
+        _ = H.Call("GetVersionInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetVersionInfo_Version"), __v => L["CallFunc_GetVersionInfo_Version"] = __v) });
     L_0036:
         L["CallFunc_Conv_TextToString_ReturnValue"] = H.Call("Conv_TextToString", new Val[] { Val.Ref("KismetTextLibrary"), GetLocal(L, "CallFunc_GetVersionInfo_Version") });
     L_005B:
         L["CallFunc_StringExplode_OutputStrings"] = H.MakeArray(new Val[] {  });
     L_0066:
-        _ = H.Call("StringExplode", new Val[] { self, GetLocal(L, "CallFunc_StringExplode_OutputStrings"), GetLocal(L, "CallFunc_Conv_TextToString_ReturnValue"), Val.Of("."), Val.Of(0), Val.False });
+        _ = H.Call("StringExplode", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_StringExplode_OutputStrings"), __v => L["CallFunc_StringExplode_OutputStrings"] = __v), GetLocal(L, "CallFunc_Conv_TextToString_ReturnValue"), Val.Of("."), Val.Of(0), Val.False });
     L_008B:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), H.ArrayGet(GetLocal(L, "CallFunc_StringExplode_OutputStrings"), (int)(Val.Of(3)).AsInt()), Val.Of("Android") });
     L_00B7:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_02EA;
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0323;
     L_00C5:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), H.ArrayGet(GetLocal(L, "CallFunc_StringExplode_OutputStrings"), (int)(Val.Of(3)).AsInt()), Val.Of("APK") });
     L_00ED:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0303;
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_033C;
     L_00FB:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), H.ArrayGet(GetLocal(L, "CallFunc_StringExplode_OutputStrings"), (int)(Val.Of(3)).AsInt()), Val.Of("Haoyou") });
     L_0126:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_031C;
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0355;
     L_0134:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), H.ArrayGet(GetLocal(L, "CallFunc_StringExplode_OutputStrings"), (int)(Val.Of(3)).AsInt()), Val.Of("noiapAPK") });
     L_0161:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0335;
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_036E;
     L_016F:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), H.ArrayGet(GetLocal(L, "CallFunc_StringExplode_OutputStrings"), (int)(Val.Of(3)).AsInt()), Val.Of("APK4399") });
     L_019B:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_034E;
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0387;
     L_01A9:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), H.ArrayGet(GetLocal(L, "CallFunc_StringExplode_OutputStrings"), (int)(Val.Of(3)).AsInt()), Val.Of("APK4399Noiap") });
     L_01DA:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0367;
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_03A0;
     L_01E8:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), H.ArrayGet(GetLocal(L, "CallFunc_StringExplode_OutputStrings"), (int)(Val.Of(3)).AsInt()), Val.Of("Jiuyou") });
     L_0213:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0380;
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_03B9;
     L_0221:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), H.ArrayGet(GetLocal(L, "CallFunc_StringExplode_OutputStrings"), (int)(Val.Of(3)).AsInt()), Val.Of("JiuyouNoiap") });
     L_0251:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0399;
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_03D2;
     L_025F:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), H.ArrayGet(GetLocal(L, "CallFunc_StringExplode_OutputStrings"), (int)(Val.Of(3)).AsInt()), Val.Of("WFGame") });
     L_028A:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_03B2;
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_03EB;
     L_0298:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), H.ArrayGet(GetLocal(L, "CallFunc_StringExplode_OutputStrings"), (int)(Val.Of(3)).AsInt()), Val.Of("APK233") });
     L_02C3:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_03CB;
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0404;
     L_02D1:
+        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), H.ArrayGet(GetLocal(L, "CallFunc_StringExplode_OutputStrings"), (int)(Val.Of(3)).AsInt()), Val.Of("QooApp") });
+    L_02FC:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_041D;
+    L_030A:
         L["OutAndroidProvider"] = Val.Of(0);
-    L_02E5:
-        goto L_03DF;
-    L_02EA:
+    L_031E:
+        goto L_0431;
+    L_0323:
         L["OutAndroidProvider"] = Val.Of(1);
-    L_02FE:
-        goto L_03DF;
-    L_0303:
+    L_0337:
+        goto L_0431;
+    L_033C:
         L["OutAndroidProvider"] = Val.Of(2);
-    L_0317:
-        goto L_03DF;
-    L_031C:
+    L_0350:
+        goto L_0431;
+    L_0355:
         L["OutAndroidProvider"] = Val.Of(3);
-    L_0330:
-        goto L_03DF;
-    L_0335:
+    L_0369:
+        goto L_0431;
+    L_036E:
         L["OutAndroidProvider"] = Val.Of(4);
-    L_0349:
-        goto L_03DF;
-    L_034E:
+    L_0382:
+        goto L_0431;
+    L_0387:
         L["OutAndroidProvider"] = Val.Of(5);
-    L_0362:
-        goto L_03DF;
-    L_0367:
+    L_039B:
+        goto L_0431;
+    L_03A0:
         L["OutAndroidProvider"] = Val.Of(6);
-    L_037B:
-        goto L_03DF;
-    L_0380:
+    L_03B4:
+        goto L_0431;
+    L_03B9:
         L["OutAndroidProvider"] = Val.Of(7);
-    L_0394:
-        goto L_03DF;
-    L_0399:
+    L_03CD:
+        goto L_0431;
+    L_03D2:
         L["OutAndroidProvider"] = Val.Of(8);
-    L_03AD:
-        goto L_03DF;
-    L_03B2:
+    L_03E6:
+        goto L_0431;
+    L_03EB:
         L["OutAndroidProvider"] = Val.Of(9);
-    L_03C6:
-        goto L_03DF;
-    L_03CB:
+    L_03FF:
+        goto L_0431;
+    L_0404:
         L["OutAndroidProvider"] = Val.Of(10);
-    L_03DF:
+    L_0418:
+        goto L_0431;
+    L_041D:
+        L["OutAndroidProvider"] = Val.Of(12);
+    L_0431:
         goto __halt;
-    L_03E1:
+    L_0433:
         goto __halt;
     __halt:
         __out_OutAndroidProvider?.Invoke(L["OutAndroidProvider"]);
@@ -161,124 +169,134 @@ public static Val GetAPKDownloadLinkFromKSP(IHost H, Val self, Val[] args)
         var __out_OutLink = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["OutLink"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetAndroidProvider", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetAndroidProvider_OutAndroidProvider"] = __v) });
+        _ = H.Call("GetAndroidProvider", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), __v => L["CallFunc_GetAndroidProvider_OutAndroidProvider"] = __v) });
     L_0020:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_003F:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0241;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_026E;
     L_004D:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_006C:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_025A;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0287;
     L_007A:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(2)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_0099:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0379;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02E3;
     L_00A7:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(3)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_00C6:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_03A7;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0464;
     L_00D4:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(4)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_00F3:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_03D7;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0483;
     L_0101:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(5)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_0120:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_040D;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_04A8;
     L_012E:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(6)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(6)).AsInt()) != 0);
     L_014D:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_043B;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_04C5;
     L_015B:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(7)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(7)).AsInt()) != 0);
     L_017A:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_046F;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_04E8;
     L_0188:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(8)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(8)).AsInt()) != 0);
     L_01A7:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_049F;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0507;
     L_01B5:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(9)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(9)).AsInt()) != 0);
     L_01D4:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_04D5;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_052C;
     L_01E2:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(10)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(10)).AsInt()) != 0);
     L_0201:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0505;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_054B;
     L_020F:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(11)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(11)).AsInt()) != 0);
     L_022E:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0533;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0568;
     L_023C:
-        goto L_0563;
-    L_0241:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(12)).AsInt()) != 0);
+    L_025B:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0587;
+    L_0269:
+        goto L_05A6;
+    L_026E:
         L["OutLink"] = Val.Of("");
-    L_0255:
-        goto L_0563;
-    L_025A:
-        L["ServerConfigKey"] = Val.Of("android_share_link");
-    L_0280:
-        L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
-    L_029D:
-        L["CallFunc_GetString_ReturnValue"] = H.Call("GetString", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), GetLocal(L, "ServerConfigKey"), GetLocal(L, "CallFunc_GetString_Value") });
-    L_02D9:
-        if (!(GetLocal(L, "CallFunc_GetString_ReturnValue")).AsBool()) goto L_0360;
-    L_02E7:
-        L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
-    L_0304:
-        L["CallFunc_GetString_ReturnValue"] = H.Call("GetString", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), GetLocal(L, "ServerConfigKey"), GetLocal(L, "CallFunc_GetString_Value") });
-    L_0340:
-        L["OutLink"] = GetLocal(L, "CallFunc_GetString_Value");
-    L_035B:
-        goto L_0563;
-    L_0360:
+    L_0282:
+        goto L_05A6;
+    L_0287:
+        L["OutLink"] = Val.Of("https://play.google.com/store/apps/details?id=com.android1939.kards");
+    L_02DE:
+        goto L_05A6;
+    L_02E3:
+        L["ServerConfigKey"] = Val.Of("1939");
+    L_02FB:
+        _ = H.Call("GetKardsGameInstancePure", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), __v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
+    L_0331:
+        L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "serverConfig") });
+    L_0364:
+        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_044B;
+    L_0372:
+        _ = H.Call("GetKardsGameInstancePure", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), __v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
+    L_03A8:
+        L["CallFunc_GetEarlyConfig_ReturnValue"] = H.Call("GetEarlyConfig", new Val[] { H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "serverConfig") });
+    L_03F0:
+        _ = H.Call("ResolveAPKProviderURL", new Val[] { self, GetLocal(L, "CallFunc_GetEarlyConfig_ReturnValue"), GetLocal(L, "ServerConfigKey"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_ResolveAPKProviderURL_OutLink"), __v => L["CallFunc_ResolveAPKProviderURL_OutLink"] = __v), Val.Out(GetLocal(L, "CallFunc_ResolveAPKProviderURL_Found"), __v => L["CallFunc_ResolveAPKProviderURL_Found"] = __v) });
+    L_042B:
+        L["OutLink"] = GetLocal(L, "CallFunc_ResolveAPKProviderURL_OutLink");
+    L_0446:
+        goto L_05A6;
+    L_044B:
         L["OutLink"] = Val.Of("");
-    L_0374:
-        goto L_0563;
-    L_0379:
-        L["ServerConfigKey"] = Val.Of("apk_1939_provider_url");
-    L_03A2:
-        goto L_0280;
-    L_03A7:
-        L["ServerConfigKey"] = Val.Of("apk_haoyou_provider_url");
-    L_03D2:
-        goto L_0280;
-    L_03D7:
-        L["ServerConfigKey"] = Val.Of("apk_haoyou_noiap_provider_url");
-    L_0408:
-        goto L_0280;
-    L_040D:
-        L["ServerConfigKey"] = Val.Of("apk_4399_provider_url");
-    L_0436:
-        goto L_0280;
-    L_043B:
-        L["ServerConfigKey"] = Val.Of("apk_4399_noiap_provider_url");
-    L_046A:
-        goto L_0280;
-    L_046F:
-        L["ServerConfigKey"] = Val.Of("apk_jiuyou_provider_url");
-    L_049A:
-        goto L_0280;
-    L_049F:
-        L["ServerConfigKey"] = Val.Of("apk_jiuyou_noiap_provider_url");
-    L_04D0:
-        goto L_0280;
-    L_04D5:
-        L["ServerConfigKey"] = Val.Of("apk_wfgame_provider_url");
-    L_0500:
-        goto L_0280;
-    L_0505:
-        L["ServerConfigKey"] = Val.Of("apk_mohe_provider_url");
-    L_052E:
-        goto L_0280;
-    L_0533:
-        L["ServerConfigKey"] = Val.Of("apk_tiandi_provider_url");
-    L_055E:
-        goto L_0280;
+    L_045F:
+        goto L_05A6;
+    L_0464:
+        L["ServerConfigKey"] = Val.Of("haoyou");
+    L_047E:
+        goto L_02FB;
+    L_0483:
+        L["ServerConfigKey"] = Val.Of("haoyou_noiap");
+    L_04A3:
+        goto L_02FB;
+    L_04A8:
+        L["ServerConfigKey"] = Val.Of("4399");
+    L_04C0:
+        goto L_02FB;
+    L_04C5:
+        L["ServerConfigKey"] = Val.Of("4399_noiap");
+    L_04E3:
+        goto L_02FB;
+    L_04E8:
+        L["ServerConfigKey"] = Val.Of("jiuyou");
+    L_0502:
+        goto L_02FB;
+    L_0507:
+        L["ServerConfigKey"] = Val.Of("jiuyou_noiap");
+    L_0527:
+        goto L_02FB;
+    L_052C:
+        L["ServerConfigKey"] = Val.Of("wfgame");
+    L_0546:
+        goto L_02FB;
+    L_054B:
+        L["ServerConfigKey"] = Val.Of("1939");
     L_0563:
+        goto L_02FB;
+    L_0568:
+        L["ServerConfigKey"] = Val.Of("tiandi");
+    L_0582:
+        goto L_02FB;
+    L_0587:
+        L["ServerConfigKey"] = Val.Of("qooapp");
+    L_05A1:
+        goto L_02FB;
+    L_05A6:
         goto __halt;
-    L_0565:
+    L_05A8:
         goto __halt;
     __halt:
         __out_OutLink?.Invoke(L["OutLink"]);
@@ -296,138 +314,109 @@ public static Val GetAPKUpgradeToIAPVersionLinkFromKSP(IHost H, Val self, Val[] 
         var __out_OutLink = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["OutLink"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        __ef.Push(2277);
+        __ef.Push(965);
     L_0005:
-        __ef.Push(178);
-    L_000A:
-        _ = H.Call("GetAndroidProvider", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetAndroidProvider_OutAndroidProvider_2"] = __v) });
-    L_002A:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider_2"), Val.Of(4)) != 0);
-    L_0049:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0350;
-    L_0057:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider_2"), Val.Of(6)) != 0);
-    L_0076:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_06EE;
-    L_0084:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider_2"), Val.Of(8)) != 0);
-    L_00A3:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_07EA;
-    L_00B1:
+        _ = H.Call("GetKardsGameInstancePure", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), __v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
+    L_003B:
+        L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "serverConfig") });
+    L_006E:
+        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_01C2;
+    L_007C:
+        _ = H.Call("GetKardsGameInstancePure", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), __v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
+    L_00B2:
+        L["CallFunc_GetEarlyConfig_ReturnValue"] = H.Call("GetEarlyConfig", new Val[] { H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "serverConfig") });
+    L_00FA:
+        L["earlyConfig"] = GetLocal(L, "CallFunc_GetEarlyConfig_ReturnValue");
+    L_0115:
+        __ef.Push(475);
+    L_011A:
+        _ = H.Call("GetAndroidProvider", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), __v => L["CallFunc_GetAndroidProvider_OutAndroidProvider"] = __v) });
+    L_013A:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
+    L_0159:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_01F4;
+    L_0167:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(6)).AsInt()) != 0);
+    L_0186:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0292;
+    L_0194:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(8)).AsInt()) != 0);
+    L_01B3:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_032C;
+    L_01C1:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
-            case 178: goto L_00B2;
-            case 2277: goto L_08E5;
+            case 475: goto L_01DB;
+            case 965: goto L_03C5;
             default: goto __halt;
         }
-    L_00B2:
-        _ = H.Call("GetAndroidProvider", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetAndroidProvider_OutAndroidProvider_1"] = __v) });
-    L_00D2:
-        L["CallFunc_GetEnumeratorUserFriendlyName_ReturnValue_1"] = H.Call("GetEnumeratorUserFriendlyName", new Val[] { Val.Ref("KismetNodeHelperLibrary"), Val.Ref("E_AndroidProvider"), GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider_1") });
-    L_0100:
-        L["CallFunc_Conv_StringToText_ReturnValue_1"] = H.Call("Conv_StringToText", new Val[] { Val.Ref("KismetTextLibrary"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue_1") });
-    L_0125:
-        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentName", Val.Of("provider"));
-    L_014A:
-        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueType", Val.Of(4));
-    L_0167:
-        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValue", GetLocal(L, "CallFunc_Conv_StringToText_ReturnValue_1"));
-    L_018B:
-        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueInt", Val.Of(0L));
-    L_01AF:
-        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueFloat", Val.Of(0f));
-    L_01CF:
-        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueDouble", Val.Of(0));
-    L_01F3:
-        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueGender", Val.Of(0));
-    L_0210:
-        L["K2Node_MakeArray_Array_1"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1") });
-    L_0224:
-        L["CallFunc_Format_ReturnValue_1"] = H.Call("Format", new Val[] { Val.Ref("KismetTextLibrary"), Val.Of("GetAPKUpgradeToIAPVersionLinkFromKSP had to fallback (2), provider: {provider}"), GetLocal(L, "K2Node_MakeArray_Array_1") });
-    L_029B:
-        L["CallFunc_Conv_TextToString_ReturnValue_1"] = H.Call("Conv_TextToString", new Val[] { Val.Ref("KismetTextLibrary"), GetLocal(L, "CallFunc_Format_ReturnValue_1") });
-    L_02C0:
-        _ = H.Call("PrintString", new Val[] { Val.Ref("KismetSystemLibrary"), Val.Nothing, GetLocal(L, "CallFunc_Conv_TextToString_ReturnValue_1"), Val.True, Val.True, H.MakeArray(new Val[] { Val.Of(0f), Val.Of(0.66f), Val.Of(1f), Val.Of(1f) }), Val.Of(2f), Val.Name("None") });
-    L_030A:
-        L["OutLink"] = Val.Of("https://kards-hk-information.kardsplayer.com/");
-    L_034B:
-        goto L_08E5;
-    L_0350:
-        L["CallFunc_GetEngineSubsystem_ReturnValue_1"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
-    L_036D:
-        L["CallFunc_GetString_ReturnValue_1"] = H.Call("GetString", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue_1"), Val.Of("apk_haoyou_provider_url"), GetLocal(L, "CallFunc_GetString_Value_1") });
-    L_03B9:
-        if (!(GetLocal(L, "CallFunc_GetString_ReturnValue_1")).AsBool()) goto L_0450;
-    L_03C7:
-        L["CallFunc_GetEngineSubsystem_ReturnValue_1"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
-    L_03E4:
-        L["CallFunc_GetString_ReturnValue_1"] = H.Call("GetString", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue_1"), Val.Of("apk_haoyou_provider_url"), GetLocal(L, "CallFunc_GetString_Value_1") });
-    L_0430:
-        L["OutLink"] = GetLocal(L, "CallFunc_GetString_Value_1");
-    L_044B:
-        goto L_08E5;
-    L_0450:
-        _ = H.Call("GetAndroidProvider", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetAndroidProvider_OutAndroidProvider"] = __v) });
-    L_0470:
-        L["CallFunc_GetEnumeratorUserFriendlyName_ReturnValue"] = H.Call("GetEnumeratorUserFriendlyName", new Val[] { Val.Ref("KismetNodeHelperLibrary"), Val.Ref("E_AndroidProvider"), GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider") });
-    L_049E:
-        L["CallFunc_Conv_StringToText_ReturnValue"] = H.Call("Conv_StringToText", new Val[] { Val.Ref("KismetTextLibrary"), GetLocal(L, "CallFunc_GetEnumeratorUserFriendlyName_ReturnValue") });
-    L_04C3:
-        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentName", Val.Of("provider"));
-    L_04E8:
-        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueType", Val.Of(4));
-    L_0505:
-        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValue", GetLocal(L, "CallFunc_Conv_StringToText_ReturnValue"));
-    L_0529:
-        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueInt", Val.Of(0L));
-    L_054D:
-        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueFloat", Val.Of(0f));
-    L_056D:
-        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueDouble", Val.Of(0));
-    L_0591:
-        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueGender", Val.Of(0));
-    L_05AE:
-        L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData") });
-    L_05C2:
-        L["CallFunc_Format_ReturnValue"] = H.Call("Format", new Val[] { Val.Ref("KismetTextLibrary"), Val.Of("GetAPKUpgradeToIAPVersionLinkFromKSP had to fallback (1), provider: {provider}"), GetLocal(L, "K2Node_MakeArray_Array") });
-    L_0639:
-        L["CallFunc_Conv_TextToString_ReturnValue"] = H.Call("Conv_TextToString", new Val[] { Val.Ref("KismetTextLibrary"), GetLocal(L, "CallFunc_Format_ReturnValue") });
-    L_065E:
-        _ = H.Call("PrintString", new Val[] { Val.Ref("KismetSystemLibrary"), Val.Nothing, GetLocal(L, "CallFunc_Conv_TextToString_ReturnValue"), Val.True, Val.True, H.MakeArray(new Val[] { Val.Of(0f), Val.Of(0.66f), Val.Of(1f), Val.Of(1f) }), Val.Of(2f), Val.Name("None") });
-    L_06A8:
-        L["OutLink"] = Val.Of("https://kards-hk-information.kardsplayer.com/");
-    L_06E9:
-        goto L_08E5;
-    L_06EE:
-        L["CallFunc_GetEngineSubsystem_ReturnValue_2"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
-    L_070B:
-        L["CallFunc_GetString_ReturnValue_2"] = H.Call("GetString", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue_2"), Val.Of("apk_4399_provider_url"), GetLocal(L, "CallFunc_GetString_Value_2") });
-    L_0755:
-        if (!(GetLocal(L, "CallFunc_GetString_ReturnValue_2")).AsBool()) goto L_0450;
-    L_0763:
-        L["CallFunc_GetEngineSubsystem_ReturnValue_2"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
-    L_0780:
-        L["CallFunc_GetString_ReturnValue_2"] = H.Call("GetString", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue_2"), Val.Of("apk_4399_provider_url"), GetLocal(L, "CallFunc_GetString_Value_2") });
-    L_07CA:
-        L["OutLink"] = GetLocal(L, "CallFunc_GetString_Value_2");
-    L_07E5:
-        goto L_08E5;
-    L_07EA:
-        L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
-    L_0807:
-        L["CallFunc_GetString_ReturnValue"] = H.Call("GetString", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of("apk_jiuyou_provider_url"), GetLocal(L, "CallFunc_GetString_Value") });
-    L_0853:
-        if (!(GetLocal(L, "CallFunc_GetString_ReturnValue")).AsBool()) goto L_0450;
-    L_0861:
-        L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
-    L_087E:
-        L["CallFunc_GetString_ReturnValue"] = H.Call("GetString", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of("apk_jiuyou_provider_url"), GetLocal(L, "CallFunc_GetString_Value") });
-    L_08CA:
-        L["OutLink"] = GetLocal(L, "CallFunc_GetString_Value");
-    L_08E5:
+    L_01C2:
+        L["OutLink"] = Val.Of("");
+    L_01D6:
+        goto L_03C5;
+    L_01DB:
+        L["OutLink"] = Val.Of("");
+    L_01EF:
+        goto L_03C5;
+    L_01F4:
+        _ = H.Call("ResolveAPKProviderURL", new Val[] { self, GetLocal(L, "earlyConfig"), Val.Of("haoyou"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_ResolveAPKProviderURL_OutLink_2"), __v => L["CallFunc_ResolveAPKProviderURL_OutLink_2"] = __v), Val.Out(GetLocal(L, "CallFunc_ResolveAPKProviderURL_Found_2"), __v => L["CallFunc_ResolveAPKProviderURL_Found_2"] = __v) });
+    L_022E:
+        if (!(GetLocal(L, "CallFunc_ResolveAPKProviderURL_Found_2")).AsBool())
+        {
+            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+            switch (__ef.Pop())
+            {
+                case 475: goto L_01DB;
+                case 965: goto L_03C5;
+                default: goto __halt;
+            }
+        }
+    L_0238:
+        _ = H.Call("ResolveAPKProviderURL", new Val[] { self, GetLocal(L, "earlyConfig"), Val.Of("haoyou"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_ResolveAPKProviderURL_OutLink_2"), __v => L["CallFunc_ResolveAPKProviderURL_OutLink_2"] = __v), Val.Out(GetLocal(L, "CallFunc_ResolveAPKProviderURL_Found_2"), __v => L["CallFunc_ResolveAPKProviderURL_Found_2"] = __v) });
+    L_0272:
+        L["OutLink"] = GetLocal(L, "CallFunc_ResolveAPKProviderURL_OutLink_2");
+    L_028D:
+        goto L_03C5;
+    L_0292:
+        _ = H.Call("ResolveAPKProviderURL", new Val[] { self, GetLocal(L, "earlyConfig"), Val.Of("4399"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_ResolveAPKProviderURL_OutLink_1"), __v => L["CallFunc_ResolveAPKProviderURL_OutLink_1"] = __v), Val.Out(GetLocal(L, "CallFunc_ResolveAPKProviderURL_Found_1"), __v => L["CallFunc_ResolveAPKProviderURL_Found_1"] = __v) });
+    L_02CA:
+        if (!(GetLocal(L, "CallFunc_ResolveAPKProviderURL_Found_1")).AsBool())
+        {
+            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+            switch (__ef.Pop())
+            {
+                case 475: goto L_01DB;
+                case 965: goto L_03C5;
+                default: goto __halt;
+            }
+        }
+    L_02D4:
+        _ = H.Call("ResolveAPKProviderURL", new Val[] { self, GetLocal(L, "earlyConfig"), Val.Of("4399"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_ResolveAPKProviderURL_OutLink_1"), __v => L["CallFunc_ResolveAPKProviderURL_OutLink_1"] = __v), Val.Out(GetLocal(L, "CallFunc_ResolveAPKProviderURL_Found_1"), __v => L["CallFunc_ResolveAPKProviderURL_Found_1"] = __v) });
+    L_030C:
+        L["OutLink"] = GetLocal(L, "CallFunc_ResolveAPKProviderURL_OutLink_1");
+    L_0327:
+        goto L_03C5;
+    L_032C:
+        _ = H.Call("ResolveAPKProviderURL", new Val[] { self, GetLocal(L, "earlyConfig"), Val.Of("jiuyou"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_ResolveAPKProviderURL_OutLink"), __v => L["CallFunc_ResolveAPKProviderURL_OutLink"] = __v), Val.Out(GetLocal(L, "CallFunc_ResolveAPKProviderURL_Found"), __v => L["CallFunc_ResolveAPKProviderURL_Found"] = __v) });
+    L_0366:
+        if (!(GetLocal(L, "CallFunc_ResolveAPKProviderURL_Found")).AsBool())
+        {
+            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+            switch (__ef.Pop())
+            {
+                case 475: goto L_01DB;
+                case 965: goto L_03C5;
+                default: goto __halt;
+            }
+        }
+    L_0370:
+        _ = H.Call("ResolveAPKProviderURL", new Val[] { self, GetLocal(L, "earlyConfig"), Val.Of("jiuyou"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_ResolveAPKProviderURL_OutLink"), __v => L["CallFunc_ResolveAPKProviderURL_OutLink"] = __v), Val.Out(GetLocal(L, "CallFunc_ResolveAPKProviderURL_Found"), __v => L["CallFunc_ResolveAPKProviderURL_Found"] = __v) });
+    L_03AA:
+        L["OutLink"] = GetLocal(L, "CallFunc_ResolveAPKProviderURL_OutLink");
+    L_03C5:
         goto __halt;
-    L_08E7:
+    L_03C7:
         goto __halt;
     __halt:
         __out_OutLink?.Invoke(L["OutLink"]);
@@ -476,13 +465,13 @@ public static Val Is_Tablet_TODO_Replace_Old_Version(IHost H, Val self, Val[] ar
     L_002D:
         goto L_03D2;
     L_0032:
-        _ = H.Call("GetPlatformEnum", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlatformEnum_CurrentPlatform"] = __v) });
+        _ = H.Call("GetPlatformEnum", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlatformEnum_CurrentPlatform"), __v => L["CallFunc_GetPlatformEnum_CurrentPlatform"] = __v) });
     L_0068:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetPlatformEnum_CurrentPlatform"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetPlatformEnum_CurrentPlatform")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_0087:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_00C7;
     L_0095:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetPlatformEnum_CurrentPlatform"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetPlatformEnum_CurrentPlatform")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_00B4:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_00D7;
     L_00C2:
@@ -494,9 +483,9 @@ public static Val Is_Tablet_TODO_Replace_Old_Version(IHost H, Val self, Val[] ar
     L_00D7:
         L["CallFunc_GetViewportSize_ReturnValue"] = H.Call("GetViewportSize", new Val[] { Val.Ref("WidgetLayoutLibrary"), GetLocal(L, "__WorldContext") });
     L_0112:
-        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetViewportSize_ReturnValue"), Val.Out(__v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(__v => L["CallFunc_BreakVector2D_Y"] = __v) });
+        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetViewportSize_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_X"), __v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_Y"), __v => L["CallFunc_BreakVector2D_Y"] = __v) });
     L_0137:
-        L["CallFunc_EqualEqual_DoubleDouble_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BreakVector2D_Y"), Val.Of(0)) == 0);
+        L["CallFunc_EqualEqual_DoubleDouble_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_BreakVector2D_Y")).AsFloat().CompareTo((Val.Of(0)).AsFloat()) == 0);
     L_015D:
         if (!(GetLocal(L, "CallFunc_EqualEqual_DoubleDouble_ReturnValue")).AsBool()) goto L_0170;
     L_016B:
@@ -504,15 +493,15 @@ public static Val Is_Tablet_TODO_Replace_Old_Version(IHost H, Val self, Val[] ar
     L_0170:
         L["CallFunc_GetViewportSize_ReturnValue"] = H.Call("GetViewportSize", new Val[] { Val.Ref("WidgetLayoutLibrary"), GetLocal(L, "__WorldContext") });
     L_01AB:
-        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetViewportSize_ReturnValue"), Val.Out(__v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(__v => L["CallFunc_BreakVector2D_Y"] = __v) });
+        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetViewportSize_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_X"), __v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_Y"), __v => L["CallFunc_BreakVector2D_Y"] = __v) });
     L_01D0:
-        L["CallFunc_Less_DoubleDouble_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BreakVector2D_X"), GetLocal(L, "CallFunc_BreakVector2D_Y")) < 0);
+        L["CallFunc_Less_DoubleDouble_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_BreakVector2D_X")).AsFloat().CompareTo((GetLocal(L, "CallFunc_BreakVector2D_Y")).AsFloat()) < 0);
     L_01F6:
         if (!(GetLocal(L, "CallFunc_Less_DoubleDouble_ReturnValue")).AsBool()) goto L_0324;
     L_0204:
         L["CallFunc_GetViewportSize_ReturnValue"] = H.Call("GetViewportSize", new Val[] { Val.Ref("WidgetLayoutLibrary"), GetLocal(L, "__WorldContext") });
     L_023F:
-        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetViewportSize_ReturnValue"), Val.Out(__v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(__v => L["CallFunc_BreakVector2D_Y"] = __v) });
+        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetViewportSize_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_X"), __v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_Y"), __v => L["CallFunc_BreakVector2D_Y"] = __v) });
     L_0264:
         L["CallFunc_Divide_DoubleDouble_ReturnValue"] = (GetLocal(L, "CallFunc_BreakVector2D_X") / GetLocal(L, "CallFunc_BreakVector2D_Y"));
     L_0292:
@@ -520,7 +509,7 @@ public static Val Is_Tablet_TODO_Replace_Old_Version(IHost H, Val self, Val[] ar
     L_02AD:
         L["CallFunc_Greater_DoubleDouble_B_ImplicitCast"] = H.GetMember(Val.Ref("MobileCustomScalingRule"), "?");
     L_02E0:
-        L["CallFunc_Greater_DoubleDouble_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "evalPoint"), GetLocal(L, "CallFunc_Greater_DoubleDouble_B_ImplicitCast")) > 0);
+        L["CallFunc_Greater_DoubleDouble_ReturnValue"] = Val.Of((GetLocal(L, "evalPoint")).AsFloat().CompareTo((GetLocal(L, "CallFunc_Greater_DoubleDouble_B_ImplicitCast")).AsFloat()) > 0);
     L_0306:
         if (!(GetLocal(L, "CallFunc_Greater_DoubleDouble_ReturnValue")).AsBool()) goto L_00C7;
     L_0314:
@@ -530,7 +519,7 @@ public static Val Is_Tablet_TODO_Replace_Old_Version(IHost H, Val self, Val[] ar
     L_0324:
         L["CallFunc_GetViewportSize_ReturnValue"] = H.Call("GetViewportSize", new Val[] { Val.Ref("WidgetLayoutLibrary"), GetLocal(L, "__WorldContext") });
     L_035F:
-        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetViewportSize_ReturnValue"), Val.Out(__v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(__v => L["CallFunc_BreakVector2D_Y"] = __v) });
+        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetViewportSize_ReturnValue"), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_X"), __v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_Y"), __v => L["CallFunc_BreakVector2D_Y"] = __v) });
     L_0384:
         L["CallFunc_Divide_DoubleDouble_ReturnValue_1"] = (GetLocal(L, "CallFunc_BreakVector2D_Y") / GetLocal(L, "CallFunc_BreakVector2D_X"));
     L_03B2:
@@ -543,6 +532,54 @@ public static Val Is_Tablet_TODO_Replace_Old_Version(IHost H, Val self, Val[] ar
         goto __halt;
     __halt:
         __out_Tablet?.Invoke(L["Tablet"]);
+        return __ret;
+}
+
+
+// ---- IsAccountLinkingAllowed ----
+public static Val IsAccountLinkingAllowed(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
+    L_0000:
+        L["CallFunc_IsConsoleSwitch_ReturnValue"] = H.Call("IsConsoleSwitch", new Val[] { self, GetLocal(L, "__WorldContext") });
+    L_0021:
+        L["CallFunc_Not_PreBool_ReturnValue"] = H.Call("Not_PreBool", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_IsConsoleSwitch_ReturnValue") });
+    L_003E:
+        L["ReturnValue"] = GetLocal(L, "CallFunc_Not_PreBool_ReturnValue");
+    L_0051:
+        __ret = GetLocal(L, "ReturnValue");
+        goto __halt;
+    L_005B:
+        goto __halt;
+    __halt:
+        return __ret;
+}
+
+
+// ---- IsBundledBattlePassesAllowed ----
+public static Val IsBundledBattlePassesAllowed(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
+        var __out_IsAllowed = args.Length > 1 ? args[1].As<Action<Val>>() : null;
+        L["IsAllowed"] = args.Length > 1 ? args[1].In : Val.Nothing;
+    L_0000:
+        L["CallFunc_IsConsoleSwitch_ReturnValue"] = H.Call("IsConsoleSwitch", new Val[] { self, GetLocal(L, "__WorldContext") });
+    L_0021:
+        L["CallFunc_Not_PreBool_ReturnValue"] = H.Call("Not_PreBool", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_IsConsoleSwitch_ReturnValue") });
+    L_003E:
+        L["IsAllowed"] = GetLocal(L, "CallFunc_Not_PreBool_ReturnValue");
+    L_0051:
+        goto __halt;
+    L_0053:
+        goto __halt;
+    __halt:
+        __out_IsAllowed?.Invoke(L["IsAllowed"]);
         return __ret;
 }
 
@@ -561,13 +598,13 @@ public static Val IsChinaISBN(IHost H, Val self, Val[] args)
     L_0014:
         if (!(GetLocal(L, "CallFunc_IsEditor_ReturnValue")).AsBool()) goto L_0070;
     L_0022:
-        _ = H.Call("LoadDevChinaISBN", new Val[] { Val.Ref("SaveUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_LoadDevChinaISBN_isISBN_1"] = __v) });
+        _ = H.Call("LoadDevChinaISBN", new Val[] { Val.Ref("SaveUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_LoadDevChinaISBN_isISBN_1"), __v => L["CallFunc_LoadDevChinaISBN_isISBN_1"] = __v) });
     L_0058:
         L["is_ISBN"] = GetLocal(L, "CallFunc_LoadDevChinaISBN_isISBN_1");
     L_006B:
         goto L_0260;
     L_0070:
-        _ = H.Call("LoadDevChinaISBN", new Val[] { Val.Ref("SaveUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_LoadDevChinaISBN_isISBN"] = __v) });
+        _ = H.Call("LoadDevChinaISBN", new Val[] { Val.Ref("SaveUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_LoadDevChinaISBN_isISBN"), __v => L["CallFunc_LoadDevChinaISBN_isISBN"] = __v) });
     L_00A6:
         if (!(GetLocal(L, "CallFunc_LoadDevChinaISBN_isISBN")).AsBool()) goto L_00C4;
     L_00B4:
@@ -575,37 +612,37 @@ public static Val IsChinaISBN(IHost H, Val self, Val[] args)
     L_00BF:
         goto L_0260;
     L_00C4:
-        _ = H.Call("BranchOnProviderWithEditorTestSupport", new Val[] { self, GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches"), Val.False });
+        _ = H.Call("BranchOnProviderWithEditorTestSupport", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches"), __v => L["CallFunc_BranchOnProviderWithEditorTestSupport_Branches"] = __v), Val.False });
     L_00D8:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_00F7:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0245;
     L_0105:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_0124:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0245;
     L_0132:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches"), Val.Of(2)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_0151:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0245;
     L_015F:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches"), Val.Of(3)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_017E:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0245;
     L_018C:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches"), Val.Of(4)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_01AB:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0245;
     L_01B9:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches"), Val.Of(5)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_01D8:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0245;
     L_01E6:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches"), Val.Of(6)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches")).AsInt().CompareTo((Val.Of(6)).AsInt()) != 0);
     L_0205:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0255;
     L_0213:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches"), Val.Of(7)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches")).AsInt().CompareTo((Val.Of(7)).AsInt()) != 0);
     L_0232:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0245;
     L_0240:
@@ -626,6 +663,33 @@ public static Val IsChinaISBN(IHost H, Val self, Val[] args)
 }
 
 
+// ---- IsConsoleSwitch ----
+public static Val IsConsoleSwitch(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
+    L_0000:
+        L["CallFunc_GetPlatformName_ReturnValue"] = H.Call("GetPlatformName", new Val[] { Val.Ref("GameplayStatics") });
+    L_001C:
+        L["CallFunc_EqualEqual_StrStr_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetPlatformName_ReturnValue"), Val.Of("Switch")) == 0);
+    L_0041:
+        L["CallFunc_EqualEqual_StrStr_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetPlatformName_ReturnValue"), Val.Of("Switch2")) == 0);
+    L_0067:
+        L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_StrStr_ReturnValue")).AsBool() || (GetLocal(L, "CallFunc_EqualEqual_StrStr_ReturnValue_1")).AsBool());
+    L_008D:
+        L["ReturnValue"] = GetLocal(L, "CallFunc_BooleanOR_ReturnValue");
+    L_00A0:
+        __ret = GetLocal(L, "ReturnValue");
+        goto __halt;
+    L_00AA:
+        goto __halt;
+    __halt:
+        return __ret;
+}
+
+
 // ---- IsDebugANR ----
 public static Val IsDebugANR(IHost H, Val self, Val[] args)
 {
@@ -636,13 +700,13 @@ public static Val IsDebugANR(IHost H, Val self, Val[] args)
         var __out_OutIsDebugANR = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["OutIsDebugANR"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetKardsGameInstancePure", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstancePure", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), __v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
     L_0036:
         L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance") });
     L_0053:
         if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_00C5;
     L_0061:
-        _ = H.Call("GetKardsGameInstancePure", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstancePure", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), __v => L["CallFunc_GetKardsGameInstancePure_instance"] = __v) });
     L_0097:
         L["OutIsDebugANR"] = H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstancePure_instance"), "DebugANR");
     L_00C0:
@@ -671,7 +735,7 @@ public static Val isDevRole(IHost H, Val self, Val[] args)
         var __out_HasRole = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["HasRole"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetDSession", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_0036:
         L["CallFunc_HasRole_ReturnValue"] = H.Call("HasRole", new Val[] { GetLocal(L, "CallFunc_GetDSession_dSession"), Val.Of("dev") });
     L_0065:
@@ -696,7 +760,7 @@ public static Val isDevRolePure(IHost H, Val self, Val[] args)
         var __out_HasRole = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["HasRole"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetDSession", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_0036:
         L["CallFunc_HasRole_ReturnValue"] = H.Call("HasRole", new Val[] { GetLocal(L, "CallFunc_GetDSession_dSession"), Val.Of("dev") });
     L_0065:
@@ -711,6 +775,52 @@ public static Val isDevRolePure(IHost H, Val self, Val[] args)
 }
 
 
+// ---- IsIngameBrowserForbiddden ----
+public static Val IsIngameBrowserForbiddden(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
+        var __out_bResult = args.Length > 1 ? args[1].As<Action<Val>>() : null;
+        L["bResult"] = args.Length > 1 ? args[1].In : Val.Nothing;
+    L_0000:
+        L["CallFunc_isConsole_ReturnValue"] = H.Call("isConsole", new Val[] { self });
+    L_0014:
+        L["bResult"] = GetLocal(L, "CallFunc_isConsole_ReturnValue");
+    L_0027:
+        goto __halt;
+    L_0029:
+        goto __halt;
+    __halt:
+        __out_bResult?.Invoke(L["bResult"]);
+        return __ret;
+}
+
+
+// ---- IsNameFilteringRequired ----
+public static Val IsNameFilteringRequired(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
+        var __out_bResult = args.Length > 1 ? args[1].As<Action<Val>>() : null;
+        L["bResult"] = args.Length > 1 ? args[1].In : Val.Nothing;
+    L_0000:
+        L["CallFunc_isConsole_ReturnValue"] = H.Call("isConsole", new Val[] { self });
+    L_0014:
+        L["bResult"] = GetLocal(L, "CallFunc_isConsole_ReturnValue");
+    L_0027:
+        goto __halt;
+    L_0029:
+        goto __halt;
+    __halt:
+        __out_bResult?.Invoke(L["bResult"]);
+        return __ret;
+}
+
+
 // ---- IsNoiapBuild ----
 public static Val IsNoiapBuild(IHost H, Val self, Val[] args)
 {
@@ -721,7 +831,7 @@ public static Val IsNoiapBuild(IHost H, Val self, Val[] args)
         var __out_OutIsNoiap = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["OutIsNoiap"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetDSession", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_0036:
         L["OutIsNoiap"] = H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "IsNoIAP");
     L_005F:
@@ -730,6 +840,197 @@ public static Val IsNoiapBuild(IHost H, Val self, Val[] args)
         goto __halt;
     __halt:
         __out_OutIsNoiap?.Invoke(L["OutIsNoiap"]);
+        return __ret;
+}
+
+
+// ---- IsPackProbabilityLinkRequired ----
+public static Val IsPackProbabilityLinkRequired(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
+        var __out_bResult = args.Length > 1 ? args[1].As<Action<Val>>() : null;
+        L["bResult"] = args.Length > 1 ? args[1].In : Val.Nothing;
+    L_0000:
+        L["CallFunc_isConsole_ReturnValue"] = H.Call("isConsole", new Val[] { self });
+    L_0014:
+        L["bResult"] = GetLocal(L, "CallFunc_isConsole_ReturnValue");
+    L_0027:
+        goto __halt;
+    L_0029:
+        goto __halt;
+    __halt:
+        __out_bResult?.Invoke(L["bResult"]);
+        return __ret;
+}
+
+
+// ---- IsURLAllowedByPlatform ----
+public static Val IsURLAllowedByPlatform(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["SourceString"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
+        var __out_bAllowedURL = args.Length > 2 ? args[2].As<Action<Val>>() : null;
+        L["bAllowedURL"] = args.Length > 2 ? args[2].In : Val.Nothing;
+    L_0000:
+        L["bCanOpenURL"] = Val.False;
+    L_000B:
+        L["CallFunc_IsConsoleSwitch_ReturnValue"] = H.Call("IsConsoleSwitch", new Val[] { self, GetLocal(L, "__WorldContext") });
+    L_002C:
+        if (!(GetLocal(L, "CallFunc_IsConsoleSwitch_ReturnValue")).AsBool()) goto L_03D7;
+    L_003A:
+        L["CallFunc_IsURLLocalKardsLink_ReturnValue"] = H.Call("IsURLLocalKardsLink", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "SourceString"), GetLocal(L, "__WorldContext") });
+    L_007A:
+        L["CallFunc_IsURLExternalKardsLink_ReturnValue"] = H.Call("IsURLExternalKardsLink", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "SourceString"), GetLocal(L, "__WorldContext") });
+    L_00BA:
+        L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsURLLocalKardsLink_ReturnValue")).AsBool() || (GetLocal(L, "CallFunc_IsURLExternalKardsLink_ReturnValue")).AsBool());
+    L_00E0:
+        L["bCanOpenURL"] = GetLocal(L, "CallFunc_BooleanOR_ReturnValue");
+    L_00F3:
+        L["CallFunc_Conv_BoolToText_ReturnValue"] = H.Call("Conv_BoolToText", new Val[] { Val.Ref("KismetTextLibrary"), GetLocal(L, "bCanOpenURL") });
+    L_0118:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
+        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentName", Val.Of("success"));
+    L_013C:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
+        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueType", Val.Of(4));
+    L_0159:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
+        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValue", GetLocal(L, "CallFunc_Conv_BoolToText_ReturnValue"));
+    L_017D:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
+        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueInt", Val.Of(0L));
+    L_01A1:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
+        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueFloat", Val.Of(0f));
+    L_01C1:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
+        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueDouble", Val.Of(0));
+    L_01E5:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
+        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueGender", Val.Of(0));
+    L_0202:
+        L["CallFunc_Conv_StringToText_ReturnValue"] = H.Call("Conv_StringToText", new Val[] { Val.Ref("KismetTextLibrary"), GetLocal(L, "SourceString") });
+    L_0227:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
+        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentName", Val.Of("url"));
+    L_0247:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
+        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueType", Val.Of(4));
+    L_0264:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
+        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValue", GetLocal(L, "CallFunc_Conv_StringToText_ReturnValue"));
+    L_0288:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
+        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueInt", Val.Of(0L));
+    L_02AC:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
+        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueFloat", Val.Of(0f));
+    L_02CC:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
+        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueDouble", Val.Of(0));
+    L_02F0:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
+        H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueGender", Val.Of(0));
+    L_030D:
+        L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), GetLocal(L, "K2Node_MakeStruct_FormatArgumentData") });
+    L_032A:
+        L["CallFunc_Format_ReturnValue"] = H.Call("Format", new Val[] { Val.Ref("KismetTextLibrary"), Val.Of("Is URL allowed: {url} -> {success}"), GetLocal(L, "K2Node_MakeArray_Array") });
+    L_0375:
+        _ = H.Call("PrintText", new Val[] { Val.Ref("KismetSystemLibrary"), Val.Nothing, GetLocal(L, "CallFunc_Format_ReturnValue"), Val.False, Val.True, H.MakeArray(new Val[] { Val.Of(0f), Val.Of(0.66f), Val.Of(1f), Val.Of(1f) }), Val.Of(2f), Val.Name("None") });
+    L_03BF:
+        L["bAllowedURL"] = GetLocal(L, "bCanOpenURL");
+    L_03D2:
+        goto L_03E2;
+    L_03D7:
+        L["bAllowedURL"] = Val.True;
+    L_03E2:
+        goto __halt;
+    L_03E4:
+        goto __halt;
+    __halt:
+        __out_bAllowedURL?.Invoke(L["bAllowedURL"]);
+        return __ret;
+}
+
+
+// ---- ResolveAPKProviderURL ----
+public static Val ResolveAPKProviderURL(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["EarlyConfig"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["Provider"] = args.Length > 1 ? args[1] : Val.Nothing;
+        L["__WorldContext"] = args.Length > 2 ? args[2] : Val.Nothing;
+        var __out_OutLink = args.Length > 3 ? args[3].As<Action<Val>>() : null;
+        L["OutLink"] = args.Length > 3 ? args[3].In : Val.Nothing;
+        var __out_Found = args.Length > 4 ? args[4].As<Action<Val>>() : null;
+        L["Found"] = args.Length > 4 ? args[4].In : Val.Nothing;
+    L_0000:
+        L["startsWithHttps"] = Val.False;
+    L_000B:
+        L["CallFunc_GetField_ReturnValue"] = H.Call("GetField", new Val[] { Val.Ref("JsonBlueprintFunctionLibrary"), GetLocal(L, "EarlyConfig"), Val.Of("apk_provider_urls"), Val.Out(GetLocal(L, "CallFunc_GetField_OutValue"), __v => L["CallFunc_GetField_OutValue"] = __v) });
+    L_005A:
+        if (!(GetLocal(L, "CallFunc_GetField_ReturnValue")).AsBool()) goto L_01CD;
+    L_0068:
+        L["CallFunc_GetField_ReturnValue_1"] = H.Call("GetField", new Val[] { Val.Ref("JsonBlueprintFunctionLibrary"), GetLocal(L, "EarlyConfig"), Val.Of("apk_prefix"), Val.Out(GetLocal(L, "CallFunc_GetField_OutValue_1"), __v => L["CallFunc_GetField_OutValue_1"] = __v) });
+    L_00B0:
+        if (!(GetLocal(L, "CallFunc_GetField_ReturnValue_1")).AsBool()) goto L_01F1;
+    L_00BE:
+        L["apkPrefix"] = GetLocal(L, "CallFunc_GetField_OutValue_1");
+    L_00D9:
+        L["CallFunc_GetField_ReturnValue_2"] = H.Call("GetField", new Val[] { Val.Ref("JsonBlueprintFunctionLibrary"), GetLocal(L, "CallFunc_GetField_OutValue"), GetLocal(L, "Provider"), Val.Out(GetLocal(L, "CallFunc_GetField_OutValue_2"), __v => L["CallFunc_GetField_OutValue_2"] = __v) });
+    L_011E:
+        L["providerUrl"] = GetLocal(L, "CallFunc_GetField_OutValue_2");
+    L_0139:
+        L["CallFunc_EqualEqual_StrStr_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "providerUrl"), Val.Of("")) == 0);
+    L_0158:
+        L["CallFunc_Not_PreBool_ReturnValue"] = H.Call("Not_PreBool", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetField_ReturnValue_2") });
+    L_0175:
+        L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_StrStr_ReturnValue")).AsBool() || (GetLocal(L, "CallFunc_Not_PreBool_ReturnValue")).AsBool());
+    L_019B:
+        if (!(GetLocal(L, "CallFunc_BooleanOR_ReturnValue")).AsBool()) goto L_0215;
+    L_01A9:
+        L["OutLink"] = Val.Of("");
+    L_01BD:
+        L["Found"] = Val.False;
+    L_01C8:
+        goto L_02C6;
+    L_01CD:
+        L["OutLink"] = Val.Of("");
+    L_01E1:
+        L["Found"] = Val.False;
+    L_01EC:
+        goto L_02C6;
+    L_01F1:
+        L["OutLink"] = Val.Of("");
+    L_0205:
+        L["Found"] = Val.False;
+    L_0210:
+        goto L_02C6;
+    L_0215:
+        L["CallFunc_Concat_StrStr_ReturnValue"] = H.Call("Concat_StrStr", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "apkPrefix"), GetLocal(L, "providerUrl") });
+    L_0243:
+        L["CallFunc_StartsWith_ReturnValue"] = H.Call("StartsWith", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "providerUrl"), Val.Of("https"), Val.Of(1) });
+    L_0269:
+        L["CallFunc_SelectString_ReturnValue"] = H.Call("SelectString", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "providerUrl"), GetLocal(L, "CallFunc_Concat_StrStr_ReturnValue"), GetLocal(L, "CallFunc_StartsWith_ReturnValue") });
+    L_02A0:
+        L["OutLink"] = GetLocal(L, "CallFunc_SelectString_ReturnValue");
+    L_02BB:
+        L["Found"] = Val.True;
+    L_02C6:
+        goto __halt;
+    L_02C8:
+        goto __halt;
+    __halt:
+        __out_OutLink?.Invoke(L["OutLink"]);
+        __out_Found?.Invoke(L["Found"]);
         return __ret;
 }
 
@@ -747,9 +1048,9 @@ public static Val UpdatePurchaseLimits(IHost H, Val self, Val[] args)
     L_0005:
         __ef.Push(165);
     L_000A:
-        _ = H.Call("GetDSession", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_0040:
-        _ = H.Call("GetPackAmountsInOffer", new Val[] { GetLocal(L, "PurchasedOffer"), Val.Out(__v => L["CallFunc_GetPackAmountsInOffer_basicPacksAmount"] = __v), Val.Out(__v => L["CallFunc_GetPackAmountsInOffer_officerPacksAmount"] = __v) });
+        _ = H.Call("GetPackAmountsInOffer", new Val[] { GetLocal(L, "PurchasedOffer"), Val.Out(GetLocal(L, "CallFunc_GetPackAmountsInOffer_basicPacksAmount"), __v => L["CallFunc_GetPackAmountsInOffer_basicPacksAmount"] = __v), Val.Out(GetLocal(L, "CallFunc_GetPackAmountsInOffer_officerPacksAmount"), __v => L["CallFunc_GetPackAmountsInOffer_officerPacksAmount"] = __v) });
     L_0072:
         _ = H.Call("UpdateISBNPacksPurchased", new Val[] { GetLocal(L, "CallFunc_GetDSession_dSession"), GetLocal(L, "CallFunc_GetPackAmountsInOffer_basicPacksAmount"), GetLocal(L, "CallFunc_GetPackAmountsInOffer_officerPacksAmount") });
     L_00A4:
@@ -764,7 +1065,7 @@ public static Val UpdatePurchaseLimits(IHost H, Val self, Val[] args)
     L_00A5:
         L["CallFunc_GetAllWidgetsOfClass_FoundWidgets"] = H.MakeArray(new Val[] {  });
     L_00B0:
-        _ = H.Call("GetAllWidgetsOfClass", new Val[] { Val.Ref("WidgetBlueprintLibrary"), GetLocal(L, "__WorldContext"), GetLocal(L, "CallFunc_GetAllWidgetsOfClass_FoundWidgets"), Val.Ref("W_ShopProductPacksDetails"), Val.False });
+        _ = H.Call("GetAllWidgetsOfClass", new Val[] { Val.Ref("WidgetBlueprintLibrary"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetAllWidgetsOfClass_FoundWidgets"), __v => L["CallFunc_GetAllWidgetsOfClass_FoundWidgets"] = __v), Val.Ref("W_ShopProductPacksDetails"), Val.False });
     L_00EC:
         L["Temp_int_Loop_Counter_Variable"] = Val.Of(0);
     L_0103:
@@ -772,7 +1073,7 @@ public static Val UpdatePurchaseLimits(IHost H, Val self, Val[] args)
     L_011A:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllWidgetsOfClass_FoundWidgets") });
     L_0155:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_017B:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -790,7 +1091,7 @@ public static Val UpdatePurchaseLimits(IHost H, Val self, Val[] args)
     L_01A0:
         __ef.Push(548);
     L_01A5:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllWidgetsOfClass_FoundWidgets"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllWidgetsOfClass_FoundWidgets"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_01E0:
         _ = H.Call("Update ContentBySelectedOffer", new Val[] { GetLocal(L, "CallFunc_Array_Get_Item"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "SelectedPackOffer") });
     L_0223:
@@ -827,66 +1128,70 @@ public static Val useChinaAlternatives(IHost H, Val self, Val[] args)
         var __out_yes = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["yes"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetAndroidProvider", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetAndroidProvider_OutAndroidProvider"] = __v) });
+        _ = H.Call("GetAndroidProvider", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), __v => L["CallFunc_GetAndroidProvider_OutAndroidProvider"] = __v) });
     L_0020:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_003F:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0241;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_026E;
     L_004D:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_006C:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0241;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_026E;
     L_007A:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(2)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_0099:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0241;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_026E;
     L_00A7:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(3)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_00C6:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0241;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_026E;
     L_00D4:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(4)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_00F3:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0251;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_027E;
     L_0101:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(5)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_0120:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0241;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_026E;
     L_012E:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(6)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(6)).AsInt()) != 0);
     L_014D:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0251;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_027E;
     L_015B:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(7)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(7)).AsInt()) != 0);
     L_017A:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0241;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_026E;
     L_0188:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(8)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(8)).AsInt()) != 0);
     L_01A7:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0251;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_027E;
     L_01B5:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(9)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(9)).AsInt()) != 0);
     L_01D4:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0241;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_026E;
     L_01E2:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(10)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(10)).AsInt()) != 0);
     L_0201:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0241;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_026E;
     L_020F:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider"), Val.Of(11)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(11)).AsInt()) != 0);
     L_022E:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0241;
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_026E;
     L_023C:
-        goto L_025C;
-    L_0241:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetAndroidProvider_OutAndroidProvider")).AsInt().CompareTo((Val.Of(12)).AsInt()) != 0);
+    L_025B:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_026E;
+    L_0269:
+        goto L_0289;
+    L_026E:
         L["yes"] = Val.False;
-    L_024C:
-        goto L_025C;
-    L_0251:
+    L_0279:
+        goto L_0289;
+    L_027E:
         L["yes"] = Val.True;
-    L_025C:
+    L_0289:
         goto __halt;
-    L_025E:
+    L_028B:
         goto __halt;
     __halt:
         __out_yes?.Invoke(L["yes"]);
@@ -904,11 +1209,19 @@ public static class Registry
         ["GetAPKUpgradeToIAPVersionLinkFromKSP"] = GetAPKUpgradeToIAPVersionLinkFromKSP,
         ["GetMSSDKManager"] = GetMSSDKManager,
         ["Is Tablet TODO Replace Old Version"] = Is_Tablet_TODO_Replace_Old_Version,
+        ["IsAccountLinkingAllowed"] = IsAccountLinkingAllowed,
+        ["IsBundledBattlePassesAllowed"] = IsBundledBattlePassesAllowed,
         ["IsChinaISBN"] = IsChinaISBN,
+        ["IsConsoleSwitch"] = IsConsoleSwitch,
         ["IsDebugANR"] = IsDebugANR,
         ["isDevRole"] = isDevRole,
         ["isDevRolePure"] = isDevRolePure,
+        ["IsIngameBrowserForbiddden"] = IsIngameBrowserForbiddden,
+        ["IsNameFilteringRequired"] = IsNameFilteringRequired,
         ["IsNoiapBuild"] = IsNoiapBuild,
+        ["IsPackProbabilityLinkRequired"] = IsPackProbabilityLinkRequired,
+        ["IsURLAllowedByPlatform"] = IsURLAllowedByPlatform,
+        ["ResolveAPKProviderURL"] = ResolveAPKProviderURL,
         ["UpdatePurchaseLimits"] = UpdatePurchaseLimits,
         ["useChinaAlternatives"] = useChinaAlternatives,
     };

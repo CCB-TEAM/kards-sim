@@ -33,7 +33,7 @@ public static Val OnCardDealDamage_ModifyDamageDealt(IHost H, Val self, Val[] ar
         var __out_newDamage = args.Length > 4 ? args[4].As<Action<Val>>() : null;
         L["newDamage"] = args.Length > 4 ? args[4].In : Val.Nothing;
     L_0000:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "toCard"), "location"), Val.Of(7)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "toCard"), "location")).AsInt().CompareTo((Val.Of(7)).AsInt()) == 0);
     L_0035:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_008D;
     L_0043:

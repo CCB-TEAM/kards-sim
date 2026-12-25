@@ -53,7 +53,7 @@ public static Val ExecuteUbergraph_card_unit_99th_kholm(IHost H, Val self, Val[]
     L_005F:
         __ef.Push(287);
     L_0064:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "timesPlayedLeft"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((H.GetMember(self, "timesPlayedLeft")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0086:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool())
         {
@@ -85,7 +85,7 @@ public static Val ExecuteUbergraph_card_unit_99th_kholm(IHost H, Val self, Val[]
     L_011A:
         goto L_000F;
     L_011F:
-        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(self, "timesPlayedRight"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of((H.GetMember(self, "timesPlayedRight")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0141:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue_1")).AsBool())
         {
@@ -127,11 +127,11 @@ public static Val ExecuteUbergraph_card_unit_99th_kholm(IHost H, Val self, Val[]
             default: goto __halt;
         }
     L_0225:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(H.GetMember(self, "side"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((H.GetMember(self, "side")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_0244:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0280;
     L_0252:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(H.GetMember(self, "side"), Val.Of(2)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((H.GetMember(self, "side")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_0271:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02E1;
     L_027F:
@@ -196,13 +196,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_99th_kholm", new Val[] { self, Val.Of(549) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;
@@ -217,7 +220,7 @@ public static Val OnStartOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_99th_kholm", new Val[] { self, Val.Of(95) });
     L_0021:

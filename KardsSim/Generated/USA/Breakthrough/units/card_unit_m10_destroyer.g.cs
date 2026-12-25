@@ -38,7 +38,7 @@ public static Val OnCardDealDamage(IHost H, Val self, Val[] args)
     L_0029:
         _ = H.Call("getTotalDefense", new Val[] { GetLocal(L, "toCard"), Val.Out(GetLocal(L, "CallFunc_getTotalDefense_totalDefense"), __v => L["CallFunc_getTotalDefense_totalDefense"] = __v) });
     L_0052:
-        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getTotalDefense_totalDefense"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_getTotalDefense_totalDefense")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0074:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsTank_isIt")).AsBool() && (GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue_1")).AsBool());
     L_009A:
@@ -48,17 +48,17 @@ public static Val OnCardDealDamage(IHost H, Val self, Val[] args)
     L_00D1:
         _ = H.Call("getTotalAttack", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_getTotalAttack_totalAttack"), __v => L["CallFunc_getTotalAttack_totalAttack"] = __v) });
     L_00E4:
-        L["CallFunc_Greater_IntInt_ReturnValue_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getTotalAttack_totalAttack"), GetLocal(L, "CallFunc_getTotalHeavyArmor_totalHeavyArmor")) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_2"] = Val.Of((GetLocal(L, "CallFunc_getTotalAttack_totalAttack")).AsInt().CompareTo((GetLocal(L, "CallFunc_getTotalHeavyArmor_totalHeavyArmor")).AsInt()) > 0);
     L_010A:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue_2")).AsBool()) goto L_01E3;
     L_0118:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "damage"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "damage")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_013A:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_01E3;
     L_0148:
         _ = H.Call("GetOppositeSide", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide"), __v => L["CallFunc_GetOppositeSide_oppositeSide"] = __v) });
     L_015B:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "toCard"), "side"), GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "toCard"), "side")).AsInt().CompareTo((GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide")).AsInt()) == 0);
     L_0197:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_01E3;
     L_01A5:

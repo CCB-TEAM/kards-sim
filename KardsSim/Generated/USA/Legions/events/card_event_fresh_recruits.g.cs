@@ -43,7 +43,7 @@ public static Val ExecuteUbergraph_card_event_fresh_recruits(IHost H, Val self, 
     L_0014:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCardsOnBoard_cards"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_004F:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_008B:
         _ = H.Call("IsUnit", new Val[] { GetLocal(L, "CallFunc_Array_Get_Item"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt_1"), __v => L["CallFunc_IsUnit_isIt_1"] = __v) });
     L_00B4:
@@ -63,7 +63,7 @@ public static Val ExecuteUbergraph_card_event_fresh_recruits(IHost H, Val self, 
     L_00E4:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCardsOnBoard_cards"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_011F:
-        L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "possibleUnits"), GetLocal(L, "CallFunc_Array_Get_Item") });
+        L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetContainer(self, "possibleUnits"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_0163:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -80,7 +80,7 @@ public static Val ExecuteUbergraph_card_event_fresh_recruits(IHost H, Val self, 
     L_01A9:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCardsOnBoard_cards") });
     L_01E4:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_020A:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -106,7 +106,7 @@ public static Val ExecuteUbergraph_card_event_fresh_recruits(IHost H, Val self, 
     L_0267:
         goto L_0234;
     L_026C:
-        if (!(H.GetVar("K2Node_Event_TriggerNotDestroyed")).AsBool()) goto L_027B;
+        if (!(H.GetVar(self, "K2Node_Event_TriggerNotDestroyed")).AsBool()) goto L_027B;
     L_027A:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -117,11 +117,11 @@ public static Val ExecuteUbergraph_card_event_fresh_recruits(IHost H, Val self, 
             default: goto __halt;
         }
     L_027B:
-        _ = H.Call("IsUnit", new Val[] { H.GetVar("K2Node_Event_cardDestroyed"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt"), __v => L["CallFunc_IsUnit_isIt"] = __v) });
+        _ = H.Call("IsUnit", new Val[] { H.GetVar(self, "K2Node_Event_cardDestroyed"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt"), __v => L["CallFunc_IsUnit_isIt"] = __v) });
     L_02A4:
-        _ = H.Call("ShouldGotchaTrigger", new Val[] { self, H.GetVar("K2Node_Event_cardDestroyed"), Val.Out(GetLocal(L, "CallFunc_ShouldGotchaTrigger_shouldIt"), __v => L["CallFunc_ShouldGotchaTrigger_shouldIt"] = __v) });
+        _ = H.Call("ShouldGotchaTrigger", new Val[] { self, H.GetVar(self, "K2Node_Event_cardDestroyed"), Val.Out(GetLocal(L, "CallFunc_ShouldGotchaTrigger_shouldIt"), __v => L["CallFunc_ShouldGotchaTrigger_shouldIt"] = __v) });
     L_02C0:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetVar("K2Node_Event_cardDestroyed"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetVar(self, "K2Node_Event_cardDestroyed"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_02FC:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_ShouldGotchaTrigger_shouldIt")).AsBool() && (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool());
     L_0322:
@@ -147,7 +147,7 @@ public static Val ExecuteUbergraph_card_event_fresh_recruits(IHost H, Val self, 
     L_038A:
         L["CallFunc_Array_Length_ReturnValue_1"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "possibleUnits") });
     L_03C5:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Length_ReturnValue_1"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_03E7:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool())
         {
@@ -165,7 +165,7 @@ public static Val ExecuteUbergraph_card_event_fresh_recruits(IHost H, Val self, 
     L_0428:
         H.SetMember(self, "tempCard", GetLocal(L, "CallFunc_GetRandomCard_randomCard"));
     L_043B:
-        _ = H.Call("GotchaTriggered", new Val[] { H.GetMember(self, "cardFunction"), self, H.GetMember(H.GetVar("K2Node_Event_killer"), "cardID"), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_GotchaTriggered_qqq"), __v => L["CallFunc_GotchaTriggered_qqq"] = __v) });
+        _ = H.Call("GotchaTriggered", new Val[] { H.GetMember(self, "cardFunction"), self, H.GetMember(H.GetVar(self, "K2Node_Event_killer"), "cardID"), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_GotchaTriggered_qqq"), __v => L["CallFunc_GotchaTriggered_qqq"] = __v) });
     L_048A:
         L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetMember(self, "tempCard") });
     L_04A7:
@@ -222,23 +222,26 @@ public static Val OnOtherCardDestroyed(IHost H, Val self, Val[] args)
         L["destroyedLocation"] = args.Length > 3 ? args[3] : Val.Nothing;
         L["selfIsAlsoGettingDestroyed"] = args.Length > 4 ? args[4] : Val.Nothing;
         L["destroyedInCombat"] = args.Length > 5 ? args[5] : Val.Nothing;
+        L["destroyedInFight"] = args.Length > 6 ? args[6] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardDestroyed", GetLocal(L, "cardDestroyed"));
+        H.SetVar(self, "K2Node_Event_cardDestroyed", GetLocal(L, "cardDestroyed"));
     L_0012:
-        H.SetVar("K2Node_Event_killer", GetLocal(L, "killer"));
+        H.SetVar(self, "K2Node_Event_killer", GetLocal(L, "killer"));
     L_0024:
-        H.SetVar("K2Node_Event_TriggerNotDestroyed", GetLocal(L, "TriggerNotDestroyed"));
+        H.SetVar(self, "K2Node_Event_TriggerNotDestroyed", GetLocal(L, "TriggerNotDestroyed"));
     L_0036:
-        H.SetVar("K2Node_Event_destroyedLocation", GetLocal(L, "destroyedLocation"));
+        H.SetVar(self, "K2Node_Event_destroyedLocation", GetLocal(L, "destroyedLocation"));
     L_0048:
-        H.SetVar("K2Node_Event_selfIsAlsoGettingDestroyed", GetLocal(L, "selfIsAlsoGettingDestroyed"));
+        H.SetVar(self, "K2Node_Event_selfIsAlsoGettingDestroyed", GetLocal(L, "selfIsAlsoGettingDestroyed"));
     L_005A:
-        H.SetVar("K2Node_Event_destroyedInCombat", GetLocal(L, "destroyedInCombat"));
+        H.SetVar(self, "K2Node_Event_destroyedInCombat", GetLocal(L, "destroyedInCombat"));
     L_006C:
+        H.SetVar(self, "K2Node_Event_destroyedInFight", GetLocal(L, "destroyedInFight"));
+    L_007E:
         _ = H.Call("ExecuteUbergraph_card_event_fresh_recruits", new Val[] { self, Val.Of(620) });
-    L_007B:
+    L_008D:
         goto __halt;
-    L_007D:
+    L_008F:
         goto __halt;
     __halt:
         return __ret;

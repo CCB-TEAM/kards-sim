@@ -42,7 +42,7 @@ public static Val ExecuteUbergraph_card_unit_ki_27_nate(IHost H, Val self, Val[]
     L_0026:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActiveStaticCards_cards") });
     L_0061:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_0087:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_0152;
     L_0095:
@@ -54,7 +54,7 @@ public static Val ExecuteUbergraph_card_unit_ki_27_nate(IHost H, Val self, Val[]
     L_00F0:
         _ = H.Call("EnumCompareFaction", new Val[] { self, H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "faction"), Val.Of(3), Val.Out(GetLocal(L, "CallFunc_EnumCompareFaction_Branches"), __v => L["CallFunc_EnumCompareFaction_Branches"] = __v) });
     L_0124:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareFaction_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareFaction_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_0143:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_027F;
     L_0151:
@@ -103,7 +103,7 @@ public static Val ExecuteUbergraph_card_unit_ki_27_nate(IHost H, Val self, Val[]
     L_02E3:
         _ = H.Call("getAndDecryptKredit", new Val[] { GetLocal(L, "CallFunc_Array_Get_Item"), Val.Out(GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit"), __v => L["CallFunc_getAndDecryptKredit_decryptedKredit"] = __v) });
     L_030C:
-        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit"), Val.Of(1)) <= 0);
+        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit")).AsInt().CompareTo((Val.Of(1)).AsInt()) <= 0);
     L_032E:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_LessEqual_IntInt_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_IsUnit_isIt")).AsBool());
     L_0354:
@@ -120,7 +120,7 @@ public static Val ExecuteUbergraph_card_unit_ki_27_nate(IHost H, Val self, Val[]
     L_035E:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActiveStaticCards_cards"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0399:
-        L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "possibleCards"), GetLocal(L, "CallFunc_Array_Get_Item") });
+        L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetContainer(self, "possibleCards"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_03DD:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -134,7 +134,7 @@ public static Val ExecuteUbergraph_card_unit_ki_27_nate(IHost H, Val self, Val[]
     L_03F5:
         goto L_000F;
     L_03FA:
-        _ = H.Call("Array_Clear", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "possibleCards") });
+        _ = H.Call("Array_Clear", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetContainer(self, "possibleCards") });
     L_0423:
         _ = H.Call("IsCardReserved", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "name"), Val.Out(GetLocal(L, "CallFunc_IsCardReserved_IsReserved"), __v => L["CallFunc_IsCardReserved_IsReserved"] = __v) });
     L_0459:
@@ -167,9 +167,9 @@ public static Val OnDestroyed(IHost H, Val self, Val[] args)
         L["killer"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["TriggerNotDestroyed"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_killer", GetLocal(L, "killer"));
+        H.SetVar(self, "K2Node_Event_killer", GetLocal(L, "killer"));
     L_0012:
-        H.SetVar("K2Node_Event_TriggerNotDestroyed", GetLocal(L, "TriggerNotDestroyed"));
+        H.SetVar(self, "K2Node_Event_TriggerNotDestroyed", GetLocal(L, "TriggerNotDestroyed"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_ki_27_nate", new Val[] { self, Val.Of(1018) });
     L_0033:

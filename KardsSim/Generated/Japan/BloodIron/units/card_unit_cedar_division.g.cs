@@ -39,7 +39,7 @@ public static Val ExecuteUbergraph_card_unit_cedar_division(IHost H, Val self, V
     L_000A:
         _ = H.Call("GetMaxKreditsBySide", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_GetMaxKreditsBySide_maxkredits"), __v => L["CallFunc_GetMaxKreditsBySide_maxkredits"] = __v) });
     L_0040:
-        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetMaxKreditsBySide_maxkredits"), Val.Of(5)) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_GetMaxKreditsBySide_maxkredits")).AsInt().CompareTo((Val.Of(5)).AsInt()) < 0);
     L_0062:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue_1")).AsBool()) goto L_034C;
     L_0070:
@@ -51,9 +51,9 @@ public static Val ExecuteUbergraph_card_unit_cedar_division(IHost H, Val self, V
     L_00B6:
         if (!(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt_1")).AsBool()) goto L_034C;
     L_00C4:
-        _ = H.Call("EnumCompareSide", new Val[] { self, H.GetVar("K2Node_Event_sideGaining"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_EnumCompareSide_Branches"), __v => L["CallFunc_EnumCompareSide_Branches"] = __v) });
+        _ = H.Call("EnumCompareSide", new Val[] { self, H.GetVar(self, "K2Node_Event_sideGaining"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_EnumCompareSide_Branches"), __v => L["CallFunc_EnumCompareSide_Branches"] = __v) });
     L_00E9:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareSide_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareSide_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_0108:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_011B;
     L_0116:
@@ -61,7 +61,7 @@ public static Val ExecuteUbergraph_card_unit_cedar_division(IHost H, Val self, V
     L_011B:
         _ = H.Call("GetMaxKreditsBySide", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_GetMaxKreditsBySide_maxkredits_1"), __v => L["CallFunc_GetMaxKreditsBySide_maxkredits_1"] = __v) });
     L_0151:
-        L["CallFunc_Less_IntInt_ReturnValue_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetMaxKreditsBySide_maxkredits_1"), Val.Of(5)) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue_2"] = Val.Of((GetLocal(L, "CallFunc_GetMaxKreditsBySide_maxkredits_1")).AsInt().CompareTo((Val.Of(5)).AsInt()) < 0);
     L_0173:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue_2")).AsBool()) goto L_034C;
     L_0181:
@@ -87,7 +87,7 @@ public static Val ExecuteUbergraph_card_unit_cedar_division(IHost H, Val self, V
     L_028C:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCardsInHandBySide_cards") });
     L_02C7:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Length_ReturnValue"), Val.Of(1)) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt().CompareTo((Val.Of(1)).AsInt()) < 0);
     L_02E9:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_034C;
     L_02F7:
@@ -129,11 +129,11 @@ public static Val OnAfterExtraKreditSlotGain(IHost H, Val self, Val[] args)
         L["sideGaining"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["isNegativeGain"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardGivingKredit", GetLocal(L, "cardGivingKredit"));
+        H.SetVar(self, "K2Node_Event_cardGivingKredit", GetLocal(L, "cardGivingKredit"));
     L_0012:
-        H.SetVar("K2Node_Event_sideGaining", GetLocal(L, "sideGaining"));
+        H.SetVar(self, "K2Node_Event_sideGaining", GetLocal(L, "sideGaining"));
     L_0024:
-        H.SetVar("K2Node_Event_isNegativeGain", GetLocal(L, "isNegativeGain"));
+        H.SetVar(self, "K2Node_Event_isNegativeGain", GetLocal(L, "isNegativeGain"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_unit_cedar_division", new Val[] { self, Val.Of(163) });
     L_0045:
@@ -170,7 +170,7 @@ public static Val OnEnterPlay(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["method"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_method", GetLocal(L, "method"));
+        H.SetVar(self, "K2Node_Event_method", GetLocal(L, "method"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_cedar_division", new Val[] { self, Val.Of(436) });
     L_0021:
@@ -189,13 +189,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_cedar_division", new Val[] { self, Val.Of(10) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

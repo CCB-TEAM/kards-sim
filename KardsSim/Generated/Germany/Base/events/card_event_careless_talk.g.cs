@@ -34,7 +34,7 @@ public static Val ExecuteUbergraph_card_event_careless_talk(IHost H, Val self, V
             default: goto __halt;
         }
     L_000A:
-        H.SetMember(self, "cardBeingPlayed", H.GetVar("K2Node_Event_cardPlayed"));
+        H.SetMember(self, "cardBeingPlayed", H.GetVar(self, "K2Node_Event_cardPlayed"));
     L_001D:
         _ = H.Call("IsLocatedOnBoard", new Val[] { H.GetMember(self, "cardBeingPlayed"), Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
     L_0046:
@@ -76,7 +76,7 @@ public static Val OnOtherCardPlayedFromHand(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_event_careless_talk", new Val[] { self, Val.Of(10) });
     L_0021:

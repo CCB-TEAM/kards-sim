@@ -43,7 +43,7 @@ public static Val ExecuteUbergraph_card_event_greater_purpose(IHost H, Val self,
     L_0026:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCardsOnBoard_cards") });
     L_0061:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_0087:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -64,7 +64,7 @@ public static Val ExecuteUbergraph_card_event_greater_purpose(IHost H, Val self,
     L_00EC:
         _ = H.Call("IsUnit", new Val[] { GetLocal(L, "CallFunc_Array_Get_Item"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt"), __v => L["CallFunc_IsUnit_isIt"] = __v) });
     L_0115:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_0151:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsUnit_isIt")).AsBool() && (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool());
     L_0177:
@@ -115,7 +115,7 @@ public static Val ExecuteUbergraph_card_event_greater_purpose(IHost H, Val self,
     L_0303:
         goto L_000F;
     L_0308:
-        _ = H.Call("HasCustomAbilityFromCard", new Val[] { H.GetVar("K2Node_Event_cardDestroyed"), Val.Of("destruction"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_HasCustomAbilityFromCard_doesIt"), __v => L["CallFunc_HasCustomAbilityFromCard_doesIt"] = __v) });
+        _ = H.Call("HasCustomAbilityFromCard", new Val[] { H.GetVar(self, "K2Node_Event_cardDestroyed"), Val.Of("destruction"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_HasCustomAbilityFromCard_doesIt"), __v => L["CallFunc_HasCustomAbilityFromCard_doesIt"] = __v) });
     L_0347:
         if (!(GetLocal(L, "CallFunc_HasCustomAbilityFromCard_doesIt")).AsBool())
         {
@@ -128,7 +128,7 @@ public static Val ExecuteUbergraph_card_event_greater_purpose(IHost H, Val self,
             }
         }
     L_0351:
-        _ = H.Call("DrawCardsFromDeckBySide", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "cardID"), H.GetMember(H.GetVar("K2Node_Event_cardDestroyed"), "side"), Val.Of(1), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_DrawCardsFromDeckbySide_cardsIDs"), __v => L["CallFunc_DrawCardsFromDeckbySide_cardsIDs"] = __v), Val.Of(0.4f) });
+        _ = H.Call("DrawCardsFromDeckBySide", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "cardID"), H.GetMember(H.GetVar(self, "K2Node_Event_cardDestroyed"), "side"), Val.Of(1), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_DrawCardsFromDeckbySide_cardsIDs"), __v => L["CallFunc_DrawCardsFromDeckbySide_cardsIDs"] = __v), Val.Of(0.4f) });
     L_03B2:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -176,7 +176,7 @@ public static Val isAlreadyAffectedByOtherGreater(IHost H, Val self, Val[] args)
     L_0024:
         _ = H.Call("GetCardFromID", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "cardChecking"), Val.Out(GetLocal(L, "CallFunc_GetCardFromID_card"), __v => L["CallFunc_GetCardFromID_card"] = __v) });
     L_005A:
-        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetCardFromID_card"), "receivedAbilitiesFromCards"), GetLocal(L, "Temp_string_Variable"), GetLocal(L, "CallFunc_Map_Find_Value") });
+        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetCardFromID_card"), "receivedAbilitiesFromCards"), GetLocal(L, "Temp_string_Variable"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value"), __v => L["CallFunc_Map_Find_Value"] = __v) });
     L_00B5:
         if (!(GetLocal(L, "CallFunc_Map_Find_ReturnValue")).AsBool()) goto L_03BD;
     L_00C3:
@@ -188,11 +188,11 @@ public static Val isAlreadyAffectedByOtherGreater(IHost H, Val self, Val[] args)
     L_0110:
         _ = H.Call("GetCardFromID", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "cardChecking"), Val.Out(GetLocal(L, "CallFunc_GetCardFromID_card"), __v => L["CallFunc_GetCardFromID_card"] = __v) });
     L_0146:
-        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetCardFromID_card"), "receivedAbilitiesFromCards"), GetLocal(L, "Temp_string_Variable"), GetLocal(L, "CallFunc_Map_Find_Value") });
+        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetCardFromID_card"), "receivedAbilitiesFromCards"), GetLocal(L, "Temp_string_Variable"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value"), __v => L["CallFunc_Map_Find_Value"] = __v) });
     L_01A1:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_Map_Find_Value"), "cardsGivingAbility") });
     L_01E5:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_020B:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_03BD;
     L_0219:
@@ -204,7 +204,7 @@ public static Val isAlreadyAffectedByOtherGreater(IHost H, Val self, Val[] args)
     L_0258:
         _ = H.Call("GetCardFromID", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "cardChecking"), Val.Out(GetLocal(L, "CallFunc_GetCardFromID_card"), __v => L["CallFunc_GetCardFromID_card"] = __v) });
     L_028E:
-        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetCardFromID_card"), "receivedAbilitiesFromCards"), GetLocal(L, "Temp_string_Variable"), GetLocal(L, "CallFunc_Map_Find_Value") });
+        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetCardFromID_card"), "receivedAbilitiesFromCards"), GetLocal(L, "Temp_string_Variable"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value"), __v => L["CallFunc_Map_Find_Value"] = __v) });
     L_02E9:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(GetLocal(L, "CallFunc_Map_Find_Value"), "cardsGivingAbility"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_032D:
@@ -258,23 +258,26 @@ public static Val OnOtherCardDestroyed(IHost H, Val self, Val[] args)
         L["destroyedLocation"] = args.Length > 3 ? args[3] : Val.Nothing;
         L["selfIsAlsoGettingDestroyed"] = args.Length > 4 ? args[4] : Val.Nothing;
         L["destroyedInCombat"] = args.Length > 5 ? args[5] : Val.Nothing;
+        L["destroyedInFight"] = args.Length > 6 ? args[6] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardDestroyed", GetLocal(L, "cardDestroyed"));
+        H.SetVar(self, "K2Node_Event_cardDestroyed", GetLocal(L, "cardDestroyed"));
     L_0012:
-        H.SetVar("K2Node_Event_killer", GetLocal(L, "killer"));
+        H.SetVar(self, "K2Node_Event_killer", GetLocal(L, "killer"));
     L_0024:
-        H.SetVar("K2Node_Event_TriggerNotDestroyed", GetLocal(L, "TriggerNotDestroyed"));
+        H.SetVar(self, "K2Node_Event_TriggerNotDestroyed", GetLocal(L, "TriggerNotDestroyed"));
     L_0036:
-        H.SetVar("K2Node_Event_destroyedLocation", GetLocal(L, "destroyedLocation"));
+        H.SetVar(self, "K2Node_Event_destroyedLocation", GetLocal(L, "destroyedLocation"));
     L_0048:
-        H.SetVar("K2Node_Event_selfIsAlsoGettingDestroyed", GetLocal(L, "selfIsAlsoGettingDestroyed"));
+        H.SetVar(self, "K2Node_Event_selfIsAlsoGettingDestroyed", GetLocal(L, "selfIsAlsoGettingDestroyed"));
     L_005A:
-        H.SetVar("K2Node_Event_destroyedInCombat", GetLocal(L, "destroyedInCombat"));
+        H.SetVar(self, "K2Node_Event_destroyedInCombat", GetLocal(L, "destroyedInCombat"));
     L_006C:
+        H.SetVar(self, "K2Node_Event_destroyedInFight", GetLocal(L, "destroyedInFight"));
+    L_007E:
         _ = H.Call("ExecuteUbergraph_card_event_greater_purpose", new Val[] { self, Val.Of(776) });
-    L_007B:
+    L_008D:
         goto __halt;
-    L_007D:
+    L_008F:
         goto __halt;
     __halt:
         return __ret;
@@ -288,13 +291,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_greater_purpose", new Val[] { self, Val.Of(947) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

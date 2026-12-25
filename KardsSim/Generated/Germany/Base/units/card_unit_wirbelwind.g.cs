@@ -35,9 +35,9 @@ public static Val ExecuteUbergraph_card_unit_wirbelwind(IHost H, Val self, Val[]
             default: goto __halt;
         }
     L_000A:
-        H.SetMember(self, "_cardPlayed", H.GetVar("K2Node_Event_cardPlayed_1"));
+        H.SetMember(self, "_cardPlayed", H.GetVar(self, "K2Node_Event_cardPlayed_1"));
     L_001D:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "location"), Val.Of(7)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(self, "location")).AsInt().CompareTo((Val.Of(7)).AsInt()) == 0);
     L_003C:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_019B;
     L_004A:
@@ -45,7 +45,7 @@ public static Val ExecuteUbergraph_card_unit_wirbelwind(IHost H, Val self, Val[]
     L_0073:
         _ = H.Call("IsAirUnit", new Val[] { H.GetMember(self, "_cardPlayed"), Val.Out(GetLocal(L, "CallFunc_IsAirUnit_isIt"), __v => L["CallFunc_IsAirUnit_isIt"] = __v) });
     L_009C:
-        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "_cardPlayed"), "side"), H.GetMember(self, "side")) != 0);
+        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(self, "_cardPlayed"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) != 0);
     L_00D8:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsAirUnit_isIt")).AsBool() && (GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool());
     L_00FE:
@@ -57,7 +57,7 @@ public static Val ExecuteUbergraph_card_unit_wirbelwind(IHost H, Val self, Val[]
     L_017E:
         goto L_019B;
     L_0183:
-        H.SetMember(self, "_cardPlayed", H.GetVar("K2Node_Event_cardPlayed"));
+        H.SetMember(self, "_cardPlayed", H.GetVar(self, "K2Node_Event_cardPlayed"));
     L_0196:
         goto L_001D;
     L_019B:
@@ -87,7 +87,7 @@ public static Val OnBeforeOtherCardPlayedFromHand(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_wirbelwind", new Val[] { self, Val.Of(387) });
     L_0021:
@@ -108,9 +108,9 @@ public static Val OnOtherCardEnterPlay(IHost H, Val self, Val[] args)
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["method"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed_1", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed_1", GetLocal(L, "cardPlayed"));
     L_0012:
-        H.SetVar("K2Node_Event_method", GetLocal(L, "method"));
+        H.SetVar(self, "K2Node_Event_method", GetLocal(L, "method"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_wirbelwind", new Val[] { self, Val.Of(10) });
     L_0033:

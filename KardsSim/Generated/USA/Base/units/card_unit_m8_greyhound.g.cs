@@ -43,15 +43,15 @@ public static Val ExecuteUbergraph_card_unit_m8_greyhound(IHost H, Val self, Val
             default: goto __halt;
         }
     L_000F:
-        H.SetMember(self, "oldLocation", H.GetVar("K2Node_Event_oldLocation_1"));
+        H.SetMember(self, "oldLocation", H.GetVar(self, "K2Node_Event_oldLocation_1"));
     L_002A:
-        H.SetMember(self, "newLocation", H.GetVar("K2Node_Event_newLocation_1"));
+        H.SetMember(self, "newLocation", H.GetVar(self, "K2Node_Event_newLocation_1"));
     L_0045:
-        H.SetMember(self, "changeOwner", H.GetVar("K2Node_Event_ChangeOwner_1"));
+        H.SetMember(self, "changeOwner", H.GetVar(self, "K2Node_Event_ChangeOwner_1"));
     L_0058:
         __ef.Push(1051);
     L_005D:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(self, "newLocation"), Val.Of(7)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of((H.GetMember(self, "newLocation")).AsInt().CompareTo((Val.Of(7)).AsInt()) == 0);
     L_007C:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_1")).AsBool())
         {
@@ -66,7 +66,7 @@ public static Val ExecuteUbergraph_card_unit_m8_greyhound(IHost H, Val self, Val
             }
         }
     L_0086:
-        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "oldLocation"), Val.Of(7)) != 0);
+        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(self, "oldLocation")).AsInt().CompareTo((Val.Of(7)).AsInt()) != 0);
     L_00A5:
         L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_NotEqual_ByteByte_ReturnValue")).AsBool() || (H.GetMember(self, "changeOwner")).AsBool());
     L_00CB:
@@ -97,7 +97,7 @@ public static Val ExecuteUbergraph_card_unit_m8_greyhound(IHost H, Val self, Val
     L_0199:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCardsOnBoard_cards") });
     L_01D4:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_01FA:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -118,7 +118,7 @@ public static Val ExecuteUbergraph_card_unit_m8_greyhound(IHost H, Val self, Val
     L_0224:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCardsOnBoard_cards"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_025F:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_3"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "location"), H.GetMember(self, "tmpSupportLine")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_3"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "location")).AsInt().CompareTo((H.GetMember(self, "tmpSupportLine")).AsInt()) == 0);
     L_029B:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_3")).AsBool())
         {
@@ -152,7 +152,7 @@ public static Val ExecuteUbergraph_card_unit_m8_greyhound(IHost H, Val self, Val
     L_0313:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCardsOnBoard_cards"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_034E:
-        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "cardID"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardID")) != 0);
+        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(self, "cardID")).AsInt().CompareTo((H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardID")).AsInt()) != 0);
     L_038A:
         if (!(GetLocal(L, "CallFunc_NotEqual_IntInt_ReturnValue")).AsBool())
         {
@@ -181,7 +181,7 @@ public static Val ExecuteUbergraph_card_unit_m8_greyhound(IHost H, Val self, Val
             default: goto __halt;
         }
     L_041B:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_2"] = Val.Of(Val.Cmp(H.GetMember(self, "oldLocation"), Val.Of(7)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_2"] = Val.Of((H.GetMember(self, "oldLocation")).AsInt().CompareTo((Val.Of(7)).AsInt()) == 0);
     L_043A:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_2")).AsBool())
         {
@@ -196,7 +196,7 @@ public static Val ExecuteUbergraph_card_unit_m8_greyhound(IHost H, Val self, Val
             }
         }
     L_0444:
-        L["CallFunc_NotEqual_ByteByte_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(self, "newLocation"), Val.Of(7)) != 0);
+        L["CallFunc_NotEqual_ByteByte_ReturnValue_1"] = Val.Of((H.GetMember(self, "newLocation")).AsInt().CompareTo((Val.Of(7)).AsInt()) != 0);
     L_0463:
         L["CallFunc_BooleanOR_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_NotEqual_ByteByte_ReturnValue_1")).AsBool() || (H.GetMember(self, "changeOwner")).AsBool());
     L_0489:
@@ -237,7 +237,7 @@ public static Val ExecuteUbergraph_card_unit_m8_greyhound(IHost H, Val self, Val
     L_05BC:
         goto L_0199;
     L_05C1:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "location"), Val.Of(7)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(self, "location")).AsInt().CompareTo((Val.Of(7)).AsInt()) == 0);
     L_05E0:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool())
         {
@@ -271,7 +271,7 @@ public static Val ExecuteUbergraph_card_unit_m8_greyhound(IHost H, Val self, Val
     L_0653:
         H.SetMember(self, "tmpSupportLine", GetLocal(L, "CallFunc_GetSupportLineLocationBySide_location_5"));
     L_066E:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_8"] = Val.Of(Val.Cmp(H.GetMember(self, "tmpSupportLine"), H.GetMember(H.GetMember(self, "cardMoved"), "location")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_8"] = Val.Of((H.GetMember(self, "tmpSupportLine")).AsInt().CompareTo((H.GetMember(H.GetMember(self, "cardMoved"), "location")).AsInt()) == 0);
     L_06AA:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_8")).AsBool())
         {
@@ -300,7 +300,7 @@ public static Val ExecuteUbergraph_card_unit_m8_greyhound(IHost H, Val self, Val
             default: goto __halt;
         }
     L_0717:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_4"] = Val.Of(Val.Cmp(H.GetMember(self, "location"), Val.Of(7)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_4"] = Val.Of((H.GetMember(self, "location")).AsInt().CompareTo((Val.Of(7)).AsInt()) == 0);
     L_0736:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_4")).AsBool())
         {
@@ -315,11 +315,11 @@ public static Val ExecuteUbergraph_card_unit_m8_greyhound(IHost H, Val self, Val
             }
         }
     L_0740:
-        H.SetMember(self, "cardMoved", H.GetVar("K2Node_Event_cardMoved"));
+        H.SetMember(self, "cardMoved", H.GetVar(self, "K2Node_Event_cardMoved"));
     L_0753:
-        H.SetMember(self, "oldLocation", H.GetVar("K2Node_Event_oldLocation"));
+        H.SetMember(self, "oldLocation", H.GetVar(self, "K2Node_Event_oldLocation"));
     L_076E:
-        H.SetMember(self, "newLocation", H.GetVar("K2Node_Event_newLocation"));
+        H.SetMember(self, "newLocation", H.GetVar(self, "K2Node_Event_newLocation"));
     L_0789:
         _ = H.Call("IsUnit", new Val[] { H.GetMember(self, "cardMoved"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt_1"), __v => L["CallFunc_IsUnit_isIt_1"] = __v) });
     L_07B2:
@@ -342,7 +342,7 @@ public static Val ExecuteUbergraph_card_unit_m8_greyhound(IHost H, Val self, Val
     L_080D:
         __ef.Push(2261);
     L_0812:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_5"] = Val.Of(Val.Cmp(H.GetMember(self, "newLocation"), H.GetMember(self, "tmpSupportLine")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_5"] = Val.Of((H.GetMember(self, "newLocation")).AsInt().CompareTo((H.GetMember(self, "tmpSupportLine")).AsInt()) == 0);
     L_0838:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_5")).AsBool())
         {
@@ -357,7 +357,7 @@ public static Val ExecuteUbergraph_card_unit_m8_greyhound(IHost H, Val self, Val
             }
         }
     L_0842:
-        L["CallFunc_NotEqual_ByteByte_ReturnValue_2"] = Val.Of(Val.Cmp(H.GetMember(self, "oldLocation"), H.GetMember(self, "tmpSupportLine")) != 0);
+        L["CallFunc_NotEqual_ByteByte_ReturnValue_2"] = Val.Of((H.GetMember(self, "oldLocation")).AsInt().CompareTo((H.GetMember(self, "tmpSupportLine")).AsInt()) != 0);
     L_0868:
         if (!(GetLocal(L, "CallFunc_NotEqual_ByteByte_ReturnValue_2")).AsBool())
         {
@@ -386,7 +386,7 @@ public static Val ExecuteUbergraph_card_unit_m8_greyhound(IHost H, Val self, Val
             default: goto __halt;
         }
     L_08D5:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_6"] = Val.Of(Val.Cmp(H.GetMember(self, "oldLocation"), H.GetMember(self, "tmpSupportLine")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_6"] = Val.Of((H.GetMember(self, "oldLocation")).AsInt().CompareTo((H.GetMember(self, "tmpSupportLine")).AsInt()) == 0);
     L_08FB:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_6")).AsBool())
         {
@@ -401,7 +401,7 @@ public static Val ExecuteUbergraph_card_unit_m8_greyhound(IHost H, Val self, Val
             }
         }
     L_0905:
-        L["CallFunc_NotEqual_ByteByte_ReturnValue_3"] = Val.Of(Val.Cmp(H.GetMember(self, "newLocation"), H.GetMember(self, "tmpSupportLine")) != 0);
+        L["CallFunc_NotEqual_ByteByte_ReturnValue_3"] = Val.Of((H.GetMember(self, "newLocation")).AsInt().CompareTo((H.GetMember(self, "tmpSupportLine")).AsInt()) != 0);
     L_092B:
         if (!(GetLocal(L, "CallFunc_NotEqual_ByteByte_ReturnValue_3")).AsBool())
         {
@@ -439,7 +439,7 @@ public static Val ExecuteUbergraph_card_unit_m8_greyhound(IHost H, Val self, Val
     L_09D7:
         goto L_0889;
     L_09DC:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_7"] = Val.Of(Val.Cmp(H.GetMember(self, "location"), Val.Of(7)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_7"] = Val.Of((H.GetMember(self, "location")).AsInt().CompareTo((Val.Of(7)).AsInt()) == 0);
     L_09FB:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_7")).AsBool())
         {
@@ -462,7 +462,7 @@ public static Val ExecuteUbergraph_card_unit_m8_greyhound(IHost H, Val self, Val
     L_0A6D:
         goto L_013D;
     L_0A72:
-        H.SetMember(self, "cardMoved", H.GetVar("K2Node_Event_cardBeingRevealed"));
+        H.SetMember(self, "cardMoved", H.GetVar(self, "K2Node_Event_cardBeingRevealed"));
     L_0A85:
         goto L_05C1;
     L_0A8A:
@@ -499,13 +499,13 @@ public static Val OnCardLocationMoved(IHost H, Val self, Val[] args)
         L["ChangeOwner"] = args.Length > 2 ? args[2] : Val.Nothing;
         L["MoveReason"] = args.Length > 3 ? args[3] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_oldLocation_1", GetLocal(L, "oldLocation"));
+        H.SetVar(self, "K2Node_Event_oldLocation_1", GetLocal(L, "oldLocation"));
     L_0012:
-        H.SetVar("K2Node_Event_newLocation_1", GetLocal(L, "newLocation"));
+        H.SetVar(self, "K2Node_Event_newLocation_1", GetLocal(L, "newLocation"));
     L_0024:
-        H.SetVar("K2Node_Event_ChangeOwner_1", GetLocal(L, "ChangeOwner"));
+        H.SetVar(self, "K2Node_Event_ChangeOwner_1", GetLocal(L, "ChangeOwner"));
     L_0036:
-        H.SetVar("K2Node_Event_MoveReason_1", GetLocal(L, "MoveReason"));
+        H.SetVar(self, "K2Node_Event_MoveReason_1", GetLocal(L, "MoveReason"));
     L_0048:
         _ = H.Call("ExecuteUbergraph_card_unit_m8_greyhound", new Val[] { self, Val.Of(15) });
     L_0057:
@@ -529,15 +529,15 @@ public static Val OnOtherCardLocationMoved(IHost H, Val self, Val[] args)
         L["ChangeOwner"] = args.Length > 3 ? args[3] : Val.Nothing;
         L["MoveReason"] = args.Length > 4 ? args[4] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardMoved", GetLocal(L, "cardMoved"));
+        H.SetVar(self, "K2Node_Event_cardMoved", GetLocal(L, "cardMoved"));
     L_0012:
-        H.SetVar("K2Node_Event_oldLocation", GetLocal(L, "oldLocation"));
+        H.SetVar(self, "K2Node_Event_oldLocation", GetLocal(L, "oldLocation"));
     L_0024:
-        H.SetVar("K2Node_Event_newLocation", GetLocal(L, "newLocation"));
+        H.SetVar(self, "K2Node_Event_newLocation", GetLocal(L, "newLocation"));
     L_0036:
-        H.SetVar("K2Node_Event_ChangeOwner", GetLocal(L, "ChangeOwner"));
+        H.SetVar(self, "K2Node_Event_ChangeOwner", GetLocal(L, "ChangeOwner"));
     L_0048:
-        H.SetVar("K2Node_Event_MoveReason", GetLocal(L, "MoveReason"));
+        H.SetVar(self, "K2Node_Event_MoveReason", GetLocal(L, "MoveReason"));
     L_005A:
         _ = H.Call("ExecuteUbergraph_card_unit_m8_greyhound", new Val[] { self, Val.Of(1815) });
     L_0069:
@@ -557,7 +557,7 @@ public static Val OnOtherCardRevealed(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardBeingRevealed"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardBeingRevealed", GetLocal(L, "cardBeingRevealed"));
+        H.SetVar(self, "K2Node_Event_cardBeingRevealed", GetLocal(L, "cardBeingRevealed"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_m8_greyhound", new Val[] { self, Val.Of(2674) });
     L_0021:

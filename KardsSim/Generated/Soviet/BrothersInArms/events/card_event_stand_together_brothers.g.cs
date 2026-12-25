@@ -53,11 +53,11 @@ public static Val CanPlayFromHand(IHost H, Val self, Val[] args)
     L_00E4:
         if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool()) goto L_0287;
     L_00F2:
-        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(self, "hasUnitToSpawn"), H.GetMember(GetLocal(L, "localTarget"), "cardID"), GetLocal(L, "CallFunc_Map_Find_Value") });
+        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(self, "hasUnitToSpawn"), H.GetMember(GetLocal(L, "localTarget"), "cardID"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value"), __v => L["CallFunc_Map_Find_Value"] = __v) });
     L_014D:
         if (!(GetLocal(L, "CallFunc_Map_Find_ReturnValue")).AsBool()) goto L_02F7;
     L_015B:
-        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(self, "hasUnitToSpawn"), H.GetMember(GetLocal(L, "localTarget"), "cardID"), GetLocal(L, "CallFunc_Map_Find_Value") });
+        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(self, "hasUnitToSpawn"), H.GetMember(GetLocal(L, "localTarget"), "cardID"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value"), __v => L["CallFunc_Map_Find_Value"] = __v) });
     L_01B6:
         if (!(GetLocal(L, "CallFunc_Map_Find_Value")).AsBool()) goto L_032A;
     L_01C4:
@@ -156,7 +156,7 @@ public static Val CheckHasUnitToSpawn(IHost H, Val self, Val[] args)
     L_00FC:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActiveStaticCards_cards") });
     L_0137:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_015D:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Not_PreBool_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool());
     L_0183:
@@ -170,7 +170,7 @@ public static Val CheckHasUnitToSpawn(IHost H, Val self, Val[] args)
     L_01EC:
         L["LoopCard"] = GetLocal(L, "CallFunc_Array_Get_Item");
     L_01FF:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "LoopCard"), "faction"), Val.Of(4)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "LoopCard"), "faction")).AsInt().CompareTo((Val.Of(4)).AsInt()) == 0);
     L_0234:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool())
         {
@@ -200,7 +200,7 @@ public static Val CheckHasUnitToSpawn(IHost H, Val self, Val[] args)
     L_029A:
         _ = H.Call("getAndDecryptKredit", new Val[] { GetLocal(L, "LoopCard"), Val.Out(GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit_1"), __v => L["CallFunc_getAndDecryptKredit_decryptedKredit_1"] = __v) });
     L_02C3:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit_1"), GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit_1")).AsInt().CompareTo((GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit")).AsInt()) == 0);
     L_02E9:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool())
         {
@@ -225,7 +225,7 @@ public static Val CheckHasUnitToSpawn(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_030A:
-        _ = H.Call("Map_Add", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetMember(self, "hasUnitToSpawn"), H.GetMember(GetLocal(L, "TargetCard"), "cardID"), GetLocal(L, "CardFound") });
+        _ = H.Call("Map_Add", new Val[] { Val.Ref("BlueprintMapLibrary"), H.GetContainer(self, "hasUnitToSpawn"), H.GetMember(GetLocal(L, "TargetCard"), "cardID"), GetLocal(L, "CardFound") });
     L_035B:
         L["HasUnitToSpawn"] = GetLocal(L, "CardFound");
     L_036E:
@@ -260,15 +260,15 @@ public static Val ExecuteUbergraph_card_event_stand_together_brothers(IHost H, V
             default: goto __halt;
         }
     L_000A:
-        L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetVar("K2Node_Event_targetCard") });
+        L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetVar(self, "K2Node_Event_targetCard") });
     L_0027:
-        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_0178;
+        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_0179;
     L_0035:
-        H.SetMember(self, "currentTarget", H.GetVar("K2Node_Event_targetCard"));
+        H.SetMember(self, "currentTarget", H.GetVar(self, "K2Node_Event_targetCard"));
     L_0048:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "currentTarget"), "location"), Val.Of(7)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(self, "currentTarget"), "location")).AsInt().CompareTo((Val.Of(7)).AsInt()) == 0);
     L_007D:
-        if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_0168;
+        if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_0169;
     L_008B:
         H.SetMember(self, "frontline", Val.True);
     L_0096:
@@ -278,16 +278,16 @@ public static Val ExecuteUbergraph_card_event_stand_together_brothers(IHost H, V
     L_00D1:
         _ = H.Call("DestroyCard", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "currentTarget"), self });
     L_00FF:
-        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), H.GetMember(self, "frontline"), H.GetMember(self, "cardToSpawn"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.True, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID"] = __v) });
-    L_0163:
-        goto L_0178;
-    L_0168:
+        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), H.GetMember(self, "frontline"), H.GetMember(self, "cardToSpawn"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.True, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID"] = __v), Val.True });
+    L_0164:
+        goto L_0179;
+    L_0169:
         H.SetMember(self, "frontline", Val.False);
-    L_0173:
+    L_0174:
         goto L_0096;
-    L_0178:
+    L_0179:
         goto __halt;
-    L_017A:
+    L_017B:
         goto __halt;
     __halt:
         return __ret;
@@ -309,13 +309,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_stand_together_brothers", new Val[] { self, Val.Of(10) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;
@@ -355,7 +358,7 @@ public static Val RandomlyChooseTank(IHost H, Val self, Val[] args)
     L_0134:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllActiveStaticCards_cards") });
     L_016F:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_0195:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_0328;
     L_01A3:
@@ -367,7 +370,7 @@ public static Val RandomlyChooseTank(IHost H, Val self, Val[] args)
     L_01FE:
         L["tmpLoopCard"] = GetLocal(L, "CallFunc_Array_Get_Item");
     L_0211:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "tmpLoopCard"), "faction"), GetLocal(L, "FactionToCheck")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "tmpLoopCard"), "faction")).AsInt().CompareTo((GetLocal(L, "FactionToCheck")).AsInt()) == 0);
     L_024D:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool())
         {
@@ -382,7 +385,7 @@ public static Val RandomlyChooseTank(IHost H, Val self, Val[] args)
     L_0257:
         _ = H.Call("getAndDecryptKredit", new Val[] { GetLocal(L, "tmpLoopCard"), Val.Out(GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit"), __v => L["CallFunc_getAndDecryptKredit_decryptedKredit"] = __v) });
     L_0280:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit"), GetLocal(L, "KreditsToCheck")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit")).AsInt().CompareTo((GetLocal(L, "KreditsToCheck")).AsInt()) == 0);
     L_02A6:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool())
         {

@@ -62,7 +62,7 @@ public static Val ExecuteUbergraph_card_location_cherbourg_unlock1(IHost H, Val 
             }
         }
     L_0035:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_turnnumber"), Val.Of(4)) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_turnnumber")).AsInt().CompareTo((Val.Of(4)).AsInt()) == 0);
     L_0057:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_01A0;
     L_0065:
@@ -109,7 +109,7 @@ public static Val ExecuteUbergraph_card_location_cherbourg_unlock1(IHost H, Val 
     L_01AA:
         _ = H.Call("GetTurnNumber", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(GetLocal(L, "CallFunc_GetTurnNumber_turnNumber"), __v => L["CallFunc_GetTurnNumber_turnNumber"] = __v) });
     L_01D7:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetTurnNumber_turnNumber"), Val.Of(5)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_GetTurnNumber_turnNumber")).AsInt().CompareTo((Val.Of(5)).AsInt()) > 0);
     L_01F9:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool())
         {
@@ -135,7 +135,7 @@ public static Val ExecuteUbergraph_card_location_cherbourg_unlock1(IHost H, Val 
     L_025F:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllUnitsOnBoard_cards") });
     L_029A:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable_1"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable_1")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_02C0:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_0E16;
     L_02CE:
@@ -182,7 +182,7 @@ public static Val ExecuteUbergraph_card_location_cherbourg_unlock1(IHost H, Val 
     L_03E0:
         _ = H.Call("GetTurnNumber", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(GetLocal(L, "CallFunc_GetTurnNumber_turnNumber_1"), __v => L["CallFunc_GetTurnNumber_turnNumber_1"] = __v) });
     L_040D:
-        L["CallFunc_Greater_IntInt_ReturnValue_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetTurnNumber_turnNumber_1"), Val.Of(7)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_2"] = Val.Of((GetLocal(L, "CallFunc_GetTurnNumber_turnNumber_1")).AsInt().CompareTo((Val.Of(7)).AsInt()) > 0);
     L_042F:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue_2")).AsBool())
         {
@@ -208,7 +208,7 @@ public static Val ExecuteUbergraph_card_location_cherbourg_unlock1(IHost H, Val 
     L_049D:
         L["CallFunc_Array_Length_ReturnValue_2"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCardsInHandBySide_cards") });
     L_04D8:
-        L["CallFunc_Less_IntInt_ReturnValue_2"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue_2")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue_2"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue_2")).AsInt()) < 0);
     L_04FE:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue_2")).AsBool()) goto L_061E;
     L_050C:
@@ -253,7 +253,7 @@ public static Val ExecuteUbergraph_card_location_cherbourg_unlock1(IHost H, Val 
             default: goto __halt;
         }
     L_061E:
-        L["CallFunc_Greater_IntInt_ReturnValue_3"] = Val.Of(Val.Cmp(H.GetMember(self, "corsairFound"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_3"] = Val.Of((H.GetMember(self, "corsairFound")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0640:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue_3")).AsBool())
         {
@@ -317,7 +317,7 @@ public static Val ExecuteUbergraph_card_location_cherbourg_unlock1(IHost H, Val 
     L_0871:
         L["CallFunc_Array_Length_ReturnValue_3"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCardsOnBoardBySide_cards") });
     L_08AC:
-        L["CallFunc_Less_IntInt_ReturnValue_3"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable_2"), GetLocal(L, "CallFunc_Array_Length_ReturnValue_3")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue_3"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable_2")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue_3")).AsInt()) < 0);
     L_08D2:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue_3")).AsBool()) goto L_09C4;
     L_08E0:
@@ -394,7 +394,7 @@ public static Val ExecuteUbergraph_card_location_cherbourg_unlock1(IHost H, Val 
     L_0A51:
         L["CallFunc_Array_Length_ReturnValue_1"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCards_cards") });
     L_0A8C:
-        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable_3"), GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable_3")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")).AsInt()) < 0);
     L_0AB2:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Not_PreBool_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_Less_IntInt_ReturnValue_1")).AsBool());
     L_0AD8:
@@ -466,7 +466,7 @@ public static Val ExecuteUbergraph_card_location_cherbourg_unlock1(IHost H, Val 
             default: goto __halt;
         }
     L_0E16:
-        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(self, "m8found"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of((H.GetMember(self, "m8found")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0E38:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue_1")).AsBool())
         {
@@ -596,7 +596,7 @@ public static Val OnStartOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_location_cherbourg_unlock1", new Val[] { self, Val.Of(4461) });
     L_0021:

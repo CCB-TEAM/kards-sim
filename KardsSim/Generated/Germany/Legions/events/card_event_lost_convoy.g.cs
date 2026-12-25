@@ -34,7 +34,7 @@ public static Val ExecuteUbergraph_card_event_lost_convoy(IHost H, Val self, Val
             default: goto __halt;
         }
     L_000A:
-        H.SetMember(self, "tempCard", H.GetVar("K2Node_Event_cardPlayed"));
+        H.SetMember(self, "tempCard", H.GetVar(self, "K2Node_Event_cardPlayed"));
     L_001D:
         _ = H.Call("GetOppositeSide", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide"), __v => L["CallFunc_GetOppositeSide_oppositeSide"] = __v) });
     L_0030:
@@ -44,7 +44,7 @@ public static Val ExecuteUbergraph_card_event_lost_convoy(IHost H, Val self, Val
     L_0082:
         _ = H.Call("ShouldGotchaTrigger", new Val[] { self, H.GetMember(self, "tempCard"), Val.Out(GetLocal(L, "CallFunc_ShouldGotchaTrigger_shouldIt"), __v => L["CallFunc_ShouldGotchaTrigger_shouldIt"] = __v) });
     L_009E:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "tempCard"), "side"), GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(self, "tempCard"), "side")).AsInt().CompareTo((GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide")).AsInt()) == 0);
     L_00DA:
         _ = H.Call("IsUnrevealedCovertCard", new Val[] { H.GetMember(self, "tempCard"), Val.Out(GetLocal(L, "CallFunc_IsUnrevealedCovertCard_isIt"), __v => L["CallFunc_IsUnrevealedCovertCard_isIt"] = __v) });
     L_0103:
@@ -88,7 +88,7 @@ public static Val OnOtherCardPlayedFromHand(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_event_lost_convoy", new Val[] { self, Val.Of(10) });
     L_0021:

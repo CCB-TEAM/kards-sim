@@ -34,7 +34,7 @@ public static Val ExecuteUbergraph_card_unit_33rd_recon(IHost H, Val self, Val[]
             default: goto __halt;
         }
     L_000A:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_damage"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_damage")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_002C:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0085;
     L_003A:
@@ -65,9 +65,9 @@ public static Val OnReceiveDamage(IHost H, Val self, Val[] args)
         L["fromCard"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["damage"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_fromCard", GetLocal(L, "fromCard"));
+        H.SetVar(self, "K2Node_Event_fromCard", GetLocal(L, "fromCard"));
     L_0012:
-        H.SetVar("K2Node_Event_damage", GetLocal(L, "damage"));
+        H.SetVar(self, "K2Node_Event_damage", GetLocal(L, "damage"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_33rd_recon", new Val[] { self, Val.Of(10) });
     L_0033:

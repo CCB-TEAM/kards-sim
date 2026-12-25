@@ -41,7 +41,7 @@ public static Val ExecuteUbergraph_card_event_one_roof(IHost H, Val self, Val[] 
     L_0055:
         _ = H.Call("GetTotalKreditsLostThisBattle", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_GetTotalKreditsLostThisBattle_kreditsLost"), __v => L["CallFunc_GetTotalKreditsLostThisBattle_kreditsLost"] = __v) });
     L_008B:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetTotalKreditsLostThisBattle_kreditsLost"), Val.Of(1)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_GetTotalKreditsLostThisBattle_kreditsLost")).AsInt().CompareTo((Val.Of(1)).AsInt()) > 0);
     L_00AD:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0455;
     L_00BB:
@@ -49,7 +49,7 @@ public static Val ExecuteUbergraph_card_event_one_roof(IHost H, Val self, Val[] 
     L_00FF:
         goto L_0455;
     L_0104:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetVar("K2Node_Event_cardPlayed"), "cardID"), H.GetMember(self, "cardID")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(H.GetVar(self, "K2Node_Event_cardPlayed"), "cardID")).AsInt().CompareTo((H.GetMember(self, "cardID")).AsInt()) == 0);
     L_0140:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_0455;
     L_014E:
@@ -65,15 +65,15 @@ public static Val ExecuteUbergraph_card_event_one_roof(IHost H, Val self, Val[] 
     L_0267:
         goto L_0455;
     L_026C:
-        _ = H.Call("EnumCompareSide", new Val[] { self, H.GetVar("K2Node_Event_sideGaining"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_EnumCompareSide_Branches"), __v => L["CallFunc_EnumCompareSide_Branches"] = __v) });
+        _ = H.Call("EnumCompareSide", new Val[] { self, H.GetVar(self, "K2Node_Event_sideGaining"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_EnumCompareSide_Branches"), __v => L["CallFunc_EnumCompareSide_Branches"] = __v) });
     L_0291:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareSide_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareSide_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_02B0:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02C3;
     L_02BE:
         goto L_0455;
     L_02C3:
-        if (!(H.GetVar("K2Node_Event_isNegativeGain")).AsBool()) goto L_0455;
+        if (!(H.GetVar(self, "K2Node_Event_isNegativeGain")).AsBool()) goto L_0455;
     L_02D1:
         _ = H.Call("JSON_GetInt", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("slots_lost"), Val.Out(GetLocal(L, "CallFunc_JSON_GetInt_value"), __v => L["CallFunc_JSON_GetInt_value"] = __v), Val.Out(GetLocal(L, "CallFunc_JSON_GetInt_found"), __v => L["CallFunc_JSON_GetInt_found"] = __v) });
     L_0314:
@@ -125,11 +125,11 @@ public static Val OnAfterExtraKreditSlotGain(IHost H, Val self, Val[] args)
         L["sideGaining"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["isNegativeGain"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardGivingKredit", GetLocal(L, "cardGivingKredit"));
+        H.SetVar(self, "K2Node_Event_cardGivingKredit", GetLocal(L, "cardGivingKredit"));
     L_0012:
-        H.SetVar("K2Node_Event_sideGaining", GetLocal(L, "sideGaining"));
+        H.SetVar(self, "K2Node_Event_sideGaining", GetLocal(L, "sideGaining"));
     L_0024:
-        H.SetVar("K2Node_Event_isNegativeGain", GetLocal(L, "isNegativeGain"));
+        H.SetVar(self, "K2Node_Event_isNegativeGain", GetLocal(L, "isNegativeGain"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_event_one_roof", new Val[] { self, Val.Of(620) });
     L_0045:
@@ -167,9 +167,9 @@ public static Val OnOtherCardCreatedAlterCard(IHost H, Val self, Val[] args)
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["method"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
     L_0012:
-        H.SetVar("K2Node_Event_method", GetLocal(L, "method"));
+        H.SetVar(self, "K2Node_Event_method", GetLocal(L, "method"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_one_roof", new Val[] { self, Val.Of(260) });
     L_0033:
@@ -188,13 +188,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_one_roof", new Val[] { self, Val.Of(10) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;
@@ -212,7 +215,7 @@ public static Val ShouldHighlightInHand(IHost H, Val self, Val[] args)
     L_0000:
         _ = H.Call("GetTotalKreditsLostThisBattle", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_GetTotalKreditsLostThisBattle_kreditsLost"), __v => L["CallFunc_GetTotalKreditsLostThisBattle_kreditsLost"] = __v) });
     L_0036:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetTotalKreditsLostThisBattle_kreditsLost"), Val.Of(1)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_GetTotalKreditsLostThisBattle_kreditsLost")).AsInt().CompareTo((Val.Of(1)).AsInt()) > 0);
     L_0058:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0076;
     L_0066:

@@ -30,164 +30,212 @@ public static Val GetCardTextureReference(IHost H, Val self, Val[] args)
         L["altArtIndex"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["__WorldContext"] = args.Length > 2 ? args[2] : Val.Nothing;
         var __out_Card_Texture_Reference = args.Length > 3 ? args[3].As<Action<Val>>() : null;
-        L["Card Texture Reference"] = Val.Nothing;
+        L["Card Texture Reference"] = args.Length > 3 ? args[3].In : Val.Nothing;
         var __out_type = args.Length > 4 ? args[4].As<Action<Val>>() : null;
         L["type"] = args.Length > 4 ? args[4].In : Val.Nothing;
     L_0000:
         L["faction"] = Val.Of(0);
     L_0014:
-        L["K2Node_MakeVariable_MakeVariableOutput_3"] = H.MakeArray(new Val[] { Val.Of(0), Val.Ref("T_hq_bunker_generic"), Val.Of(1), Val.Ref("T_hq_bunker_germany"), Val.Of(2), Val.Ref("T_hq_bunker_britain"), Val.Of(3), Val.Ref("T_hq_bunker_japan"), Val.Of(4), Val.Ref("T_hq_bunker_soviet"), Val.Of(5), Val.Ref("T_hq_bunker_usa") });
+        L["K2Node_MakeVariable_MakeVariableOutput_6"] = H.MakeArray(new Val[] { Val.Of(0), Val.Ref("T_hq_bunker_generic"), Val.Of(1), Val.Ref("T_hq_bunker_germany"), Val.Of(2), Val.Ref("T_hq_bunker_britain"), Val.Of(3), Val.Ref("T_hq_bunker_japan"), Val.Of(4), Val.Ref("T_hq_bunker_soviet"), Val.Of(5), Val.Ref("T_hq_bunker_usa") });
     L_0065:
-        L["HQ_Bunker_FactionImages"] = GetLocal(L, "K2Node_MakeVariable_MakeVariableOutput_3");
+        L["HQ_Bunker_FactionImages"] = GetLocal(L, "K2Node_MakeVariable_MakeVariableOutput_6");
     L_0080:
-        L["K2Node_MakeVariable_MakeVariableOutput_2"] = H.MakeArray(new Val[] { Val.Of(0), Val.Ref("T_hq_supply_train"), Val.Of(1), Val.Ref("T_hq_supply_train_german"), Val.Of(2), Val.Ref("T_hq_supply_train_Britain"), Val.Of(3), Val.Ref("T_hq_supply_train_japan"), Val.Of(4), Val.Ref("T_hq_supply_train_soviet"), Val.Of(5), Val.Ref("T_hq_supply_train_usa") });
+        L["K2Node_MakeVariable_MakeVariableOutput_5"] = H.MakeArray(new Val[] { Val.Of(0), Val.Ref("T_hq_supply_train"), Val.Of(1), Val.Ref("T_hq_supply_train_german"), Val.Of(2), Val.Ref("T_hq_supply_train_Britain"), Val.Of(3), Val.Ref("T_hq_supply_train_japan"), Val.Of(4), Val.Ref("T_hq_supply_train_soviet"), Val.Of(5), Val.Ref("T_hq_supply_train_usa") });
     L_00D1:
-        L["HQ_SupplyTrain_FactionImages"] = GetLocal(L, "K2Node_MakeVariable_MakeVariableOutput_2");
+        L["HQ_SupplyTrain_FactionImages"] = GetLocal(L, "K2Node_MakeVariable_MakeVariableOutput_5");
     L_00EC:
-        L["K2Node_MakeVariable_MakeVariableOutput_1"] = H.MakeArray(new Val[] { Val.Of(0), Val.Ref("t_flotilla"), Val.Of(1), Val.Ref("t_flotilla_hq_german"), Val.Of(2), Val.Ref("t_flotilla_hq_britain"), Val.Of(3), Val.Ref("t_flotilla_hq_japan"), Val.Of(4), Val.Ref("t_flotilla_hq_soviet"), Val.Of(5), Val.Ref("t_flotilla_hq_usa") });
+        L["K2Node_MakeVariable_MakeVariableOutput_4"] = H.MakeArray(new Val[] { Val.Of(0), Val.Ref("t_flotilla"), Val.Of(1), Val.Ref("t_flotilla_hq_german"), Val.Of(2), Val.Ref("t_flotilla_hq_britain"), Val.Of(3), Val.Ref("t_flotilla_hq_japan"), Val.Of(4), Val.Ref("t_flotilla_hq_soviet"), Val.Of(5), Val.Ref("t_flotilla_hq_usa") });
     L_013D:
-        L["HQ_Flotilla_FactionImages"] = GetLocal(L, "K2Node_MakeVariable_MakeVariableOutput_1");
+        L["HQ_Flotilla_FactionImages"] = GetLocal(L, "K2Node_MakeVariable_MakeVariableOutput_4");
     L_0158:
-        L["K2Node_MakeVariable_MakeVariableOutput"] = H.MakeArray(new Val[] { Val.Of(0), Val.Ref("T_hq_fortress_darwin_generic"), Val.Of(1), Val.Ref("T_hq_fortress_darwin_germany"), Val.Of(2), Val.Ref("T_hq_fortress_darwin_britain"), Val.Of(3), Val.Ref("T_hq_fortress_darwin_japan"), Val.Of(4), Val.Ref("T_hq_fortress_darwin_soviet"), Val.Of(5), Val.Ref("T_hq_fortress_darwin_usa") });
+        L["K2Node_MakeVariable_MakeVariableOutput_3"] = H.MakeArray(new Val[] { Val.Of(0), Val.Ref("T_hq_fortress_darwin_generic"), Val.Of(1), Val.Ref("T_hq_fortress_darwin_germany"), Val.Of(2), Val.Ref("T_hq_fortress_darwin_britain"), Val.Of(3), Val.Ref("T_hq_fortress_darwin_japan"), Val.Of(4), Val.Ref("T_hq_fortress_darwin_soviet"), Val.Of(5), Val.Ref("T_hq_fortress_darwin_usa") });
     L_01A9:
-        L["HQ_FortressDarwin_FactionImages"] = GetLocal(L, "K2Node_MakeVariable_MakeVariableOutput");
+        L["HQ_FortressDarwin_FactionImages"] = GetLocal(L, "K2Node_MakeVariable_MakeVariableOutput_3");
     L_01C4:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "altArtIndex"), Val.Of(0)) > 0);
-    L_01E6:
-        if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_02F2;
-    L_01F4:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue_1"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("AlternativeCardsDataTable"), H.GetMember(GetLocal(L, "Current Card Object"), "name"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow_1"] = __v) });
-    L_024F:
-        if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue_1")).AsBool()) goto L_02F2;
-    L_025D:
-        L["CallFunc_Subtract_IntInt_ReturnValue"] = (GetLocal(L, "altArtIndex") - Val.Of(1));
-    L_0287:
-        L["Card Texture Reference"] = H.GetMember(H.ArrayGet(H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_1"), "alternativeCards_6_150EF2734A68547F543BD199605C4F78"), (int)(GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue")).AsInt()), "cardImage_16_7E576113470E109AB5CC348B503211B2");
-    L_02B6:
-        L["type"] = H.GetMember(H.ArrayGet(H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_1"), "alternativeCards_6_150EF2734A68547F543BD199605C4F78"), (int)(GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue")).AsInt()), "type_31_25DB8B6440F22C90F375E6A31BB03EC8");
+        L["K2Node_MakeVariable_MakeVariableOutput_2"] = H.MakeArray(new Val[] { Val.Of(0), Val.Ref("T_hq_iwo_jima_generic"), Val.Of(1), Val.Ref("T_hq_iwo_jima_germany"), Val.Of(2), Val.Ref("T_hq_iwo_jima_britain"), Val.Of(3), Val.Ref("T_hq_iwo_jima_japan"), Val.Of(4), Val.Ref("T_hq_iwo_jima_soviet"), Val.Of(5), Val.Ref("T_hq_iwo_jima_usa") });
+    L_0215:
+        L["HQ_IwoJima_FactionImages"] = GetLocal(L, "K2Node_MakeVariable_MakeVariableOutput_2");
+    L_0230:
+        L["K2Node_MakeVariable_MakeVariableOutput_1"] = H.MakeArray(new Val[] { Val.Of(0), Val.Ref("T_hq_reykjavik_generic"), Val.Of(1), Val.Ref("T_hq_reykjavik_germany"), Val.Of(2), Val.Ref("T_hq_reykjavik_britain"), Val.Of(3), Val.Ref("T_hq_reykjavik_japan"), Val.Of(4), Val.Ref("T_hq_reykjavik_soviet"), Val.Of(5), Val.Ref("T_hq_reykjavik_usa") });
+    L_0281:
+        L["HQ_Reykjavik_FactionImages"] = GetLocal(L, "K2Node_MakeVariable_MakeVariableOutput_1");
+    L_029C:
+        L["K2Node_MakeVariable_MakeVariableOutput"] = H.MakeArray(new Val[] { Val.Of(0), Val.Ref("T_hq_crete_generic"), Val.Of(1), Val.Ref("T_hq_crete_germany"), Val.Of(2), Val.Ref("T_hq_crete_britain"), Val.Of(3), Val.Ref("T_hq_crete_japan"), Val.Of(4), Val.Ref("T_hq_crete_soviet"), Val.Of(5), Val.Ref("T_hq_crete_usa") });
     L_02ED:
-        goto L_0AEE;
-    L_02F2:
-        _ = H.Call("GetLevelManager", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetLevelManager_levelManager"] = __v) });
-    L_0328:
+        L["HQ_Crete_FactionImages"] = GetLocal(L, "K2Node_MakeVariable_MakeVariableOutput");
+    L_0308:
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "altArtIndex")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
+    L_032A:
+        if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0436;
+    L_0338:
+        L["CallFunc_GetDataTableRowFromName_ReturnValue_1"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("AlternativeCardsDataTable"), H.GetMember(GetLocal(L, "Current Card Object"), "name"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_1"), __v => L["CallFunc_GetDataTableRowFromName_OutRow_1"] = __v) });
+    L_0393:
+        if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue_1")).AsBool()) goto L_0436;
+    L_03A1:
+        L["CallFunc_Subtract_IntInt_ReturnValue"] = (GetLocal(L, "altArtIndex") - Val.Of(1));
+    L_03CB:
+        L["Card Texture Reference"] = H.GetMember(H.ArrayGet(H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_1"), "alternativeCards_6_150EF2734A68547F543BD199605C4F78"), (int)(GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue")).AsInt()), "cardImage_16_7E576113470E109AB5CC348B503211B2");
+    L_03FA:
+        L["type"] = H.GetMember(H.ArrayGet(H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow_1"), "alternativeCards_6_150EF2734A68547F543BD199605C4F78"), (int)(GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue")).AsInt()), "type_31_25DB8B6440F22C90F375E6A31BB03EC8");
+    L_0431:
+        goto L_0E6F;
+    L_0436:
+        _ = H.Call("GetLevelManager", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetLevelManager_levelManager"), __v => L["CallFunc_GetLevelManager_levelManager"] = __v) });
+    L_046C:
         L["CallFunc_EqualEqual_NameName_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_GetLevelManager_levelManager"), "currentLevel"), Val.Name("Battle")) == 0);
-    L_0368:
-        _ = H.Call("IsNeutralHQ", new Val[] { Val.Ref("DeckAndCollectionUtilityFunctions"), GetLocal(L, "Current Card Object"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_IsNeutralHQ_IsNeutralHQ"] = __v) });
-    L_03A7:
+    L_04AC:
+        _ = H.Call("IsNeutralHQ", new Val[] { Val.Ref("DeckAndCollectionUtilityFunctions"), GetLocal(L, "Current Card Object"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsNeutralHQ_IsNeutralHQ"), __v => L["CallFunc_IsNeutralHQ_IsNeutralHQ"] = __v) });
+    L_04EB:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_NameName_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_IsNeutralHQ_IsNeutralHQ")).AsBool());
-    L_03CD:
-        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool()) goto L_0537;
-    L_03DB:
-        _ = H.Call("GetGameState", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetGameState_GameState"] = __v) });
-    L_0411:
-        _ = H.Call("GetMainFactionBySide", new Val[] { GetLocal(L, "CallFunc_GetGameState_GameState"), H.GetMember(GetLocal(L, "Current Card Object"), "side"), Val.Out(__v => L["CallFunc_GetMainFactionBySide_MainFaction"] = __v) });
-    L_045D:
+    L_0511:
+        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool()) goto L_067B;
+    L_051F:
+        _ = H.Call("GetGameState", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetGameState_GameState"), __v => L["CallFunc_GetGameState_GameState"] = __v) });
+    L_0555:
+        _ = H.Call("GetMainFactionBySide", new Val[] { GetLocal(L, "CallFunc_GetGameState_GameState"), H.GetMember(GetLocal(L, "Current Card Object"), "side"), Val.Out(GetLocal(L, "CallFunc_GetMainFactionBySide_MainFaction"), __v => L["CallFunc_GetMainFactionBySide_MainFaction"] = __v) });
+    L_05A1:
         L["faction"] = GetLocal(L, "CallFunc_GetMainFactionBySide_MainFaction");
-    L_0478:
-        L["CallFunc_EqualEqual_NameName_ReturnValue_4"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "Current Card Object"), "name"), Val.Name("card_location_flotilla_neutral")) == 0);
-    L_04B8:
-        if (!(GetLocal(L, "CallFunc_EqualEqual_NameName_ReturnValue_4")).AsBool()) goto L_08B6;
-    L_04C6:
-        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), GetLocal(L, "HQ_Flotilla_FactionImages"), GetLocal(L, "faction"), GetLocal(L, "CallFunc_Map_Find_Value") });
-    L_050B:
-        L["Card Texture Reference"] = GetLocal(L, "CallFunc_Map_Find_Value");
-    L_051E:
-        L["type"] = Val.Of(0);
-    L_0532:
-        goto L_0AEE;
-    L_0537:
-        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("DT_CardImages"), H.GetMember(GetLocal(L, "Current Card Object"), "name"), Val.Out(__v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
-    L_0592:
-        if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_06BF;
-    L_05A0:
-        _ = H.Call("IsChinaISBN", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_IsChinaISBN_is_ISBN"] = __v) });
-    L_05D6:
-        L["Temp_bool_Variable"] = GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN");
-    L_05E9:
-        L["CallFunc_LoadAsset_Blocking_ReturnValue"] = H.Call("LoadAsset_Blocking", new Val[] { Val.Ref("KismetSystemLibrary"), Val.Switch(GetLocal(L, "Temp_bool_Variable"), new[] { ValueTuple.Create(Val.False, H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "CardImage")), ValueTuple.Create(Val.True, H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "ISBNCardImage")) }, GetLocal(L, "K2Node_Select_Default")) });
-    L_0644:
-        L["K2Node_DynamicCast_AsTexture"] = GetLocal(L, "CallFunc_LoadAsset_Blocking_ReturnValue");
-    L_0668:
-        L["K2Node_DynamicCast_bSuccess"] = GetLocal(L, "K2Node_DynamicCast_AsTexture");
-    L_0685:
-        if (!(GetLocal(L, "K2Node_DynamicCast_bSuccess")).AsBool()) goto L_06BF;
-    L_0693:
-        L["Card Texture Reference"] = GetLocal(L, "K2Node_DynamicCast_AsTexture");
-    L_06A6:
-        L["type"] = Val.Of(0);
-    L_06BA:
-        goto L_0AEE;
-    L_06BF:
-        L["Temp_object_Variable"] = Val.Nothing;
-    L_06CA:
-        L["Temp_object_Variable_1"] = Val.Nothing;
-    L_06D5:
-        L["Temp_object_Variable_2"] = Val.Nothing;
-    L_06E0:
-        L["Temp_object_Variable_3"] = Val.Ref("t_default_artillery");
-    L_06F3:
-        L["Temp_object_Variable_4"] = Val.Ref("t_default_infantry");
-    L_0706:
-        L["Temp_object_Variable_5"] = Val.Ref("t_default_bomber");
-    L_0719:
-        L["Temp_object_Variable_6"] = Val.Ref("t_default_fighter");
-    L_072C:
-        L["Temp_object_Variable_7"] = Val.Ref("t_default_tank");
-    L_073F:
-        L["Temp_object_Variable_8"] = Val.Ref("t_default_order");
-    L_0752:
-        L["Temp_object_Variable_9"] = Val.Nothing;
-    L_075D:
-        L["Temp_object_Variable_10"] = Val.Nothing;
-    L_0768:
-        L["Temp_object_Variable_11"] = Val.Ref("t_default_countermeasure");
-    L_077B:
-        L["Temp_object_Variable_12"] = Val.Nothing;
-    L_0786:
-        L["Temp_byte_Variable"] = H.GetMember(GetLocal(L, "Current Card Object"), "type");
-    L_07B7:
-        L["Card Texture Reference"] = Val.Switch(GetLocal(L, "Temp_byte_Variable"), new[] { ValueTuple.Create(Val.Of(0), GetLocal(L, "Temp_object_Variable_10")), ValueTuple.Create(Val.Of(1), GetLocal(L, "Temp_object_Variable_9")), ValueTuple.Create(Val.Of(2), GetLocal(L, "Temp_object_Variable_8")), ValueTuple.Create(Val.Of(3), GetLocal(L, "Temp_object_Variable_7")), ValueTuple.Create(Val.Of(4), GetLocal(L, "Temp_object_Variable_6")), ValueTuple.Create(Val.Of(5), GetLocal(L, "Temp_object_Variable_5")), ValueTuple.Create(Val.Of(6), GetLocal(L, "Temp_object_Variable_4")), ValueTuple.Create(Val.Of(7), GetLocal(L, "Temp_object_Variable_3")), ValueTuple.Create(Val.Of(8), GetLocal(L, "Temp_object_Variable_2")), ValueTuple.Create(Val.Of(9), GetLocal(L, "Temp_object_Variable_1")), ValueTuple.Create(Val.Of(10), GetLocal(L, "Temp_object_Variable")), ValueTuple.Create(Val.Of(11), GetLocal(L, "Temp_object_Variable_11")), ValueTuple.Create(Val.Of(12), GetLocal(L, "Temp_object_Variable_12")) }, GetLocal(L, "K2Node_Select_Default_1"));
-    L_089D:
-        L["type"] = Val.Of(0);
-    L_08B1:
-        goto L_0AEE;
-    L_08B6:
-        L["CallFunc_EqualEqual_NameName_ReturnValue_3"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "Current Card Object"), "name"), Val.Name("card_location_supply_train_neutral")) == 0);
-    L_08F6:
-        if (!(GetLocal(L, "CallFunc_EqualEqual_NameName_ReturnValue_3")).AsBool()) goto L_0975;
-    L_0904:
-        L["CallFunc_Map_Find_ReturnValue_1"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), GetLocal(L, "HQ_SupplyTrain_FactionImages"), GetLocal(L, "faction"), GetLocal(L, "CallFunc_Map_Find_Value_1") });
-    L_0949:
-        L["Card Texture Reference"] = GetLocal(L, "CallFunc_Map_Find_Value_1");
-    L_095C:
-        L["type"] = Val.Of(0);
-    L_0970:
-        goto L_0AEE;
-    L_0975:
-        L["CallFunc_EqualEqual_NameName_ReturnValue_2"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "Current Card Object"), "name"), Val.Name("card_location_concrete_bunker_neutral")) == 0);
-    L_09B5:
-        if (!(GetLocal(L, "CallFunc_EqualEqual_NameName_ReturnValue_2")).AsBool()) goto L_0A34;
-    L_09C3:
-        L["CallFunc_Map_Find_ReturnValue_2"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), GetLocal(L, "HQ_Bunker_FactionImages"), GetLocal(L, "faction"), GetLocal(L, "CallFunc_Map_Find_Value_2") });
-    L_0A08:
-        L["Card Texture Reference"] = GetLocal(L, "CallFunc_Map_Find_Value_2");
-    L_0A1B:
-        L["type"] = Val.Of(0);
-    L_0A2F:
-        goto L_0AEE;
-    L_0A34:
-        L["CallFunc_EqualEqual_NameName_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "Current Card Object"), "name"), Val.Name("card_location_fortress_darwin_neutral")) == 0);
-    L_0A74:
-        if (!(GetLocal(L, "CallFunc_EqualEqual_NameName_ReturnValue_1")).AsBool()) goto L_0537;
-    L_0A82:
-        L["CallFunc_Map_Find_ReturnValue_3"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), GetLocal(L, "HQ_FortressDarwin_FactionImages"), GetLocal(L, "faction"), GetLocal(L, "CallFunc_Map_Find_Value_3") });
-    L_0AC7:
+    L_05BC:
+        L["CallFunc_EqualEqual_NameName_ReturnValue_7"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "Current Card Object"), "name"), Val.Name("card_location_flotilla_neutral")) == 0);
+    L_05FC:
+        if (!(GetLocal(L, "CallFunc_EqualEqual_NameName_ReturnValue_7")).AsBool()) goto L_09FA;
+    L_060A:
+        L["CallFunc_Map_Find_ReturnValue_3"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), GetLocal(L, "HQ_Flotilla_FactionImages"), GetLocal(L, "faction"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value_3"), __v => L["CallFunc_Map_Find_Value_3"] = __v) });
+    L_064F:
         L["Card Texture Reference"] = GetLocal(L, "CallFunc_Map_Find_Value_3");
-    L_0ADA:
+    L_0662:
         L["type"] = Val.Of(0);
-    L_0AEE:
+    L_0676:
+        goto L_0E6F;
+    L_067B:
+        L["CallFunc_GetDataTableRowFromName_ReturnValue"] = H.Call("GetDataTableRowFromName", new Val[] { Val.Ref("DataTableFunctionLibrary"), Val.Ref("DT_CardImages"), H.GetMember(GetLocal(L, "Current Card Object"), "name"), Val.Out(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), __v => L["CallFunc_GetDataTableRowFromName_OutRow"] = __v) });
+    L_06D6:
+        if (!(GetLocal(L, "CallFunc_GetDataTableRowFromName_ReturnValue")).AsBool()) goto L_0803;
+    L_06E4:
+        _ = H.Call("IsChinaISBN", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN"), __v => L["CallFunc_IsChinaISBN_is_ISBN"] = __v) });
+    L_071A:
+        L["Temp_bool_Variable"] = GetLocal(L, "CallFunc_IsChinaISBN_is_ISBN");
+    L_072D:
+        L["CallFunc_LoadAsset_Blocking_ReturnValue"] = H.Call("LoadAsset_Blocking", new Val[] { Val.Ref("KismetSystemLibrary"), Val.Switch(GetLocal(L, "Temp_bool_Variable"), new[] { ValueTuple.Create(Val.False, H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "CardImage")), ValueTuple.Create(Val.True, H.GetMember(GetLocal(L, "CallFunc_GetDataTableRowFromName_OutRow"), "ISBNCardImage")) }, GetLocal(L, "K2Node_Select_Default_1")) });
+    L_0788:
+        L["K2Node_DynamicCast_AsTexture"] = GetLocal(L, "CallFunc_LoadAsset_Blocking_ReturnValue");
+    L_07AC:
+        L["K2Node_DynamicCast_bSuccess"] = GetLocal(L, "K2Node_DynamicCast_AsTexture");
+    L_07C9:
+        if (!(GetLocal(L, "K2Node_DynamicCast_bSuccess")).AsBool()) goto L_0803;
+    L_07D7:
+        L["Card Texture Reference"] = GetLocal(L, "K2Node_DynamicCast_AsTexture");
+    L_07EA:
+        L["type"] = Val.Of(0);
+    L_07FE:
+        goto L_0E6F;
+    L_0803:
+        L["Temp_object_Variable"] = Val.Nothing;
+    L_080E:
+        L["Temp_object_Variable_1"] = Val.Nothing;
+    L_0819:
+        L["Temp_object_Variable_2"] = Val.Nothing;
+    L_0824:
+        L["Temp_object_Variable_3"] = Val.Ref("t_default_artillery");
+    L_0837:
+        L["Temp_object_Variable_4"] = Val.Ref("t_default_infantry");
+    L_084A:
+        L["Temp_object_Variable_5"] = Val.Ref("t_default_bomber");
+    L_085D:
+        L["Temp_object_Variable_6"] = Val.Ref("t_default_fighter");
+    L_0870:
+        L["Temp_object_Variable_7"] = Val.Ref("t_default_tank");
+    L_0883:
+        L["Temp_object_Variable_8"] = Val.Ref("t_default_order");
+    L_0896:
+        L["Temp_object_Variable_9"] = Val.Nothing;
+    L_08A1:
+        L["Temp_object_Variable_10"] = Val.Nothing;
+    L_08AC:
+        L["Temp_object_Variable_11"] = Val.Ref("t_default_countermeasure");
+    L_08BF:
+        L["Temp_object_Variable_12"] = Val.Nothing;
+    L_08CA:
+        L["Temp_byte_Variable"] = H.GetMember(GetLocal(L, "Current Card Object"), "type");
+    L_08FB:
+        L["Card Texture Reference"] = Val.Switch(GetLocal(L, "Temp_byte_Variable"), new[] { ValueTuple.Create(Val.Of(0), GetLocal(L, "Temp_object_Variable_10")), ValueTuple.Create(Val.Of(1), GetLocal(L, "Temp_object_Variable_9")), ValueTuple.Create(Val.Of(2), GetLocal(L, "Temp_object_Variable_8")), ValueTuple.Create(Val.Of(3), GetLocal(L, "Temp_object_Variable_7")), ValueTuple.Create(Val.Of(4), GetLocal(L, "Temp_object_Variable_6")), ValueTuple.Create(Val.Of(5), GetLocal(L, "Temp_object_Variable_5")), ValueTuple.Create(Val.Of(6), GetLocal(L, "Temp_object_Variable_4")), ValueTuple.Create(Val.Of(7), GetLocal(L, "Temp_object_Variable_3")), ValueTuple.Create(Val.Of(8), GetLocal(L, "Temp_object_Variable_2")), ValueTuple.Create(Val.Of(9), GetLocal(L, "Temp_object_Variable_1")), ValueTuple.Create(Val.Of(10), GetLocal(L, "Temp_object_Variable")), ValueTuple.Create(Val.Of(11), GetLocal(L, "Temp_object_Variable_11")), ValueTuple.Create(Val.Of(12), GetLocal(L, "Temp_object_Variable_12")) }, GetLocal(L, "K2Node_Select_Default"));
+    L_09E1:
+        L["type"] = Val.Of(0);
+    L_09F5:
+        goto L_0E6F;
+    L_09FA:
+        L["CallFunc_EqualEqual_NameName_ReturnValue_6"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "Current Card Object"), "name"), Val.Name("card_location_supply_train_neutral")) == 0);
+    L_0A3A:
+        if (!(GetLocal(L, "CallFunc_EqualEqual_NameName_ReturnValue_6")).AsBool()) goto L_0AB9;
+    L_0A48:
+        L["CallFunc_Map_Find_ReturnValue_4"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), GetLocal(L, "HQ_SupplyTrain_FactionImages"), GetLocal(L, "faction"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value_4"), __v => L["CallFunc_Map_Find_Value_4"] = __v) });
+    L_0A8D:
+        L["Card Texture Reference"] = GetLocal(L, "CallFunc_Map_Find_Value_4");
+    L_0AA0:
+        L["type"] = Val.Of(0);
+    L_0AB4:
+        goto L_0E6F;
+    L_0AB9:
+        L["CallFunc_EqualEqual_NameName_ReturnValue_5"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "Current Card Object"), "name"), Val.Name("card_location_concrete_bunker_neutral")) == 0);
+    L_0AF9:
+        if (!(GetLocal(L, "CallFunc_EqualEqual_NameName_ReturnValue_5")).AsBool()) goto L_0B78;
+    L_0B07:
+        L["CallFunc_Map_Find_ReturnValue_5"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), GetLocal(L, "HQ_Bunker_FactionImages"), GetLocal(L, "faction"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value_5"), __v => L["CallFunc_Map_Find_Value_5"] = __v) });
+    L_0B4C:
+        L["Card Texture Reference"] = GetLocal(L, "CallFunc_Map_Find_Value_5");
+    L_0B5F:
+        L["type"] = Val.Of(0);
+    L_0B73:
+        goto L_0E6F;
+    L_0B78:
+        L["CallFunc_EqualEqual_NameName_ReturnValue_4"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "Current Card Object"), "name"), Val.Name("card_location_fortress_darwin_neutral")) == 0);
+    L_0BB8:
+        if (!(GetLocal(L, "CallFunc_EqualEqual_NameName_ReturnValue_4")).AsBool()) goto L_0C37;
+    L_0BC6:
+        L["CallFunc_Map_Find_ReturnValue_2"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), GetLocal(L, "HQ_FortressDarwin_FactionImages"), GetLocal(L, "faction"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value_2"), __v => L["CallFunc_Map_Find_Value_2"] = __v) });
+    L_0C0B:
+        L["Card Texture Reference"] = GetLocal(L, "CallFunc_Map_Find_Value_2");
+    L_0C1E:
+        L["type"] = Val.Of(0);
+    L_0C32:
+        goto L_0E6F;
+    L_0C37:
+        L["CallFunc_EqualEqual_NameName_ReturnValue_3"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "Current Card Object"), "name"), Val.Name("card_location_iwo_jima_neutral")) == 0);
+    L_0C77:
+        if (!(GetLocal(L, "CallFunc_EqualEqual_NameName_ReturnValue_3")).AsBool()) goto L_0CF6;
+    L_0C85:
+        L["CallFunc_Map_Find_ReturnValue_1"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), GetLocal(L, "HQ_IwoJima_FactionImages"), GetLocal(L, "faction"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value_1"), __v => L["CallFunc_Map_Find_Value_1"] = __v) });
+    L_0CCA:
+        L["Card Texture Reference"] = GetLocal(L, "CallFunc_Map_Find_Value_1");
+    L_0CDD:
+        L["type"] = Val.Of(0);
+    L_0CF1:
+        goto L_0E6F;
+    L_0CF6:
+        L["CallFunc_EqualEqual_NameName_ReturnValue_2"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "Current Card Object"), "name"), Val.Name("card_location_crete_neutral")) == 0);
+    L_0D36:
+        if (!(GetLocal(L, "CallFunc_EqualEqual_NameName_ReturnValue_2")).AsBool()) goto L_0DB5;
+    L_0D44:
+        L["CallFunc_Map_Find_ReturnValue"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), GetLocal(L, "HQ_Crete_FactionImages"), GetLocal(L, "faction"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value"), __v => L["CallFunc_Map_Find_Value"] = __v) });
+    L_0D89:
+        L["Card Texture Reference"] = GetLocal(L, "CallFunc_Map_Find_Value");
+    L_0D9C:
+        L["type"] = Val.Of(0);
+    L_0DB0:
+        goto L_0E6F;
+    L_0DB5:
+        L["CallFunc_EqualEqual_NameName_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "Current Card Object"), "name"), Val.Name("card_location_reykjavik_neutral")) == 0);
+    L_0DF5:
+        if (!(GetLocal(L, "CallFunc_EqualEqual_NameName_ReturnValue_1")).AsBool()) goto L_067B;
+    L_0E03:
+        L["CallFunc_Map_Find_ReturnValue_6"] = H.Call("Map_Find", new Val[] { Val.Ref("BlueprintMapLibrary"), GetLocal(L, "HQ_Reykjavik_FactionImages"), GetLocal(L, "faction"), Val.Out(GetLocal(L, "CallFunc_Map_Find_Value_6"), __v => L["CallFunc_Map_Find_Value_6"] = __v) });
+    L_0E48:
+        L["Card Texture Reference"] = GetLocal(L, "CallFunc_Map_Find_Value_6");
+    L_0E5B:
+        L["type"] = Val.Of(0);
+    L_0E6F:
         goto __halt;
-    L_0AF0:
+    L_0E71:
         goto __halt;
     __halt:
         __out_Card_Texture_Reference?.Invoke(L["Card Texture Reference"]);
@@ -206,20 +254,10 @@ public static Val GetDeepLinkReferrer(IHost H, Val self, Val[] args)
         var __out_DeepLinkReferrer = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["DeepLinkReferrer"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("Is Android", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Is_Android_IsAndroid"] = __v) });
-    L_0020:
-        if (!(GetLocal(L, "CallFunc_Is_Android_IsAndroid")).AsBool()) goto L_0047;
-    L_002E:
         L["DeepLinkReferrer"] = Val.Of("");
-    L_0042:
-        goto L_009E;
-    L_0047:
-        L["CallFunc_GetActorOfClass_ReturnValue"] = H.Call("GetActorOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("AppsFlyerCallbacks") });
-    L_006D:
-        L["DeepLinkReferrer"] = H.GetMember(GetLocal(L, "CallFunc_GetActorOfClass_ReturnValue"), "Referrer");
-    L_009E:
+    L_0014:
         goto __halt;
-    L_00A0:
+    L_0016:
         goto __halt;
     __halt:
         __out_DeepLinkReferrer?.Invoke(L["DeepLinkReferrer"]);
@@ -276,7 +314,7 @@ public static Val Is_Android(IHost H, Val self, Val[] args)
         var __out_IsAndroid = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["IsAndroid"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPlatformName", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlatformName_PlatformName"] = __v) });
+        _ = H.Call("GetPlatformName", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlatformName_PlatformName"), __v => L["CallFunc_GetPlatformName_PlatformName"] = __v) });
     L_0020:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_GetPlatformName_PlatformName"), Val.Of("Android") });
     L_0046:
@@ -307,43 +345,43 @@ public static Val Is_Android_Xsolla_User(IHost H, Val self, Val[] args)
         var __out_isAndroidXsollaUser = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["isAndroidXsollaUser"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("BranchOnProviderWithEditorTestSupport", new Val[] { self, GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches"), Val.False });
+        _ = H.Call("BranchOnProviderWithEditorTestSupport", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches"), __v => L["CallFunc_BranchOnProviderWithEditorTestSupport_Branches"] = __v), Val.False });
     L_0014:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_0033:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0181;
     L_0041:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_0060:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_01BF;
     L_006E:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches"), Val.Of(2)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_008D:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_01BF;
     L_009B:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches"), Val.Of(3)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_00BA:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_01BF;
     L_00C8:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches"), Val.Of(4)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_00E7:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_01BF;
     L_00F5:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches"), Val.Of(5)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_0114:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_01BF;
     L_0122:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches"), Val.Of(6)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches")).AsInt().CompareTo((Val.Of(6)).AsInt()) != 0);
     L_0141:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_01BF;
     L_014F:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches"), Val.Of(7)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnProviderWithEditorTestSupport_Branches")).AsInt().CompareTo((Val.Of(7)).AsInt()) != 0);
     L_016E:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_01BF;
     L_017C:
         goto L_01CA;
     L_0181:
-        _ = H.Call("Is Android", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Is_Android_IsAndroid"] = __v) });
+        _ = H.Call("Is Android", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Is_Android_IsAndroid"), __v => L["CallFunc_Is_Android_IsAndroid"] = __v) });
     L_01A1:
         if (!(GetLocal(L, "CallFunc_Is_Android_IsAndroid")).AsBool()) goto L_01BF;
     L_01AF:
@@ -372,7 +410,7 @@ public static Val IsAndroidDevice(IHost H, Val self, Val[] args)
         var __out_IsAndroidDevice = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["IsAndroidDevice"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("Is Android", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Is_Android_IsAndroid"] = __v) });
+        _ = H.Call("Is Android", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Is_Android_IsAndroid"), __v => L["CallFunc_Is_Android_IsAndroid"] = __v) });
     L_0020:
         L["CallFunc_IsEditor_ReturnValue"] = H.Call("IsEditor", new Val[] { self });
     L_0034:
@@ -401,9 +439,9 @@ public static Val IsAndroidPhoneTextBoxInUse(IHost H, Val self, Val[] args)
         var __out_IsAndroidTextBoxInUse = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["IsAndroidTextBoxInUse"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("IsAndroidDevice", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_IsAndroidDevice_IsAndroidDevice"] = __v) });
+        _ = H.Call("IsAndroidDevice", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsAndroidDevice_IsAndroidDevice"), __v => L["CallFunc_IsAndroidDevice_IsAndroidDevice"] = __v) });
     L_0020:
-        _ = H.Call("IsTablet", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_IsTablet_Tablet"] = __v) });
+        _ = H.Call("IsTablet", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsTablet_Tablet"), __v => L["CallFunc_IsTablet_Tablet"] = __v) });
     L_0056:
         L["CallFunc_Not_PreBool_ReturnValue"] = H.Call("Not_PreBool", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_IsTablet_Tablet") });
     L_0073:
@@ -417,7 +455,7 @@ public static Val IsAndroidPhoneTextBoxInUse(IHost H, Val self, Val[] args)
     L_00E1:
         L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
     L_00FE:
-        L["CallFunc_GetBool_ReturnValue"] = H.Call("GetBool", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of("feature_virtual_keyboard"), GetLocal(L, "CallFunc_GetBool_Value") });
+        L["CallFunc_GetBool_ReturnValue"] = H.Call("GetBool", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of("feature_virtual_keyboard"), Val.Out(GetLocal(L, "CallFunc_GetBool_Value"), __v => L["CallFunc_GetBool_Value"] = __v) });
     L_014B:
         if (!(GetLocal(L, "CallFunc_GetBool_Value")).AsBool()) goto L_0169;
     L_0159:
@@ -448,7 +486,7 @@ public static Val IsBeta(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_GetMyEditorBetaEnabled_ReturnValue"] = H.Call("GetMyEditorBetaEnabled", new Val[] { self });
     L_0014:
-        _ = H.Call("GetDSession", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_004A:
         L["CallFunc_EqualEqual_StriStri_ReturnValue"] = H.Call("EqualEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "IsBeta"), Val.Of("true") });
     L_0083:
@@ -475,34 +513,10 @@ public static Val IsFirstLaunchFromDeepLink(IHost H, Val self, Val[] args)
         var __out_FirstLaunch = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["FirstLaunch"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        L["CallFunc_isConsole_ReturnValue"] = H.Call("isConsole", new Val[] { self });
-    L_0014:
-        if (!(GetLocal(L, "CallFunc_isConsole_ReturnValue")).AsBool()) goto L_0027;
-    L_0022:
-        goto L_011C;
-    L_0027:
-        _ = H.Call("GetPlatformEnum", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlatformEnum_CurrentPlatform"] = __v) });
-    L_005D:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetPlatformEnum_CurrentPlatform"), Val.Of(1)) != 0);
-    L_007C:
-        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_008F;
-    L_008A:
-        goto L_011C;
-    L_008F:
-        _ = H.Call("Is Android", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Is_Android_IsAndroid"] = __v) });
-    L_00AF:
-        if (!(GetLocal(L, "CallFunc_Is_Android_IsAndroid")).AsBool()) goto L_00CD;
-    L_00BD:
         L["FirstLaunch"] = Val.False;
-    L_00C8:
-        goto L_011C;
-    L_00CD:
-        L["CallFunc_GetActorOfClass_ReturnValue"] = H.Call("GetActorOfClass", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Ref("AppsFlyerCallbacks") });
-    L_00F3:
-        L["FirstLaunch"] = H.GetMember(GetLocal(L, "CallFunc_GetActorOfClass_ReturnValue"), "isFirstLaunch");
-    L_011C:
+    L_000B:
         goto __halt;
-    L_011E:
+    L_000D:
         goto __halt;
     __halt:
         __out_FirstLaunch?.Invoke(L["FirstLaunch"]);
@@ -520,7 +534,7 @@ public static Val IsIOS(IHost H, Val self, Val[] args)
         var __out_IsIos = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["IsIos"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPlatformName", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlatformName_PlatformName"] = __v) });
+        _ = H.Call("GetPlatformName", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlatformName_PlatformName"), __v => L["CallFunc_GetPlatformName_PlatformName"] = __v) });
     L_0020:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_GetPlatformName_PlatformName"), Val.Of("IOS") });
     L_0042:

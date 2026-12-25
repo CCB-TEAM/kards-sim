@@ -102,7 +102,7 @@ public static Val ExecuteUbergraph_card_event_through_the_ice(IHost H, Val self,
     L_0026:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllUnitsOnBoard_cards") });
     L_0061:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_0087:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_0284;
     L_0095:
@@ -114,7 +114,7 @@ public static Val ExecuteUbergraph_card_event_through_the_ice(IHost H, Val self,
     L_00F0:
         L["CallFunc_Conv_NameToString_ReturnValue_1"] = H.Call("Conv_NameToString", new Val[] { Val.Ref("KismetStringLibrary"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "name") });
     L_012B:
-        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Conv_NameToString_ReturnValue_1"), Val.Of("eot"), GetLocal(L, "CallFunc_Split_LeftS"), GetLocal(L, "CallFunc_Split_RightS"), Val.Of(1), Val.Of(1) });
+        L["CallFunc_Split_ReturnValue"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Conv_NameToString_ReturnValue_1"), Val.Of("eot"), Val.Out(GetLocal(L, "CallFunc_Split_LeftS"), __v => L["CallFunc_Split_LeftS"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS"), __v => L["CallFunc_Split_RightS"] = __v), Val.Of(1), Val.Of(1) });
     L_0163:
         L["CallFunc_EndsWith_ReturnValue"] = H.Call("EndsWith", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Conv_NameToString_ReturnValue_1"), Val.Of("eot"), Val.Of(1) });
     L_0187:
@@ -135,7 +135,7 @@ public static Val ExecuteUbergraph_card_event_through_the_ice(IHost H, Val self,
     L_01EE:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllUnitsOnBoard_cards"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0229:
-        L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "cardsToDamage"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardID") });
+        L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetContainer(self, "cardsToDamage"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardID") });
     L_0283:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -145,7 +145,7 @@ public static Val ExecuteUbergraph_card_event_through_the_ice(IHost H, Val self,
             default: goto __halt;
         }
     L_0284:
-        _ = H.Call("GetPlayFromHandDamage", new Val[] { self, H.GetVar("K2Node_Event_targetCard"), Val.Out(GetLocal(L, "CallFunc_GetPlayFromHandDamage_damage"), __v => L["CallFunc_GetPlayFromHandDamage_damage"] = __v) });
+        _ = H.Call("GetPlayFromHandDamage", new Val[] { self, H.GetVar(self, "K2Node_Event_targetCard"), Val.Out(GetLocal(L, "CallFunc_GetPlayFromHandDamage_damage"), __v => L["CallFunc_GetPlayFromHandDamage_damage"] = __v) });
     L_02A4:
         _ = H.Call("DamageMultipleCards", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "cardsToDamage"), GetLocal(L, "CallFunc_GetPlayFromHandDamage_damage"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_DamageMultipleCards_cardsDestroyed"), __v => L["CallFunc_DamageMultipleCards_cardsDestroyed"] = __v) });
     L_02EC:
@@ -167,7 +167,7 @@ public static Val ExecuteUbergraph_card_event_through_the_ice(IHost H, Val self,
     L_034E:
         goto L_000F;
     L_0353:
-        L["CallFunc_Conv_NameToString_ReturnValue"] = H.Call("Conv_NameToString", new Val[] { Val.Ref("KismetStringLibrary"), H.GetMember(H.GetVar("K2Node_Event_targetCard"), "name") });
+        L["CallFunc_Conv_NameToString_ReturnValue"] = H.Call("Conv_NameToString", new Val[] { Val.Ref("KismetStringLibrary"), H.GetMember(H.GetVar(self, "K2Node_Event_targetCard"), "name") });
     L_038E:
         H.SetMember(self, "targetName", GetLocal(L, "CallFunc_Conv_NameToString_ReturnValue"));
     L_03A9:
@@ -175,7 +175,7 @@ public static Val ExecuteUbergraph_card_event_through_the_ice(IHost H, Val self,
     L_03CD:
         if (!(GetLocal(L, "CallFunc_EndsWith_ReturnValue_1")).AsBool()) goto L_042E;
     L_03DB:
-        L["CallFunc_Split_ReturnValue_1"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), H.GetMember(self, "targetName"), Val.Of("eot"), GetLocal(L, "CallFunc_Split_LeftS_1"), GetLocal(L, "CallFunc_Split_RightS_1"), Val.Of(1), Val.Of(1) });
+        L["CallFunc_Split_ReturnValue_1"] = H.Call("Split", new Val[] { Val.Ref("KismetStringLibrary"), H.GetMember(self, "targetName"), Val.Of("eot"), Val.Out(GetLocal(L, "CallFunc_Split_LeftS_1"), __v => L["CallFunc_Split_LeftS_1"] = __v), Val.Out(GetLocal(L, "CallFunc_Split_RightS_1"), __v => L["CallFunc_Split_RightS_1"] = __v), Val.Of(1), Val.Of(1) });
     L_0413:
         H.SetMember(self, "targetName", GetLocal(L, "CallFunc_Split_LeftS_1"));
     L_042E:
@@ -227,13 +227,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_through_the_ice", new Val[] { self, Val.Of(851) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

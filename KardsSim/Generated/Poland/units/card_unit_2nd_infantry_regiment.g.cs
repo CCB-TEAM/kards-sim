@@ -102,35 +102,35 @@ public static Val ExecuteUbergraph_card_unit_2nd_infantry_regiment(IHost H, Val 
     L_0014:
         L["CallFunc_GetCombatKeywords_keywords"] = H.MakeArray(new Val[] {  });
     L_001F:
-        _ = H.Call("GetCombatKeywords", new Val[] { H.GetVar("K2Node_Event_targetCard"), Val.Out(GetLocal(L, "CallFunc_GetCombatKeywords_keywords"), __v => L["CallFunc_GetCombatKeywords_keywords"] = __v), Val.Out(GetLocal(L, "CallFunc_GetCombatKeywords_numberOfKeywords"), __v => L["CallFunc_GetCombatKeywords_numberOfKeywords"] = __v) });
+        _ = H.Call("GetCombatKeywords", new Val[] { H.GetVar(self, "K2Node_Event_targetCard"), Val.Out(GetLocal(L, "CallFunc_GetCombatKeywords_keywords"), __v => L["CallFunc_GetCombatKeywords_keywords"] = __v), Val.Out(GetLocal(L, "CallFunc_GetCombatKeywords_numberOfKeywords"), __v => L["CallFunc_GetCombatKeywords_numberOfKeywords"] = __v) });
     L_0051:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCombatKeywords_keywords"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_008C:
-        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_00AB:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_1")).AsBool()) goto L_02D5;
     L_00B9:
-        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(2)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_00D8:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_1")).AsBool()) goto L_030C;
     L_00E6:
-        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(3)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_0105:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_1")).AsBool()) goto L_0343;
     L_0113:
-        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(4)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_0132:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_1")).AsBool()) goto L_037A;
     L_0140:
-        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(5)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_015F:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_1")).AsBool()) goto L_03B1;
     L_016D:
-        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(6)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(6)).AsInt()) != 0);
     L_018C:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_1")).AsBool()) goto L_0435;
     L_019A:
-        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(7)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(7)).AsInt()) != 0);
     L_01B9:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_1")).AsBool()) goto L_0475;
     L_01C7:
@@ -148,11 +148,11 @@ public static Val ExecuteUbergraph_card_unit_2nd_infantry_regiment(IHost H, Val 
     L_020D:
         L["CallFunc_GetCombatKeywords_keywords"] = H.MakeArray(new Val[] {  });
     L_0218:
-        _ = H.Call("GetCombatKeywords", new Val[] { H.GetVar("K2Node_Event_targetCard"), Val.Out(GetLocal(L, "CallFunc_GetCombatKeywords_keywords"), __v => L["CallFunc_GetCombatKeywords_keywords"] = __v), Val.Out(GetLocal(L, "CallFunc_GetCombatKeywords_numberOfKeywords"), __v => L["CallFunc_GetCombatKeywords_numberOfKeywords"] = __v) });
+        _ = H.Call("GetCombatKeywords", new Val[] { H.GetVar(self, "K2Node_Event_targetCard"), Val.Out(GetLocal(L, "CallFunc_GetCombatKeywords_keywords"), __v => L["CallFunc_GetCombatKeywords_keywords"] = __v), Val.Out(GetLocal(L, "CallFunc_GetCombatKeywords_numberOfKeywords"), __v => L["CallFunc_GetCombatKeywords_numberOfKeywords"] = __v) });
     L_024A:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCombatKeywords_keywords") });
     L_0285:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_02AB:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -211,7 +211,7 @@ public static Val ExecuteUbergraph_card_unit_2nd_infantry_regiment(IHost H, Val 
     L_03B1:
         _ = H.Call("getTotalHeavyArmor", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_getTotalHeavyArmor_totalHeavyArmor"), __v => L["CallFunc_getTotalHeavyArmor_totalHeavyArmor"] = __v) });
     L_03C4:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getTotalHeavyArmor_totalHeavyArmor"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_getTotalHeavyArmor_totalHeavyArmor")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_03E6:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_03F5;
     L_03F4:
@@ -245,7 +245,7 @@ public static Val ExecuteUbergraph_card_unit_2nd_infantry_regiment(IHost H, Val 
     L_0475:
         _ = H.Call("EnumCompareCardLocation", new Val[] { self, H.GetMember(self, "location"), Val.Of(7), Val.Out(GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches"), __v => L["CallFunc_EnumCompareCardLocation_Branches"] = __v) });
     L_0493:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_04B2:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_04C1;
     L_04C0:
@@ -300,13 +300,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_2nd_infantry_regiment", new Val[] { self, Val.Of(1328) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

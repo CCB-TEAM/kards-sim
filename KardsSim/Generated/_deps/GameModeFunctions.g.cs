@@ -94,7 +94,7 @@ public static Val GetOrSpawnCampaignBP(IHost H, Val self, Val[] args)
         var __out_OutCampaignBP = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["OutCampaignBP"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetKardsGameInstance", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstance_instance"] = __v) });
+        _ = H.Call("GetKardsGameInstance", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstance_instance"), __v => L["CallFunc_GetKardsGameInstance_instance"] = __v) });
     L_0036:
         L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetKardsGameInstance_instance"), "CampaignBP") });
     L_0069:
@@ -112,7 +112,7 @@ public static Val GetOrSpawnCampaignBP(IHost H, Val self, Val[] args)
     L_014C:
         if (!(GetLocal(L, "K2Node_DynamicCast_bSuccess")).AsBool()) goto L_01E2;
     L_015A:
-        _ = H.Call("GetKardsGameInstance", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetKardsGameInstance_instance_1"] = __v) });
+        _ = H.Call("GetKardsGameInstance", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetKardsGameInstance_instance_1"), __v => L["CallFunc_GetKardsGameInstance_instance_1"] = __v) });
     L_0190:
         H.SetMember(GetLocal(L, "CallFunc_GetKardsGameInstance_instance_1"), "CampaignBP", GetLocal(L, "K2Node_DynamicCast_AsBP_Campaign"));
     L_01B9:
@@ -137,9 +137,9 @@ public static Val IsSkirmishModeActive(IHost H, Val self, Val[] args)
         var __out_IsActive = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["IsActive"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetDSession", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_0036:
-        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Server_UTC_serverUTC"] = __v) });
+        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC"), __v => L["CallFunc_Get_Server_UTC_serverUTC"] = __v) });
     L_006C:
         L["CallFunc_Less_DateTimeDateTime_ReturnValue"] = H.Call("Less_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "current_mini_sit_n_go"), "start_date"), GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC") });
     L_00B1:
@@ -168,9 +168,9 @@ public static Val IsTournamenthModeActive(IHost H, Val self, Val[] args)
         var __out_IsActive = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["IsActive"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetDSession", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetDSession_dSession"] = __v) });
+        _ = H.Call("GetDSession", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetDSession_dSession"), __v => L["CallFunc_GetDSession_dSession"] = __v) });
     L_0036:
-        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Server_UTC_serverUTC"] = __v) });
+        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC"), __v => L["CallFunc_Get_Server_UTC_serverUTC"] = __v) });
     L_006C:
         L["CallFunc_Less_DateTimeDateTime_ReturnValue"] = H.Call("Less_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), H.GetMember(H.GetMember(GetLocal(L, "CallFunc_GetDSession_dSession"), "current_knockout_tourney"), "start_date"), GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC") });
     L_00B1:

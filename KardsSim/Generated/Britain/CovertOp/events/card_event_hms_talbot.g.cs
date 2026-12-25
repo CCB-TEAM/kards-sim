@@ -38,13 +38,13 @@ public static Val ExecuteUbergraph_card_event_hms_talbot(IHost H, Val self, Val[
     L_001E:
         if (!(GetLocal(L, "CallFunc_ShouldGotchaTrigger_shouldIt")).AsBool()) goto L_01DA;
     L_002C:
-        _ = H.Call("IsLocation", new Val[] { H.GetVar("K2Node_Event_toCard"), Val.Out(GetLocal(L, "CallFunc_IsLocation_isIt"), __v => L["CallFunc_IsLocation_isIt"] = __v) });
+        _ = H.Call("IsLocation", new Val[] { H.GetVar(self, "K2Node_Event_toCard"), Val.Out(GetLocal(L, "CallFunc_IsLocation_isIt"), __v => L["CallFunc_IsLocation_isIt"] = __v) });
     L_0055:
-        _ = H.Call("getTotalDefense", new Val[] { H.GetVar("K2Node_Event_toCard"), Val.Out(GetLocal(L, "CallFunc_getTotalDefense_totalDefense"), __v => L["CallFunc_getTotalDefense_totalDefense"] = __v) });
+        _ = H.Call("getTotalDefense", new Val[] { H.GetVar(self, "K2Node_Event_toCard"), Val.Out(GetLocal(L, "CallFunc_getTotalDefense_totalDefense"), __v => L["CallFunc_getTotalDefense_totalDefense"] = __v) });
     L_007E:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_damage"), GetLocal(L, "CallFunc_getTotalDefense_totalDefense")) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_damage")).AsInt().CompareTo((GetLocal(L, "CallFunc_getTotalDefense_totalDefense")).AsInt()) >= 0);
     L_00A4:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetVar("K2Node_Event_toCard"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetVar(self, "K2Node_Event_toCard"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_00E0:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_IsLocation_isIt")).AsBool());
     L_0106:
@@ -52,9 +52,9 @@ public static Val ExecuteUbergraph_card_event_hms_talbot(IHost H, Val self, Val[
     L_012C:
         if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue_1")).AsBool()) goto L_01DA;
     L_013A:
-        _ = H.Call("GotchaTriggered", new Val[] { H.GetMember(self, "cardFunction"), self, H.GetMember(H.GetVar("K2Node_Event_fromCard"), "cardID"), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_GotchaTriggered_qqq"), __v => L["CallFunc_GotchaTriggered_qqq"] = __v) });
+        _ = H.Call("GotchaTriggered", new Val[] { H.GetMember(self, "cardFunction"), self, H.GetMember(H.GetVar(self, "K2Node_Event_fromCard"), "cardID"), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_GotchaTriggered_qqq"), __v => L["CallFunc_GotchaTriggered_qqq"] = __v) });
     L_0189:
-        _ = H.Call("ChangeDefense", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar("K2Node_Event_toCard"), H.GetMember(self, "cardID"), Val.Of(6), Val.Of(1), Val.False, Val.Out(GetLocal(L, "CallFunc_ChangeDefense_qqq"), __v => L["CallFunc_ChangeDefense_qqq"] = __v) });
+        _ = H.Call("ChangeDefense", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar(self, "K2Node_Event_toCard"), H.GetMember(self, "cardID"), Val.Of(6), Val.Of(1), Val.False, Val.Out(GetLocal(L, "CallFunc_ChangeDefense_qqq"), __v => L["CallFunc_ChangeDefense_qqq"] = __v) });
     L_01D0:
         goto L_01DA;
     L_01D5:
@@ -87,13 +87,13 @@ public static Val OnOtherCardReceiveDamage(IHost H, Val self, Val[] args)
         L["fromAttack"] = args.Length > 2 ? args[2] : Val.Nothing;
         L["damage"] = args.Length > 3 ? args[3] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_fromCard", GetLocal(L, "fromCard"));
+        H.SetVar(self, "K2Node_Event_fromCard", GetLocal(L, "fromCard"));
     L_0012:
-        H.SetVar("K2Node_Event_toCard", GetLocal(L, "toCard"));
+        H.SetVar(self, "K2Node_Event_toCard", GetLocal(L, "toCard"));
     L_0024:
-        H.SetVar("K2Node_Event_fromAttack", GetLocal(L, "fromAttack"));
+        H.SetVar(self, "K2Node_Event_fromAttack", GetLocal(L, "fromAttack"));
     L_0036:
-        H.SetVar("K2Node_Event_damage", GetLocal(L, "damage"));
+        H.SetVar(self, "K2Node_Event_damage", GetLocal(L, "damage"));
     L_0048:
         _ = H.Call("ExecuteUbergraph_card_event_hms_talbot", new Val[] { self, Val.Of(469) });
     L_0057:

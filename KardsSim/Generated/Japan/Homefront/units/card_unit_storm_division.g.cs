@@ -51,7 +51,7 @@ public static Val ExecuteUbergraph_card_unit_storm_division(IHost H, Val self, V
     L_0062:
         _ = H.Call("EnumCompareFaction", new Val[] { self, H.GetMember(H.GetMember(self, "_tmp_card"), "faction"), Val.Of(3), Val.Out(GetLocal(L, "CallFunc_EnumCompareFaction_Branches_1"), __v => L["CallFunc_EnumCompareFaction_Branches_1"] = __v) });
     L_0096:
-        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareFaction_Branches_1"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareFaction_Branches_1")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_00B5:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_1")).AsBool()) goto L_0194;
     L_00C3:
@@ -70,7 +70,7 @@ public static Val ExecuteUbergraph_card_unit_storm_division(IHost H, Val self, V
     L_0109:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCardsOnBoard_cards") });
     L_0144:
-        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable_1"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable_1")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_016A:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue_1")).AsBool())
         {
@@ -90,9 +90,9 @@ public static Val ExecuteUbergraph_card_unit_storm_division(IHost H, Val self, V
     L_0194:
         _ = H.Call("IsUnit", new Val[] { H.GetMember(self, "_tmp_card"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt_1"), __v => L["CallFunc_IsUnit_isIt_1"] = __v) });
     L_01BD:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_2"] = Val.Of(Val.Cmp(H.GetMember(self, "side"), H.GetMember(H.GetMember(self, "_tmp_card"), "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_2"] = Val.Of((H.GetMember(self, "side")).AsInt().CompareTo((H.GetMember(H.GetMember(self, "_tmp_card"), "side")).AsInt()) == 0);
     L_01F9:
-        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "_tmp_card"), "cardID"), H.GetMember(self, "cardID")) != 0);
+        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(self, "_tmp_card"), "cardID")).AsInt().CompareTo((H.GetMember(self, "cardID")).AsInt()) != 0);
     L_0235:
         L["CallFunc_BooleanAND_ReturnValue_2"] = Val.Of((GetLocal(L, "CallFunc_NotEqual_IntInt_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_2")).AsBool());
     L_025B:
@@ -146,7 +146,7 @@ public static Val ExecuteUbergraph_card_unit_storm_division(IHost H, Val self, V
     L_0383:
         _ = H.Call("EnumCompareFaction", new Val[] { self, H.GetMember(H.GetMember(self, "_tmp_card"), "faction"), Val.Of(3), Val.Out(GetLocal(L, "CallFunc_EnumCompareFaction_Branches_2"), __v => L["CallFunc_EnumCompareFaction_Branches_2"] = __v) });
     L_03B7:
-        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareFaction_Branches_2"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareFaction_Branches_2")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_03D6:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_2")).AsBool()) goto L_03E5;
     L_03E4:
@@ -161,9 +161,9 @@ public static Val ExecuteUbergraph_card_unit_storm_division(IHost H, Val self, V
     L_03E5:
         _ = H.Call("IsUnit", new Val[] { H.GetMember(self, "_tmp_card"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt_2"), __v => L["CallFunc_IsUnit_isIt_2"] = __v) });
     L_040E:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_3"] = Val.Of(Val.Cmp(H.GetMember(self, "side"), H.GetMember(H.GetMember(self, "_tmp_card"), "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_3"] = Val.Of((H.GetMember(self, "side")).AsInt().CompareTo((H.GetMember(H.GetMember(self, "_tmp_card"), "side")).AsInt()) == 0);
     L_044A:
-        L["CallFunc_NotEqual_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "_tmp_card"), "cardID"), H.GetMember(self, "cardID")) != 0);
+        L["CallFunc_NotEqual_IntInt_ReturnValue_1"] = Val.Of((H.GetMember(H.GetMember(self, "_tmp_card"), "cardID")).AsInt().CompareTo((H.GetMember(self, "cardID")).AsInt()) != 0);
     L_0486:
         L["CallFunc_BooleanAND_ReturnValue_4"] = Val.Of((GetLocal(L, "CallFunc_NotEqual_IntInt_ReturnValue_1")).AsBool() && (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_3")).AsBool());
     L_04AC:
@@ -212,7 +212,7 @@ public static Val ExecuteUbergraph_card_unit_storm_division(IHost H, Val self, V
     L_05A5:
         L["CallFunc_Array_Length_ReturnValue_1"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCardsOnBoard_cards_1") });
     L_05E0:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")).AsInt()) < 0);
     L_0606:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -240,7 +240,7 @@ public static Val ExecuteUbergraph_card_unit_storm_division(IHost H, Val self, V
     L_0691:
         goto L_0630;
     L_0696:
-        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_method_2"), Val.Of(1)) != 0);
+        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_method_2")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_06B5:
         if (!(GetLocal(L, "CallFunc_NotEqual_ByteByte_ReturnValue")).AsBool())
         {
@@ -254,7 +254,7 @@ public static Val ExecuteUbergraph_card_unit_storm_division(IHost H, Val self, V
             }
         }
     L_06BF:
-        H.SetMember(self, "_tmp_card", H.GetVar("K2Node_Event_cardPlayed_1"));
+        H.SetMember(self, "_tmp_card", H.GetVar(self, "K2Node_Event_cardPlayed_1"));
     L_06D2:
         _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
     L_06E5:
@@ -272,7 +272,7 @@ public static Val ExecuteUbergraph_card_unit_storm_division(IHost H, Val self, V
     L_06EF:
         _ = H.Call("EnumCompareFaction", new Val[] { self, H.GetMember(H.GetMember(self, "_tmp_card"), "faction"), Val.Of(3), Val.Out(GetLocal(L, "CallFunc_EnumCompareFaction_Branches"), __v => L["CallFunc_EnumCompareFaction_Branches"] = __v) });
     L_0723:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareFaction_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareFaction_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_0742:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0751;
     L_0750:
@@ -291,7 +291,7 @@ public static Val ExecuteUbergraph_card_unit_storm_division(IHost H, Val self, V
     L_07A3:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt_2")).AsBool() && (GetLocal(L, "CallFunc_IsUnit_isIt")).AsBool());
     L_07C9:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "_tmp_card"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of((H.GetMember(H.GetMember(self, "_tmp_card"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_0805:
         L["CallFunc_BooleanAND_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_1")).AsBool());
     L_082B:
@@ -351,7 +351,7 @@ public static Val ExecuteUbergraph_card_unit_storm_division(IHost H, Val self, V
             }
         }
     L_0925:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_goingToLocation"), Val.Of(8)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_goingToLocation")).AsInt().CompareTo((Val.Of(8)).AsInt()) == 0);
     L_0944:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_0953;
     L_0952:
@@ -364,11 +364,11 @@ public static Val ExecuteUbergraph_card_unit_storm_division(IHost H, Val self, V
             default: goto __halt;
         }
     L_0953:
-        H.SetMember(self, "_tmp_card", H.GetVar("K2Node_Event_cardLeaving"));
+        H.SetMember(self, "_tmp_card", H.GetVar(self, "K2Node_Event_cardLeaving"));
     L_0966:
         _ = H.Call("EnumCompareFaction", new Val[] { self, H.GetMember(H.GetMember(self, "_tmp_card"), "faction"), Val.Of(3), Val.Out(GetLocal(L, "CallFunc_EnumCompareFaction_Branches_3"), __v => L["CallFunc_EnumCompareFaction_Branches_3"] = __v) });
     L_099A:
-        L["K2Node_SwitchEnum_CmpSuccess_3"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareFaction_Branches_3"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_3"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareFaction_Branches_3")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_09B9:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_3")).AsBool()) goto L_09C8;
     L_09C7:
@@ -381,13 +381,13 @@ public static Val ExecuteUbergraph_card_unit_storm_division(IHost H, Val self, V
             default: goto __halt;
         }
     L_09C8:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_4"] = Val.Of(Val.Cmp(H.GetMember(self, "side"), H.GetMember(H.GetMember(self, "_tmp_card"), "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_4"] = Val.Of((H.GetMember(self, "side")).AsInt().CompareTo((H.GetMember(H.GetMember(self, "_tmp_card"), "side")).AsInt()) == 0);
     L_0A04:
         _ = H.Call("getTotalDefense", new Val[] { H.GetMember(self, "_tmp_card"), Val.Out(GetLocal(L, "CallFunc_getTotalDefense_totalDefense"), __v => L["CallFunc_getTotalDefense_totalDefense"] = __v) });
     L_0A2D:
         _ = H.Call("IsLocatedOnBoard", new Val[] { H.GetMember(self, "_tmp_card"), Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt_3"), __v => L["CallFunc_IsLocatedOnBoard_isIt_3"] = __v) });
     L_0A56:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getTotalDefense_totalDefense"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_getTotalDefense_totalDefense")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0A78:
         _ = H.Call("IsUnit", new Val[] { H.GetMember(self, "_tmp_card"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt_3"), __v => L["CallFunc_IsUnit_isIt_3"] = __v) });
     L_0AA1:
@@ -434,7 +434,7 @@ public static Val ExecuteUbergraph_card_unit_storm_division(IHost H, Val self, V
             default: goto __halt;
         }
     L_0BA1:
-        L["CallFunc_NotEqual_ObjectObject_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_cardPlayed"), self) != 0);
+        L["CallFunc_NotEqual_ObjectObject_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar(self, "K2Node_Event_cardPlayed"), self) != 0);
     L_0BBF:
         if (!(GetLocal(L, "CallFunc_NotEqual_ObjectObject_ReturnValue")).AsBool())
         {
@@ -448,7 +448,7 @@ public static Val ExecuteUbergraph_card_unit_storm_division(IHost H, Val self, V
             }
         }
     L_0BC9:
-        H.SetMember(self, "_tmp_card", H.GetVar("K2Node_Event_cardPlayed"));
+        H.SetMember(self, "_tmp_card", H.GetVar(self, "K2Node_Event_cardPlayed"));
     L_0BDC:
         goto L_06D2;
     L_0BE1:
@@ -484,7 +484,7 @@ public static Val OnBeforeOtherCardPlayedFromHand(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_storm_division", new Val[] { self, Val.Of(2977) });
     L_0021:
@@ -504,7 +504,7 @@ public static Val OnEnterPlay(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["method"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_method_1", GetLocal(L, "method"));
+        H.SetVar(self, "K2Node_Event_method_1", GetLocal(L, "method"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_storm_division", new Val[] { self, Val.Of(2238) });
     L_0021:
@@ -525,9 +525,9 @@ public static Val OnLeaveBoardOrOwner(IHost H, Val self, Val[] args)
         L["goingToLocation"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["leavePlayMethod"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_goingToLocation_1", GetLocal(L, "goingToLocation"));
+        H.SetVar(self, "K2Node_Event_goingToLocation_1", GetLocal(L, "goingToLocation"));
     L_0012:
-        H.SetVar("K2Node_Event_leavePlayMethod", GetLocal(L, "leavePlayMethod"));
+        H.SetVar(self, "K2Node_Event_leavePlayMethod", GetLocal(L, "leavePlayMethod"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_storm_division", new Val[] { self, Val.Of(1635) });
     L_0033:
@@ -548,9 +548,9 @@ public static Val OnOtherCardEnterPlay(IHost H, Val self, Val[] args)
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["method"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed_1", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed_1", GetLocal(L, "cardPlayed"));
     L_0012:
-        H.SetVar("K2Node_Event_method_2", GetLocal(L, "method"));
+        H.SetVar(self, "K2Node_Event_method_2", GetLocal(L, "method"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_storm_division", new Val[] { self, Val.Of(1686) });
     L_0033:
@@ -572,11 +572,11 @@ public static Val OnOtherCardLeaveBoardOrOwner(IHost H, Val self, Val[] args)
         L["goingToLocation"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["method"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardLeaving", GetLocal(L, "cardLeaving"));
+        H.SetVar(self, "K2Node_Event_cardLeaving", GetLocal(L, "cardLeaving"));
     L_0012:
-        H.SetVar("K2Node_Event_goingToLocation", GetLocal(L, "goingToLocation"));
+        H.SetVar(self, "K2Node_Event_goingToLocation", GetLocal(L, "goingToLocation"));
     L_0024:
-        H.SetVar("K2Node_Event_method", GetLocal(L, "method"));
+        H.SetVar(self, "K2Node_Event_method", GetLocal(L, "method"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_unit_storm_division", new Val[] { self, Val.Of(2312) });
     L_0045:

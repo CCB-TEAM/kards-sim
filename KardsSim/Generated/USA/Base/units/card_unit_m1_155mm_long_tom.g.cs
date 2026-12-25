@@ -60,7 +60,7 @@ public static Val ExecuteUbergraph_card_unit_m1_155mm_long_tom(IHost H, Val self
     L_0108:
         L["Temp_int_Variable"] = GetLocal(L, "CallFunc_Add_IntInt_ReturnValue");
     L_0123:
-        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Variable"), Val.Of(2)) <= 0);
+        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Variable")).AsInt().CompareTo((Val.Of(2)).AsInt()) <= 0);
     L_0145:
         if (!(GetLocal(L, "CallFunc_LessEqual_IntInt_ReturnValue")).AsBool())
         {
@@ -105,11 +105,11 @@ public static Val OnAfterAttack(IHost H, Val self, Val[] args)
         L["wasShockAttack"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["attackCost"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
+        H.SetVar(self, "K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
     L_0012:
-        H.SetVar("K2Node_Event_wasShockAttack", GetLocal(L, "wasShockAttack"));
+        H.SetVar(self, "K2Node_Event_wasShockAttack", GetLocal(L, "wasShockAttack"));
     L_0024:
-        H.SetVar("K2Node_Event_attackCost", GetLocal(L, "attackCost"));
+        H.SetVar(self, "K2Node_Event_attackCost", GetLocal(L, "attackCost"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_unit_m1_155mm_long_tom", new Val[] { self, Val.Of(340) });
     L_0045:

@@ -28,13 +28,13 @@ public static Val ExecuteUbergraph_card_event_hms_hermes(IHost H, Val self, Val[
         var __ret = Val.Nothing;
         L["EntryPoint"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        __ef.Push(524);
+        __ef.Push(525);
     L_0005:
         switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
         {
             case 154: goto L_009A;
-            case 519: goto L_0207;
-            case 524: goto L_020C;
+            case 520: goto L_0208;
+            case 525: goto L_020D;
             default: goto __halt;
         }
     L_000F:
@@ -52,7 +52,7 @@ public static Val ExecuteUbergraph_card_event_hms_hermes(IHost H, Val self, Val[
         switch (__ef.Pop())
         {
             case 154: goto L_009A;
-            case 524: goto L_020C;
+            case 525: goto L_020D;
             default: goto __halt;
         }
     L_009A:
@@ -64,7 +64,7 @@ public static Val ExecuteUbergraph_card_event_hms_hermes(IHost H, Val self, Val[
             switch (__ef.Pop())
             {
                 case 154: goto L_009A;
-                case 524: goto L_020C;
+                case 525: goto L_020D;
                 default: goto __halt;
             }
         }
@@ -73,7 +73,7 @@ public static Val ExecuteUbergraph_card_event_hms_hermes(IHost H, Val self, Val[
     L_00EB:
         L["Temp_int_Variable"] = GetLocal(L, "CallFunc_Add_IntInt_ReturnValue");
     L_0106:
-        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Variable"), Val.Of(4)) <= 0);
+        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Variable")).AsInt().CompareTo((Val.Of(4)).AsInt()) <= 0);
     L_0128:
         L["CallFunc_Not_PreBool_ReturnValue"] = H.Call("Not_PreBool", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "Temp_bool_Variable") });
     L_0145:
@@ -85,43 +85,43 @@ public static Val ExecuteUbergraph_card_event_hms_hermes(IHost H, Val self, Val[
             switch (__ef.Pop())
             {
                 case 154: goto L_009A;
-                case 524: goto L_020C;
+                case 525: goto L_020D;
                 default: goto __halt;
             }
         }
     L_0175:
         goto L_000F;
     L_017A:
-        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, Val.Name("card_unit_swordfish"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID"] = __v) });
-    L_01DA:
+        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, Val.Name("card_unit_swordfish"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID"] = __v), Val.True });
+    L_01DB:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
             case 154: goto L_009A;
-            case 524: goto L_020C;
+            case 525: goto L_020D;
             default: goto __halt;
         }
-    L_01DB:
+    L_01DC:
         L["Temp_int_Variable"] = Val.Of(0);
-    L_01F2:
+    L_01F3:
         goto L_0106;
-    L_01F7:
+    L_01F8:
         L["Temp_bool_Variable"] = Val.False;
-    L_0202:
-        goto L_01DB;
-    L_0207:
-        goto L_01F7;
-    L_020C:
+    L_0203:
+        goto L_01DC;
+    L_0208:
+        goto L_01F8;
+    L_020D:
         goto __halt;
-    L_020E:
+    L_020F:
         goto __halt;
     __halt:
         return __ret;
     __dispatch:
         switch ((int)L["EntryPoint"].AsInt())
         {
-            case 519: // OnPlayedFromHand
-                goto L_0207;
+            case 520: // OnPlayedFromHand
+                goto L_0208;
             default:
                 goto __halt;
         }
@@ -135,13 +135,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
-        _ = H.Call("ExecuteUbergraph_card_event_hms_hermes", new Val[] { self, Val.Of(519) });
-    L_0021:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
+        _ = H.Call("ExecuteUbergraph_card_event_hms_hermes", new Val[] { self, Val.Of(520) });
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

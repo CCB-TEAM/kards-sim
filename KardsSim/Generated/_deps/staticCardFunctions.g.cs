@@ -31,45 +31,45 @@ public static Val Get_GoldEmblem(IHost H, Val self, Val[] args)
         var __out_NewParam1 = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["NewParam1"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetStaticFaction", new Val[] { self, GetLocal(L, "CardName"), Val.Out(__v => L["CallFunc_GetStaticFaction_faction"] = __v) });
+        _ = H.Call("GetStaticFaction", new Val[] { self, GetLocal(L, "CardName"), Val.Out(GetLocal(L, "CallFunc_GetStaticFaction_faction"), __v => L["CallFunc_GetStaticFaction_faction"] = __v) });
     L_001C:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_003B:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_01E3;
     L_0049:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(2)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_0068:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_01FB;
     L_0076:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(3)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_0095:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0213;
     L_00A3:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(4)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_00C2:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_022B;
     L_00D0:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(5)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_00EF:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0243;
     L_00FD:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(6)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(6)).AsInt()) != 0);
     L_011C:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_025B;
     L_012A:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(7)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(7)).AsInt()) != 0);
     L_0149:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0273;
     L_0157:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(8)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(8)).AsInt()) != 0);
     L_0176:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_028B;
     L_0184:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(9)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(9)).AsInt()) != 0);
     L_01A3:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02A3;
     L_01B1:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(10)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(10)).AsInt()) != 0);
     L_01D0:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02BB;
     L_01DE:
@@ -133,37 +133,37 @@ public static Val GetCardFactionPrimaryColor(IHost H, Val self, Val[] args)
         var __out_factionColor = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["factionColor"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetStaticFaction", new Val[] { self, GetLocal(L, "cardName"), Val.Out(__v => L["CallFunc_GetStaticFaction_faction"] = __v) });
+        _ = H.Call("GetStaticFaction", new Val[] { self, GetLocal(L, "cardName"), Val.Out(GetLocal(L, "CallFunc_GetStaticFaction_faction"), __v => L["CallFunc_GetStaticFaction_faction"] = __v) });
     L_001C:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_003B:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0189;
     L_0049:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_0068:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_01C2;
     L_0076:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(2)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_0095:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_01FB;
     L_00A3:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(3)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_00C2:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0234;
     L_00D0:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(4)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_00EF:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_026D;
     L_00FD:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(5)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_011C:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02A6;
     L_012A:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(6)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(6)).AsInt()) != 0);
     L_0149:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02DF;
     L_0157:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(7)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(7)).AsInt()) != 0);
     L_0176:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0318;
     L_0184:
@@ -219,53 +219,53 @@ public static Val GetCardTypeIconAsTexture(IHost H, Val self, Val[] args)
         var __out_texture = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["texture"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetStaticType", new Val[] { self, GetLocal(L, "cardName"), Val.Out(__v => L["CallFunc_GetStaticType_type"] = __v) });
+        _ = H.Call("GetStaticType", new Val[] { self, GetLocal(L, "cardName"), Val.Out(GetLocal(L, "CallFunc_GetStaticType_type"), __v => L["CallFunc_GetStaticType_type"] = __v) });
     L_001C:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_003B:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_023D;
     L_0049:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_0068:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_023D;
     L_0076:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(2)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_0095:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_024D;
     L_00A3:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(3)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_00C2:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0265;
     L_00D0:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(4)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_00EF:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_027D;
     L_00FD:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(5)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_011C:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0295;
     L_012A:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(6)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(6)).AsInt()) != 0);
     L_0149:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02AD;
     L_0157:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(7)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(7)).AsInt()) != 0);
     L_0176:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02C5;
     L_0184:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(8)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(8)).AsInt()) != 0);
     L_01A3:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02DD;
     L_01B1:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(9)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(9)).AsInt()) != 0);
     L_01D0:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02F5;
     L_01DE:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(10)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(10)).AsInt()) != 0);
     L_01FD:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_030D;
     L_020B:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(11)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(11)).AsInt()) != 0);
     L_022A:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0325;
     L_0238:
@@ -333,9 +333,9 @@ public static Val GetExileFactionIconAsTexture(IHost H, Val self, Val[] args)
         var __out_Texture = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["Texture"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetStaticExileFaction", new Val[] { self, GetLocal(L, "cardName"), Val.Out(__v => L["CallFunc_GetStaticExileFaction_exileFaction"] = __v) });
+        _ = H.Call("GetStaticExileFaction", new Val[] { self, GetLocal(L, "cardName"), Val.Out(GetLocal(L, "CallFunc_GetStaticExileFaction_exileFaction"), __v => L["CallFunc_GetStaticExileFaction_exileFaction"] = __v) });
     L_001C:
-        _ = H.Call("GetFactionIcon_256_Color", new Val[] { Val.Ref("FactionFunctions"), GetLocal(L, "CallFunc_GetStaticExileFaction_exileFaction"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetFactionIcon_256_Color_OutSoftTexRef"] = __v) });
+        _ = H.Call("GetFactionIcon_256_Color", new Val[] { Val.Ref("FactionFunctions"), GetLocal(L, "CallFunc_GetStaticExileFaction_exileFaction"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetFactionIcon_256_Color_OutSoftTexRef"), __v => L["CallFunc_GetFactionIcon_256_Color_OutSoftTexRef"] = __v) });
     L_005B:
         L["CallFunc_Conv_SoftObjectReferenceToObject_ReturnValue"] = H.Call("Conv_SoftObjectReferenceToObject", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "CallFunc_GetFactionIcon_256_Color_OutSoftTexRef") });
     L_0078:
@@ -365,53 +365,53 @@ public static Val GetFactionIconAsMaterial(IHost H, Val self, Val[] args)
         var __out_material = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["material"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetStaticType", new Val[] { self, GetLocal(L, "cardName"), Val.Out(__v => L["CallFunc_GetStaticType_type"] = __v) });
+        _ = H.Call("GetStaticType", new Val[] { self, GetLocal(L, "cardName"), Val.Out(GetLocal(L, "CallFunc_GetStaticType_type"), __v => L["CallFunc_GetStaticType_type"] = __v) });
     L_001C:
-        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_003B:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_2")).AsBool()) goto L_023D;
     L_0049:
-        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_0068:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_2")).AsBool()) goto L_0255;
     L_0076:
-        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(2)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_0095:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_2")).AsBool()) goto L_0255;
     L_00A3:
-        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(3)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_00C2:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_2")).AsBool()) goto L_0255;
     L_00D0:
-        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(4)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_00EF:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_2")).AsBool()) goto L_03B4;
     L_00FD:
-        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(5)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_011C:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_2")).AsBool()) goto L_03B4;
     L_012A:
-        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(6)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(6)).AsInt()) != 0);
     L_0149:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_2")).AsBool()) goto L_0255;
     L_0157:
-        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(7)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(7)).AsInt()) != 0);
     L_0176:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_2")).AsBool()) goto L_0255;
     L_0184:
-        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(8)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(8)).AsInt()) != 0);
     L_01A3:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_2")).AsBool()) goto L_0255;
     L_01B1:
-        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(9)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(9)).AsInt()) != 0);
     L_01D0:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_2")).AsBool()) goto L_0255;
     L_01DE:
-        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(10)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(10)).AsInt()) != 0);
     L_01FD:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_2")).AsBool()) goto L_0255;
     L_020B:
-        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(11)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(11)).AsInt()) != 0);
     L_022A:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_2")).AsBool()) goto L_0255;
     L_0238:
@@ -421,29 +421,29 @@ public static Val GetFactionIconAsMaterial(IHost H, Val self, Val[] args)
     L_0250:
         goto L_05B6;
     L_0255:
-        _ = H.Call("GetStaticFaction", new Val[] { self, GetLocal(L, "cardName"), Val.Out(__v => L["CallFunc_GetStaticFaction_faction"] = __v) });
+        _ = H.Call("GetStaticFaction", new Val[] { self, GetLocal(L, "cardName"), Val.Out(GetLocal(L, "CallFunc_GetStaticFaction_faction"), __v => L["CallFunc_GetStaticFaction_faction"] = __v) });
     L_0271:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_0290:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_023D;
     L_029E:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_02BD:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_039C;
     L_02CB:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(2)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_02EA:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0384;
     L_02F8:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(3)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_0317:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_052B;
     L_0325:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(4)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_0344:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0543;
     L_0352:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction"), Val.Of(5)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_0371:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_055B;
     L_037F:
@@ -457,29 +457,29 @@ public static Val GetFactionIconAsMaterial(IHost H, Val self, Val[] args)
     L_03AF:
         goto L_05B6;
     L_03B4:
-        _ = H.Call("GetStaticFaction", new Val[] { self, GetLocal(L, "cardName"), Val.Out(__v => L["CallFunc_GetStaticFaction_faction_1"] = __v) });
+        _ = H.Call("GetStaticFaction", new Val[] { self, GetLocal(L, "cardName"), Val.Out(GetLocal(L, "CallFunc_GetStaticFaction_faction_1"), __v => L["CallFunc_GetStaticFaction_faction_1"] = __v) });
     L_03D0:
-        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction_1"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction_1")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_03EF:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_1")).AsBool()) goto L_0513;
     L_03FD:
-        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction_1"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction_1")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_041C:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_1")).AsBool()) goto L_04FB;
     L_042A:
-        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction_1"), Val.Of(2)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction_1")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_0449:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_1")).AsBool()) goto L_04E3;
     L_0457:
-        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction_1"), Val.Of(3)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction_1")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_0476:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_1")).AsBool()) goto L_0573;
     L_0484:
-        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction_1"), Val.Of(4)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction_1")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_04A3:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_1")).AsBool()) goto L_058B;
     L_04B1:
-        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticFaction_faction_1"), Val.Of(5)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of((GetLocal(L, "CallFunc_GetStaticFaction_faction_1")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_04D0:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_1")).AsBool()) goto L_05A3;
     L_04DE:
@@ -539,15 +539,15 @@ public static Val GetFactionIconAsTexture(IHost H, Val self, Val[] args)
         var __out_OutSoftTexture2 = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["OutSoftTexture2"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetStaticType", new Val[] { self, GetLocal(L, "cardName"), Val.Out(__v => L["CallFunc_GetStaticType_type"] = __v) });
+        _ = H.Call("GetStaticType", new Val[] { self, GetLocal(L, "cardName"), Val.Out(GetLocal(L, "CallFunc_GetStaticType_type"), __v => L["CallFunc_GetStaticType_type"] = __v) });
     L_001C:
-        _ = H.Call("EnumCompareType", new Val[] { self, GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(12), Val.Out(__v => L["CallFunc_EnumCompareType_Branches"] = __v) });
+        _ = H.Call("EnumCompareType", new Val[] { self, GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(12), Val.Out(GetLocal(L, "CallFunc_EnumCompareType_Branches"), __v => L["CallFunc_EnumCompareType_Branches"] = __v) });
     L_003A:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareType_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareType_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_0059:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0099;
     L_0067:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareType_Branches"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareType_Branches")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_0086:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_00E4;
     L_0094:
@@ -557,53 +557,53 @@ public static Val GetFactionIconAsTexture(IHost H, Val self, Val[] args)
     L_00DF:
         goto L_0382;
     L_00E4:
-        _ = H.Call("GetStaticType", new Val[] { self, GetLocal(L, "cardName"), Val.Out(__v => L["CallFunc_GetStaticType_type_1"] = __v) });
+        _ = H.Call("GetStaticType", new Val[] { self, GetLocal(L, "cardName"), Val.Out(GetLocal(L, "CallFunc_GetStaticType_type_1"), __v => L["CallFunc_GetStaticType_type_1"] = __v) });
     L_0100:
-        _ = H.Call("EnumCompareType", new Val[] { self, GetLocal(L, "CallFunc_GetStaticType_type_1"), Val.Of(4), Val.Out(__v => L["CallFunc_EnumCompareType_Branches_1"] = __v) });
+        _ = H.Call("EnumCompareType", new Val[] { self, GetLocal(L, "CallFunc_GetStaticType_type_1"), Val.Of(4), Val.Out(GetLocal(L, "CallFunc_EnumCompareType_Branches_1"), __v => L["CallFunc_EnumCompareType_Branches_1"] = __v) });
     L_011E:
-        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareType_Branches_1"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareType_Branches_1")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_013D:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_1")).AsBool()) goto L_0291;
     L_014B:
-        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareType_Branches_1"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_1"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareType_Branches_1")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_016A:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_1")).AsBool()) goto L_017D;
     L_0178:
         goto L_0382;
     L_017D:
-        _ = H.Call("GetStaticType", new Val[] { self, GetLocal(L, "cardName"), Val.Out(__v => L["CallFunc_GetStaticType_type_2"] = __v) });
+        _ = H.Call("GetStaticType", new Val[] { self, GetLocal(L, "cardName"), Val.Out(GetLocal(L, "CallFunc_GetStaticType_type_2"), __v => L["CallFunc_GetStaticType_type_2"] = __v) });
     L_0199:
-        _ = H.Call("EnumCompareType", new Val[] { self, GetLocal(L, "CallFunc_GetStaticType_type_2"), Val.Of(5), Val.Out(__v => L["CallFunc_EnumCompareType_Branches_2"] = __v) });
+        _ = H.Call("EnumCompareType", new Val[] { self, GetLocal(L, "CallFunc_GetStaticType_type_2"), Val.Of(5), Val.Out(GetLocal(L, "CallFunc_EnumCompareType_Branches_2"), __v => L["CallFunc_EnumCompareType_Branches_2"] = __v) });
     L_01B7:
-        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareType_Branches_2"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareType_Branches_2")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_01D6:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_2")).AsBool()) goto L_0216;
     L_01E4:
-        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareType_Branches_2"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess_2"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareType_Branches_2")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_0203:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess_2")).AsBool()) goto L_030C;
     L_0211:
         goto L_0382;
     L_0216:
-        _ = H.Call("GetStaticFaction", new Val[] { self, GetLocal(L, "cardName"), Val.Out(__v => L["CallFunc_GetStaticFaction_faction_1"] = __v) });
+        _ = H.Call("GetStaticFaction", new Val[] { self, GetLocal(L, "cardName"), Val.Out(GetLocal(L, "CallFunc_GetStaticFaction_faction_1"), __v => L["CallFunc_GetStaticFaction_faction_1"] = __v) });
     L_0232:
-        _ = H.Call("Get Faction Icon 256 Air", new Val[] { Val.Ref("FactionFunctions"), GetLocal(L, "CallFunc_GetStaticFaction_faction_1"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Faction_Icon_256_Air_OutSoftTexRef"] = __v) });
+        _ = H.Call("Get Faction Icon 256 Air", new Val[] { Val.Ref("FactionFunctions"), GetLocal(L, "CallFunc_GetStaticFaction_faction_1"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Faction_Icon_256_Air_OutSoftTexRef"), __v => L["CallFunc_Get_Faction_Icon_256_Air_OutSoftTexRef"] = __v) });
     L_0271:
         L["OutSoftTexture2"] = GetLocal(L, "CallFunc_Get_Faction_Icon_256_Air_OutSoftTexRef");
     L_028C:
         goto L_0382;
     L_0291:
-        _ = H.Call("GetStaticFaction", new Val[] { self, GetLocal(L, "cardName"), Val.Out(__v => L["CallFunc_GetStaticFaction_faction_2"] = __v) });
+        _ = H.Call("GetStaticFaction", new Val[] { self, GetLocal(L, "cardName"), Val.Out(GetLocal(L, "CallFunc_GetStaticFaction_faction_2"), __v => L["CallFunc_GetStaticFaction_faction_2"] = __v) });
     L_02AD:
-        _ = H.Call("Get Faction Icon 256 Air", new Val[] { Val.Ref("FactionFunctions"), GetLocal(L, "CallFunc_GetStaticFaction_faction_2"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Faction_Icon_256_Air_OutSoftTexRef_1"] = __v) });
+        _ = H.Call("Get Faction Icon 256 Air", new Val[] { Val.Ref("FactionFunctions"), GetLocal(L, "CallFunc_GetStaticFaction_faction_2"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Faction_Icon_256_Air_OutSoftTexRef_1"), __v => L["CallFunc_Get_Faction_Icon_256_Air_OutSoftTexRef_1"] = __v) });
     L_02EC:
         L["OutSoftTexture2"] = GetLocal(L, "CallFunc_Get_Faction_Icon_256_Air_OutSoftTexRef_1");
     L_0307:
         goto L_0382;
     L_030C:
-        _ = H.Call("GetStaticFaction", new Val[] { self, GetLocal(L, "cardName"), Val.Out(__v => L["CallFunc_GetStaticFaction_faction"] = __v) });
+        _ = H.Call("GetStaticFaction", new Val[] { self, GetLocal(L, "cardName"), Val.Out(GetLocal(L, "CallFunc_GetStaticFaction_faction"), __v => L["CallFunc_GetStaticFaction_faction"] = __v) });
     L_0328:
-        _ = H.Call("GetFactionIcon_256_Color", new Val[] { Val.Ref("FactionFunctions"), GetLocal(L, "CallFunc_GetStaticFaction_faction"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetFactionIcon_256_Color_OutSoftTexRef"] = __v) });
+        _ = H.Call("GetFactionIcon_256_Color", new Val[] { Val.Ref("FactionFunctions"), GetLocal(L, "CallFunc_GetStaticFaction_faction"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetFactionIcon_256_Color_OutSoftTexRef"), __v => L["CallFunc_GetFactionIcon_256_Color_OutSoftTexRef"] = __v) });
     L_0367:
         L["OutSoftTexture2"] = GetLocal(L, "CallFunc_GetFactionIcon_256_Color_OutSoftTexRef");
     L_0382:
@@ -630,13 +630,13 @@ public static Val GetFactionIconTexture(IHost H, Val self, Val[] args)
     L_0000:
         if (!(GetLocal(L, "airUnitIcon")).AsBool()) goto L_006D;
     L_000E:
-        _ = H.Call("Get Faction Icon 256 Air", new Val[] { Val.Ref("FactionFunctions"), GetLocal(L, "faction"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Faction_Icon_256_Air_OutSoftTexRef"] = __v) });
+        _ = H.Call("Get Faction Icon 256 Air", new Val[] { Val.Ref("FactionFunctions"), GetLocal(L, "faction"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Faction_Icon_256_Air_OutSoftTexRef"), __v => L["CallFunc_Get_Faction_Icon_256_Air_OutSoftTexRef"] = __v) });
     L_004D:
         L["OutSoftTexRef"] = GetLocal(L, "CallFunc_Get_Faction_Icon_256_Air_OutSoftTexRef");
     L_0068:
         goto L_00C7;
     L_006D:
-        _ = H.Call("GetFactionIcon_256_Color", new Val[] { Val.Ref("FactionFunctions"), GetLocal(L, "faction"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetFactionIcon_256_Color_OutSoftTexRef"] = __v) });
+        _ = H.Call("GetFactionIcon_256_Color", new Val[] { Val.Ref("FactionFunctions"), GetLocal(L, "faction"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetFactionIcon_256_Color_OutSoftTexRef"), __v => L["CallFunc_GetFactionIcon_256_Color_OutSoftTexRef"] = __v) });
     L_00AC:
         L["OutSoftTexRef"] = GetLocal(L, "CallFunc_GetFactionIcon_256_Color_OutSoftTexRef");
     L_00C7:
@@ -660,53 +660,53 @@ public static Val GetTypeIcon(IHost H, Val self, Val[] args)
         var __out_material = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["material"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetStaticType", new Val[] { self, GetLocal(L, "cardName"), Val.Out(__v => L["CallFunc_GetStaticType_type"] = __v) });
+        _ = H.Call("GetStaticType", new Val[] { self, GetLocal(L, "cardName"), Val.Out(GetLocal(L, "CallFunc_GetStaticType_type"), __v => L["CallFunc_GetStaticType_type"] = __v) });
     L_001C:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_003B:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_023D;
     L_0049:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_0068:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_023D;
     L_0076:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(2)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_0095:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0255;
     L_00A3:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(3)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_00C2:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_026D;
     L_00D0:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(4)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_00EF:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0285;
     L_00FD:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(5)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_011C:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_029D;
     L_012A:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(6)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(6)).AsInt()) != 0);
     L_0149:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02B5;
     L_0157:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(7)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(7)).AsInt()) != 0);
     L_0176:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02CD;
     L_0184:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(8)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(8)).AsInt()) != 0);
     L_01A3:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02E5;
     L_01B1:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(9)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(9)).AsInt()) != 0);
     L_01D0:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02FD;
     L_01DE:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(10)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(10)).AsInt()) != 0);
     L_01FD:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0315;
     L_020B:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(11)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(11)).AsInt()) != 0);
     L_022A:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_032D;
     L_0238:
@@ -774,53 +774,53 @@ public static Val GetTypeIconAsTexture(IHost H, Val self, Val[] args)
         var __out_texture = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["texture"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetStaticType", new Val[] { self, GetLocal(L, "cardName"), Val.Out(__v => L["CallFunc_GetStaticType_type"] = __v) });
+        _ = H.Call("GetStaticType", new Val[] { self, GetLocal(L, "cardName"), Val.Out(GetLocal(L, "CallFunc_GetStaticType_type"), __v => L["CallFunc_GetStaticType_type"] = __v) });
     L_001C:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_003B:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_023D;
     L_0049:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_0068:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_023D;
     L_0076:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(2)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_0095:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_024D;
     L_00A3:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(3)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_00C2:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0265;
     L_00D0:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(4)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_00EF:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_027D;
     L_00FD:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(5)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_011C:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0295;
     L_012A:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(6)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(6)).AsInt()) != 0);
     L_0149:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02AD;
     L_0157:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(7)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(7)).AsInt()) != 0);
     L_0176:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02C5;
     L_0184:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(8)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(8)).AsInt()) != 0);
     L_01A3:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02DD;
     L_01B1:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(9)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(9)).AsInt()) != 0);
     L_01D0:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02F5;
     L_01DE:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(10)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(10)).AsInt()) != 0);
     L_01FD:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_030D;
     L_020B:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetStaticType_type"), Val.Of(11)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_GetStaticType_type")).AsInt().CompareTo((Val.Of(11)).AsInt()) != 0);
     L_022A:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0325;
     L_0238:

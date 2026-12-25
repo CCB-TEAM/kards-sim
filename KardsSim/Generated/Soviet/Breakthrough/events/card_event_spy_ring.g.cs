@@ -48,7 +48,7 @@ public static Val ExecuteUbergraph_card_event_spy_ring(IHost H, Val self, Val[] 
             default: goto __halt;
         }
     L_002F:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "randNumber"), Val.Of(4)) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(self, "randNumber")).AsInt().CompareTo((Val.Of(4)).AsInt()) == 0);
     L_0051:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool())
         {
@@ -71,7 +71,7 @@ public static Val ExecuteUbergraph_card_event_spy_ring(IHost H, Val self, Val[] 
             default: goto __halt;
         }
     L_007B:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(self, "randNumber"), Val.Of(3)) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue_1"] = Val.Of((H.GetMember(self, "randNumber")).AsInt().CompareTo((Val.Of(3)).AsInt()) == 0);
     L_009D:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue_1")).AsBool()) goto L_002F;
     L_00AB:
@@ -85,7 +85,7 @@ public static Val ExecuteUbergraph_card_event_spy_ring(IHost H, Val self, Val[] 
             default: goto __halt;
         }
     L_00CB:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue_2"] = Val.Of(Val.Cmp(H.GetMember(self, "randNumber"), Val.Of(2)) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue_2"] = Val.Of((H.GetMember(self, "randNumber")).AsInt().CompareTo((Val.Of(2)).AsInt()) == 0);
     L_00ED:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue_2")).AsBool()) goto L_007B;
     L_00FB:
@@ -99,7 +99,7 @@ public static Val ExecuteUbergraph_card_event_spy_ring(IHost H, Val self, Val[] 
             default: goto __halt;
         }
     L_011B:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue_3"] = Val.Of(Val.Cmp(H.GetMember(self, "randNumber"), Val.Of(1)) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue_3"] = Val.Of((H.GetMember(self, "randNumber")).AsInt().CompareTo((Val.Of(1)).AsInt()) == 0);
     L_013D:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue_3")).AsBool()) goto L_00CB;
     L_014B:
@@ -115,7 +115,7 @@ public static Val ExecuteUbergraph_card_event_spy_ring(IHost H, Val self, Val[] 
     L_016B:
         __ef.Push(421);
     L_0170:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue_4"] = Val.Of(Val.Cmp(H.GetMember(self, "randNumber"), Val.Of(0)) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue_4"] = Val.Of((H.GetMember(self, "randNumber")).AsInt().CompareTo((Val.Of(0)).AsInt()) == 0);
     L_0192:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue_4")).AsBool()) goto L_011B;
     L_01A0:
@@ -162,13 +162,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_spy_ring", new Val[] { self, Val.Of(597) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

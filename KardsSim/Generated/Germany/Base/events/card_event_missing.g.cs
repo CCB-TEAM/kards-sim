@@ -34,17 +34,17 @@ public static Val ExecuteUbergraph_card_event_missing(IHost H, Val self, Val[] a
             default: goto __halt;
         }
     L_000A:
-        _ = H.Call("IsLocatedOnBoard", new Val[] { H.GetVar("K2Node_Event_cardMoved"), Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
+        _ = H.Call("IsLocatedOnBoard", new Val[] { H.GetVar(self, "K2Node_Event_cardMoved"), Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
     L_0033:
-        _ = H.Call("ShouldGotchaTrigger", new Val[] { self, H.GetVar("K2Node_Event_cardMoved"), Val.Out(GetLocal(L, "CallFunc_ShouldGotchaTrigger_shouldIt"), __v => L["CallFunc_ShouldGotchaTrigger_shouldIt"] = __v) });
+        _ = H.Call("ShouldGotchaTrigger", new Val[] { self, H.GetVar(self, "K2Node_Event_cardMoved"), Val.Out(GetLocal(L, "CallFunc_ShouldGotchaTrigger_shouldIt"), __v => L["CallFunc_ShouldGotchaTrigger_shouldIt"] = __v) });
     L_004F:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_ShouldGotchaTrigger_shouldIt")).AsBool() && (GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool());
     L_0075:
         if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool()) goto L_0100;
     L_0083:
-        _ = H.Call("GotchaTriggered", new Val[] { H.GetMember(self, "cardFunction"), self, H.GetMember(H.GetVar("K2Node_Event_cardMoved"), "cardID"), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_GotchaTriggered_qqq"), __v => L["CallFunc_GotchaTriggered_qqq"] = __v) });
+        _ = H.Call("GotchaTriggered", new Val[] { H.GetMember(self, "cardFunction"), self, H.GetMember(H.GetVar(self, "K2Node_Event_cardMoved"), "cardID"), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_GotchaTriggered_qqq"), __v => L["CallFunc_GotchaTriggered_qqq"] = __v) });
     L_00D2:
-        _ = H.Call("DestroyCard", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar("K2Node_Event_cardMoved"), self });
+        _ = H.Call("DestroyCard", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar(self, "K2Node_Event_cardMoved"), self });
     L_0100:
         goto __halt;
     L_0102:
@@ -72,11 +72,11 @@ public static Val OnOtherCardMoveToFrontline(IHost H, Val self, Val[] args)
         L["ForceMove"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["moveCost"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardMoved", GetLocal(L, "cardMoved"));
+        H.SetVar(self, "K2Node_Event_cardMoved", GetLocal(L, "cardMoved"));
     L_0012:
-        H.SetVar("K2Node_Event_ForceMove", GetLocal(L, "ForceMove"));
+        H.SetVar(self, "K2Node_Event_ForceMove", GetLocal(L, "ForceMove"));
     L_0024:
-        H.SetVar("K2Node_Event_moveCost", GetLocal(L, "moveCost"));
+        H.SetVar(self, "K2Node_Event_moveCost", GetLocal(L, "moveCost"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_event_missing", new Val[] { self, Val.Of(10) });
     L_0045:

@@ -59,7 +59,7 @@ public static Val ExecuteUbergraph_card_unit_thunder_division(IHost H, Val self,
             }
         }
     L_0089:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "tempCard"), "cardID"), H.GetMember(self, "cardID")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(self, "tempCard"), "cardID")).AsInt().CompareTo((H.GetMember(self, "cardID")).AsInt()) == 0);
     L_00C5:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_01B4;
     L_00D3:
@@ -77,7 +77,7 @@ public static Val ExecuteUbergraph_card_unit_thunder_division(IHost H, Val self,
     L_0119:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCardsOnBoardBySide_cards") });
     L_0154:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_017A:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_01A8;
     L_0188:
@@ -130,7 +130,7 @@ public static Val ExecuteUbergraph_card_unit_thunder_division(IHost H, Val self,
             }
         }
     L_026F:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetVar("K2Node_Event_intelCard"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetVar(self, "K2Node_Event_intelCard"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_02AB:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool())
         {
@@ -151,7 +151,7 @@ public static Val ExecuteUbergraph_card_unit_thunder_division(IHost H, Val self,
     L_031B:
         goto L_0119;
     L_0320:
-        L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetVar("K2Node_Event_intelCard") });
+        L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetVar(self, "K2Node_Event_intelCard") });
     L_033D:
         if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool())
         {
@@ -234,7 +234,7 @@ public static Val OnEndOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_thunder_division", new Val[] { self, Val.Of(844) });
     L_0021:
@@ -255,9 +255,9 @@ public static Val OnIntelTriggered(IHost H, Val self, Val[] args)
         L["intelCard"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["intelValue"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_intelCard", GetLocal(L, "intelCard"));
+        H.SetVar(self, "K2Node_Event_intelCard", GetLocal(L, "intelCard"));
     L_0012:
-        H.SetVar("K2Node_Event_intelValue", GetLocal(L, "intelValue"));
+        H.SetVar(self, "K2Node_Event_intelValue", GetLocal(L, "intelValue"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_thunder_division", new Val[] { self, Val.Of(800) });
     L_0033:

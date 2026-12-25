@@ -40,7 +40,7 @@ public static Val ExecuteUbergraph_card_unit_173rd_guard_rifles(IHost H, Val sel
     L_002B:
         _ = H.Call("GetLocationCardBySide", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(GetLocal(L, "CallFunc_GetLocationCardBySide_card"), __v => L["CallFunc_GetLocationCardBySide_card"] = __v), Val.Out(GetLocal(L, "CallFunc_GetLocationCardBySide_locationCardID"), __v => L["CallFunc_GetLocationCardBySide_locationCardID"] = __v), H.GetMember(self, "side") });
     L_006A:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetVar("K2Node_Event_toCard"), "cardID"), GetLocal(L, "CallFunc_GetLocationCardBySide_locationCardID")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(H.GetVar(self, "K2Node_Event_toCard"), "cardID")).AsInt().CompareTo((GetLocal(L, "CallFunc_GetLocationCardBySide_locationCardID")).AsInt()) == 0);
     L_00A6:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_00FD;
     L_00B4:
@@ -77,13 +77,13 @@ public static Val OnOtherCardReceiveDamage(IHost H, Val self, Val[] args)
         L["fromAttack"] = args.Length > 2 ? args[2] : Val.Nothing;
         L["damage"] = args.Length > 3 ? args[3] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_fromCard", GetLocal(L, "fromCard"));
+        H.SetVar(self, "K2Node_Event_fromCard", GetLocal(L, "fromCard"));
     L_0012:
-        H.SetVar("K2Node_Event_toCard", GetLocal(L, "toCard"));
+        H.SetVar(self, "K2Node_Event_toCard", GetLocal(L, "toCard"));
     L_0024:
-        H.SetVar("K2Node_Event_fromAttack", GetLocal(L, "fromAttack"));
+        H.SetVar(self, "K2Node_Event_fromAttack", GetLocal(L, "fromAttack"));
     L_0036:
-        H.SetVar("K2Node_Event_damage", GetLocal(L, "damage"));
+        H.SetVar(self, "K2Node_Event_damage", GetLocal(L, "damage"));
     L_0048:
         _ = H.Call("ExecuteUbergraph_card_unit_173rd_guard_rifles", new Val[] { self, Val.Of(248) });
     L_0057:

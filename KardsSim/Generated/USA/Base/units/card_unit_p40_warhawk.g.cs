@@ -33,24 +33,28 @@ public static Val OnCardDealDamage_ModifyDamageDealt(IHost H, Val self, Val[] ar
         var __out_newDamage = args.Length > 4 ? args[4].As<Action<Val>>() : null;
         L["newDamage"] = args.Length > 4 ? args[4].In : Val.Nothing;
     L_0000:
-        _ = H.Call("IsGroundUnit", new Val[] { GetLocal(L, "toCard"), Val.Out(GetLocal(L, "CallFunc_IsGroundUnit_isIt"), __v => L["CallFunc_IsGroundUnit_isIt"] = __v) });
-    L_0029:
         L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "fromAttack")).AsBool() || (GetLocal(L, "fromFight")).AsBool());
-    L_004F:
-        L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsGroundUnit_isIt")).AsBool() && (GetLocal(L, "CallFunc_BooleanOR_ReturnValue")).AsBool());
-    L_0075:
-        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool()) goto L_00CD;
-    L_0083:
+    L_0026:
+        if (!(GetLocal(L, "CallFunc_BooleanOR_ReturnValue")).AsBool()) goto L_0104;
+    L_0034:
+        _ = H.Call("IsGroundUnit", new Val[] { GetLocal(L, "toCard"), Val.Out(GetLocal(L, "CallFunc_IsGroundUnit_isIt"), __v => L["CallFunc_IsGroundUnit_isIt"] = __v) });
+    L_005D:
+        _ = H.Call("IsLocation", new Val[] { GetLocal(L, "toCard"), Val.Out(GetLocal(L, "CallFunc_IsLocation_isIt"), __v => L["CallFunc_IsLocation_isIt"] = __v) });
+    L_0086:
+        L["CallFunc_BooleanOR_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_IsLocation_isIt")).AsBool() || (GetLocal(L, "CallFunc_IsGroundUnit_isIt")).AsBool());
+    L_00AC:
+        if (!(GetLocal(L, "CallFunc_BooleanOR_ReturnValue_1")).AsBool()) goto L_0104;
+    L_00BA:
         L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "damage") + Val.Of(3));
-    L_00AD:
+    L_00E4:
         L["newDamage"] = GetLocal(L, "CallFunc_Add_IntInt_ReturnValue");
-    L_00C8:
-        goto L_00E8;
-    L_00CD:
+    L_00FF:
+        goto L_011F;
+    L_0104:
         L["newDamage"] = GetLocal(L, "damage");
-    L_00E8:
+    L_011F:
         goto __halt;
-    L_00EA:
+    L_0121:
         goto __halt;
     __halt:
         __out_newDamage?.Invoke(L["newDamage"]);

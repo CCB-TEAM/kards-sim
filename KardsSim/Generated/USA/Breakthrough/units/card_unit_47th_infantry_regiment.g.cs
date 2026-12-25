@@ -41,26 +41,26 @@ public static Val ExecuteUbergraph_card_unit_47th_infantry_regiment(IHost H, Val
     L_0039:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsSideActive_active")).AsBool() && (GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool());
     L_005F:
-        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool()) goto L_0180;
+        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool()) goto L_0181;
     L_006D:
         _ = H.Call("GetMaxKreditsBySide", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_GetMaxKreditsBySide_maxkredits"), __v => L["CallFunc_GetMaxKreditsBySide_maxkredits"] = __v) });
     L_00A3:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetMaxKreditsBySide_maxkredits"), Val.Of(13)) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_GetMaxKreditsBySide_maxkredits")).AsInt().CompareTo((Val.Of(13)).AsInt()) >= 0);
     L_00C5:
-        if (!(GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue")).AsBool()) goto L_0180;
+        if (!(GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue")).AsBool()) goto L_0181;
     L_00D3:
         _ = H.Call("MakeVeteran", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Out(GetLocal(L, "CallFunc_MakeVeteran_qqq"), __v => L["CallFunc_MakeVeteran_qqq"] = __v) });
     L_0101:
-        goto L_0180;
+        goto L_0181;
     L_0106:
         _ = H.Call("IsVeteran", new Val[] { self, Val.False, Val.Out(GetLocal(L, "CallFunc_IsVeteran_isIt"), __v => L["CallFunc_IsVeteran_isIt"] = __v) });
     L_011A:
-        if (!(GetLocal(L, "CallFunc_IsVeteran_isIt")).AsBool()) goto L_0180;
+        if (!(GetLocal(L, "CallFunc_IsVeteran_isIt")).AsBool()) goto L_0181;
     L_0128:
-        _ = H.Call("SpawnNextToCard", new Val[] { H.GetMember(self, "cardFunction"), Val.Name("card_unit_47th_infantry_regiment"), H.GetMember(self, "cardID"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_SpawnNextToCard_spawnedCardID"), __v => L["CallFunc_SpawnNextToCard_spawnedCardID"] = __v), Val.False, Val.False, H.GetMember(self, "salvageFaction"), Val.True });
-    L_0180:
+        _ = H.Call("SpawnNextToCard", new Val[] { H.GetMember(self, "cardFunction"), Val.Name("card_unit_47th_infantry_regiment"), H.GetMember(self, "cardID"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_SpawnNextToCard_spawnedCardID"), __v => L["CallFunc_SpawnNextToCard_spawnedCardID"] = __v), Val.False, Val.False, H.GetMember(self, "salvageFaction"), Val.True, Val.True });
+    L_0181:
         goto __halt;
-    L_0182:
+    L_0183:
         goto __halt;
     __halt:
         return __ret;
@@ -86,9 +86,9 @@ public static Val OnMoveToFrontline(IHost H, Val self, Val[] args)
         L["ForceMove"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["moveCost"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_ForceMove", GetLocal(L, "ForceMove"));
+        H.SetVar(self, "K2Node_Event_ForceMove", GetLocal(L, "ForceMove"));
     L_0012:
-        H.SetVar("K2Node_Event_moveCost", GetLocal(L, "moveCost"));
+        H.SetVar(self, "K2Node_Event_moveCost", GetLocal(L, "moveCost"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_47th_infantry_regiment", new Val[] { self, Val.Of(262) });
     L_0033:
@@ -108,7 +108,7 @@ public static Val OnStartOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_47th_infantry_regiment", new Val[] { self, Val.Of(10) });
     L_0021:

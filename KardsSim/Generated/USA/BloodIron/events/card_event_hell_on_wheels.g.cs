@@ -116,32 +116,32 @@ public static Val ExecuteUbergraph_card_event_hell_on_wheels(IHost H, Val self, 
     L_000A:
         L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetMember(self, "tmpTarget") });
     L_0027:
-        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_0228;
+        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_0229;
     L_0035:
         _ = H.Call("ChangeOperationCost", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "tmpTarget"), H.GetMember(self, "cardID"), Val.Of(-2), Val.Of(1), Val.False, Val.False, Val.False });
     L_0075:
         _ = H.Call("getHasGameplayTag", new Val[] { H.GetMember(self, "tmpTarget"), H.MakeArray(new Val[] { Val.Name("subtype.sherman") }), Val.Out(GetLocal(L, "CallFunc_getHasGameplayTag_hasTag"), __v => L["CallFunc_getHasGameplayTag_hasTag"] = __v) });
     L_00B9:
-        if (!(GetLocal(L, "CallFunc_getHasGameplayTag_hasTag")).AsBool()) goto L_0228;
+        if (!(GetLocal(L, "CallFunc_getHasGameplayTag_hasTag")).AsBool()) goto L_0229;
     L_00C7:
         _ = H.Call("getTotalAttack", new Val[] { H.GetMember(self, "tmpTarget"), Val.Out(GetLocal(L, "CallFunc_getTotalAttack_totalAttack"), __v => L["CallFunc_getTotalAttack_totalAttack"] = __v) });
     L_00F0:
         _ = H.Call("ChangeAttack", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "tmpTarget"), H.GetMember(self, "cardID"), GetLocal(L, "CallFunc_getTotalAttack_totalAttack"), Val.Of(1), Val.False, Val.Out(GetLocal(L, "CallFunc_ChangeAttack_qqq"), __v => L["CallFunc_ChangeAttack_qqq"] = __v) });
     L_013B:
-        goto L_0228;
+        goto L_0229;
     L_0140:
-        _ = H.Call("ShouldSpawnFrontline", new Val[] { self, H.GetVar("K2Node_Event_targetCard"), Val.Out(GetLocal(L, "CallFunc_ShouldSpawnFrontline_should"), __v => L["CallFunc_ShouldSpawnFrontline_should"] = __v) });
+        _ = H.Call("ShouldSpawnFrontline", new Val[] { self, H.GetVar(self, "K2Node_Event_targetCard"), Val.Out(GetLocal(L, "CallFunc_ShouldSpawnFrontline_should"), __v => L["CallFunc_ShouldSpawnFrontline_should"] = __v) });
     L_0160:
-        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), GetLocal(L, "CallFunc_ShouldSpawnFrontline_should"), H.GetMember(H.GetVar("K2Node_Event_targetCard"), "name"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID"] = __v) });
-    L_01DA:
+        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), GetLocal(L, "CallFunc_ShouldSpawnFrontline_should"), H.GetMember(H.GetVar(self, "K2Node_Event_targetCard"), "name"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID"] = __v), Val.True });
+    L_01DB:
         _ = H.Call("GetCardFromID", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), Val.Out(GetLocal(L, "CallFunc_GetCardFromID_card"), __v => L["CallFunc_GetCardFromID_card"] = __v) });
-    L_0210:
+    L_0211:
         H.SetMember(self, "tmpTarget", GetLocal(L, "CallFunc_GetCardFromID_card"));
-    L_0223:
+    L_0224:
         goto L_000A;
-    L_0228:
+    L_0229:
         goto __halt;
-    L_022A:
+    L_022B:
         goto __halt;
     __halt:
         return __ret;
@@ -163,13 +163,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_hell_on_wheels", new Val[] { self, Val.Of(320) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;
@@ -186,7 +189,7 @@ public static Val ShouldSpawnFrontline(IHost H, Val self, Val[] args)
         var __out_should = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["should"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "targetCard"), "location"), Val.Of(7)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "targetCard"), "location")).AsInt().CompareTo((Val.Of(7)).AsInt()) == 0);
     L_0035:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_0090;
     L_0043:

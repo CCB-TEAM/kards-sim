@@ -40,7 +40,7 @@ public static Val OnCounterMeasureTriggered(IHost H, Val self, Val[] args)
     L_004B:
         _ = H.Call("getAndDecryptKredit", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit"), __v => L["CallFunc_getAndDecryptKredit_decryptedKredit"] = __v) });
     L_005E:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_getAndDecryptKredit_decryptedKredit")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0080:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_00D8;
     L_008E:

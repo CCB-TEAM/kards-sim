@@ -67,7 +67,7 @@ public static Val OnFullyRepaired(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["amount"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_amount", GetLocal(L, "amount"));
+        H.SetVar(self, "K2Node_Event_amount", GetLocal(L, "amount"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_1357th_rifles", new Val[] { self, Val.Of(10) });
     L_0021:
@@ -88,9 +88,9 @@ public static Val OnReceiveDamage(IHost H, Val self, Val[] args)
         L["fromCard"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["damage"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_fromCard", GetLocal(L, "fromCard"));
+        H.SetVar(self, "K2Node_Event_fromCard", GetLocal(L, "fromCard"));
     L_0012:
-        H.SetVar("K2Node_Event_damage", GetLocal(L, "damage"));
+        H.SetVar(self, "K2Node_Event_damage", GetLocal(L, "damage"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_1357th_rifles", new Val[] { self, Val.Of(78) });
     L_0033:

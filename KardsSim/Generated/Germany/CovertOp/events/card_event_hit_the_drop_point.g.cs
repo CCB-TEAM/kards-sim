@@ -37,7 +37,7 @@ public static Val DeactivateOtherHTDP(IHost H, Val self, Val[] args)
     L_0069:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCardsInHandBySide_cards") });
     L_00A4:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00CA:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -56,7 +56,7 @@ public static Val DeactivateOtherHTDP(IHost H, Val self, Val[] args)
     L_00F4:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCardsInHandBySide_cards"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_012F:
-        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardID"), H.GetMember(self, "cardID")) != 0);
+        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardID")).AsInt().CompareTo((H.GetMember(self, "cardID")).AsInt()) != 0);
     L_016B:
         L["CallFunc_EqualEqual_NameName_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "name"), H.GetMember(self, "name")) == 0);
     L_01A7:
@@ -75,7 +75,7 @@ public static Val DeactivateOtherHTDP(IHost H, Val self, Val[] args)
     L_01D7:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCardsInHandBySide_cards"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0212:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "gotchaActivated"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "gotchaActivated")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_024A:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool())
         {
@@ -129,7 +129,7 @@ public static Val ExecuteUbergraph_card_event_hit_the_drop_point(IHost H, Val se
             default: goto __halt;
         }
     L_000A:
-        H.SetMember(self, "cardBeingPlayed", H.GetVar("K2Node_Event_cardPlayed_1"));
+        H.SetMember(self, "cardBeingPlayed", H.GetVar(self, "K2Node_Event_cardPlayed_1"));
     L_001D:
         _ = H.Call("ShouldGotchaTrigger", new Val[] { self, H.GetMember(self, "cardBeingPlayed"), Val.Out(GetLocal(L, "CallFunc_ShouldGotchaTrigger_shouldIt"), __v => L["CallFunc_ShouldGotchaTrigger_shouldIt"] = __v) });
     L_0039:
@@ -159,7 +159,7 @@ public static Val ExecuteUbergraph_card_event_hit_the_drop_point(IHost H, Val se
     L_0219:
         goto L_0236;
     L_021E:
-        H.SetMember(self, "cardBeingPlayed", H.GetVar("K2Node_Event_cardPlayed"));
+        H.SetMember(self, "cardBeingPlayed", H.GetVar(self, "K2Node_Event_cardPlayed"));
     L_0231:
         goto L_001D;
     L_0236:
@@ -189,7 +189,7 @@ public static Val OnOtherCardPlayedFromHand(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed_1", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed_1", GetLocal(L, "cardPlayed"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_event_hit_the_drop_point", new Val[] { self, Val.Of(10) });
     L_0021:
@@ -209,7 +209,7 @@ public static Val OnOtherCovertCardPlayedFromHand(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_event_hit_the_drop_point", new Val[] { self, Val.Of(542) });
     L_0021:

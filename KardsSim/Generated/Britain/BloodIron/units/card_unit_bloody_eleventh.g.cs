@@ -62,7 +62,7 @@ public static Val OnSurvivedCombat(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardCombated"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardCombated", GetLocal(L, "cardCombated"));
+        H.SetVar(self, "K2Node_Event_cardCombated", GetLocal(L, "cardCombated"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_bloody_eleventh", new Val[] { self, Val.Of(10) });
     L_0021:

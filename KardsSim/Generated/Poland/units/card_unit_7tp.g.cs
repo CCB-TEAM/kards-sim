@@ -42,15 +42,15 @@ public static Val ExecuteUbergraph_card_unit_7tp(IHost H, Val self, Val[] args)
     L_005D:
         goto L_03C1;
     L_0062:
-        _ = H.Call("EnumCompareSide", new Val[] { self, H.GetMember(H.GetVar("K2Node_Event_survivor"), "side"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_EnumCompareSide_Branches"), __v => L["CallFunc_EnumCompareSide_Branches"] = __v) });
+        _ = H.Call("EnumCompareSide", new Val[] { self, H.GetMember(H.GetVar(self, "K2Node_Event_survivor"), "side"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_EnumCompareSide_Branches"), __v => L["CallFunc_EnumCompareSide_Branches"] = __v) });
     L_009D:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareSide_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareSide_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_00BC:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_00CF;
     L_00CA:
         goto L_03C1;
     L_00CF:
-        _ = H.Call("IsUnit", new Val[] { H.GetVar("K2Node_Event_survivor"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt"), __v => L["CallFunc_IsUnit_isIt"] = __v) });
+        _ = H.Call("IsUnit", new Val[] { H.GetVar(self, "K2Node_Event_survivor"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt"), __v => L["CallFunc_IsUnit_isIt"] = __v) });
     L_00F8:
         if (!(GetLocal(L, "CallFunc_IsUnit_isIt")).AsBool()) goto L_03C1;
     L_0106:
@@ -122,7 +122,7 @@ public static Val OnEndOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_7tp", new Val[] { self, Val.Of(762) });
     L_0021:
@@ -143,9 +143,9 @@ public static Val OnOtherCardSurvivedCombat(IHost H, Val self, Val[] args)
         L["survivor"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["cardCombated"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_survivor", GetLocal(L, "survivor"));
+        H.SetVar(self, "K2Node_Event_survivor", GetLocal(L, "survivor"));
     L_0012:
-        H.SetVar("K2Node_Event_cardCombated", GetLocal(L, "cardCombated"));
+        H.SetVar(self, "K2Node_Event_cardCombated", GetLocal(L, "cardCombated"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_7tp", new Val[] { self, Val.Of(10) });
     L_0033:
@@ -165,7 +165,7 @@ public static Val OnSurvivedCombat(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardCombated"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardCombated_1", GetLocal(L, "cardCombated"));
+        H.SetVar(self, "K2Node_Event_cardCombated_1", GetLocal(L, "cardCombated"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_7tp", new Val[] { self, Val.Of(956) });
     L_0021:

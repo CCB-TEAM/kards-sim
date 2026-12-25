@@ -40,11 +40,11 @@ public static Val ExecuteUbergraph_card_unit_2nd_michigan(IHost H, Val self, Val
     L_0018:
         goto L_01C0;
     L_001D:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_kreditsSpent_1"), Val.Of(2)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_kreditsSpent_1")).AsInt().CompareTo((Val.Of(2)).AsInt()) > 0);
     L_003F:
         _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
     L_0052:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "side"), H.GetMember(H.GetVar("K2Node_Event_cardOperated"), "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(self, "side")).AsInt().CompareTo((H.GetMember(H.GetVar(self, "K2Node_Event_cardOperated"), "side")).AsInt()) == 0);
     L_008E:
         _ = H.Call("IsSideActive", new Val[] { self, H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_IsSideActive_active"), __v => L["CallFunc_IsSideActive_active"] = __v) });
     L_00AA:
@@ -66,7 +66,7 @@ public static Val ExecuteUbergraph_card_unit_2nd_michigan(IHost H, Val self, Val
     L_0186:
         goto L_013D;
     L_018B:
-        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_kreditsSpent"), Val.Of(2)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of((H.GetVar(self, "K2Node_Event_kreditsSpent")).AsInt().CompareTo((Val.Of(2)).AsInt()) > 0);
     L_01AD:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue_1")).AsBool()) goto L_01C0;
     L_01BB:
@@ -117,7 +117,7 @@ public static Val OnOperationKreditsSpent(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["kreditsSpent"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_kreditsSpent", GetLocal(L, "kreditsSpent"));
+        H.SetVar(self, "K2Node_Event_kreditsSpent", GetLocal(L, "kreditsSpent"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_2nd_michigan", new Val[] { self, Val.Of(395) });
     L_0021:
@@ -138,9 +138,9 @@ public static Val OnOtherCardOperationKreditsSpent(IHost H, Val self, Val[] args
         L["cardOperated"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["kreditsSpent"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardOperated", GetLocal(L, "cardOperated"));
+        H.SetVar(self, "K2Node_Event_cardOperated", GetLocal(L, "cardOperated"));
     L_0012:
-        H.SetVar("K2Node_Event_kreditsSpent_1", GetLocal(L, "kreditsSpent"));
+        H.SetVar(self, "K2Node_Event_kreditsSpent_1", GetLocal(L, "kreditsSpent"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_2nd_michigan", new Val[] { self, Val.Of(29) });
     L_0033:

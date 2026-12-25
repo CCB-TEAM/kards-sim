@@ -106,7 +106,7 @@ public static Val ExecuteUbergraph_card_event_finest_hour(IHost H, Val self, Val
     L_010F:
         goto L_012C;
     L_0114:
-        H.SetMember(self, "tempCard", H.GetVar("K2Node_Event_targetCard"));
+        H.SetMember(self, "tempCard", H.GetVar(self, "K2Node_Event_targetCard"));
     L_0127:
         goto L_000A;
     L_012C:
@@ -133,13 +133,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_finest_hour", new Val[] { self, Val.Of(276) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

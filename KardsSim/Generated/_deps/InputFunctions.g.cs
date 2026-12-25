@@ -28,13 +28,13 @@ public static Val AllowUserInput(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
+        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController"), __v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
     L_0020:
         L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController") });
     L_003D:
         if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_008F;
     L_004B:
-        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
+        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController"), __v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
     L_006B:
         _ = H.Call("AllowUserInput_DontUseMeUseUtility", new Val[] { GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController") });
     L_008F:
@@ -54,7 +54,7 @@ public static Val BlockUserInput(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
+        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController"), __v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
     L_0020:
         _ = H.Call("BlockUserInput_DontUseMeUseUtility", new Val[] { GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController") });
     L_0044:
@@ -76,16 +76,22 @@ public static Val GetDefaultInputConfig(IHost H, Val self, Val[] args)
         var __out_UIInputConfig = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["UIInputConfig"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
+        if (GetLocal(L, "K2Node_MakeStruct_UIInputConfig").IsNothing) L["K2Node_MakeStruct_UIInputConfig"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_UIInputConfig"), "bIgnoreMoveInput", Val.False);
     L_0014:
+        if (GetLocal(L, "K2Node_MakeStruct_UIInputConfig").IsNothing) L["K2Node_MakeStruct_UIInputConfig"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_UIInputConfig"), "bIgnoreLookInput", Val.False);
     L_0028:
+        if (GetLocal(L, "K2Node_MakeStruct_UIInputConfig").IsNothing) L["K2Node_MakeStruct_UIInputConfig"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_UIInputConfig"), "InputMode", Val.Of(2));
     L_0045:
+        if (GetLocal(L, "K2Node_MakeStruct_UIInputConfig").IsNothing) L["K2Node_MakeStruct_UIInputConfig"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_UIInputConfig"), "MouseCaptureMode", Val.Of(0));
     L_0062:
+        if (GetLocal(L, "K2Node_MakeStruct_UIInputConfig").IsNothing) L["K2Node_MakeStruct_UIInputConfig"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_UIInputConfig"), "MouseLockMode", Val.Of(0));
     L_007F:
+        if (GetLocal(L, "K2Node_MakeStruct_UIInputConfig").IsNothing) L["K2Node_MakeStruct_UIInputConfig"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_UIInputConfig"), "bHideCursorDuringViewportCapture", Val.False);
     L_0093:
         L["UIInputConfig"] = GetLocal(L, "K2Node_MakeStruct_UIInputConfig");
@@ -99,77 +105,96 @@ public static Val GetDefaultInputConfig(IHost H, Val self, Val[] args)
 }
 
 
-// ---- GetMousePosBreak ----
-public static Val GetMousePosBreak(IHost H, Val self, Val[] args)
+// ---- GetMouseOrTouchPos ----
+public static Val GetMouseOrTouchPos(IHost H, Val self, Val[] args)
 {
         var L = new Dictionary<string, Val>(StringComparer.Ordinal);
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
-        var __out_OutMousePosX = args.Length > 1 ? args[1].As<Action<Val>>() : null;
-        L["OutMousePosX"] = args.Length > 1 ? args[1].In : Val.Nothing;
-        var __out_OutMousePosY = args.Length > 2 ? args[2].As<Action<Val>>() : null;
-        L["OutMousePosY"] = args.Length > 2 ? args[2].In : Val.Nothing;
+        var __out_Position = args.Length > 1 ? args[1].As<Action<Val>>() : null;
+        L["Position"] = args.Length > 1 ? args[1].In : Val.Nothing;
+        var __out_bHasValue = args.Length > 2 ? args[2].As<Action<Val>>() : null;
+        L["bHasValue"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
-    L_0020:
-        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController"), "mousePositionVec2D"), Val.Out(__v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(__v => L["CallFunc_BreakVector2D_Y"] = __v) });
-    L_005B:
-        L["OutMousePosX"] = GetLocal(L, "CallFunc_BreakVector2D_X");
-    L_0076:
-        L["OutMousePosY"] = GetLocal(L, "CallFunc_BreakVector2D_Y");
-    L_0091:
-        goto __halt;
-    L_0093:
-        goto __halt;
-    __halt:
-        __out_OutMousePosX?.Invoke(L["OutMousePosX"]);
-        __out_OutMousePosY?.Invoke(L["OutMousePosY"]);
-        return __ret;
-}
-
-
-// ---- GetMousePosition ----
-public static Val GetMousePosition(IHost H, Val self, Val[] args)
-{
-        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
-        var __ef = new Stack<int>();
-        var __ret = Val.Nothing;
-        L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
-        var __out_OutMousePosVec2 = args.Length > 1 ? args[1].As<Action<Val>>() : null;
-        L["OutMousePosVec2"] = args.Length > 1 ? args[1].In : Val.Nothing;
-    L_0000:
-        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
+        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController"), __v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
     L_0020:
         L["PlayerController"] = GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController");
     L_0033:
         L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "PlayerController") });
     L_0050:
-        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_0124;
+        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_0142;
     L_005E:
         L["CallFunc_IsGamepad_ReturnValue"] = H.Call("IsGamepad", new Val[] { self, GetLocal(L, "__WorldContext") });
     L_007F:
-        if (!(GetLocal(L, "CallFunc_IsGamepad_ReturnValue")).AsBool()) goto L_00F3;
-    L_008D:
-        L["CallFunc_ProjectWorldToScreen_ReturnValue"] = H.Call("ProjectWorldToScreen", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "PlayerController"), H.GetMember(GetLocal(L, "PlayerController"), "GamepadWorldLocation"), GetLocal(L, "CallFunc_ProjectWorldToScreen_ScreenPosition"), Val.False });
-    L_00D3:
-        L["OutMousePosVec2"] = GetLocal(L, "CallFunc_ProjectWorldToScreen_ScreenPosition");
-    L_00EE:
-        goto L_0124;
-    L_00F3:
-        L["OutMousePosVec2"] = H.GetMember(GetLocal(L, "PlayerController"), "mousePositionVec2D");
-    L_0124:
+        L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsGamepad_ReturnValue")).AsBool() && (H.GetMember(GetLocal(L, "PlayerController"), "bIsGamepadUsingCard")).AsBool());
+    L_00BB:
+        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool()) goto L_0184;
+    L_00C9:
+        L["CallFunc_ProjectWorldToScreen_ReturnValue"] = H.Call("ProjectWorldToScreen", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "PlayerController"), H.GetMember(GetLocal(L, "PlayerController"), "GamepadWorldLocation"), Val.Out(GetLocal(L, "CallFunc_ProjectWorldToScreen_ScreenPosition"), __v => L["CallFunc_ProjectWorldToScreen_ScreenPosition"] = __v), Val.False });
+    L_010F:
+        L["Position"] = GetLocal(L, "CallFunc_ProjectWorldToScreen_ScreenPosition");
+    L_012A:
+        L["bHasValue"] = GetLocal(L, "CallFunc_ProjectWorldToScreen_ReturnValue");
+    L_013D:
+        goto L_03A0;
+    L_0142:
+        L["Position"] = H.MakeArray(new Val[] { Val.Of(0), Val.Of(0) });
+    L_0174:
+        L["bHasValue"] = Val.False;
+    L_017F:
+        goto L_03A0;
+    L_0184:
+        _ = H.Call("BranchOnPlatformType", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_BranchOnPlatformType_Branches"), __v => L["CallFunc_BranchOnPlatformType_Branches"] = __v) });
+    L_0197:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnPlatformType_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
+    L_01B6:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02CE;
+    L_01C4:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_BranchOnPlatformType_Branches")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
+    L_01E3:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_01F6;
+    L_01F1:
+        goto L_03A0;
+    L_01F6:
+        _ = H.Call("GetInputTouchState", new Val[] { GetLocal(L, "PlayerController"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_GetInputTouchState_LocationX"), __v => L["CallFunc_GetInputTouchState_LocationX"] = __v), Val.Out(GetLocal(L, "CallFunc_GetInputTouchState_LocationY"), __v => L["CallFunc_GetInputTouchState_LocationY"] = __v), Val.Out(GetLocal(L, "CallFunc_GetInputTouchState_bIsCurrentlyPressed"), __v => L["CallFunc_GetInputTouchState_bIsCurrentlyPressed"] = __v) });
+    L_0233:
+        L["CallFunc_MakeVector2D_X_ImplicitCast_1"] = GetLocal(L, "CallFunc_GetInputTouchState_LocationX");
+    L_0250:
+        L["CallFunc_MakeVector2D_Y_ImplicitCast_1"] = GetLocal(L, "CallFunc_GetInputTouchState_LocationY");
+    L_026D:
+        L["CallFunc_MakeVector2D_ReturnValue_1"] = H.Call("MakeVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_MakeVector2D_X_ImplicitCast_1"), GetLocal(L, "CallFunc_MakeVector2D_Y_ImplicitCast_1") });
+    L_029B:
+        L["Position"] = GetLocal(L, "CallFunc_MakeVector2D_ReturnValue_1");
+    L_02B6:
+        L["bHasValue"] = GetLocal(L, "CallFunc_GetInputTouchState_bIsCurrentlyPressed");
+    L_02C9:
+        goto L_03A0;
+    L_02CE:
+        L["CallFunc_GetMousePosition_ReturnValue"] = H.Call("GetMousePosition", new Val[] { GetLocal(L, "PlayerController"), Val.Out(GetLocal(L, "CallFunc_GetMousePosition_LocationX"), __v => L["CallFunc_GetMousePosition_LocationX"] = __v), Val.Out(GetLocal(L, "CallFunc_GetMousePosition_LocationY"), __v => L["CallFunc_GetMousePosition_LocationY"] = __v) });
+    L_030A:
+        L["CallFunc_MakeVector2D_X_ImplicitCast"] = GetLocal(L, "CallFunc_GetMousePosition_LocationX");
+    L_0327:
+        L["CallFunc_MakeVector2D_Y_ImplicitCast"] = GetLocal(L, "CallFunc_GetMousePosition_LocationY");
+    L_0344:
+        L["CallFunc_MakeVector2D_ReturnValue"] = H.Call("MakeVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_MakeVector2D_X_ImplicitCast"), GetLocal(L, "CallFunc_MakeVector2D_Y_ImplicitCast") });
+    L_0372:
+        L["Position"] = GetLocal(L, "CallFunc_MakeVector2D_ReturnValue");
+    L_038D:
+        L["bHasValue"] = GetLocal(L, "CallFunc_GetMousePosition_ReturnValue");
+    L_03A0:
         goto __halt;
-    L_0126:
+    L_03A2:
         goto __halt;
     __halt:
-        __out_OutMousePosVec2?.Invoke(L["OutMousePosVec2"]);
+        __out_Position?.Invoke(L["Position"]);
+        __out_bHasValue?.Invoke(L["bHasValue"]);
         return __ret;
 }
 
 
-// ---- GetMousePosX ----
-public static Val GetMousePosX(IHost H, Val self, Val[] args)
+// ---- GetMouseOrTouchPosX ----
+public static Val GetMouseOrTouchPosX(IHost H, Val self, Val[] args)
 {
         var L = new Dictionary<string, Val>(StringComparer.Ordinal);
         var __ef = new Stack<int>();
@@ -178,14 +203,14 @@ public static Val GetMousePosX(IHost H, Val self, Val[] args)
         var __out_OutMousePosX = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["OutMousePosX"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
-    L_0020:
-        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController"), "mousePositionVec2D"), Val.Out(__v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(__v => L["CallFunc_BreakVector2D_Y"] = __v) });
-    L_005B:
+        _ = H.Call("GetMouseOrTouchPos", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetMouseOrTouchPos_Position"), __v => L["CallFunc_GetMouseOrTouchPos_Position"] = __v), Val.Out(GetLocal(L, "CallFunc_GetMouseOrTouchPos_bHasValue"), __v => L["CallFunc_GetMouseOrTouchPos_bHasValue"] = __v) });
+    L_0029:
+        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetMouseOrTouchPos_Position"), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_X"), __v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_Y"), __v => L["CallFunc_BreakVector2D_Y"] = __v) });
+    L_004E:
         L["OutMousePosX"] = GetLocal(L, "CallFunc_BreakVector2D_X");
-    L_0076:
+    L_0069:
         goto __halt;
-    L_0078:
+    L_006B:
         goto __halt;
     __halt:
         __out_OutMousePosX?.Invoke(L["OutMousePosX"]);
@@ -193,8 +218,8 @@ public static Val GetMousePosX(IHost H, Val self, Val[] args)
 }
 
 
-// ---- GetMousePosY ----
-public static Val GetMousePosY(IHost H, Val self, Val[] args)
+// ---- GetMouseOrTouchPosY ----
+public static Val GetMouseOrTouchPosY(IHost H, Val self, Val[] args)
 {
         var L = new Dictionary<string, Val>(StringComparer.Ordinal);
         var __ef = new Stack<int>();
@@ -203,17 +228,67 @@ public static Val GetMousePosY(IHost H, Val self, Val[] args)
         var __out_OutMousePosY = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["OutMousePosY"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
-    L_0020:
-        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), H.GetMember(GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController"), "mousePositionVec2D"), Val.Out(__v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(__v => L["CallFunc_BreakVector2D_Y"] = __v) });
-    L_005B:
+        _ = H.Call("GetMouseOrTouchPos", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetMouseOrTouchPos_Position"), __v => L["CallFunc_GetMouseOrTouchPos_Position"] = __v), Val.Out(GetLocal(L, "CallFunc_GetMouseOrTouchPos_bHasValue"), __v => L["CallFunc_GetMouseOrTouchPos_bHasValue"] = __v) });
+    L_0029:
+        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetMouseOrTouchPos_Position"), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_X"), __v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_Y"), __v => L["CallFunc_BreakVector2D_Y"] = __v) });
+    L_004E:
         L["OutMousePosY"] = GetLocal(L, "CallFunc_BreakVector2D_Y");
-    L_0076:
+    L_0069:
         goto __halt;
-    L_0078:
+    L_006B:
         goto __halt;
     __halt:
         __out_OutMousePosY?.Invoke(L["OutMousePosY"]);
+        return __ret;
+}
+
+
+// ---- GetMouseOrTouchWorldPos ----
+public static Val GetMouseOrTouchWorldPos(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
+        var __out_WorldLocation = args.Length > 1 ? args[1].As<Action<Val>>() : null;
+        L["WorldLocation"] = args.Length > 1 ? args[1].In : Val.Nothing;
+        var __out_WorldDirection = args.Length > 2 ? args[2].As<Action<Val>>() : null;
+        L["WorldDirection"] = args.Length > 2 ? args[2].In : Val.Nothing;
+    L_0000:
+        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController"), __v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
+    L_0020:
+        L["PlayerController"] = GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController");
+    L_0033:
+        L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "PlayerController") });
+    L_0050:
+        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_016F;
+    L_005E:
+        _ = H.Call("GetMouseOrTouchPos", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetMouseOrTouchPos_Position"), __v => L["CallFunc_GetMouseOrTouchPos_Position"] = __v), Val.Out(GetLocal(L, "CallFunc_GetMouseOrTouchPos_bHasValue"), __v => L["CallFunc_GetMouseOrTouchPos_bHasValue"] = __v) });
+    L_0087:
+        _ = H.Call("BreakVector2D", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_GetMouseOrTouchPos_Position"), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_X"), __v => L["CallFunc_BreakVector2D_X"] = __v), Val.Out(GetLocal(L, "CallFunc_BreakVector2D_Y"), __v => L["CallFunc_BreakVector2D_Y"] = __v) });
+    L_00AC:
+        L["CallFunc_DeprojectScreenPositionToWorld_ScreenX_ImplicitCast"] = GetLocal(L, "CallFunc_BreakVector2D_X");
+    L_00C9:
+        L["CallFunc_DeprojectScreenPositionToWorld_ScreenY_ImplicitCast"] = GetLocal(L, "CallFunc_BreakVector2D_Y");
+    L_00E6:
+        L["CallFunc_DeprojectScreenPositionToWorld_ReturnValue"] = H.Call("DeprojectScreenPositionToWorld", new Val[] { GetLocal(L, "PlayerController"), GetLocal(L, "CallFunc_DeprojectScreenPositionToWorld_ScreenX_ImplicitCast"), GetLocal(L, "CallFunc_DeprojectScreenPositionToWorld_ScreenY_ImplicitCast"), Val.Out(GetLocal(L, "CallFunc_DeprojectScreenPositionToWorld_WorldLocation"), __v => L["CallFunc_DeprojectScreenPositionToWorld_WorldLocation"] = __v), Val.Out(GetLocal(L, "CallFunc_DeprojectScreenPositionToWorld_WorldDirection"), __v => L["CallFunc_DeprojectScreenPositionToWorld_WorldDirection"] = __v) });
+    L_0134:
+        L["WorldLocation"] = GetLocal(L, "CallFunc_DeprojectScreenPositionToWorld_WorldLocation");
+    L_014F:
+        L["WorldDirection"] = GetLocal(L, "CallFunc_DeprojectScreenPositionToWorld_WorldDirection");
+    L_016A:
+        goto L_01C5;
+    L_016F:
+        L["WorldLocation"] = Val.Ref(new Vec3(0, 0, 0));
+    L_019A:
+        L["WorldDirection"] = Val.Ref(new Vec3(0, 0, 0));
+    L_01C5:
+        goto __halt;
+    L_01C7:
+        goto __halt;
+    __halt:
+        __out_WorldLocation?.Invoke(L["WorldLocation"]);
+        __out_WorldDirection?.Invoke(L["WorldDirection"]);
         return __ret;
 }
 
@@ -257,24 +332,12 @@ public static Val IsAcceptBackInverted(IHost H, Val self, Val[] args)
         var __out_IsInverted = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["IsInverted"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        L["CallFunc_GetPlatformName_ReturnValue"] = H.Call("GetPlatformName", new Val[] { Val.Ref("GameplayStatics") });
-    L_001C:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_GetPlatformName_ReturnValue"), Val.Of("Switch") });
-    L_0041:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0093;
-    L_004F:
-        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_GetPlatformName_ReturnValue"), Val.Of("Switch2") });
-    L_0075:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0093;
-    L_0083:
-        L["IsInverted"] = Val.False;
-    L_008E:
-        goto L_009E;
-    L_0093:
-        L["IsInverted"] = Val.True;
-    L_009E:
+        L["CallFunc_IsConsoleSwitch_ReturnValue"] = H.Call("IsConsoleSwitch", new Val[] { Val.Ref("PlatformUtilityFunctions"), GetLocal(L, "__WorldContext") });
+    L_0037:
+        L["IsInverted"] = GetLocal(L, "CallFunc_IsConsoleSwitch_ReturnValue");
+    L_004A:
         goto __halt;
-    L_00A0:
+    L_004C:
         goto __halt;
     __halt:
         __out_IsInverted?.Invoke(L["IsInverted"]);
@@ -290,13 +353,13 @@ public static Val IsGamepad(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
+        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController"), __v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
     L_0020:
         L["PlayerController"] = GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController");
     L_0033:
         L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "PlayerController") });
     L_0050:
-        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_0154;
+        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_0149;
     L_005E:
         L["CallFunc_isConsole_ReturnValue"] = H.Call("isConsole", new Val[] { self });
     L_0072:
@@ -310,7 +373,7 @@ public static Val IsGamepad(IHost H, Val self, Val[] args)
     L_00E0:
         L["CallFunc_GetCurrentInputType_ReturnValue"] = H.Call("GetCurrentInputType", new Val[] { GetLocal(L, "CallFunc_GetLocalPlayerSubSystemFromPlayerController_ReturnValue") });
     L_0112:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetCurrentInputType_ReturnValue"), Val.Of(1)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_GetCurrentInputType_ReturnValue")).AsInt().CompareTo((Val.Of(1)).AsInt()) == 0);
     L_0131:
         L["ReturnValue"] = GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue");
     L_0144:
@@ -337,7 +400,7 @@ public static Val IsInputBlocked(IHost H, Val self, Val[] args)
         var __out_OutIsInputBlocked = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["OutIsInputBlocked"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
+        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController"), __v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
     L_0020:
         L["OutIsInputBlocked"] = H.GetMember(GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController"), "IsInputBlocked");
     L_0049:
@@ -350,6 +413,162 @@ public static Val IsInputBlocked(IHost H, Val self, Val[] args)
 }
 
 
+// ---- IsMouseLeftButtonDown ----
+public static Val IsMouseLeftButtonDown(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
+        var __out_isDown = args.Length > 1 ? args[1].As<Action<Val>>() : null;
+        L["isDown"] = args.Length > 1 ? args[1].In : Val.Nothing;
+    L_0000:
+        L["CallFunc_GetPlayerController_ReturnValue"] = H.Call("GetPlayerController", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Of(0) });
+    L_0022:
+        L["PlayerController"] = GetLocal(L, "CallFunc_GetPlayerController_ReturnValue");
+    L_0035:
+        L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "PlayerController") });
+    L_0052:
+        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_0142;
+    L_0060:
+        L["CallFunc_GetLocalPlayerSubSystemFromPlayerController_ReturnValue"] = H.Call("GetLocalPlayerSubSystemFromPlayerController", new Val[] { self, GetLocal(L, "PlayerController"), Val.Ref("CommonInputSubsystem") });
+    L_0086:
+        L["CallFunc_GetCurrentInputType_ReturnValue"] = H.Call("GetCurrentInputType", new Val[] { GetLocal(L, "CallFunc_GetLocalPlayerSubSystemFromPlayerController_ReturnValue") });
+    L_00B8:
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_GetCurrentInputType_ReturnValue")).AsInt().CompareTo((Val.Of(0)).AsInt()) == 0);
+    L_00D7:
+        if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_0142;
+    L_00E5:
+        L["CallFunc_IsInputKeyDown_ReturnValue"] = H.Call("IsInputKeyDown", new Val[] { GetLocal(L, "PlayerController"), H.MakeArray(new Val[] { Val.Name("LeftMouseButton") }) });
+    L_012A:
+        L["isDown"] = GetLocal(L, "CallFunc_IsInputKeyDown_ReturnValue");
+    L_013D:
+        goto L_014D;
+    L_0142:
+        L["isDown"] = Val.False;
+    L_014D:
+        goto __halt;
+    L_014F:
+        goto __halt;
+    __halt:
+        __out_isDown?.Invoke(L["isDown"]);
+        return __ret;
+}
+
+
+// ---- IsMouseOrTouchDown ----
+public static Val IsMouseOrTouchDown(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
+        var __out_bIsDown = args.Length > 1 ? args[1].As<Action<Val>>() : null;
+        L["bIsDown"] = args.Length > 1 ? args[1].In : Val.Nothing;
+    L_0000:
+        _ = H.Call("IsTouchDown", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsTouchDown_isDown"), __v => L["CallFunc_IsTouchDown_isDown"] = __v) });
+    L_0020:
+        _ = H.Call("IsMouseLeftButtonDown", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsMouseLeftButtonDown_isDown"), __v => L["CallFunc_IsMouseLeftButtonDown_isDown"] = __v) });
+    L_0040:
+        L["CallFunc_BooleanOR_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsMouseLeftButtonDown_isDown")).AsBool() || (GetLocal(L, "CallFunc_IsTouchDown_isDown")).AsBool());
+    L_0066:
+        L["bIsDown"] = GetLocal(L, "CallFunc_BooleanOR_ReturnValue");
+    L_0079:
+        goto __halt;
+    L_007B:
+        goto __halt;
+    __halt:
+        __out_bIsDown?.Invoke(L["bIsDown"]);
+        return __ret;
+}
+
+
+// ---- IsMouseRightButtonDown ----
+public static Val IsMouseRightButtonDown(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
+        var __out_isDown = args.Length > 1 ? args[1].As<Action<Val>>() : null;
+        L["isDown"] = args.Length > 1 ? args[1].In : Val.Nothing;
+    L_0000:
+        L["CallFunc_GetPlayerController_ReturnValue"] = H.Call("GetPlayerController", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Of(0) });
+    L_0022:
+        L["PlayerController"] = GetLocal(L, "CallFunc_GetPlayerController_ReturnValue");
+    L_0035:
+        L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "PlayerController") });
+    L_0052:
+        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_0142;
+    L_0060:
+        L["CallFunc_GetLocalPlayerSubSystemFromPlayerController_ReturnValue"] = H.Call("GetLocalPlayerSubSystemFromPlayerController", new Val[] { self, GetLocal(L, "PlayerController"), Val.Ref("CommonInputSubsystem") });
+    L_0086:
+        L["CallFunc_GetCurrentInputType_ReturnValue"] = H.Call("GetCurrentInputType", new Val[] { GetLocal(L, "CallFunc_GetLocalPlayerSubSystemFromPlayerController_ReturnValue") });
+    L_00B8:
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_GetCurrentInputType_ReturnValue")).AsInt().CompareTo((Val.Of(0)).AsInt()) == 0);
+    L_00D7:
+        if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_0142;
+    L_00E5:
+        L["CallFunc_IsInputKeyDown_ReturnValue"] = H.Call("IsInputKeyDown", new Val[] { GetLocal(L, "PlayerController"), H.MakeArray(new Val[] { Val.Name("RightMouseButton") }) });
+    L_012A:
+        L["isDown"] = GetLocal(L, "CallFunc_IsInputKeyDown_ReturnValue");
+    L_013D:
+        goto L_014D;
+    L_0142:
+        L["isDown"] = Val.False;
+    L_014D:
+        goto __halt;
+    L_014F:
+        goto __halt;
+    __halt:
+        __out_isDown?.Invoke(L["isDown"]);
+        return __ret;
+}
+
+
+// ---- IsTouchDown ----
+public static Val IsTouchDown(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
+        var __out_isDown = args.Length > 1 ? args[1].As<Action<Val>>() : null;
+        L["isDown"] = args.Length > 1 ? args[1].In : Val.Nothing;
+    L_0000:
+        L["CallFunc_GetPlayerController_ReturnValue"] = H.Call("GetPlayerController", new Val[] { Val.Ref("GameplayStatics"), GetLocal(L, "__WorldContext"), Val.Of(0) });
+    L_0022:
+        L["PlayerController"] = GetLocal(L, "CallFunc_GetPlayerController_ReturnValue");
+    L_0035:
+        L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "PlayerController") });
+    L_0052:
+        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_013A;
+    L_0060:
+        L["CallFunc_GetLocalPlayerSubSystemFromPlayerController_ReturnValue"] = H.Call("GetLocalPlayerSubSystemFromPlayerController", new Val[] { self, GetLocal(L, "PlayerController"), Val.Ref("CommonInputSubsystem") });
+    L_0086:
+        L["CallFunc_GetCurrentInputType_ReturnValue"] = H.Call("GetCurrentInputType", new Val[] { GetLocal(L, "CallFunc_GetLocalPlayerSubSystemFromPlayerController_ReturnValue") });
+    L_00B8:
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_GetCurrentInputType_ReturnValue")).AsInt().CompareTo((Val.Of(2)).AsInt()) == 0);
+    L_00D7:
+        if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_013A;
+    L_00E5:
+        _ = H.Call("GetInputTouchState", new Val[] { GetLocal(L, "PlayerController"), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_GetInputTouchState_LocationX"), __v => L["CallFunc_GetInputTouchState_LocationX"] = __v), Val.Out(GetLocal(L, "CallFunc_GetInputTouchState_LocationY"), __v => L["CallFunc_GetInputTouchState_LocationY"] = __v), Val.Out(GetLocal(L, "CallFunc_GetInputTouchState_bIsCurrentlyPressed"), __v => L["CallFunc_GetInputTouchState_bIsCurrentlyPressed"] = __v) });
+    L_0122:
+        L["isDown"] = GetLocal(L, "CallFunc_GetInputTouchState_bIsCurrentlyPressed");
+    L_0135:
+        goto L_0145;
+    L_013A:
+        L["isDown"] = Val.False;
+    L_0145:
+        goto __halt;
+    L_0147:
+        goto __halt;
+    __halt:
+        __out_isDown?.Invoke(L["isDown"]);
+        return __ret;
+}
+
+
 // ---- SetDefaultInputMode ----
 public static Val SetDefaultInputMode(IHost H, Val self, Val[] args)
 {
@@ -358,7 +577,7 @@ public static Val SetDefaultInputMode(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
+        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController"), __v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
     L_0020:
         _ = H.Call("SetInputMode_GameAndUIEx", new Val[] { Val.Ref("WidgetBlueprintLibrary"), GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController"), Val.Nothing, Val.Of(0), Val.False, Val.False });
     L_004E:
@@ -378,15 +597,15 @@ public static Val StartDrag(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["__WorldContext"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
+        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController"), __v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
     L_0020:
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController"), "dragStarted", Val.True);
     L_0041:
-        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
+        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController"), __v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
     L_0061:
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController"), "leftButtonDown", Val.True);
     L_0082:
-        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
+        _ = H.Call("GetPlayerControllerBP", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController"), __v => L["CallFunc_GetPlayerControllerBP_outBPPlayerController"] = __v) });
     L_00A2:
         H.SetMember(GetLocal(L, "CallFunc_GetPlayerControllerBP_outBPPlayerController"), "oldLeftButtonDown", Val.True);
     L_00C3:
@@ -405,14 +624,18 @@ public static class Registry
         ["AllowUserInput"] = AllowUserInput,
         ["BlockUserInput"] = BlockUserInput,
         ["GetDefaultInputConfig"] = GetDefaultInputConfig,
-        ["GetMousePosBreak"] = GetMousePosBreak,
-        ["GetMousePosition"] = GetMousePosition,
-        ["GetMousePosX"] = GetMousePosX,
-        ["GetMousePosY"] = GetMousePosY,
+        ["GetMouseOrTouchPos"] = GetMouseOrTouchPos,
+        ["GetMouseOrTouchPosX"] = GetMouseOrTouchPosX,
+        ["GetMouseOrTouchPosY"] = GetMouseOrTouchPosY,
+        ["GetMouseOrTouchWorldPos"] = GetMouseOrTouchWorldPos,
         ["GetPlayerControllerBP"] = GetPlayerControllerBP,
         ["IsAcceptBackInverted"] = IsAcceptBackInverted,
         ["IsGamepad"] = IsGamepad,
         ["IsInputBlocked"] = IsInputBlocked,
+        ["IsMouseLeftButtonDown"] = IsMouseLeftButtonDown,
+        ["IsMouseOrTouchDown"] = IsMouseOrTouchDown,
+        ["IsMouseRightButtonDown"] = IsMouseRightButtonDown,
+        ["IsTouchDown"] = IsTouchDown,
         ["SetDefaultInputMode"] = SetDefaultInputMode,
         ["StartDrag"] = StartDrag,
     };

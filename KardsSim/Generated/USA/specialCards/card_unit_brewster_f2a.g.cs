@@ -51,13 +51,13 @@ public static Val ExecuteUbergraph_card_unit_brewster_f2a(IHost H, Val self, Val
     L_00E6:
         goto L_01A0;
     L_00EB:
-        _ = H.Call("EnumCompareCardLocation", new Val[] { self, H.GetVar("K2Node_Event_newLocation"), Val.Of(7), Val.Out(GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches"), __v => L["CallFunc_EnumCompareCardLocation_Branches"] = __v) });
+        _ = H.Call("EnumCompareCardLocation", new Val[] { self, H.GetVar(self, "K2Node_Event_newLocation"), Val.Of(7), Val.Out(GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches"), __v => L["CallFunc_EnumCompareCardLocation_Branches"] = __v) });
     L_0109:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches"), Val.Of(0)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
     L_0128:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0168;
     L_0136:
-        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches"), Val.Of(1)) != 0);
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareCardLocation_Branches")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_0155:
         if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_000A;
     L_0163:
@@ -96,13 +96,13 @@ public static Val OnCardLocationMoved(IHost H, Val self, Val[] args)
         L["ChangeOwner"] = args.Length > 2 ? args[2] : Val.Nothing;
         L["MoveReason"] = args.Length > 3 ? args[3] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_oldLocation", GetLocal(L, "oldLocation"));
+        H.SetVar(self, "K2Node_Event_oldLocation", GetLocal(L, "oldLocation"));
     L_0012:
-        H.SetVar("K2Node_Event_newLocation", GetLocal(L, "newLocation"));
+        H.SetVar(self, "K2Node_Event_newLocation", GetLocal(L, "newLocation"));
     L_0024:
-        H.SetVar("K2Node_Event_ChangeOwner", GetLocal(L, "ChangeOwner"));
+        H.SetVar(self, "K2Node_Event_ChangeOwner", GetLocal(L, "ChangeOwner"));
     L_0036:
-        H.SetVar("K2Node_Event_MoveReason", GetLocal(L, "MoveReason"));
+        H.SetVar(self, "K2Node_Event_MoveReason", GetLocal(L, "MoveReason"));
     L_0048:
         _ = H.Call("ExecuteUbergraph_card_unit_brewster_f2a", new Val[] { self, Val.Of(235) });
     L_0057:

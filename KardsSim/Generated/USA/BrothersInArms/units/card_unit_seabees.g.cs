@@ -39,13 +39,13 @@ public static Val ExecuteUbergraph_card_unit_seabees(IHost H, Val self, Val[] ar
     L_001D:
         if (!(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool()) goto L_01C2;
     L_002B:
-        H.SetMember(self, "tempCard", H.GetVar("K2Node_Event_cardRepaired"));
+        H.SetMember(self, "tempCard", H.GetVar(self, "K2Node_Event_cardRepaired"));
     L_003E:
         _ = H.Call("IsUnit", new Val[] { H.GetMember(self, "tempCard"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt"), __v => L["CallFunc_IsUnit_isIt"] = __v) });
     L_0067:
         if (!(GetLocal(L, "CallFunc_IsUnit_isIt")).AsBool()) goto L_01C2;
     L_0075:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "tempCard"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(self, "tempCard"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_00B1:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_01C2;
     L_00BF:
@@ -85,7 +85,7 @@ public static Val OnFullyRepaired(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["amount"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_amount_1", GetLocal(L, "amount"));
+        H.SetVar(self, "K2Node_Event_amount_1", GetLocal(L, "amount"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_seabees", new Val[] { self, Val.Of(331) });
     L_0021:
@@ -106,9 +106,9 @@ public static Val OnOtherCardFullyRepaired(IHost H, Val self, Val[] args)
         L["cardRepaired"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["amount"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardRepaired", GetLocal(L, "cardRepaired"));
+        H.SetVar(self, "K2Node_Event_cardRepaired", GetLocal(L, "cardRepaired"));
     L_0012:
-        H.SetVar("K2Node_Event_amount", GetLocal(L, "amount"));
+        H.SetVar(self, "K2Node_Event_amount", GetLocal(L, "amount"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_seabees", new Val[] { self, Val.Of(10) });
     L_0033:

@@ -28,270 +28,321 @@ public static Val ExecuteUbergraph_card_unit_black_watch(IHost H, Val self, Val[
         var __ret = Val.Nothing;
         L["EntryPoint"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        __ef.Push(1890);
+        __ef.Push(1944);
     L_0005:
         switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
         {
-            case 398: goto L_018E;
-            case 1049: goto L_0419;
-            case 1336: goto L_0538;
-            case 1669: goto L_0685;
-            case 1826: goto L_0722;
-            case 1858: goto L_0742;
-            case 1890: goto L_0762;
+            case 410: goto L_019A;
+            case 1061: goto L_0425;
+            case 1348: goto L_0544;
+            case 1692: goto L_069C;
+            case 1875: goto L_0753;
+            case 1907: goto L_0773;
+            case 1939: goto L_0793;
+            case 1944: goto L_0798;
             default: goto __halt;
         }
     L_000F:
-        __ef.Push(398);
-    L_0014:
+        H.SetMember(self, "isLeavingPlay", Val.False);
+    L_001A:
+        if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+        switch (__ef.Pop())
+        {
+            case 410: goto L_019A;
+            case 1061: goto L_0425;
+            case 1944: goto L_0798;
+            default: goto __halt;
+        }
+    L_001B:
+        __ef.Push(410);
+    L_0020:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCards_cards"), GetLocal(L, "Temp_int_Array_Index_Variable_1"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
-    L_004F:
+    L_005B:
         H.SetMember(self, "tempCard", GetLocal(L, "CallFunc_Array_Get_Item"));
-    L_0062:
+    L_006E:
         _ = H.Call("IsOrder", new Val[] { H.GetMember(self, "tempCard"), Val.Out(GetLocal(L, "CallFunc_IsOrder_isIt_1"), __v => L["CallFunc_IsOrder_isIt_1"] = __v) });
-    L_008B:
+    L_0097:
         _ = H.Call("IsLocatedInHand", new Val[] { H.GetMember(self, "tempCard"), Val.Out(GetLocal(L, "CallFunc_IsLocatedInHand_isIt"), __v => L["CallFunc_IsLocatedInHand_isIt"] = __v) });
-    L_00B4:
-        L["CallFunc_NotEqual_ByteByte_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "tempCard"), "side"), H.GetMember(self, "side")) != 0);
-    L_00F0:
+    L_00C0:
+        L["CallFunc_NotEqual_ByteByte_ReturnValue_1"] = Val.Of((H.GetMember(H.GetMember(self, "tempCard"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) != 0);
+    L_00FC:
         L["CallFunc_BooleanAND_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_IsLocatedInHand_isIt")).AsBool() && (GetLocal(L, "CallFunc_NotEqual_ByteByte_ReturnValue_1")).AsBool());
-    L_0116:
+    L_0122:
         L["CallFunc_BooleanAND_ReturnValue_2"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue_1")).AsBool() && (GetLocal(L, "CallFunc_IsOrder_isIt_1")).AsBool());
-    L_013C:
+    L_0148:
         if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue_2")).AsBool())
         {
             if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
             switch (__ef.Pop())
             {
-                case 398: goto L_018E;
-                case 1049: goto L_0419;
-                case 1890: goto L_0762;
+                case 410: goto L_019A;
+                case 1061: goto L_0425;
+                case 1944: goto L_0798;
                 default: goto __halt;
             }
         }
-    L_0146:
+    L_0152:
         _ = H.Call("ChangeKreditCost", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "tempCard"), H.GetMember(self, "cardID"), Val.Of(2), Val.Of(0), Val.False, Val.Out(GetLocal(L, "CallFunc_ChangeKreditCost_qqq_1"), __v => L["CallFunc_ChangeKreditCost_qqq_1"] = __v) });
-    L_018D:
+    L_0199:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
-            case 398: goto L_018E;
-            case 1049: goto L_0419;
-            case 1890: goto L_0762;
+            case 410: goto L_019A;
+            case 1061: goto L_0425;
+            case 1944: goto L_0798;
             default: goto __halt;
         }
-    L_018E:
+    L_019A:
         L["CallFunc_Add_IntInt_ReturnValue_1"] = (GetLocal(L, "Temp_int_Loop_Counter_Variable_1") + Val.Of(1));
-    L_01B8:
+    L_01C4:
         L["Temp_int_Loop_Counter_Variable_1"] = GetLocal(L, "CallFunc_Add_IntInt_ReturnValue_1");
-    L_01D3:
+    L_01DF:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCards_cards") });
-    L_020E:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable_1"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
-    L_0234:
+    L_021A:
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable_1")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
+    L_0240:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
             if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
             switch (__ef.Pop())
             {
-                case 398: goto L_018E;
-                case 1049: goto L_0419;
-                case 1890: goto L_0762;
+                case 410: goto L_019A;
+                case 1061: goto L_0425;
+                case 1944: goto L_0798;
                 default: goto __halt;
             }
         }
-    L_023E:
+    L_024A:
         L["Temp_int_Array_Index_Variable_1"] = GetLocal(L, "Temp_int_Loop_Counter_Variable_1");
-    L_0259:
-        goto L_000F;
-    L_025E:
-        __ef.Push(1049);
-    L_0263:
+    L_0265:
+        goto L_001B;
+    L_026A:
+        __ef.Push(1061);
+    L_026F:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCards_cards_1"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item_1"), __v => L["CallFunc_Array_Get_Item_1"] = __v) });
-    L_029E:
+    L_02AA:
         H.SetMember(self, "tempCard", GetLocal(L, "CallFunc_Array_Get_Item_1"));
-    L_02B1:
+    L_02BD:
         _ = H.Call("IsOrder", new Val[] { H.GetMember(self, "tempCard"), Val.Out(GetLocal(L, "CallFunc_IsOrder_isIt_2"), __v => L["CallFunc_IsOrder_isIt_2"] = __v) });
-    L_02DA:
+    L_02E6:
         _ = H.Call("IsLocatedInHand", new Val[] { H.GetMember(self, "tempCard"), Val.Out(GetLocal(L, "CallFunc_IsLocatedInHand_isIt_1"), __v => L["CallFunc_IsLocatedInHand_isIt_1"] = __v) });
-    L_0303:
-        L["CallFunc_NotEqual_ByteByte_ReturnValue_2"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "tempCard"), "side"), H.GetMember(self, "side")) != 0);
-    L_033F:
+    L_030F:
+        L["CallFunc_NotEqual_ByteByte_ReturnValue_2"] = Val.Of((H.GetMember(H.GetMember(self, "tempCard"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) != 0);
+    L_034B:
         L["CallFunc_BooleanAND_ReturnValue_3"] = Val.Of((GetLocal(L, "CallFunc_IsLocatedInHand_isIt_1")).AsBool() && (GetLocal(L, "CallFunc_NotEqual_ByteByte_ReturnValue_2")).AsBool());
-    L_0365:
+    L_0371:
         L["CallFunc_BooleanAND_ReturnValue_4"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue_3")).AsBool() && (GetLocal(L, "CallFunc_IsOrder_isIt_2")).AsBool());
-    L_038B:
+    L_0397:
         if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue_4")).AsBool())
         {
             if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
             switch (__ef.Pop())
             {
-                case 398: goto L_018E;
-                case 1049: goto L_0419;
-                case 1890: goto L_0762;
+                case 410: goto L_019A;
+                case 1061: goto L_0425;
+                case 1944: goto L_0798;
                 default: goto __halt;
             }
         }
-    L_0395:
+    L_03A1:
         _ = H.Call("isBuffedByCard", new Val[] { H.GetMember(self, "tempCard"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_isBuffedByCard_isBuffed"), __v => L["CallFunc_isBuffedByCard_isBuffed"] = __v) });
-    L_03C7:
+    L_03D3:
         if (!(GetLocal(L, "CallFunc_isBuffedByCard_isBuffed")).AsBool())
         {
             if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
             switch (__ef.Pop())
             {
-                case 398: goto L_018E;
-                case 1049: goto L_0419;
-                case 1890: goto L_0762;
+                case 410: goto L_019A;
+                case 1061: goto L_0425;
+                case 1944: goto L_0798;
                 default: goto __halt;
             }
         }
-    L_03D1:
+    L_03DD:
         _ = H.Call("ChangeKreditCost", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "tempCard"), H.GetMember(self, "cardID"), Val.Of(0), Val.Of(4), Val.False, Val.Out(GetLocal(L, "CallFunc_ChangeKreditCost_qqq_2"), __v => L["CallFunc_ChangeKreditCost_qqq_2"] = __v) });
-    L_0418:
+    L_0424:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
-            case 398: goto L_018E;
-            case 1049: goto L_0419;
-            case 1890: goto L_0762;
+            case 410: goto L_019A;
+            case 1061: goto L_0425;
+            case 1944: goto L_0798;
             default: goto __halt;
         }
-    L_0419:
+    L_0425:
         L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "Temp_int_Loop_Counter_Variable") + Val.Of(1));
-    L_0443:
+    L_044F:
         L["Temp_int_Loop_Counter_Variable"] = GetLocal(L, "CallFunc_Add_IntInt_ReturnValue");
-    L_045E:
+    L_046A:
         L["CallFunc_Array_Length_ReturnValue_1"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCards_cards_1") });
-    L_0499:
-        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")) < 0);
-    L_04BF:
+    L_04A5:
+        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")).AsInt()) < 0);
+    L_04CB:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue_1")).AsBool())
         {
             if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
             switch (__ef.Pop())
             {
-                case 398: goto L_018E;
-                case 1049: goto L_0419;
-                case 1890: goto L_0762;
+                case 410: goto L_019A;
+                case 1061: goto L_0425;
+                case 1944: goto L_0798;
                 default: goto __halt;
             }
         }
-    L_04C9:
+    L_04D5:
         L["Temp_int_Array_Index_Variable"] = GetLocal(L, "Temp_int_Loop_Counter_Variable");
-    L_04E4:
-        goto L_025E;
-    L_04E9:
+    L_04F0:
+        goto L_026A;
+    L_04F5:
         L["Temp_int_Loop_Counter_Variable"] = Val.Of(0);
-    L_0500:
+    L_050C:
         L["Temp_int_Array_Index_Variable"] = Val.Of(0);
-    L_0517:
-        goto L_045E;
-    L_051C:
+    L_0523:
+        goto L_046A;
+    L_0528:
         L["Temp_int_Array_Index_Variable_1"] = Val.Of(0);
-    L_0533:
-        goto L_01D3;
-    L_0538:
+    L_053F:
+        goto L_01DF;
+    L_0544:
+        H.SetMember(self, "isLeavingPlay", Val.False);
+    L_054F:
         _ = H.Call("GetAllCards", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(GetLocal(L, "CallFunc_GetAllCards_cards"), __v => L["CallFunc_GetAllCards_cards"] = __v) });
-    L_0565:
-        L["Temp_int_Loop_Counter_Variable_1"] = Val.Of(0);
     L_057C:
-        goto L_051C;
-    L_0581:
+        L["Temp_int_Loop_Counter_Variable_1"] = Val.Of(0);
+    L_0593:
+        goto L_0528;
+    L_0598:
         L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), H.GetMember(self, "tempCard") });
-    L_059E:
+    L_05B5:
         if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool())
         {
             if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
             switch (__ef.Pop())
             {
-                case 398: goto L_018E;
-                case 1049: goto L_0419;
-                case 1890: goto L_0762;
+                case 410: goto L_019A;
+                case 1061: goto L_0425;
+                case 1944: goto L_0798;
                 default: goto __halt;
             }
         }
-    L_05A8:
+    L_05BF:
         _ = H.Call("IsOrder", new Val[] { H.GetMember(self, "tempCard"), Val.Out(GetLocal(L, "CallFunc_IsOrder_isIt"), __v => L["CallFunc_IsOrder_isIt"] = __v) });
-    L_05D1:
-        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "tempCard"), "side"), H.GetMember(self, "side")) != 0);
-    L_060D:
+    L_05E8:
+        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(self, "tempCard"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) != 0);
+    L_0624:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_IsOrder_isIt")).AsBool() && (GetLocal(L, "CallFunc_NotEqual_ByteByte_ReturnValue")).AsBool());
-    L_0633:
+    L_064A:
         if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool())
         {
             if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
             switch (__ef.Pop())
             {
-                case 398: goto L_018E;
-                case 1049: goto L_0419;
-                case 1890: goto L_0762;
+                case 410: goto L_019A;
+                case 1061: goto L_0425;
+                case 1944: goto L_0798;
                 default: goto __halt;
             }
         }
-    L_063D:
+    L_0654:
         _ = H.Call("ChangeKreditCost", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "tempCard"), H.GetMember(self, "cardID"), Val.Of(2), Val.Of(0), Val.False, Val.Out(GetLocal(L, "CallFunc_ChangeKreditCost_qqq"), __v => L["CallFunc_ChangeKreditCost_qqq"] = __v) });
-    L_0684:
+    L_069B:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
-            case 398: goto L_018E;
-            case 1049: goto L_0419;
-            case 1890: goto L_0762;
+            case 410: goto L_019A;
+            case 1061: goto L_0425;
+            case 1944: goto L_0798;
             default: goto __halt;
         }
-    L_0685:
+    L_069C:
+        H.SetMember(self, "isLeavingPlay", Val.True);
+    L_06A7:
         _ = H.Call("GetAllCards", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(GetLocal(L, "CallFunc_GetAllCards_cards_1"), __v => L["CallFunc_GetAllCards_cards_1"] = __v) });
-    L_06B2:
-        goto L_04E9;
-    L_06B7:
+    L_06D4:
+        goto L_04F5;
+    L_06D9:
         _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
-    L_06CA:
+    L_06EC:
         if (!(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool())
         {
             if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
             switch (__ef.Pop())
             {
-                case 398: goto L_018E;
-                case 1049: goto L_0419;
-                case 1890: goto L_0762;
+                case 410: goto L_019A;
+                case 1061: goto L_0425;
+                case 1944: goto L_0798;
                 default: goto __halt;
             }
         }
-    L_06D4:
+    L_06F6:
+        if (!(H.GetMember(self, "isLeavingPlay")).AsBool()) goto L_0705;
+    L_0704:
+        if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+        switch (__ef.Pop())
+        {
+            case 410: goto L_019A;
+            case 1061: goto L_0425;
+            case 1944: goto L_0798;
+            default: goto __halt;
+        }
+    L_0705:
         _ = H.Call("GetCardFromID", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "tempCardID"), Val.Out(GetLocal(L, "CallFunc_GetCardFromID_card"), __v => L["CallFunc_GetCardFromID_card"] = __v) });
-    L_070A:
+    L_073B:
         H.SetMember(self, "tempCard", GetLocal(L, "CallFunc_GetCardFromID_card"));
-    L_071D:
-        goto L_0581;
-    L_0722:
-        H.SetMember(self, "tempCardID", H.GetVar("K2Node_Event_drawnCardID"));
-    L_073D:
-        goto L_06B7;
-    L_0742:
-        H.SetMember(self, "tempCardID", H.GetVar("K2Node_Event_spawnedCardID"));
-    L_075D:
-        goto L_06B7;
-    L_0762:
+    L_074E:
+        goto L_0598;
+    L_0753:
+        H.SetMember(self, "tempCardID", H.GetVar(self, "K2Node_Event_drawnCardID"));
+    L_076E:
+        goto L_06D9;
+    L_0773:
+        H.SetMember(self, "tempCardID", H.GetVar(self, "K2Node_Event_spawnedCardID"));
+    L_078E:
+        goto L_06D9;
+    L_0793:
+        goto L_000F;
+    L_0798:
         goto __halt;
-    L_0764:
+    L_079A:
         goto __halt;
     __halt:
         return __ret;
     __dispatch:
         switch ((int)L["EntryPoint"].AsInt())
         {
-            case 1336: // OnEnterPlay
-                goto L_0538;
-            case 1669: // OnLeaveBoardOrOwner
-                goto L_0685;
-            case 1826: // OnOtherCardDrawnFromDeck
-                goto L_0722;
-            case 1858: // OnOtherCardSpawnedInHand
-                goto L_0742;
+            case 1348: // OnEnterPlay
+                goto L_0544;
+            case 1692: // OnLeaveBoardOrOwner
+                goto L_069C;
+            case 1875: // OnOtherCardDrawnFromDeck
+                goto L_0753;
+            case 1907: // OnOtherCardSpawnedInHand
+                goto L_0773;
+            case 1939: // OnAfterLeaveBoard
+                goto L_0793;
             default:
                 goto __halt;
         }
+}
+
+
+// ---- OnAfterLeaveBoard ----
+public static Val OnAfterLeaveBoard(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["goingToLocation"] = args.Length > 0 ? args[0] : Val.Nothing;
+    L_0000:
+        H.SetVar(self, "K2Node_Event_goingToLocation", GetLocal(L, "goingToLocation"));
+    L_0012:
+        _ = H.Call("ExecuteUbergraph_card_unit_black_watch", new Val[] { self, Val.Of(1939) });
+    L_0021:
+        goto __halt;
+    L_0023:
+        goto __halt;
+    __halt:
+        return __ret;
 }
 
 
@@ -303,9 +354,9 @@ public static Val OnEnterPlay(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["method"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_method", GetLocal(L, "method"));
+        H.SetVar(self, "K2Node_Event_method", GetLocal(L, "method"));
     L_0012:
-        _ = H.Call("ExecuteUbergraph_card_unit_black_watch", new Val[] { self, Val.Of(1336) });
+        _ = H.Call("ExecuteUbergraph_card_unit_black_watch", new Val[] { self, Val.Of(1348) });
     L_0021:
         goto __halt;
     L_0023:
@@ -324,11 +375,11 @@ public static Val OnLeaveBoardOrOwner(IHost H, Val self, Val[] args)
         L["goingToLocation"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["leavePlayMethod"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_goingToLocation", GetLocal(L, "goingToLocation"));
+        H.SetVar(self, "K2Node_Event_goingToLocation_1", GetLocal(L, "goingToLocation"));
     L_0012:
-        H.SetVar("K2Node_Event_leavePlayMethod", GetLocal(L, "leavePlayMethod"));
+        H.SetVar(self, "K2Node_Event_leavePlayMethod", GetLocal(L, "leavePlayMethod"));
     L_0024:
-        _ = H.Call("ExecuteUbergraph_card_unit_black_watch", new Val[] { self, Val.Of(1669) });
+        _ = H.Call("ExecuteUbergraph_card_unit_black_watch", new Val[] { self, Val.Of(1692) });
     L_0033:
         goto __halt;
     L_0035:
@@ -348,13 +399,13 @@ public static Val OnOtherCardDrawnFromDeck(IHost H, Val self, Val[] args)
         L["StartOfTurnDraw"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["drawnSide"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_drawnCardID", GetLocal(L, "drawnCardID"));
+        H.SetVar(self, "K2Node_Event_drawnCardID", GetLocal(L, "drawnCardID"));
     L_0012:
-        H.SetVar("K2Node_Event_StartOfTurnDraw", GetLocal(L, "StartOfTurnDraw"));
+        H.SetVar(self, "K2Node_Event_StartOfTurnDraw", GetLocal(L, "StartOfTurnDraw"));
     L_0024:
-        H.SetVar("K2Node_Event_drawnSide", GetLocal(L, "drawnSide"));
+        H.SetVar(self, "K2Node_Event_drawnSide", GetLocal(L, "drawnSide"));
     L_0036:
-        _ = H.Call("ExecuteUbergraph_card_unit_black_watch", new Val[] { self, Val.Of(1826) });
+        _ = H.Call("ExecuteUbergraph_card_unit_black_watch", new Val[] { self, Val.Of(1875) });
     L_0045:
         goto __halt;
     L_0047:
@@ -373,11 +424,11 @@ public static Val OnOtherCardSpawnedInHand(IHost H, Val self, Val[] args)
         L["spawnedCardID"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["spawnedSide"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_spawnedCardID", GetLocal(L, "spawnedCardID"));
+        H.SetVar(self, "K2Node_Event_spawnedCardID", GetLocal(L, "spawnedCardID"));
     L_0012:
-        H.SetVar("K2Node_Event_spawnedSide", GetLocal(L, "spawnedSide"));
+        H.SetVar(self, "K2Node_Event_spawnedSide", GetLocal(L, "spawnedSide"));
     L_0024:
-        _ = H.Call("ExecuteUbergraph_card_unit_black_watch", new Val[] { self, Val.Of(1858) });
+        _ = H.Call("ExecuteUbergraph_card_unit_black_watch", new Val[] { self, Val.Of(1907) });
     L_0033:
         goto __halt;
     L_0035:
@@ -392,6 +443,7 @@ public static class Registry
     public static readonly Dictionary<string, Func<IHost, Val, Val[], Val>> Fns = new(StringComparer.Ordinal)
     {
         ["ExecuteUbergraph_card_unit_black_watch"] = ExecuteUbergraph_card_unit_black_watch,
+        ["OnAfterLeaveBoard"] = OnAfterLeaveBoard,
         ["OnEnterPlay"] = OnEnterPlay,
         ["OnLeaveBoardOrOwner"] = OnLeaveBoardOrOwner,
         ["OnOtherCardDrawnFromDeck"] = OnOtherCardDrawnFromDeck,

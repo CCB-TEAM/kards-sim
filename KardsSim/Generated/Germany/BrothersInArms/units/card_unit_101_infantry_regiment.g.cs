@@ -96,7 +96,7 @@ public static Val ExecuteUbergraph_card_unit_101_infantry_regiment(IHost H, Val 
             default: goto __halt;
         }
     L_000A:
-        _ = H.Call("CustomAbilityAdd", new Val[] { H.GetMember(self, "cardFunction"), Val.Of("trigger"), H.GetMember(H.GetVar("K2Node_Event_card_1"), "cardID"), H.GetMember(self, "cardID"), Val.False, Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_CustomAbilityAdd_qqq"), __v => L["CallFunc_CustomAbilityAdd_qqq"] = __v) });
+        _ = H.Call("CustomAbilityAdd", new Val[] { H.GetMember(self, "cardFunction"), Val.Of("trigger"), H.GetMember(H.GetVar(self, "K2Node_Event_card_1"), "cardID"), H.GetMember(self, "cardID"), Val.False, Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_CustomAbilityAdd_qqq"), __v => L["CallFunc_CustomAbilityAdd_qqq"] = __v) });
     L_006B:
         goto L_01A8;
     L_0070:
@@ -110,7 +110,7 @@ public static Val ExecuteUbergraph_card_unit_101_infantry_regiment(IHost H, Val 
     L_0144:
         goto L_01A8;
     L_0149:
-        _ = H.Call("CustomAbilityRemove", new Val[] { H.GetMember(self, "cardFunction"), Val.Of("trigger"), H.GetMember(H.GetVar("K2Node_Event_card"), "cardID"), H.GetMember(self, "cardID"), Val.False, Val.Out(GetLocal(L, "CallFunc_CustomAbilityRemove_qqq"), __v => L["CallFunc_CustomAbilityRemove_qqq"] = __v) });
+        _ = H.Call("CustomAbilityRemove", new Val[] { H.GetMember(self, "cardFunction"), Val.Of("trigger"), H.GetMember(H.GetVar(self, "K2Node_Event_card"), "cardID"), H.GetMember(self, "cardID"), Val.False, Val.Out(GetLocal(L, "CallFunc_CustomAbilityRemove_qqq"), __v => L["CallFunc_CustomAbilityRemove_qqq"] = __v) });
     L_01A8:
         goto __halt;
     L_01AA:
@@ -140,7 +140,7 @@ public static Val OnBeforeAttack(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["defenderCard"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
+        H.SetVar(self, "K2Node_Event_defenderCard", GetLocal(L, "defenderCard"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_101_infantry_regiment", new Val[] { self, Val.Of(112) });
     L_0021:
@@ -201,7 +201,7 @@ public static Val OnPincerEffectApplied(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["card"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_card_1", GetLocal(L, "card"));
+        H.SetVar(self, "K2Node_Event_card_1", GetLocal(L, "card"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_101_infantry_regiment", new Val[] { self, Val.Of(10) });
     L_0021:
@@ -221,7 +221,7 @@ public static Val OnPincerEffectRemoved(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["card"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_card", GetLocal(L, "card"));
+        H.SetVar(self, "K2Node_Event_card", GetLocal(L, "card"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_101_infantry_regiment", new Val[] { self, Val.Of(329) });
     L_0021:

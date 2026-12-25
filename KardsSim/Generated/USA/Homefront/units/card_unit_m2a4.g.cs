@@ -36,7 +36,7 @@ public static Val ExecuteUbergraph_card_unit_m2a4(IHost H, Val self, Val[] args)
     L_000A:
         _ = H.Call("getTotalAttack", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_getTotalAttack_totalAttack"), __v => L["CallFunc_getTotalAttack_totalAttack"] = __v) });
     L_001D:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getTotalAttack_totalAttack"), Val.Of(2)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_getTotalAttack_totalAttack")).AsInt().CompareTo((Val.Of(2)).AsInt()) > 0);
     L_003F:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0088;
     L_004D:
@@ -71,9 +71,9 @@ public static Val OnAfterChangeAttack(IHost H, Val self, Val[] args)
         L["changedAmount"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["instigatorID"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_changedAmount", GetLocal(L, "changedAmount"));
+        H.SetVar(self, "K2Node_Event_changedAmount", GetLocal(L, "changedAmount"));
     L_0012:
-        H.SetVar("K2Node_Event_instigatorID", GetLocal(L, "instigatorID"));
+        H.SetVar(self, "K2Node_Event_instigatorID", GetLocal(L, "instigatorID"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_m2a4", new Val[] { self, Val.Of(10) });
     L_0033:

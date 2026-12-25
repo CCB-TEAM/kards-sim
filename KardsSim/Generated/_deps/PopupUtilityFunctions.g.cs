@@ -59,9 +59,9 @@ public static Val AddPopup(IHost H, Val self, Val[] args)
         var __out_OutUserWidget = args.Length > 3 ? args[3].As<Action<Val>>() : null;
         L["OutUserWidget"] = args.Length > 3 ? args[3].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPopupManager", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPopupManager_OutPopupManager"] = __v) });
+        _ = H.Call("GetPopupManager", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPopupManager_OutPopupManager"), __v => L["CallFunc_GetPopupManager_OutPopupManager"] = __v) });
     L_0020:
-        _ = H.Call("PopupOpen", new Val[] { GetLocal(L, "CallFunc_GetPopupManager_OutPopupManager"), GetLocal(L, "InUserWidget"), GetLocal(L, "location"), Val.False, Val.Out(__v => L["CallFunc_PopupOpen_OutWidget"] = __v) });
+        _ = H.Call("PopupOpen", new Val[] { GetLocal(L, "CallFunc_GetPopupManager_OutPopupManager"), GetLocal(L, "InUserWidget"), GetLocal(L, "location"), Val.False, Val.Out(GetLocal(L, "CallFunc_PopupOpen_OutWidget"), __v => L["CallFunc_PopupOpen_OutWidget"] = __v) });
     L_0060:
         L["OutUserWidget"] = GetLocal(L, "CallFunc_PopupOpen_OutWidget");
     L_0073:
@@ -83,13 +83,15 @@ public static Val AddPopUpCentered(IHost H, Val self, Val[] args)
         L["Widget"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
+        if (GetLocal(L, "K2Node_MakeStruct_Anchors").IsNothing) L["K2Node_MakeStruct_Anchors"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_Anchors"), "Minimum", H.MakeArray(new Val[] { Val.Of(0), Val.Of(0) }));
     L_003B:
+        if (GetLocal(L, "K2Node_MakeStruct_Anchors").IsNothing) L["K2Node_MakeStruct_Anchors"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_Anchors"), "Maximum", H.MakeArray(new Val[] { Val.Of(1), Val.Of(1) }));
     L_0076:
         _ = H.Call("SetAnchorsInViewport", new Val[] { GetLocal(L, "Widget"), GetLocal(L, "K2Node_MakeStruct_Anchors") });
     L_009F:
-        _ = H.Call("AddPopup", new Val[] { self, GetLocal(L, "Widget"), H.MakeArray(new Val[] { Val.Of(0), Val.Of(0) }), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_AddPopup_OutUserWidget"] = __v) });
+        _ = H.Call("AddPopup", new Val[] { self, GetLocal(L, "Widget"), H.MakeArray(new Val[] { Val.Of(0), Val.Of(0) }), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_AddPopup_OutUserWidget"), __v => L["CallFunc_AddPopup_OutUserWidget"] = __v) });
     L_00E8:
         goto __halt;
     L_00EA:
@@ -110,11 +112,11 @@ public static Val AddPopupToMenuLayer(IHost H, Val self, Val[] args)
         var __out_OutUserWidget = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["OutUserWidget"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPopupManager", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPopupManager_OutPopupManager"] = __v) });
+        _ = H.Call("GetPopupManager", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPopupManager_OutPopupManager"), __v => L["CallFunc_GetPopupManager_OutPopupManager"] = __v) });
     L_0020:
         H.SetMember(GetLocal(L, "CallFunc_GetPopupManager_OutPopupManager"), "IsPopupMenu", Val.True);
     L_0041:
-        _ = H.Call("PopupOpen", new Val[] { GetLocal(L, "CallFunc_GetPopupManager_OutPopupManager"), GetLocal(L, "InUserWidget"), H.MakeArray(new Val[] { Val.Of(0), Val.Of(0) }), Val.False, Val.Out(__v => L["CallFunc_PopupOpen_OutWidget"] = __v) });
+        _ = H.Call("PopupOpen", new Val[] { GetLocal(L, "CallFunc_GetPopupManager_OutPopupManager"), GetLocal(L, "InUserWidget"), H.MakeArray(new Val[] { Val.Of(0), Val.Of(0) }), Val.False, Val.Out(GetLocal(L, "CallFunc_PopupOpen_OutWidget"), __v => L["CallFunc_PopupOpen_OutWidget"] = __v) });
     L_0098:
         L["OutUserWidget"] = GetLocal(L, "CallFunc_PopupOpen_OutWidget");
     L_00AB:
@@ -136,7 +138,7 @@ public static Val ClosePopup(IHost H, Val self, Val[] args)
         L["InUserWidgetClassRef"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["__WorldContext"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPopupManager", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPopupManager_OutPopupManager"] = __v) });
+        _ = H.Call("GetPopupManager", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPopupManager_OutPopupManager"), __v => L["CallFunc_GetPopupManager_OutPopupManager"] = __v) });
     L_0020:
         _ = H.Call("PopupClose", new Val[] { GetLocal(L, "CallFunc_GetPopupManager_OutPopupManager"), GetLocal(L, "InUserWidgetClassRef") });
     L_004D:
@@ -159,11 +161,11 @@ public static Val CreateMenuPopup(IHost H, Val self, Val[] args)
         var __out_OutUserWidget = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["OutUserWidget"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPopupManager", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPopupManager_OutPopupManager"] = __v) });
+        _ = H.Call("GetPopupManager", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPopupManager_OutPopupManager"), __v => L["CallFunc_GetPopupManager_OutPopupManager"] = __v) });
     L_0020:
         H.SetMember(GetLocal(L, "CallFunc_GetPopupManager_OutPopupManager"), "IsPopupMenu", Val.True);
     L_0041:
-        _ = H.Call("PopupCreate", new Val[] { GetLocal(L, "CallFunc_GetPopupManager_OutPopupManager"), GetLocal(L, "InUserWidgetClassRef"), Val.Out(__v => L["CallFunc_PopupCreate_OutWidget"] = __v) });
+        _ = H.Call("PopupCreate", new Val[] { GetLocal(L, "CallFunc_GetPopupManager_OutPopupManager"), GetLocal(L, "InUserWidgetClassRef"), Val.Out(GetLocal(L, "CallFunc_PopupCreate_OutWidget"), __v => L["CallFunc_PopupCreate_OutWidget"] = __v) });
     L_0077:
         L["OutUserWidget"] = GetLocal(L, "CallFunc_PopupCreate_OutWidget");
     L_008A:
@@ -187,9 +189,9 @@ public static Val CreatePopup(IHost H, Val self, Val[] args)
         var __out_OutUserWidget = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["OutUserWidget"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetPopupManager", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetPopupManager_OutPopupManager"] = __v) });
+        _ = H.Call("GetPopupManager", new Val[] { self, GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetPopupManager_OutPopupManager"), __v => L["CallFunc_GetPopupManager_OutPopupManager"] = __v) });
     L_0020:
-        _ = H.Call("PopupCreate", new Val[] { GetLocal(L, "CallFunc_GetPopupManager_OutPopupManager"), GetLocal(L, "InUserWidgetClassRef"), Val.Out(__v => L["CallFunc_PopupCreate_OutWidget"] = __v) });
+        _ = H.Call("PopupCreate", new Val[] { GetLocal(L, "CallFunc_GetPopupManager_OutPopupManager"), GetLocal(L, "InUserWidgetClassRef"), Val.Out(GetLocal(L, "CallFunc_PopupCreate_OutWidget"), __v => L["CallFunc_PopupCreate_OutWidget"] = __v) });
     L_0056:
         L["OutUserWidget"] = GetLocal(L, "CallFunc_PopupCreate_OutWidget");
     L_0069:

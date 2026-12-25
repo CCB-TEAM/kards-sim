@@ -28,7 +28,7 @@ public static Val ExecuteUbergraph_card_event_audacity(IHost H, Val self, Val[] 
         var __ret = Val.Nothing;
         L["EntryPoint"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        __ef.Push(1160);
+        __ef.Push(1161);
     L_0005:
         switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
         {
@@ -36,7 +36,7 @@ public static Val ExecuteUbergraph_card_event_audacity(IHost H, Val self, Val[] 
             case 797: goto L_031D;
             case 881: goto L_0371;
             case 1059: goto L_0423;
-            case 1160: goto L_0488;
+            case 1161: goto L_0489;
             default: goto __halt;
         }
     L_000F:
@@ -44,7 +44,7 @@ public static Val ExecuteUbergraph_card_event_audacity(IHost H, Val self, Val[] 
     L_0026:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCardsOnBoard_cards") });
     L_0061:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_0087:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -54,7 +54,7 @@ public static Val ExecuteUbergraph_card_event_audacity(IHost H, Val self, Val[] 
                 case 513: goto L_0201;
                 case 881: goto L_0371;
                 case 1059: goto L_0423;
-                case 1160: goto L_0488;
+                case 1161: goto L_0489;
                 default: goto __halt;
             }
         }
@@ -67,7 +67,7 @@ public static Val ExecuteUbergraph_card_event_audacity(IHost H, Val self, Val[] 
     L_00EC:
         _ = H.Call("IsUnit", new Val[] { GetLocal(L, "CallFunc_Array_Get_Item"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt"), __v => L["CallFunc_IsUnit_isIt"] = __v) });
     L_0115:
-        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "side"), H.GetMember(self, "side")) != 0);
+        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) != 0);
     L_0151:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_NotEqual_ByteByte_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_IsUnit_isIt")).AsBool());
     L_0177:
@@ -79,14 +79,14 @@ public static Val ExecuteUbergraph_card_event_audacity(IHost H, Val self, Val[] 
                 case 513: goto L_0201;
                 case 881: goto L_0371;
                 case 1059: goto L_0423;
-                case 1160: goto L_0488;
+                case 1161: goto L_0489;
                 default: goto __halt;
             }
         }
     L_0181:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCardsOnBoard_cards"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_01BC:
-        L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "OppositeUnits"), GetLocal(L, "CallFunc_Array_Get_Item") });
+        L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetContainer(self, "OppositeUnits"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_0200:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -94,7 +94,7 @@ public static Val ExecuteUbergraph_card_event_audacity(IHost H, Val self, Val[] 
             case 513: goto L_0201;
             case 881: goto L_0371;
             case 1059: goto L_0423;
-            case 1160: goto L_0488;
+            case 1161: goto L_0489;
             default: goto __halt;
         }
     L_0201:
@@ -114,7 +114,7 @@ public static Val ExecuteUbergraph_card_event_audacity(IHost H, Val self, Val[] 
                 case 513: goto L_0201;
                 case 881: goto L_0371;
                 case 1059: goto L_0423;
-                case 1160: goto L_0488;
+                case 1161: goto L_0489;
                 default: goto __halt;
             }
         }
@@ -131,7 +131,7 @@ public static Val ExecuteUbergraph_card_event_audacity(IHost H, Val self, Val[] 
             case 513: goto L_0201;
             case 881: goto L_0371;
             case 1059: goto L_0423;
-            case 1160: goto L_0488;
+            case 1161: goto L_0489;
             default: goto __halt;
         }
     L_031D:
@@ -147,7 +147,7 @@ public static Val ExecuteUbergraph_card_event_audacity(IHost H, Val self, Val[] 
     L_0371:
         L["CallFunc_Array_Length_ReturnValue_1"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "OppositeUnits") });
     L_03AC:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Length_ReturnValue_1"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_03CE:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool())
         {
@@ -157,7 +157,7 @@ public static Val ExecuteUbergraph_card_event_audacity(IHost H, Val self, Val[] 
                 case 513: goto L_0201;
                 case 881: goto L_0371;
                 case 1059: goto L_0423;
-                case 1160: goto L_0488;
+                case 1161: goto L_0489;
                 default: goto __halt;
             }
         }
@@ -172,16 +172,16 @@ public static Val ExecuteUbergraph_card_event_audacity(IHost H, Val self, Val[] 
             case 513: goto L_0201;
             case 881: goto L_0371;
             case 1059: goto L_0423;
-            case 1160: goto L_0488;
+            case 1161: goto L_0489;
             default: goto __halt;
         }
     L_0423:
-        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, Val.Name("card_unit_aichi_d3a"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID"] = __v) });
-    L_0483:
+        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, Val.Name("card_unit_aichi_d3a"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID"] = __v), Val.True });
+    L_0484:
         goto L_024B;
-    L_0488:
+    L_0489:
         goto __halt;
-    L_048A:
+    L_048B:
         goto __halt;
     __halt:
         return __ret;
@@ -203,13 +203,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_audacity", new Val[] { self, Val.Of(797) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

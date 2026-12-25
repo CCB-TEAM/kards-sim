@@ -90,7 +90,7 @@ public static Val OnFullyRepaired(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["amount"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_amount", GetLocal(L, "amount"));
+        H.SetVar(self, "K2Node_Event_amount", GetLocal(L, "amount"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_6th_infantry_regiment_usa", new Val[] { self, Val.Of(10) });
     L_0021:

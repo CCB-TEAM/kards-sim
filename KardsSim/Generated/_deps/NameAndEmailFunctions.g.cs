@@ -83,11 +83,11 @@ public static Val CheckIfEmailIsCorrect(IHost H, Val self, Val[] args)
     L_02D3:
         L["CallFunc_Len_ReturnValue"] = H.Call("Len", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Conv_TextToString_ReturnValue_4") });
     L_02F8:
-        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Len_ReturnValue"), Val.Of(200)) <= 0);
+        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Len_ReturnValue")).AsInt().CompareTo((Val.Of(200)).AsInt()) <= 0);
     L_031A:
         if (!(GetLocal(L, "CallFunc_LessEqual_IntInt_ReturnValue")).AsBool()) goto L_05A1;
     L_0328:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "spaceFoundAt"), Val.Of(-1)) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "spaceFoundAt")).AsInt().CompareTo((Val.Of(-1)).AsInt()) == 0);
     L_034A:
         L["CallFunc_Conv_TextToString_ReturnValue_5"] = H.Call("Conv_TextToString", new Val[] { Val.Ref("KismetTextLibrary"), GetLocal(L, "Email") });
     L_036F:
@@ -97,15 +97,15 @@ public static Val CheckIfEmailIsCorrect(IHost H, Val self, Val[] args)
     L_03BE:
         L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "atSignFoundAt") + Val.Of(1));
     L_03E8:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "dotFoundAt"), GetLocal(L, "CallFunc_Add_IntInt_ReturnValue")) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "dotFoundAt")).AsInt().CompareTo((GetLocal(L, "CallFunc_Add_IntInt_ReturnValue")).AsInt()) > 0);
     L_040E:
-        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "dotFoundAt"), GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue")) != 0);
+        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "dotFoundAt")).AsInt().CompareTo((GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue")).AsInt()) != 0);
     L_0434:
-        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "dotFoundAt"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "dotFoundAt")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0456:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue_1")).AsBool() && (GetLocal(L, "CallFunc_NotEqual_IntInt_ReturnValue")).AsBool());
     L_047C:
-        L["CallFunc_Greater_IntInt_ReturnValue_2"] = Val.Of(Val.Cmp(GetLocal(L, "atSignFoundAt"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_2"] = Val.Of((GetLocal(L, "atSignFoundAt")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_049E:
         L["CallFunc_BooleanAND_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue_2")).AsBool() && (GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool());
     L_04C4:
@@ -182,7 +182,7 @@ public static Val CheckIfNameIsValid(IHost H, Val self, Val[] args)
     L_0082:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCharacterArrayFromString_ReturnValue") });
     L_00BD:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00E3:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -204,9 +204,9 @@ public static Val CheckIfNameIsValid(IHost H, Val self, Val[] args)
     L_010D:
         L["CallFunc_GetCharacterArrayFromString_ReturnValue"] = H.Call("GetCharacterArrayFromString", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "verifyName") });
     L_0132:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCharacterArrayFromString_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCharacterArrayFromString_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_016D:
-        _ = H.Call("IsCharacterInNameValid", new Val[] { self, GetLocal(L, "CallFunc_Array_Get_Item"), Val.Out(__v => L["CallFunc_IsCharacterInNameValid_valid"] = __v) });
+        _ = H.Call("IsCharacterInNameValid", new Val[] { self, GetLocal(L, "CallFunc_Array_Get_Item"), Val.Out(GetLocal(L, "CallFunc_IsCharacterInNameValid_valid"), __v => L["CallFunc_IsCharacterInNameValid_valid"] = __v) });
     L_0189:
         if (!(GetLocal(L, "CallFunc_IsCharacterInNameValid_valid")).AsBool()) goto L_035D;
     L_0197:
@@ -223,7 +223,7 @@ public static Val CheckIfNameIsValid(IHost H, Val self, Val[] args)
     L_0198:
         L["CallFunc_Len_ReturnValue_1"] = H.Call("Len", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "verifyName") });
     L_01BD:
-        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Len_ReturnValue_1"), Val.Of(2)) <= 0);
+        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Len_ReturnValue_1")).AsInt().CompareTo((Val.Of(2)).AsInt()) <= 0);
     L_01DF:
         if (!(GetLocal(L, "CallFunc_LessEqual_IntInt_ReturnValue")).AsBool())
         {
@@ -247,7 +247,7 @@ public static Val CheckIfNameIsValid(IHost H, Val self, Val[] args)
     L_021B:
         L["CallFunc_Len_ReturnValue"] = H.Call("Len", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "verifyName") });
     L_0240:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Len_ReturnValue"), Val.Of(24)) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Len_ReturnValue")).AsInt().CompareTo((Val.Of(24)).AsInt()) >= 0);
     L_0262:
         if (!(GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue")).AsBool())
         {
@@ -369,7 +369,7 @@ public static Val CheckIfPasswordIsValid(IHost H, Val self, Val[] args)
     L_0163:
         L["CallFunc_Len_ReturnValue_1"] = H.Call("Len", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "verifyPassword") });
     L_0188:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Len_ReturnValue_1"), Val.Of(8)) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Len_ReturnValue_1")).AsInt().CompareTo((Val.Of(8)).AsInt()) < 0);
     L_01AA:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -399,7 +399,7 @@ public static Val CheckIfPasswordIsValid(IHost H, Val self, Val[] args)
     L_023F:
         L["CallFunc_Len_ReturnValue"] = H.Call("Len", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "verifyPassword") });
     L_0264:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Len_ReturnValue"), Val.Of(30)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Len_ReturnValue")).AsInt().CompareTo((Val.Of(30)).AsInt()) > 0);
     L_0286:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool())
         {
@@ -455,7 +455,7 @@ public static Val CheckIfPasswordIsValid(IHost H, Val self, Val[] args)
     L_03D0:
         goto L_05FD;
     L_03D5:
-        _ = H.Call("HasNumeric", new Val[] { self, GetLocal(L, "verifyPassword"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_HasNumeric_hasNumeric"] = __v) });
+        _ = H.Call("HasNumeric", new Val[] { self, GetLocal(L, "verifyPassword"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_HasNumeric_hasNumeric"), __v => L["CallFunc_HasNumeric_hasNumeric"] = __v) });
     L_03FE:
         if (!(GetLocal(L, "CallFunc_HasNumeric_hasNumeric")).AsBool()) goto L_040D;
     L_040C:
@@ -482,7 +482,7 @@ public static Val CheckIfPasswordIsValid(IHost H, Val self, Val[] args)
     L_0499:
         goto L_05FD;
     L_049E:
-        _ = H.Call("IsCharacterTooManyTimesInRow", new Val[] { self, GetLocal(L, "verifyPassword"), Val.Of(3), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_IsCharacterTooManyTimesInRow_IsTooManyTimes"] = __v) });
+        _ = H.Call("IsCharacterTooManyTimesInRow", new Val[] { self, GetLocal(L, "verifyPassword"), Val.Of(3), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_IsCharacterTooManyTimesInRow_IsTooManyTimes"), __v => L["CallFunc_IsCharacterTooManyTimesInRow_IsTooManyTimes"] = __v) });
     L_04CC:
         if (!(GetLocal(L, "CallFunc_IsCharacterTooManyTimesInRow_IsTooManyTimes")).AsBool())
         {
@@ -582,7 +582,7 @@ public static Val CleanNameString(IHost H, Val self, Val[] args)
     L_0063:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCharacterArrayFromString_ReturnValue") });
     L_009E:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00C4:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_018F;
     L_00D2:
@@ -592,7 +592,7 @@ public static Val CleanNameString(IHost H, Val self, Val[] args)
     L_00F2:
         L["CallFunc_GetCharacterArrayFromString_ReturnValue"] = H.Call("GetCharacterArrayFromString", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "Name") });
     L_0117:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCharacterArrayFromString_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCharacterArrayFromString_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0152:
         L["CallFunc_EqualEqual_StrStr_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(" ")) == 0);
     L_0172:
@@ -620,9 +620,9 @@ public static Val CleanNameString(IHost H, Val self, Val[] args)
     L_022D:
         L["CallFunc_Len_ReturnValue"] = H.Call("Len", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CleanString") });
     L_0252:
-        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Len_ReturnValue"), Val.Of(25)) <= 0);
+        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Len_ReturnValue")).AsInt().CompareTo((Val.Of(25)).AsInt()) <= 0);
     L_0274:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Len_ReturnValue"), Val.Of(3)) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Len_ReturnValue")).AsInt().CompareTo((Val.Of(3)).AsInt()) >= 0);
     L_0296:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_LessEqual_IntInt_ReturnValue")).AsBool());
     L_02BC:
@@ -632,48 +632,69 @@ public static Val CleanNameString(IHost H, Val self, Val[] args)
     L_02F4:
         L["CallFunc_Conv_BoolToText_ReturnValue_1"] = H.Call("Conv_BoolToText", new Val[] { Val.Ref("KismetTextLibrary"), GetLocal(L, "IsChanged") });
     L_0319:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentName", Val.Of("IsValid"));
     L_033D:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueType", Val.Of(4));
     L_035A:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValue", GetLocal(L, "CallFunc_Conv_BoolToText_ReturnValue"));
     L_037E:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueInt", Val.Of(0L));
     L_03A2:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueFloat", Val.Of(0f));
     L_03C2:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueDouble", Val.Of(0));
     L_03E6:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData").IsNothing) L["K2Node_MakeStruct_FormatArgumentData"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData"), "ArgumentValueGender", Val.Of(0));
     L_0403:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentName", Val.Of("IsChanged"));
     L_0429:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueType", Val.Of(4));
     L_0446:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValue", GetLocal(L, "CallFunc_Conv_BoolToText_ReturnValue_1"));
     L_046A:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueInt", Val.Of(0L));
     L_048E:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueFloat", Val.Of(0f));
     L_04AE:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueDouble", Val.Of(0));
     L_04D2:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), "ArgumentValueGender", Val.Of(0));
     L_04EF:
         L["CallFunc_Conv_StringToText_ReturnValue"] = H.Call("Conv_StringToText", new Val[] { Val.Ref("KismetTextLibrary"), GetLocal(L, "CleanString") });
     L_0514:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentName", Val.Of("CleanString"));
     L_053C:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueType", Val.Of(4));
     L_0559:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValue", GetLocal(L, "CallFunc_Conv_StringToText_ReturnValue"));
     L_057D:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueInt", Val.Of(0L));
     L_05A1:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueFloat", Val.Of(0f));
     L_05C1:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueDouble", Val.Of(0));
     L_05E5:
+        if (GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2").IsNothing) L["K2Node_MakeStruct_FormatArgumentData_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), "ArgumentValueGender", Val.Of(0));
     L_0602:
         L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_2"), GetLocal(L, "K2Node_MakeStruct_FormatArgumentData_1"), GetLocal(L, "K2Node_MakeStruct_FormatArgumentData") });
@@ -702,7 +723,7 @@ public static Val CleanNameString(IHost H, Val self, Val[] args)
     L_07C7:
         L["CallFunc_GetCharacterArrayFromString_ReturnValue"] = H.Call("GetCharacterArrayFromString", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "Name") });
     L_07EC:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCharacterArrayFromString_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCharacterArrayFromString_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0827:
         L["CallFunc_Concat_StrStr_ReturnValue"] = H.Call("Concat_StrStr", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CleanString"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_0855:
@@ -752,7 +773,7 @@ public static Val HasLower(IHost H, Val self, Val[] args)
     L_0058:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCharacterArrayFromString_ReturnValue") });
     L_0093:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00B9:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_0173;
     L_00C7:
@@ -762,7 +783,7 @@ public static Val HasLower(IHost H, Val self, Val[] args)
     L_00E7:
         L["CallFunc_GetCharacterArrayFromString_ReturnValue"] = H.Call("GetCharacterArrayFromString", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "verifyPassword") });
     L_010C:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCharacterArrayFromString_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCharacterArrayFromString_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0147:
         L["CallFunc_IsNumeric_ReturnValue"] = H.Call("IsNumeric", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_0164:
@@ -788,7 +809,7 @@ public static Val HasLower(IHost H, Val self, Val[] args)
     L_01CD:
         L["CallFunc_GetCharacterArrayFromString_ReturnValue"] = H.Call("GetCharacterArrayFromString", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "verifyPassword") });
     L_01F2:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCharacterArrayFromString_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCharacterArrayFromString_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_022D:
         L["CallFunc_ToLower_ReturnValue"] = H.Call("ToLower", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_0252:
@@ -837,7 +858,7 @@ public static Val HasNumeric(IHost H, Val self, Val[] args)
     L_0058:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCharacterArrayFromString_ReturnValue") });
     L_0093:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00B9:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_017E;
     L_00C7:
@@ -847,7 +868,7 @@ public static Val HasNumeric(IHost H, Val self, Val[] args)
     L_00E7:
         L["CallFunc_GetCharacterArrayFromString_ReturnValue"] = H.Call("GetCharacterArrayFromString", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "verifyPassword") });
     L_010C:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCharacterArrayFromString_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCharacterArrayFromString_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0147:
         L["CallFunc_IsNumeric_ReturnValue"] = H.Call("IsNumeric", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_0164:
@@ -906,7 +927,7 @@ public static Val HasUpper(IHost H, Val self, Val[] args)
     L_0058:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCharacterArrayFromString_ReturnValue") });
     L_0093:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00B9:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_0173;
     L_00C7:
@@ -916,7 +937,7 @@ public static Val HasUpper(IHost H, Val self, Val[] args)
     L_00E7:
         L["CallFunc_GetCharacterArrayFromString_ReturnValue"] = H.Call("GetCharacterArrayFromString", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "verifyPassword") });
     L_010C:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCharacterArrayFromString_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCharacterArrayFromString_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0147:
         L["CallFunc_IsNumeric_ReturnValue"] = H.Call("IsNumeric", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_0164:
@@ -942,7 +963,7 @@ public static Val HasUpper(IHost H, Val self, Val[] args)
     L_01CD:
         L["CallFunc_GetCharacterArrayFromString_ReturnValue"] = H.Call("GetCharacterArrayFromString", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "verifyPassword") });
     L_01F2:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCharacterArrayFromString_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetCharacterArrayFromString_ReturnValue"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_022D:
         L["CallFunc_ToUpper_ReturnValue"] = H.Call("ToUpper", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "CallFunc_Array_Get_Item") });
     L_0252:
@@ -996,7 +1017,7 @@ public static Val IsCharacterTooManyTimesInRow(IHost H, Val self, Val[] args)
     L_008A:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "Characters") });
     L_00C5:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_00EB:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_014A;
     L_00F9:
@@ -1004,7 +1025,7 @@ public static Val IsCharacterTooManyTimesInRow(IHost H, Val self, Val[] args)
     L_0114:
         __ef.Push(346);
     L_0119:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Of(0)) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Array_Index_Variable")).AsInt().CompareTo((Val.Of(0)).AsInt()) == 0);
     L_013B:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_01A4;
     L_0149:
@@ -1028,7 +1049,7 @@ public static Val IsCharacterTooManyTimesInRow(IHost H, Val self, Val[] args)
     L_01A4:
         L["CallFunc_Subtract_IntInt_ReturnValue"] = (GetLocal(L, "Temp_int_Array_Index_Variable") - Val.Of(1));
     L_01CE:
-        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "Characters"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(__v => L["CallFunc_Array_Get_Item"] = __v) });
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "Characters"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0209:
         L["CallFunc_EqualEqual_StrStr_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), H.ArrayGet(GetLocal(L, "Characters"), (int)(GetLocal(L, "CallFunc_Subtract_IntInt_ReturnValue")).AsInt())) == 0);
     L_0239:
@@ -1040,7 +1061,7 @@ public static Val IsCharacterTooManyTimesInRow(IHost H, Val self, Val[] args)
     L_028C:
         L["Count"] = GetLocal(L, "Temp_int_Variable");
     L_02A7:
-        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Variable"), GetLocal(L, "RepeatLimit")) >= 0);
+        L["CallFunc_GreaterEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Variable")).AsInt().CompareTo((GetLocal(L, "RepeatLimit")).AsInt()) >= 0);
     L_02CD:
         if (!(GetLocal(L, "CallFunc_GreaterEqual_IntInt_ReturnValue")).AsBool())
         {
@@ -1087,80 +1108,94 @@ public static Val NameErrorReasonCodeToString(IHost H, Val self, Val[] args)
         var __out_OutErrorText = args.Length > 2 ? args[2].As<Action<Val>>() : null;
         L["OutErrorText"] = args.Length > 2 ? args[2].In : Val.Nothing;
     L_0000:
-        __ef.Push(618);
+        __ef.Push(769);
     L_0005:
-        __ef.Push(247);
+        __ef.Push(311);
     L_000A:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "InErrorString"), Val.Of("TOO_LONG_NAME") });
     L_0036:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0117;
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0157;
     L_0044:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "InErrorString"), Val.Of("TOO_SHORT_NAME") });
     L_0071:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_0163;
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_01A3;
     L_007F:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "InErrorString"), Val.Of("INVALID_CHARACTER") });
     L_00AF:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_01B0;
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_01F0;
     L_00BD:
         L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "InErrorString"), Val.Of("INVALID_NAME") });
     L_00E8:
-        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_020B;
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_024B;
     L_00F6:
+        L["K2Node_SwitchString_CmpSuccess"] = H.Call("NotEqual_StriStri", new Val[] { Val.Ref("KismetStringLibrary"), GetLocal(L, "InErrorString"), Val.Of("ANOTHER_NAME_CHANGE") });
+    L_0128:
+        if (!(GetLocal(L, "K2Node_SwitchString_CmpSuccess")).AsBool()) goto L_02AA;
+    L_0136:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
-            case 247: goto L_00F7;
-            case 618: goto L_026A;
+            case 311: goto L_0137;
+            case 769: goto L_0301;
             default: goto __halt;
         }
-    L_00F7:
+    L_0137:
         L["OutErrorText"] = GetLocal(L, "LocalErrorMessage");
-    L_0112:
-        goto L_026A;
-    L_0117:
+    L_0152:
+        goto L_0301;
+    L_0157:
         L["LocalErrorMessage"] = Val.Of("Name is too long.");
-    L_0162:
+    L_01A2:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
-            case 247: goto L_00F7;
-            case 618: goto L_026A;
+            case 311: goto L_0137;
+            case 769: goto L_0301;
             default: goto __halt;
         }
-    L_0163:
+    L_01A3:
         L["LocalErrorMessage"] = Val.Of("Name is too short.");
-    L_01AF:
+    L_01EF:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
-            case 247: goto L_00F7;
-            case 618: goto L_026A;
+            case 311: goto L_0137;
+            case 769: goto L_0301;
             default: goto __halt;
         }
-    L_01B0:
+    L_01F0:
         L["LocalErrorMessage"] = Val.Of("Name contains invalid character.");
-    L_020A:
+    L_024A:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
-            case 247: goto L_00F7;
-            case 618: goto L_026A;
+            case 311: goto L_0137;
+            case 769: goto L_0301;
             default: goto __halt;
         }
-    L_020B:
+    L_024B:
         L["LocalErrorMessage"] = Val.Of("Invalid name. Please choose another.");
-    L_0269:
+    L_02A9:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
-            case 247: goto L_00F7;
-            case 618: goto L_026A;
+            case 311: goto L_0137;
+            case 769: goto L_0301;
             default: goto __halt;
         }
-    L_026A:
+    L_02AA:
+        L["LocalErrorMessage"] = Val.Of("Name can't be changed again.");
+    L_0300:
+        if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+        switch (__ef.Pop())
+        {
+            case 311: goto L_0137;
+            case 769: goto L_0301;
+            default: goto __halt;
+        }
+    L_0301:
         goto __halt;
-    L_026C:
+    L_0303:
         goto __halt;
     __halt:
         __out_OutErrorText?.Invoke(L["OutErrorText"]);

@@ -38,13 +38,13 @@ public static Val ExecuteUbergraph_card_unit_m4a1(IHost H, Val self, Val[] args)
     L_001D:
         if (!(GetLocal(L, "CallFunc_IsLocatedInDeck_isIt")).AsBool()) goto L_0135;
     L_002B:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetVar("K2Node_Event_discardedCard"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetVar(self, "K2Node_Event_discardedCard"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_0067:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_0135;
     L_0075:
-        _ = H.Call("GetCardFromID", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar("K2Node_Event_discarderID"), Val.Out(GetLocal(L, "CallFunc_GetCardFromID_card"), __v => L["CallFunc_GetCardFromID_card"] = __v) });
+        _ = H.Call("GetCardFromID", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar(self, "K2Node_Event_discarderID"), Val.Out(GetLocal(L, "CallFunc_GetCardFromID_card"), __v => L["CallFunc_GetCardFromID_card"] = __v) });
     L_00AB:
-        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "side"), H.GetMember(GetLocal(L, "CallFunc_GetCardFromID_card"), "side")) != 0);
+        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(self, "side")).AsInt().CompareTo((H.GetMember(GetLocal(L, "CallFunc_GetCardFromID_card"), "side")).AsInt()) != 0);
     L_00E7:
         if (!(GetLocal(L, "CallFunc_NotEqual_ByteByte_ReturnValue")).AsBool()) goto L_0135;
     L_00F5:
@@ -75,9 +75,9 @@ public static Val OnOtherCardDiscarded(IHost H, Val self, Val[] args)
         L["discardedCard"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["discarderID"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_discardedCard", GetLocal(L, "discardedCard"));
+        H.SetVar(self, "K2Node_Event_discardedCard", GetLocal(L, "discardedCard"));
     L_0012:
-        H.SetVar("K2Node_Event_discarderID", GetLocal(L, "discarderID"));
+        H.SetVar(self, "K2Node_Event_discarderID", GetLocal(L, "discarderID"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_m4a1", new Val[] { self, Val.Of(10) });
     L_0033:

@@ -20,57 +20,165 @@ public static class card_event_tactical_retreat
     private static Val GetLocal(Dictionary<string, Val> L, string n)
         => L.TryGetValue(n, out var v) ? v : Val.Nothing;
 
-// ---- OnOtherCardAttacks ----
-public static Val OnOtherCardAttacks(IHost H, Val self, Val[] args)
+// ---- CanPlayFromHand ----
+public static Val CanPlayFromHand(IHost H, Val self, Val[] args)
 {
         var L = new Dictionary<string, Val>(StringComparer.Ordinal);
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
-        L["cardAttacking"] = args.Length > 0 ? args[0] : Val.Nothing;
-        L["defenderCard"] = args.Length > 1 ? args[1] : Val.Nothing;
-        var __out_stopAttack = args.Length > 2 ? args[2].As<Action<Val>>() : null;
-        L["stopAttack"] = args.Length > 2 ? args[2].In : Val.Nothing;
-        var __out_AttackedAndStopped = args.Length > 3 ? args[3].As<Action<Val>>() : null;
-        L["AttackedAndStopped"] = args.Length > 3 ? args[3].In : Val.Nothing;
+        var __out_canIt = args.Length > 0 ? args[0].As<Action<Val>>() : null;
+        L["canIt"] = args.Length > 0 ? args[0].In : Val.Nothing;
+        var __out_reason = args.Length > 1 ? args[1].As<Action<Val>>() : null;
+        L["reason"] = args.Length > 1 ? args[1].In : Val.Nothing;
+        var __out_reasonParam1 = args.Length > 2 ? args[2].As<Action<Val>>() : null;
+        L["reasonParam1"] = args.Length > 2 ? args[2].In : Val.Nothing;
+        var __out_reasonParam2 = args.Length > 3 ? args[3].As<Action<Val>>() : null;
+        L["reasonParam2"] = args.Length > 3 ? args[3].In : Val.Nothing;
+        var __out_targetedCard = args.Length > 4 ? args[4].As<Action<Val>>() : null;
+        L["targetedCard"] = args.Length > 4 ? args[4].In : Val.Nothing;
     L_0000:
-        _ = H.Call("IsUnit", new Val[] { GetLocal(L, "defenderCard"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt"), __v => L["CallFunc_IsUnit_isIt"] = __v) });
-    L_0029:
-        _ = H.Call("ShouldGotchaTrigger", new Val[] { self, GetLocal(L, "cardAttacking"), Val.Out(GetLocal(L, "CallFunc_ShouldGotchaTrigger_shouldIt"), __v => L["CallFunc_ShouldGotchaTrigger_shouldIt"] = __v) });
+        _ = H.Call("GetTargetedCard", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Out(GetLocal(L, "CallFunc_GetTargetedCard_hasTarget"), __v => L["CallFunc_GetTargetedCard_hasTarget"] = __v), Val.Out(GetLocal(L, "CallFunc_GetTargetedCard_card"), __v => L["CallFunc_GetTargetedCard_card"] = __v) });
+    L_0037:
+        if (!(GetLocal(L, "CallFunc_GetTargetedCard_hasTarget")).AsBool()) goto L_0118;
     L_0045:
-        L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_ShouldGotchaTrigger_shouldIt")).AsBool() && (GetLocal(L, "CallFunc_IsUnit_isIt")).AsBool());
-    L_006B:
-        if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool()) goto L_018E;
-    L_0079:
-        L["tempCard"] = GetLocal(L, "defenderCard");
-    L_008C:
-        _ = H.Call("IsLocatedOnBoard", new Val[] { GetLocal(L, "tempCard"), Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
-    L_00B5:
-        if (!(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool()) goto L_018E;
-    L_00C3:
-        _ = H.Call("GotchaTriggered", new Val[] { H.GetMember(self, "cardFunction"), self, H.GetMember(GetLocal(L, "cardAttacking"), "cardID"), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_GotchaTriggered_qqq"), __v => L["CallFunc_GotchaTriggered_qqq"] = __v) });
-    L_0112:
-        L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "tempCard") });
-    L_012F:
-        if (!(GetLocal(L, "CallFunc_IsValid_ReturnValue")).AsBool()) goto L_018E;
-    L_013D:
-        _ = H.Call("MoveUnitFromBoardToOwnersHand", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "tempCard"), H.GetMember(self, "cardID") });
-    L_0173:
-        L["stopAttack"] = Val.False;
-    L_017E:
-        L["AttackedAndStopped"] = Val.True;
-    L_0189:
-        goto L_01A4;
-    L_018E:
-        L["stopAttack"] = Val.False;
-    L_0199:
-        L["AttackedAndStopped"] = Val.False;
-    L_01A4:
+        _ = H.Call("IsSameSideUnit", new Val[] { GetLocal(L, "CallFunc_GetTargetedCard_card"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_IsSameSideUnit_isIt"), __v => L["CallFunc_IsSameSideUnit_isIt"] = __v) });
+    L_0077:
+        if (!(GetLocal(L, "CallFunc_IsSameSideUnit_isIt")).AsBool()) goto L_0118;
+    L_0085:
+        _ = H.Call("EnumCompareFaction", new Val[] { self, H.GetMember(GetLocal(L, "CallFunc_GetTargetedCard_card"), "faction"), Val.Of(1), Val.Out(GetLocal(L, "CallFunc_EnumCompareFaction_Branches"), __v => L["CallFunc_EnumCompareFaction_Branches"] = __v) });
+    L_00B9:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareFaction_Branches")).AsInt().CompareTo((Val.Of(0)).AsInt()) != 0);
+    L_00D8:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_0184;
+    L_00E6:
+        L["K2Node_SwitchEnum_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_EnumCompareFaction_Branches")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
+    L_0105:
+        if (!(GetLocal(L, "K2Node_SwitchEnum_CmpSuccess")).AsBool()) goto L_02BC;
+    L_0113:
+        goto L_0321;
+    L_0118:
+        L["canIt"] = Val.False;
+    L_0123:
+        L["reason"] = Val.Of("friendly_unit");
+    L_0144:
+        L["reasonParam1"] = Val.Of("");
+    L_0158:
+        L["reasonParam2"] = Val.Of("");
+    L_016C:
+        L["targetedCard"] = GetLocal(L, "CallFunc_GetTargetedCard_card");
+    L_017F:
+        goto L_0321;
+    L_0184:
+        _ = H.Call("getTotalKreditCost", new Val[] { GetLocal(L, "CallFunc_GetTargetedCard_card"), Val.Out(GetLocal(L, "CallFunc_getTotalKreditCost_totalKreditCost"), __v => L["CallFunc_getTotalKreditCost_totalKreditCost"] = __v) });
+    L_01AD:
+        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_getTotalKreditCost_totalKreditCost")).AsInt().CompareTo((Val.Of(4)).AsInt()) <= 0);
+    L_01CF:
+        if (!(GetLocal(L, "CallFunc_LessEqual_IntInt_ReturnValue")).AsBool()) goto L_023C;
+    L_01DD:
+        L["canIt"] = Val.True;
+    L_01E8:
+        L["reason"] = Val.Of("");
+    L_01FC:
+        L["reasonParam1"] = Val.Of("");
+    L_0210:
+        L["reasonParam2"] = Val.Of("");
+    L_0224:
+        L["targetedCard"] = GetLocal(L, "CallFunc_GetTargetedCard_card");
+    L_0237:
+        goto L_0321;
+    L_023C:
+        L["canIt"] = Val.False;
+    L_0247:
+        L["reason"] = Val.Of("unit_that_cost_x_or_less_kredits");
+    L_027B:
+        L["reasonParam1"] = Val.Of("4");
+    L_0290:
+        L["reasonParam2"] = Val.Of("");
+    L_02A4:
+        L["targetedCard"] = GetLocal(L, "CallFunc_GetTargetedCard_card");
+    L_02B7:
+        goto L_0321;
+    L_02BC:
+        L["canIt"] = Val.False;
+    L_02C7:
+        L["reason"] = Val.Of("german_unit");
+    L_02E6:
+        L["reasonParam1"] = Val.Of("");
+    L_02FA:
+        L["reasonParam2"] = Val.Of("");
+    L_030E:
+        L["targetedCard"] = GetLocal(L, "CallFunc_GetTargetedCard_card");
+    L_0321:
         goto __halt;
-    L_01A6:
+    L_0323:
         goto __halt;
     __halt:
-        __out_stopAttack?.Invoke(L["stopAttack"]);
-        __out_AttackedAndStopped?.Invoke(L["AttackedAndStopped"]);
+        __out_canIt?.Invoke(L["canIt"]);
+        __out_reason?.Invoke(L["reason"]);
+        __out_reasonParam1?.Invoke(L["reasonParam1"]);
+        __out_reasonParam2?.Invoke(L["reasonParam2"]);
+        __out_targetedCard?.Invoke(L["targetedCard"]);
+        return __ret;
+}
+
+
+// ---- ExecuteUbergraph_card_event_tactical_retreat ----
+public static Val ExecuteUbergraph_card_event_tactical_retreat(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["EntryPoint"] = args.Length > 0 ? args[0] : Val.Nothing;
+    L_0000:
+        switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
+        {
+            case 10: goto L_000A;
+            default: goto __halt;
+        }
+    L_000A:
+        H.SetMember(self, "spawnName", H.GetMember(H.GetVar(self, "K2Node_Event_targetCard"), "name"));
+    L_003B:
+        L["K2Node_MakeArray_Array"] = H.MakeArray(new Val[] { H.GetVar(self, "K2Node_Event_targetCard") });
+    L_004F:
+        _ = H.Call("MakeCardRetreat", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "K2Node_MakeArray_Array"), H.GetMember(self, "cardID") });
+    L_0085:
+        _ = H.Call("SpawnCardInHandBySide", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), H.GetMember(self, "spawnName"), H.GetMember(self, "cardID"), Val.True, Val.False, Val.False, Val.Of(""), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.Of(0), Val.Out(GetLocal(L, "CallFunc_SpawnCardInHandBySide_spawnedCardID"), __v => L["CallFunc_SpawnCardInHandBySide_spawnedCardID"] = __v) });
+    L_00DD:
+        goto __halt;
+    L_00DF:
+        goto __halt;
+    __halt:
+        return __ret;
+    __dispatch:
+        switch ((int)L["EntryPoint"].AsInt())
+        {
+            case 10: // OnPlayedFromHand
+                goto L_000A;
+            default:
+                goto __halt;
+        }
+}
+
+
+// ---- OnPlayedFromHand ----
+public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
+    L_0000:
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+    L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
+        _ = H.Call("ExecuteUbergraph_card_event_tactical_retreat", new Val[] { self, Val.Of(10) });
+    L_0033:
+        goto __halt;
+    L_0035:
+        goto __halt;
+    __halt:
         return __ret;
 }
 
@@ -79,7 +187,9 @@ public static class Registry
 {
     public static readonly Dictionary<string, Func<IHost, Val, Val[], Val>> Fns = new(StringComparer.Ordinal)
     {
-        ["OnOtherCardAttacks"] = OnOtherCardAttacks,
+        ["CanPlayFromHand"] = CanPlayFromHand,
+        ["ExecuteUbergraph_card_event_tactical_retreat"] = ExecuteUbergraph_card_event_tactical_retreat,
+        ["OnPlayedFromHand"] = OnPlayedFromHand,
     };
 }
 }

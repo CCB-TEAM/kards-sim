@@ -36,7 +36,7 @@ public static Val ExecuteUbergraph_card_unit_winter_regiment(IHost H, Val self, 
     L_000A:
         _ = H.Call("getTotalDefense", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_getTotalDefense_totalDefense"), __v => L["CallFunc_getTotalDefense_totalDefense"] = __v) });
     L_001D:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_getTotalDefense_totalDefense"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_getTotalDefense_totalDefense")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_003F:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_00C2;
     L_004D:
@@ -44,7 +44,7 @@ public static Val ExecuteUbergraph_card_unit_winter_regiment(IHost H, Val self, 
     L_0084:
         goto L_00C2;
     L_0089:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_instigatorID"), H.GetMember(self, "cardID")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_instigatorID")).AsInt().CompareTo((H.GetMember(self, "cardID")).AsInt()) == 0);
     L_00AF:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_00C2;
     L_00BD:
@@ -76,11 +76,11 @@ public static Val OnOtherCardSalvaged(IHost H, Val self, Val[] args)
         L["newCardSalvagedID"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["instigatorID"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardSalvagedID", GetLocal(L, "cardSalvagedID"));
+        H.SetVar(self, "K2Node_Event_cardSalvagedID", GetLocal(L, "cardSalvagedID"));
     L_0012:
-        H.SetVar("K2Node_Event_newCardSalvagedID", GetLocal(L, "newCardSalvagedID"));
+        H.SetVar(self, "K2Node_Event_newCardSalvagedID", GetLocal(L, "newCardSalvagedID"));
     L_0024:
-        H.SetVar("K2Node_Event_instigatorID", GetLocal(L, "instigatorID"));
+        H.SetVar(self, "K2Node_Event_instigatorID", GetLocal(L, "instigatorID"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_unit_winter_regiment", new Val[] { self, Val.Of(137) });
     L_0045:

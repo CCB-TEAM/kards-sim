@@ -58,7 +58,7 @@ public static Val checkAndUpdateBuff(IHost H, Val self, Val[] args)
     L_0138:
         L["_currentLeftmostCardID"] = H.GetMember(GetLocal(L, "CallFunc_GetLeftMostCardInHand_LeftMostCard"), "cardID");
     L_0169:
-        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "_oldLeftMostCardID"), GetLocal(L, "_currentLeftmostCardID")) != 0);
+        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "_oldLeftMostCardID")).AsInt().CompareTo((GetLocal(L, "_currentLeftmostCardID")).AsInt()) != 0);
     L_018F:
         if (!(GetLocal(L, "CallFunc_NotEqual_IntInt_ReturnValue")).AsBool())
         {
@@ -73,7 +73,7 @@ public static Val checkAndUpdateBuff(IHost H, Val self, Val[] args)
     L_0199:
         __ef.Push(946);
     L_019E:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "_oldLeftMostCardID"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "_oldLeftMostCardID")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_01C0:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool())
         {
@@ -117,7 +117,7 @@ public static Val checkAndUpdateBuff(IHost H, Val self, Val[] args)
             default: goto __halt;
         }
     L_031B:
-        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "_oldLeftMostCardID"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "_oldLeftMostCardID")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_033D:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue_1")).AsBool())
         {
@@ -205,7 +205,7 @@ public static Val ExecuteUbergraph_card_unit_the_silent_seventh(IHost H, Val sel
             default: goto __halt;
         }
     L_000F:
-        _ = H.Call("IsLocatedInDeck", new Val[] { H.GetVar("K2Node_Event_cardReset"), Val.Out(GetLocal(L, "CallFunc_IsLocatedInDeck_isIt"), __v => L["CallFunc_IsLocatedInDeck_isIt"] = __v) });
+        _ = H.Call("IsLocatedInDeck", new Val[] { H.GetVar(self, "K2Node_Event_cardReset"), Val.Out(GetLocal(L, "CallFunc_IsLocatedInDeck_isIt"), __v => L["CallFunc_IsLocatedInDeck_isIt"] = __v) });
     L_0038:
         if (!(GetLocal(L, "CallFunc_IsLocatedInDeck_isIt")).AsBool())
         {
@@ -218,11 +218,11 @@ public static Val ExecuteUbergraph_card_unit_the_silent_seventh(IHost H, Val sel
             }
         }
     L_0042:
-        H.SetMember(self, "tmpCard", H.GetVar("K2Node_Event_cardReset"));
+        H.SetMember(self, "tmpCard", H.GetVar(self, "K2Node_Event_cardReset"));
     L_0055:
         _ = H.Call("JSON_GetInt", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("cardAffected"), Val.Out(GetLocal(L, "CallFunc_JSON_GetInt_value_3"), __v => L["CallFunc_JSON_GetInt_value_3"] = __v), Val.Out(GetLocal(L, "CallFunc_JSON_GetInt_found_3"), __v => L["CallFunc_JSON_GetInt_found_3"] = __v) });
     L_009A:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_JSON_GetInt_value_3"), H.GetMember(H.GetMember(self, "tmpCard"), "cardID")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_JSON_GetInt_value_3")).AsInt().CompareTo((H.GetMember(H.GetMember(self, "tmpCard"), "cardID")).AsInt()) == 0);
     L_00D6:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue_1")).AsBool())
         {
@@ -249,7 +249,7 @@ public static Val ExecuteUbergraph_card_unit_the_silent_seventh(IHost H, Val sel
             default: goto __halt;
         }
     L_0159:
-        H.SetMember(self, "_cardPlayedFromHand", H.GetVar("K2Node_Event_cardPlayed_1"));
+        H.SetMember(self, "_cardPlayedFromHand", H.GetVar(self, "K2Node_Event_cardPlayed_1"));
     L_016C:
         _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
     L_017F:
@@ -280,7 +280,7 @@ public static Val ExecuteUbergraph_card_unit_the_silent_seventh(IHost H, Val sel
     L_01BA:
         _ = H.Call("WasLeftMostCardWhenPlayedFromHand", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "_cardPlayedFromHand"), Val.Out(GetLocal(L, "CallFunc_WasLeftMostCardWhenPlayedFromHand_WasLeftMost"), __v => L["CallFunc_WasLeftMostCardWhenPlayedFromHand_WasLeftMost"] = __v) });
     L_01F0:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "_cardPlayedFromHand"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(self, "_cardPlayedFromHand"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_022C:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_WasLeftMostCardWhenPlayedFromHand_WasLeftMost")).AsBool());
     L_0252:
@@ -311,7 +311,7 @@ public static Val ExecuteUbergraph_card_unit_the_silent_seventh(IHost H, Val sel
     L_03A5:
         L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_JSON_GetInt_value") + Val.Of(1));
     L_03CF:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Add_IntInt_ReturnValue"), Val.Of(2)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Add_IntInt_ReturnValue")).AsInt().CompareTo((Val.Of(2)).AsInt()) > 0);
     L_03F1:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_042E;
     L_03FF:
@@ -429,7 +429,7 @@ public static Val ExecuteUbergraph_card_unit_the_silent_seventh(IHost H, Val sel
     L_071C:
         goto L_0523;
     L_0721:
-        H.SetMember(self, "_cardPlayedFromHand", H.GetVar("K2Node_Event_cardPlayed"));
+        H.SetMember(self, "_cardPlayedFromHand", H.GetVar(self, "K2Node_Event_cardPlayed"));
     L_0734:
         goto L_016C;
     L_0739:
@@ -437,7 +437,7 @@ public static Val ExecuteUbergraph_card_unit_the_silent_seventh(IHost H, Val sel
     L_073E:
         _ = H.Call("JSON_GetInt", new Val[] { H.GetMember(self, "cardFunction"), self, Val.Of("cardAffected"), Val.Out(GetLocal(L, "CallFunc_JSON_GetInt_value_1"), __v => L["CallFunc_JSON_GetInt_value_1"] = __v), Val.Out(GetLocal(L, "CallFunc_JSON_GetInt_found_1"), __v => L["CallFunc_JSON_GetInt_found_1"] = __v) });
     L_0783:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_JSON_GetInt_value_1"), H.GetVar("K2Node_Event_cardChangingCost")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_JSON_GetInt_value_1")).AsInt().CompareTo((H.GetVar(self, "K2Node_Event_cardChangingCost")).AsInt()) == 0);
     L_07A9:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool())
         {
@@ -466,7 +466,7 @@ public static Val ExecuteUbergraph_card_unit_the_silent_seventh(IHost H, Val sel
     L_08F0:
         L["CallFunc_Multiply_IntInt_ReturnValue"] = (GetLocal(L, "CallFunc_Min_ReturnValue") * Val.Of(-1));
     L_091A:
-        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Multiply_IntInt_ReturnValue"), GetLocal(L, "CallFunc_getKreditTempBuffAmount_tempAmount")) != 0);
+        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Multiply_IntInt_ReturnValue")).AsInt().CompareTo((GetLocal(L, "CallFunc_getKreditTempBuffAmount_tempAmount")).AsInt()) != 0);
     L_0940:
         if (!(GetLocal(L, "CallFunc_NotEqual_IntInt_ReturnValue")).AsBool())
         {
@@ -507,7 +507,7 @@ public static Val ExecuteUbergraph_card_unit_the_silent_seventh(IHost H, Val sel
             default: goto __halt;
         }
     L_0B2B:
-        H.SetMember(self, "tmpCard", H.GetVar("K2Node_Event_discardedCard"));
+        H.SetMember(self, "tmpCard", H.GetVar(self, "K2Node_Event_discardedCard"));
     L_0B3E:
         goto L_0055;
     L_0B43:
@@ -562,9 +562,9 @@ public static Val OnAfterOtherCardLeaveBoardOrOwner(IHost H, Val self, Val[] arg
         L["cardLeaving"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["oldLocation"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardLeaving", GetLocal(L, "cardLeaving"));
+        H.SetVar(self, "K2Node_Event_cardLeaving", GetLocal(L, "cardLeaving"));
     L_0012:
-        H.SetVar("K2Node_Event_oldLocation", GetLocal(L, "oldLocation"));
+        H.SetVar(self, "K2Node_Event_oldLocation", GetLocal(L, "oldLocation"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_the_silent_seventh", new Val[] { self, Val.Of(1849) });
     L_0033:
@@ -618,7 +618,7 @@ public static Val OnEndOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_the_silent_seventh", new Val[] { self, Val.Of(1273) });
     L_0021:
@@ -639,9 +639,9 @@ public static Val OnLeaveBoardOrOwner(IHost H, Val self, Val[] args)
         L["goingToLocation"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["leavePlayMethod"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_goingToLocation", GetLocal(L, "goingToLocation"));
+        H.SetVar(self, "K2Node_Event_goingToLocation", GetLocal(L, "goingToLocation"));
     L_0012:
-        H.SetVar("K2Node_Event_leavePlayMethod", GetLocal(L, "leavePlayMethod"));
+        H.SetVar(self, "K2Node_Event_leavePlayMethod", GetLocal(L, "leavePlayMethod"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_the_silent_seventh", new Val[] { self, Val.Of(1820) });
     L_0033:
@@ -662,9 +662,9 @@ public static Val OnOtherCardDiscarded(IHost H, Val self, Val[] args)
         L["discardedCard"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["discarderID"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_discardedCard", GetLocal(L, "discardedCard"));
+        H.SetVar(self, "K2Node_Event_discardedCard", GetLocal(L, "discardedCard"));
     L_0012:
-        H.SetVar("K2Node_Event_discarderID", GetLocal(L, "discarderID"));
+        H.SetVar(self, "K2Node_Event_discarderID", GetLocal(L, "discarderID"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_the_silent_seventh", new Val[] { self, Val.Of(2859) });
     L_0033:
@@ -686,11 +686,11 @@ public static Val OnOtherCardDrawnFromDeck(IHost H, Val self, Val[] args)
         L["StartOfTurnDraw"] = args.Length > 1 ? args[1] : Val.Nothing;
         L["drawnSide"] = args.Length > 2 ? args[2] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_drawnCardID", GetLocal(L, "drawnCardID"));
+        H.SetVar(self, "K2Node_Event_drawnCardID", GetLocal(L, "drawnCardID"));
     L_0012:
-        H.SetVar("K2Node_Event_StartOfTurnDraw", GetLocal(L, "StartOfTurnDraw"));
+        H.SetVar(self, "K2Node_Event_StartOfTurnDraw", GetLocal(L, "StartOfTurnDraw"));
     L_0024:
-        H.SetVar("K2Node_Event_drawnSide", GetLocal(L, "drawnSide"));
+        H.SetVar(self, "K2Node_Event_drawnSide", GetLocal(L, "drawnSide"));
     L_0036:
         _ = H.Call("ExecuteUbergraph_card_unit_the_silent_seventh", new Val[] { self, Val.Of(1305) });
     L_0045:
@@ -710,7 +710,7 @@ public static Val OnOtherCardKreditCostChanged(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardChangingCost"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardChangingCost", GetLocal(L, "cardChangingCost"));
+        H.SetVar(self, "K2Node_Event_cardChangingCost", GetLocal(L, "cardChangingCost"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_the_silent_seventh", new Val[] { self, Val.Of(1854) });
     L_0021:
@@ -747,7 +747,7 @@ public static Val OnOtherCardPlayedFromHand(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed_1", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed_1", GetLocal(L, "cardPlayed"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_the_silent_seventh", new Val[] { self, Val.Of(345) });
     L_0021:
@@ -768,9 +768,9 @@ public static Val OnOtherCardReset(IHost H, Val self, Val[] args)
         L["cardReset"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["resetCardID"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardReset", GetLocal(L, "cardReset"));
+        H.SetVar(self, "K2Node_Event_cardReset", GetLocal(L, "cardReset"));
     L_0012:
-        H.SetVar("K2Node_Event_resetCardID", GetLocal(L, "resetCardID"));
+        H.SetVar(self, "K2Node_Event_resetCardID", GetLocal(L, "resetCardID"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_the_silent_seventh", new Val[] { self, Val.Of(15) });
     L_0033:
@@ -791,9 +791,9 @@ public static Val OnOtherCardSpawnedInHand(IHost H, Val self, Val[] args)
         L["spawnedCardID"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["spawnedSide"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_spawnedCardID", GetLocal(L, "spawnedCardID"));
+        H.SetVar(self, "K2Node_Event_spawnedCardID", GetLocal(L, "spawnedCardID"));
     L_0012:
-        H.SetVar("K2Node_Event_spawnedSide", GetLocal(L, "spawnedSide"));
+        H.SetVar(self, "K2Node_Event_spawnedSide", GetLocal(L, "spawnedSide"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_the_silent_seventh", new Val[] { self, Val.Of(1310) });
     L_0033:
@@ -813,7 +813,7 @@ public static Val OnOtherCovertCardPlayedFromHand(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_the_silent_seventh", new Val[] { self, Val.Of(1825) });
     L_0021:

@@ -74,7 +74,7 @@ public static Val ExecuteUbergraph_card_unit_158th_bushmasters(IHost H, Val self
     L_012F:
         L["Temp_int_Variable"] = GetLocal(L, "CallFunc_Add_IntInt_ReturnValue");
     L_014A:
-        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Variable"), H.GetMember(self, "level")) <= 0);
+        L["CallFunc_LessEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Variable")).AsInt().CompareTo((H.GetMember(self, "level")).AsInt()) <= 0);
     L_0170:
         if (!(GetLocal(L, "CallFunc_LessEqual_IntInt_ReturnValue")).AsBool())
         {
@@ -93,9 +93,9 @@ public static Val ExecuteUbergraph_card_unit_158th_bushmasters(IHost H, Val self
     L_0196:
         goto L_014A;
     L_019B:
-        H.SetMember(self, "level", H.GetVar("K2Node_Event_amount_1"));
+        H.SetMember(self, "level", H.GetVar(self, "K2Node_Event_amount_1"));
     L_01B6:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(self, "level"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((H.GetMember(self, "level")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_01D8:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool())
         {
@@ -110,7 +110,7 @@ public static Val ExecuteUbergraph_card_unit_158th_bushmasters(IHost H, Val self
     L_01E2:
         goto L_017F;
     L_01E7:
-        H.SetMember(self, "level", H.GetVar("K2Node_Event_amount"));
+        H.SetMember(self, "level", H.GetVar(self, "K2Node_Event_amount"));
     L_0202:
         _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
     L_0215:
@@ -153,7 +153,7 @@ public static Val OnFullyRepaired(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["amount"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_amount_1", GetLocal(L, "amount"));
+        H.SetVar(self, "K2Node_Event_amount_1", GetLocal(L, "amount"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_158th_bushmasters", new Val[] { self, Val.Of(411) });
     L_0021:
@@ -174,9 +174,9 @@ public static Val OnOtherCardFullyRepaired(IHost H, Val self, Val[] args)
         L["cardRepaired"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["amount"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardRepaired", GetLocal(L, "cardRepaired"));
+        H.SetVar(self, "K2Node_Event_cardRepaired", GetLocal(L, "cardRepaired"));
     L_0012:
-        H.SetVar("K2Node_Event_amount", GetLocal(L, "amount"));
+        H.SetVar(self, "K2Node_Event_amount", GetLocal(L, "amount"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_158th_bushmasters", new Val[] { self, Val.Of(487) });
     L_0033:

@@ -36,13 +36,13 @@ public static Val GetServerConfigFloat(IHost H, Val self, Val[] args)
     L_001B:
         L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
     L_0038:
-        L["CallFunc_GetFloat_ReturnValue"] = H.Call("GetFloat", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), GetLocal(L, "LocalKey"), GetLocal(L, "CallFunc_GetFloat_Value") });
+        L["CallFunc_GetFloat_ReturnValue"] = H.Call("GetFloat", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), GetLocal(L, "LocalKey"), Val.Out(GetLocal(L, "CallFunc_GetFloat_Value"), __v => L["CallFunc_GetFloat_Value"] = __v) });
     L_0074:
         if (!(GetLocal(L, "CallFunc_GetFloat_ReturnValue")).AsBool()) goto L_00FB;
     L_0082:
         L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
     L_009F:
-        L["CallFunc_GetFloat_ReturnValue"] = H.Call("GetFloat", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), GetLocal(L, "LocalKey"), GetLocal(L, "CallFunc_GetFloat_Value") });
+        L["CallFunc_GetFloat_ReturnValue"] = H.Call("GetFloat", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), GetLocal(L, "LocalKey"), Val.Out(GetLocal(L, "CallFunc_GetFloat_Value"), __v => L["CallFunc_GetFloat_Value"] = __v) });
     L_00DB:
         L["Value"] = GetLocal(L, "CallFunc_GetFloat_Value");
     L_00F6:
@@ -74,13 +74,13 @@ public static Val GetServerConfigInt(IHost H, Val self, Val[] args)
     L_0000:
         L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
     L_001D:
-        L["CallFunc_GetInt_ReturnValue"] = H.Call("GetInt", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), GetLocal(L, "Key"), GetLocal(L, "CallFunc_GetInt_Value") });
+        L["CallFunc_GetInt_ReturnValue"] = H.Call("GetInt", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), GetLocal(L, "Key"), Val.Out(GetLocal(L, "CallFunc_GetInt_Value"), __v => L["CallFunc_GetInt_Value"] = __v) });
     L_0059:
         if (!(GetLocal(L, "CallFunc_GetInt_ReturnValue")).AsBool()) goto L_00E0;
     L_0067:
         L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
     L_0084:
-        L["CallFunc_GetInt_ReturnValue"] = H.Call("GetInt", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), GetLocal(L, "Key"), GetLocal(L, "CallFunc_GetInt_Value") });
+        L["CallFunc_GetInt_ReturnValue"] = H.Call("GetInt", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), GetLocal(L, "Key"), Val.Out(GetLocal(L, "CallFunc_GetInt_Value"), __v => L["CallFunc_GetInt_Value"] = __v) });
     L_00C0:
         L["Value"] = GetLocal(L, "CallFunc_GetInt_Value");
     L_00DB:
@@ -113,15 +113,15 @@ public static Val IsBetaExpired(IHost H, Val self, Val[] args)
     L_0059:
         L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
     L_0076:
-        L["CallFunc_GetDateTime_ReturnValue"] = H.Call("GetDateTime", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of(""), GetLocal(L, "CallFunc_GetDateTime_Value") });
+        L["CallFunc_GetDateTime_ReturnValue"] = H.Call("GetDateTime", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of(""), Val.Out(GetLocal(L, "CallFunc_GetDateTime_Value"), __v => L["CallFunc_GetDateTime_Value"] = __v) });
     L_00AB:
         if (!(GetLocal(L, "CallFunc_GetDateTime_ReturnValue")).AsBool()) goto L_017F;
     L_00B9:
         L["CallFunc_GetEngineSubsystem_ReturnValue"] = H.Call("GetEngineSubsystem", new Val[] { self, Val.Ref("ConfigSubsystem") });
     L_00D6:
-        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_Get_Server_UTC_serverUTC"] = __v) });
+        _ = H.Call("Get Server UTC", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC"), __v => L["CallFunc_Get_Server_UTC_serverUTC"] = __v) });
     L_010C:
-        L["CallFunc_GetDateTime_ReturnValue"] = H.Call("GetDateTime", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of(""), GetLocal(L, "CallFunc_GetDateTime_Value") });
+        L["CallFunc_GetDateTime_ReturnValue"] = H.Call("GetDateTime", new Val[] { GetLocal(L, "CallFunc_GetEngineSubsystem_ReturnValue"), Val.Of(""), Val.Out(GetLocal(L, "CallFunc_GetDateTime_Value"), __v => L["CallFunc_GetDateTime_Value"] = __v) });
     L_0141:
         L["CallFunc_Greater_DateTimeDateTime_ReturnValue"] = H.Call("Greater_DateTimeDateTime", new Val[] { Val.Ref("KismetMathLibrary"), GetLocal(L, "CallFunc_Get_Server_UTC_serverUTC"), GetLocal(L, "CallFunc_GetDateTime_Value") });
     L_0167:
@@ -150,7 +150,7 @@ public static Val IsDevServer(IHost H, Val self, Val[] args)
         var __out_IsDevServer = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["IsDevServer"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetServerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetServerInfo_ServerName"] = __v) });
+        _ = H.Call("GetServerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetServerInfo_ServerName"), __v => L["CallFunc_GetServerInfo_ServerName"] = __v) });
     L_0036:
         L["CallFunc_EqualEqual_StrStr_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetServerInfo_ServerName"), Val.Of("dev")) == 0);
     L_0058:
@@ -175,7 +175,7 @@ public static Val IsLiveServer(IHost H, Val self, Val[] args)
         var __out_IsLiveServer = args.Length > 1 ? args[1].As<Action<Val>>() : null;
         L["IsLiveServer"] = args.Length > 1 ? args[1].In : Val.Nothing;
     L_0000:
-        _ = H.Call("GetServerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetServerInfo_ServerName"] = __v) });
+        _ = H.Call("GetServerInfo", new Val[] { Val.Ref("UtilityFunctions"), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetServerInfo_ServerName"), __v => L["CallFunc_GetServerInfo_ServerName"] = __v) });
     L_0036:
         L["CallFunc_EqualEqual_StrStr_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_GetServerInfo_ServerName"), Val.Of("live")) == 0);
     L_0059:
@@ -222,7 +222,7 @@ public static Val LoadOrCreateUISettings(IHost H, Val self, Val[] args)
     L_01B6:
         L["LocalSaveUISettings"] = GetLocal(L, "K2Node_DynamicCast_AsBP_Save_UISettings");
     L_01C9:
-        L["CallFunc_Less_DoubleDouble_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "LocalSaveUISettings"), "AppScale"), Val.Of(0.1)) < 0);
+        L["CallFunc_Less_DoubleDouble_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "LocalSaveUISettings"), "AppScale")).AsFloat().CompareTo((Val.Of(0.1)).AsFloat()) < 0);
     L_0205:
         if (!(GetLocal(L, "CallFunc_Less_DoubleDouble_ReturnValue")).AsBool()) goto L_0244;
     L_0213:
@@ -288,44 +288,53 @@ public static Val ReadAndSaveServerConfigDefaultOptionsForNui(IHost H, Val self,
     L_007A:
         __ef.Push(1172);
     L_007F:
-        _ = H.Call("GetServerConfigFloat", new Val[] { self, Val.Of("appscale_mobile_default"), Val.Of(1.4), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetServerConfigFloat_Value_8"] = __v) });
+        _ = H.Call("GetServerConfigFloat", new Val[] { self, Val.Of("appscale_mobile_default"), Val.Of(1.4), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetServerConfigFloat_Value_8"), __v => L["CallFunc_GetServerConfigFloat_Value_8"] = __v) });
     L_00C1:
-        _ = H.Call("GetServerConfigFloat", new Val[] { self, Val.Of("appscale_mobile_min"), Val.Of(1), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetServerConfigFloat_Value_7"] = __v) });
+        _ = H.Call("GetServerConfigFloat", new Val[] { self, Val.Of("appscale_mobile_min"), Val.Of(1), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetServerConfigFloat_Value_7"), __v => L["CallFunc_GetServerConfigFloat_Value_7"] = __v) });
     L_00FF:
-        _ = H.Call("GetServerConfigFloat", new Val[] { self, Val.Of("appscale_mobile_max"), Val.Of(1.4), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetServerConfigFloat_Value_6"] = __v) });
+        _ = H.Call("GetServerConfigFloat", new Val[] { self, Val.Of("appscale_mobile_max"), Val.Of(1.4), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetServerConfigFloat_Value_6"), __v => L["CallFunc_GetServerConfigFloat_Value_6"] = __v) });
     L_013D:
+        if (GetLocal(L, "K2Node_MakeStruct_SAppScaleParameters_2").IsNothing) L["K2Node_MakeStruct_SAppScaleParameters_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_SAppScaleParameters_2"), "default_8_9E734DB648F8932C42B99AB51992D5EE", GetLocal(L, "CallFunc_GetServerConfigFloat_Value_8"));
     L_0161:
+        if (GetLocal(L, "K2Node_MakeStruct_SAppScaleParameters_2").IsNothing) L["K2Node_MakeStruct_SAppScaleParameters_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_SAppScaleParameters_2"), "min_9_09EE12F34E3434E4D9F2A28E293416D8", GetLocal(L, "CallFunc_GetServerConfigFloat_Value_7"));
     L_0185:
+        if (GetLocal(L, "K2Node_MakeStruct_SAppScaleParameters_2").IsNothing) L["K2Node_MakeStruct_SAppScaleParameters_2"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_SAppScaleParameters_2"), "max_10_782EC322468518588CF361B44BFB284A", GetLocal(L, "CallFunc_GetServerConfigFloat_Value_6"));
     L_01A9:
         H.SetMember(GetLocal(L, "Settings"), "AppScaleMobileDefaults", GetLocal(L, "K2Node_MakeStruct_SAppScaleParameters_2"));
     L_01DA:
-        _ = H.Call("GetServerConfigFloat", new Val[] { self, Val.Of("appscale_desktop_default"), Val.Of(1), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetServerConfigFloat_Value_5"] = __v) });
+        _ = H.Call("GetServerConfigFloat", new Val[] { self, Val.Of("appscale_desktop_default"), Val.Of(1), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetServerConfigFloat_Value_5"), __v => L["CallFunc_GetServerConfigFloat_Value_5"] = __v) });
     L_021D:
-        _ = H.Call("GetServerConfigFloat", new Val[] { self, Val.Of("appscale_desktop_min"), Val.Of(0.8), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetServerConfigFloat_Value_4"] = __v) });
+        _ = H.Call("GetServerConfigFloat", new Val[] { self, Val.Of("appscale_desktop_min"), Val.Of(0.8), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetServerConfigFloat_Value_4"), __v => L["CallFunc_GetServerConfigFloat_Value_4"] = __v) });
     L_025C:
-        _ = H.Call("GetServerConfigFloat", new Val[] { self, Val.Of("appscale_desktop_max"), Val.Of(1.4), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetServerConfigFloat_Value_3"] = __v) });
+        _ = H.Call("GetServerConfigFloat", new Val[] { self, Val.Of("appscale_desktop_max"), Val.Of(1.4), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetServerConfigFloat_Value_3"), __v => L["CallFunc_GetServerConfigFloat_Value_3"] = __v) });
     L_029B:
+        if (GetLocal(L, "K2Node_MakeStruct_SAppScaleParameters_1").IsNothing) L["K2Node_MakeStruct_SAppScaleParameters_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_SAppScaleParameters_1"), "default_8_9E734DB648F8932C42B99AB51992D5EE", GetLocal(L, "CallFunc_GetServerConfigFloat_Value_5"));
     L_02BF:
+        if (GetLocal(L, "K2Node_MakeStruct_SAppScaleParameters_1").IsNothing) L["K2Node_MakeStruct_SAppScaleParameters_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_SAppScaleParameters_1"), "min_9_09EE12F34E3434E4D9F2A28E293416D8", GetLocal(L, "CallFunc_GetServerConfigFloat_Value_4"));
     L_02E3:
+        if (GetLocal(L, "K2Node_MakeStruct_SAppScaleParameters_1").IsNothing) L["K2Node_MakeStruct_SAppScaleParameters_1"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_SAppScaleParameters_1"), "max_10_782EC322468518588CF361B44BFB284A", GetLocal(L, "CallFunc_GetServerConfigFloat_Value_3"));
     L_0307:
         H.SetMember(GetLocal(L, "Settings"), "AppScaleDesktopDefaults", GetLocal(L, "K2Node_MakeStruct_SAppScaleParameters_1"));
     L_0338:
-        _ = H.Call("GetServerConfigFloat", new Val[] { self, Val.Of("appscale_tablet_default"), Val.Of(1.1), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetServerConfigFloat_Value_2"] = __v) });
+        _ = H.Call("GetServerConfigFloat", new Val[] { self, Val.Of("appscale_tablet_default"), Val.Of(1.1), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetServerConfigFloat_Value_2"), __v => L["CallFunc_GetServerConfigFloat_Value_2"] = __v) });
     L_037A:
-        _ = H.Call("GetServerConfigFloat", new Val[] { self, Val.Of("appscale_tablet_min"), Val.Of(1), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetServerConfigFloat_Value_1"] = __v) });
+        _ = H.Call("GetServerConfigFloat", new Val[] { self, Val.Of("appscale_tablet_min"), Val.Of(1), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetServerConfigFloat_Value_1"), __v => L["CallFunc_GetServerConfigFloat_Value_1"] = __v) });
     L_03B8:
-        _ = H.Call("GetServerConfigFloat", new Val[] { self, Val.Of("appscale_tablet_max"), Val.Of(1.4), GetLocal(L, "__WorldContext"), Val.Out(__v => L["CallFunc_GetServerConfigFloat_Value"] = __v) });
+        _ = H.Call("GetServerConfigFloat", new Val[] { self, Val.Of("appscale_tablet_max"), Val.Of(1.4), GetLocal(L, "__WorldContext"), Val.Out(GetLocal(L, "CallFunc_GetServerConfigFloat_Value"), __v => L["CallFunc_GetServerConfigFloat_Value"] = __v) });
     L_03F6:
+        if (GetLocal(L, "K2Node_MakeStruct_SAppScaleParameters").IsNothing) L["K2Node_MakeStruct_SAppScaleParameters"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_SAppScaleParameters"), "default_8_9E734DB648F8932C42B99AB51992D5EE", GetLocal(L, "CallFunc_GetServerConfigFloat_Value_2"));
     L_041A:
+        if (GetLocal(L, "K2Node_MakeStruct_SAppScaleParameters").IsNothing) L["K2Node_MakeStruct_SAppScaleParameters"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_SAppScaleParameters"), "min_9_09EE12F34E3434E4D9F2A28E293416D8", GetLocal(L, "CallFunc_GetServerConfigFloat_Value_1"));
     L_043E:
+        if (GetLocal(L, "K2Node_MakeStruct_SAppScaleParameters").IsNothing) L["K2Node_MakeStruct_SAppScaleParameters"] = Val.Ref(new KObj("Struct"));
         H.SetMember(GetLocal(L, "K2Node_MakeStruct_SAppScaleParameters"), "max_10_782EC322468518588CF361B44BFB284A", GetLocal(L, "CallFunc_GetServerConfigFloat_Value"));
     L_0462:
         H.SetMember(GetLocal(L, "Settings"), "AppScaleTabletDefaults", GetLocal(L, "K2Node_MakeStruct_SAppScaleParameters"));

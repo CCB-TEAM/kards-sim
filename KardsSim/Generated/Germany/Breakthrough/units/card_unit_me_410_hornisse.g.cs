@@ -54,7 +54,7 @@ public static Val ExecuteUbergraph_card_unit_me_410_hornisse(IHost H, Val self, 
     L_015B:
         _ = H.Call("GetHandLocationBySide", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_GetHandLocationBySide_handLocation"), __v => L["CallFunc_GetHandLocationBySide_handLocation"] = __v) });
     L_0191:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_GetCardFromID_card"), "location"), GetLocal(L, "CallFunc_GetHandLocationBySide_handLocation")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_GetCardFromID_card"), "location")).AsInt().CompareTo((GetLocal(L, "CallFunc_GetHandLocationBySide_handLocation")).AsInt()) == 0);
     L_01CD:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_02DD;
     L_01DB:
@@ -92,7 +92,7 @@ public static Val OnStartOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_me_410_hornisse", new Val[] { self, Val.Of(10) });
     L_0021:

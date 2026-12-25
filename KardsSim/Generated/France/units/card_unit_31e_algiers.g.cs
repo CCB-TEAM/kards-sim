@@ -85,7 +85,7 @@ public static Val ExecuteUbergraph_card_unit_31e_algiers(IHost H, Val self, Val[
             }
         }
     L_00D7:
-        L["CallFunc_NotEqual_ByteByte_ReturnValue_2"] = Val.Of(Val.Cmp(Val.Of(6), H.GetMember(H.GetMember(self, "tmpCardInLoop"), "faction")) != 0);
+        L["CallFunc_NotEqual_ByteByte_ReturnValue_2"] = Val.Of((Val.Of(6)).AsInt().CompareTo((H.GetMember(H.GetMember(self, "tmpCardInLoop"), "faction")).AsInt()) != 0);
     L_010C:
         if (!(GetLocal(L, "CallFunc_NotEqual_ByteByte_ReturnValue_2")).AsBool())
         {
@@ -122,7 +122,7 @@ public static Val ExecuteUbergraph_card_unit_31e_algiers(IHost H, Val self, Val[
     L_01A3:
         L["CallFunc_Array_Length_ReturnValue_3"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "oldAdjacentCardIDs") });
     L_01DE:
-        L["CallFunc_Less_IntInt_ReturnValue_2"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue_3")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue_2"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue_3")).AsInt()) < 0);
     L_0204:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue_2")).AsBool()) goto L_0232;
     L_0212:
@@ -173,7 +173,7 @@ public static Val ExecuteUbergraph_card_unit_31e_algiers(IHost H, Val self, Val[
     L_02FC:
         L["CallFunc_Array_Length_ReturnValue_2"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAdjacentCards_adjacentCards") });
     L_0337:
-        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable_1"), GetLocal(L, "CallFunc_Array_Length_ReturnValue_2")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue_1"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable_1")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue_2")).AsInt()) < 0);
     L_035D:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue_1")).AsBool()) goto L_06E4;
     L_036B:
@@ -183,7 +183,7 @@ public static Val ExecuteUbergraph_card_unit_31e_algiers(IHost H, Val self, Val[
     L_038B:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAdjacentCards_adjacentCards"), GetLocal(L, "Temp_int_Array_Index_Variable_1"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_03C6:
-        L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "newAdjacentCardIDs"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardID") });
+        L["CallFunc_Array_Add_ReturnValue"] = H.Call("Array_Add", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetContainer(self, "newAdjacentCardIDs"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardID") });
     L_0420:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAdjacentCards_adjacentCards"), GetLocal(L, "Temp_int_Array_Index_Variable_1"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_045B:
@@ -206,7 +206,7 @@ public static Val ExecuteUbergraph_card_unit_31e_algiers(IHost H, Val self, Val[
     L_048E:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAdjacentCards_adjacentCards"), GetLocal(L, "Temp_int_Array_Index_Variable_1"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_04C9:
-        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "faction"), Val.Of(6)) != 0);
+        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "faction")).AsInt().CompareTo((Val.Of(6)).AsInt()) != 0);
     L_04FE:
         if (!(GetLocal(L, "CallFunc_NotEqual_ByteByte_ReturnValue")).AsBool())
         {
@@ -248,7 +248,7 @@ public static Val ExecuteUbergraph_card_unit_31e_algiers(IHost H, Val self, Val[
     L_05CA:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAdjacentCards_adjacentCards"), GetLocal(L, "Temp_int_Array_Index_Variable_1"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_0605:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "Card Being Revealed"), "cardID"), H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardID")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(self, "Card Being Revealed"), "cardID")).AsInt().CompareTo((H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "cardID")).AsInt()) == 0);
     L_0657:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool())
         {
@@ -283,7 +283,7 @@ public static Val ExecuteUbergraph_card_unit_31e_algiers(IHost H, Val self, Val[
     L_06E4:
         L["CallFunc_Array_Length_ReturnValue_1"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "oldAdjacentCardIDs") });
     L_071F:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Length_ReturnValue_1"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_Array_Length_ReturnValue_1")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0741:
         if (!(GetLocal(L, "CallFunc_Greater_IntInt_ReturnValue")).AsBool()) goto L_0892;
     L_074F:
@@ -293,7 +293,7 @@ public static Val ExecuteUbergraph_card_unit_31e_algiers(IHost H, Val self, Val[
     L_077D:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "oldAdjacentCardIDs") });
     L_07B8:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable_2"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable_2")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_07DE:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_0892;
     L_07EC:
@@ -370,7 +370,7 @@ public static Val ExecuteUbergraph_card_unit_31e_algiers(IHost H, Val self, Val[
             }
         }
     L_0A57:
-        L["CallFunc_NotEqual_ByteByte_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "tmpCardInLoop"), "faction"), Val.Of(6)) != 0);
+        L["CallFunc_NotEqual_ByteByte_ReturnValue_1"] = Val.Of((H.GetMember(H.GetMember(self, "tmpCardInLoop"), "faction")).AsInt().CompareTo((Val.Of(6)).AsInt()) != 0);
     L_0A8C:
         if (!(GetLocal(L, "CallFunc_NotEqual_ByteByte_ReturnValue_1")).AsBool())
         {
@@ -443,7 +443,7 @@ public static Val ExecuteUbergraph_card_unit_31e_algiers(IHost H, Val self, Val[
             default: goto __halt;
         }
     L_0BA5:
-        _ = H.Call("Array_Clear", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "newAdjacentCardIDs") });
+        _ = H.Call("Array_Clear", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetContainer(self, "newAdjacentCardIDs") });
     L_0BCE:
         _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt_1"), __v => L["CallFunc_IsLocatedOnBoard_isIt_1"] = __v) });
     L_0BE1:
@@ -495,7 +495,7 @@ public static Val ExecuteUbergraph_card_unit_31e_algiers(IHost H, Val self, Val[
     L_0CBA:
         goto L_0232;
     L_0CBF:
-        H.SetMember(self, "Card Being Revealed", H.GetVar("K2Node_Event_cardBeingRevealed"));
+        H.SetMember(self, "Card Being Revealed", H.GetVar(self, "K2Node_Event_cardBeingRevealed"));
     L_0CD2:
         goto L_0AFA;
     L_0CD7:
@@ -534,13 +534,13 @@ public static Val OnCardLocationMoved(IHost H, Val self, Val[] args)
         L["ChangeOwner"] = args.Length > 2 ? args[2] : Val.Nothing;
         L["MoveReason"] = args.Length > 3 ? args[3] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_oldLocation_1", GetLocal(L, "oldLocation"));
+        H.SetVar(self, "K2Node_Event_oldLocation_1", GetLocal(L, "oldLocation"));
     L_0012:
-        H.SetVar("K2Node_Event_newLocation_1", GetLocal(L, "newLocation"));
+        H.SetVar(self, "K2Node_Event_newLocation_1", GetLocal(L, "newLocation"));
     L_0024:
-        H.SetVar("K2Node_Event_ChangeOwner_1", GetLocal(L, "ChangeOwner"));
+        H.SetVar(self, "K2Node_Event_ChangeOwner_1", GetLocal(L, "ChangeOwner"));
     L_0036:
-        H.SetVar("K2Node_Event_MoveReason_1", GetLocal(L, "MoveReason"));
+        H.SetVar(self, "K2Node_Event_MoveReason_1", GetLocal(L, "MoveReason"));
     L_0048:
         _ = H.Call("ExecuteUbergraph_card_unit_31e_algiers", new Val[] { self, Val.Of(2810) });
     L_0057:
@@ -581,15 +581,15 @@ public static Val OnOtherCardLocationMoved(IHost H, Val self, Val[] args)
         L["ChangeOwner"] = args.Length > 3 ? args[3] : Val.Nothing;
         L["MoveReason"] = args.Length > 4 ? args[4] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardMoved", GetLocal(L, "cardMoved"));
+        H.SetVar(self, "K2Node_Event_cardMoved", GetLocal(L, "cardMoved"));
     L_0012:
-        H.SetVar("K2Node_Event_oldLocation", GetLocal(L, "oldLocation"));
+        H.SetVar(self, "K2Node_Event_oldLocation", GetLocal(L, "oldLocation"));
     L_0024:
-        H.SetVar("K2Node_Event_newLocation", GetLocal(L, "newLocation"));
+        H.SetVar(self, "K2Node_Event_newLocation", GetLocal(L, "newLocation"));
     L_0036:
-        H.SetVar("K2Node_Event_ChangeOwner", GetLocal(L, "ChangeOwner"));
+        H.SetVar(self, "K2Node_Event_ChangeOwner", GetLocal(L, "ChangeOwner"));
     L_0048:
-        H.SetVar("K2Node_Event_MoveReason", GetLocal(L, "MoveReason"));
+        H.SetVar(self, "K2Node_Event_MoveReason", GetLocal(L, "MoveReason"));
     L_005A:
         _ = H.Call("ExecuteUbergraph_card_unit_31e_algiers", new Val[] { self, Val.Of(3107) });
     L_0069:
@@ -609,7 +609,7 @@ public static Val OnOtherCardRevealed(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardBeingRevealed"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardBeingRevealed", GetLocal(L, "cardBeingRevealed"));
+        H.SetVar(self, "K2Node_Event_cardBeingRevealed", GetLocal(L, "cardBeingRevealed"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_31e_algiers", new Val[] { self, Val.Of(3263) });
     L_0021:

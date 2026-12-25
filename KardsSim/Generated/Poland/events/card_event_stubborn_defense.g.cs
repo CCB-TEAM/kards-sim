@@ -39,7 +39,7 @@ public static Val ExecuteUbergraph_card_event_stubborn_defense(IHost H, Val self
     L_004E:
         if (!(GetLocal(L, "CallFunc_JSON_GetInt_found")).AsBool()) goto L_021A;
     L_005C:
-        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_JSON_GetInt_value"), H.GetMember(H.GetVar("K2Node_Event_survivor"), "cardID")) == 0);
+        L["CallFunc_EqualEqual_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_JSON_GetInt_value")).AsInt().CompareTo((H.GetMember(H.GetVar(self, "K2Node_Event_survivor"), "cardID")).AsInt()) == 0);
     L_0098:
         if (!(GetLocal(L, "CallFunc_EqualEqual_IntInt_ReturnValue")).AsBool()) goto L_021A;
     L_00A6:
@@ -85,7 +85,7 @@ public static Val OnEndOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_event_stubborn_defense", new Val[] { self, Val.Of(351) });
     L_0021:
@@ -155,9 +155,9 @@ public static Val OnOtherCardSurvivedCombat(IHost H, Val self, Val[] args)
         L["survivor"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["cardCombated"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_survivor", GetLocal(L, "survivor"));
+        H.SetVar(self, "K2Node_Event_survivor", GetLocal(L, "survivor"));
     L_0012:
-        H.SetVar("K2Node_Event_cardCombated", GetLocal(L, "cardCombated"));
+        H.SetVar(self, "K2Node_Event_cardCombated", GetLocal(L, "cardCombated"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_stubborn_defense", new Val[] { self, Val.Of(10) });
     L_0033:

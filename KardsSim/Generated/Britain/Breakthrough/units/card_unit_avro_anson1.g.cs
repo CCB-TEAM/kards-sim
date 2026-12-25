@@ -33,7 +33,7 @@ public static Val OnOtherCardAttacks(IHost H, Val self, Val[] args)
         var __out_AttackedAndStopped = args.Length > 3 ? args[3].As<Action<Val>>() : null;
         L["AttackedAndStopped"] = args.Length > 3 ? args[3].In : Val.Nothing;
     L_0000:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "cardAttacking"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "cardAttacking"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_003C:
         _ = H.Call("IsSideActive", new Val[] { self, H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_IsSideActive_active"), __v => L["CallFunc_IsSideActive_active"] = __v) });
     L_0058:

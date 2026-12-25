@@ -28,14 +28,14 @@ public static Val ExecuteUbergraph_card_unit_361_light_regiment_cam1(IHost H, Va
         var __ret = Val.Nothing;
         L["EntryPoint"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        __ef.Push(2202);
+        __ef.Push(2153);
     L_0005:
         switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
         {
             case 368: goto L_0170;
-            case 1587: goto L_0633;
-            case 2197: goto L_0895;
-            case 2202: goto L_089A;
+            case 1538: goto L_0602;
+            case 2148: goto L_0864;
+            case 2153: goto L_0869;
             default: goto __halt;
         }
     L_000F:
@@ -43,35 +43,35 @@ public static Val ExecuteUbergraph_card_unit_361_light_regiment_cam1(IHost H, Va
     L_0014:
         _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "activeUpgrades"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
     L_004F:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(1)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(1)).AsInt()) != 0);
     L_0071:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0240;
     L_007F:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(2)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(2)).AsInt()) != 0);
     L_00A1:
         if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_025F;
     L_00AF:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(3)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(3)).AsInt()) != 0);
     L_00D1:
-        if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0303;
+        if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_02F3;
     L_00DF:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(4)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(4)).AsInt()) != 0);
     L_0101:
-        if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0323;
+        if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0313;
     L_010F:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(5)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(5)).AsInt()) != 0);
     L_0131:
-        if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0361;
+        if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_0351;
     L_013F:
-        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of(Val.Cmp(GetLocal(L, "CallFunc_Array_Get_Item"), Val.Of(6)) != 0);
+        L["K2Node_SwitchInteger_CmpSuccess"] = Val.Of((GetLocal(L, "CallFunc_Array_Get_Item")).AsInt().CompareTo((Val.Of(6)).AsInt()) != 0);
     L_0161:
-        if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_04E8;
+        if (!(GetLocal(L, "K2Node_SwitchInteger_CmpSuccess")).AsBool()) goto L_04B7;
     L_016F:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
             case 368: goto L_0170;
-            case 2202: goto L_089A;
+            case 2153: goto L_0869;
             default: goto __halt;
         }
     L_0170:
@@ -81,7 +81,7 @@ public static Val ExecuteUbergraph_card_unit_361_light_regiment_cam1(IHost H, Va
     L_01B5:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), H.GetMember(self, "activeUpgrades") });
     L_01F0:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_0216:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -89,7 +89,7 @@ public static Val ExecuteUbergraph_card_unit_361_light_regiment_cam1(IHost H, Va
             switch (__ef.Pop())
             {
                 case 368: goto L_0170;
-                case 2202: goto L_089A;
+                case 2153: goto L_0869;
                 default: goto __halt;
             }
         }
@@ -104,183 +104,183 @@ public static Val ExecuteUbergraph_card_unit_361_light_regiment_cam1(IHost H, Va
         switch (__ef.Pop())
         {
             case 368: goto L_0170;
-            case 2202: goto L_089A;
+            case 2153: goto L_0869;
             default: goto __halt;
         }
     L_025F:
-        L["Temp_text_Variable_3"] = Val.Of("When this unit moves into the frontline, deal 4 damage to the enemy HQ.");
-    L_02E0:
+        L["Temp_text_Variable_3"] = Val.Of("When this unit advances, deal 4 damage to the enemy HQ.");
+    L_02D0:
         _ = H.Call("CampaignSetText", new Val[] { self, Val.Out(GetLocal(L, "Temp_text_Variable_3"), __v => L["Temp_text_Variable_3"] = __v), Val.False });
-    L_0302:
+    L_02F2:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
             case 368: goto L_0170;
-            case 2202: goto L_089A;
+            case 2153: goto L_0869;
             default: goto __halt;
         }
-    L_0303:
+    L_02F3:
         _ = H.Call("CampaignAddKreditCost", new Val[] { self, Val.Of(-1), Val.False, Val.False });
-    L_0322:
+    L_0312:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
             case 368: goto L_0170;
-            case 2202: goto L_089A;
+            case 2153: goto L_0869;
             default: goto __halt;
         }
-    L_0323:
+    L_0313:
         _ = H.Call("CampaignAddKreditCost", new Val[] { self, Val.Of(-1), Val.True, Val.True });
-    L_0342:
+    L_0332:
         _ = H.Call("CampaignAddAttack", new Val[] { self, Val.Of(1), Val.True });
-    L_0360:
+    L_0350:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
             case 368: goto L_0170;
-            case 2202: goto L_089A;
+            case 2153: goto L_0869;
             default: goto __halt;
         }
-    L_0361:
+    L_0351:
         _ = H.Call("CampaignAddBlitz", new Val[] { self, Val.True });
-    L_037A:
+    L_036A:
         _ = H.Call("HasCampaignUpgrade", new Val[] { self, Val.Of(2), Val.Out(GetLocal(L, "CallFunc_HasCampaignUpgrade_doesIt"), __v => L["CallFunc_HasCampaignUpgrade_doesIt"] = __v) });
-    L_0392:
-        if (!(GetLocal(L, "CallFunc_HasCampaignUpgrade_doesIt")).AsBool()) goto L_0444;
-    L_03A0:
-        L["Temp_text_Variable"] = Val.Of("When this unit moves into the frontline, deal 5 damage to the enemy HQ.");
-    L_0421:
+    L_0382:
+        if (!(GetLocal(L, "CallFunc_HasCampaignUpgrade_doesIt")).AsBool()) goto L_0424;
+    L_0390:
+        L["Temp_text_Variable"] = Val.Of("When this unit advances, deal 5 damage to the enemy HQ.");
+    L_0401:
         _ = H.Call("CampaignSetText", new Val[] { self, Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.True });
-    L_0443:
+    L_0423:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
             case 368: goto L_0170;
-            case 2202: goto L_089A;
+            case 2153: goto L_0869;
             default: goto __halt;
         }
-    L_0444:
-        L["Temp_text_Variable_2"] = Val.Of("When this unit moves into the frontline, deal 4 damage to the enemy HQ.");
-    L_04C5:
+    L_0424:
+        L["Temp_text_Variable_2"] = Val.Of("When this unit advances deal 4 damage to the enemy HQ.");
+    L_0494:
         _ = H.Call("CampaignSetText", new Val[] { self, Val.Out(GetLocal(L, "Temp_text_Variable_2"), __v => L["Temp_text_Variable_2"] = __v), Val.True });
-    L_04E7:
+    L_04B6:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
             case 368: goto L_0170;
-            case 2202: goto L_089A;
+            case 2153: goto L_0869;
             default: goto __halt;
         }
-    L_04E8:
+    L_04B7:
         L["Temp_text_Variable_1"] = Val.Of("Cannot be targeted by enemy orders.");
-    L_0545:
+    L_0514:
         _ = H.Call("AppendText", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(H.GetMember(self, "text"), __v => H.SetMember(self, "text", __v)), Val.Out(GetLocal(L, "Temp_text_Variable_1"), __v => L["Temp_text_Variable_1"] = __v), Val.Out(GetLocal(L, "CallFunc_AppendText_text"), __v => L["CallFunc_AppendText_text"] = __v) });
-    L_0584:
+    L_0553:
         _ = H.Call("CampaignSetText", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_AppendText_text"), __v => L["CallFunc_AppendText_text"] = __v), Val.True });
-    L_05A6:
+    L_0575:
         _ = H.Call("CustomName1Add", new Val[] { self, Val.Of("cantBeTargetedByEnemyOrder") });
-    L_05CC:
+    L_059B:
         _ = H.Call("PersistCustomFields", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "cardID"), Val.False });
-    L_05FA:
+    L_05C9:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
             case 368: goto L_0170;
-            case 2202: goto L_089A;
+            case 2153: goto L_0869;
             default: goto __halt;
         }
-    L_05FB:
+    L_05CA:
         L["Temp_int_Array_Index_Variable"] = Val.Of(0);
-    L_0612:
+    L_05E1:
         goto L_01B5;
-    L_0617:
+    L_05E6:
         L["Temp_int_Loop_Counter_Variable"] = Val.Of(0);
-    L_062E:
-        goto L_05FB;
-    L_0633:
+    L_05FD:
+        goto L_05CA;
+    L_0602:
         _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
-    L_0646:
+    L_0615:
         if (!(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool())
         {
             if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
             switch (__ef.Pop())
             {
                 case 368: goto L_0170;
-                case 2202: goto L_089A;
+                case 2153: goto L_0869;
                 default: goto __halt;
             }
         }
-    L_0650:
+    L_061F:
         _ = H.Call("HasCampaignUpgrade", new Val[] { self, Val.Of(2), Val.Out(GetLocal(L, "CallFunc_HasCampaignUpgrade_doesIt_1"), __v => L["CallFunc_HasCampaignUpgrade_doesIt_1"] = __v) });
-    L_0668:
-        if (!(GetLocal(L, "CallFunc_HasCampaignUpgrade_doesIt_1")).AsBool()) goto L_07D0;
-    L_0676:
+    L_0637:
+        if (!(GetLocal(L, "CallFunc_HasCampaignUpgrade_doesIt_1")).AsBool()) goto L_079F;
+    L_0645:
         _ = H.Call("HasCampaignUpgrade", new Val[] { self, Val.Of(5), Val.Out(GetLocal(L, "CallFunc_HasCampaignUpgrade_doesIt_2"), __v => L["CallFunc_HasCampaignUpgrade_doesIt_2"] = __v) });
-    L_068E:
-        if (!(GetLocal(L, "CallFunc_HasCampaignUpgrade_doesIt_2")).AsBool()) goto L_0736;
-    L_069C:
+    L_065D:
+        if (!(GetLocal(L, "CallFunc_HasCampaignUpgrade_doesIt_2")).AsBool()) goto L_0705;
+    L_066B:
         _ = H.Call("GetOppositeSide", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide"), __v => L["CallFunc_GetOppositeSide_oppositeSide"] = __v) });
-    L_06AF:
+    L_067E:
         _ = H.Call("GetLocationCardBySide", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(GetLocal(L, "CallFunc_GetLocationCardBySide_card"), __v => L["CallFunc_GetLocationCardBySide_card"] = __v), Val.Out(GetLocal(L, "CallFunc_GetLocationCardBySide_locationCardID"), __v => L["CallFunc_GetLocationCardBySide_locationCardID"] = __v), GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide") });
-    L_06EE:
+    L_06BD:
         _ = H.Call("DamageCard", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "CallFunc_GetLocationCardBySide_card"), Val.Of(5), H.GetMember(self, "cardID"), Val.False, Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_DamageCard_targetDestroyed_2"), __v => L["CallFunc_DamageCard_targetDestroyed_2"] = __v) });
-    L_0735:
+    L_0704:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
             case 368: goto L_0170;
-            case 2202: goto L_089A;
+            case 2153: goto L_0869;
             default: goto __halt;
         }
-    L_0736:
+    L_0705:
         _ = H.Call("GetOppositeSide", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide"), __v => L["CallFunc_GetOppositeSide_oppositeSide"] = __v) });
-    L_0749:
+    L_0718:
         _ = H.Call("GetLocationCardBySide", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(GetLocal(L, "CallFunc_GetLocationCardBySide_card"), __v => L["CallFunc_GetLocationCardBySide_card"] = __v), Val.Out(GetLocal(L, "CallFunc_GetLocationCardBySide_locationCardID"), __v => L["CallFunc_GetLocationCardBySide_locationCardID"] = __v), GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide") });
-    L_0788:
+    L_0757:
         _ = H.Call("DamageCard", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "CallFunc_GetLocationCardBySide_card"), Val.Of(4), H.GetMember(self, "cardID"), Val.False, Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_DamageCard_targetDestroyed_1"), __v => L["CallFunc_DamageCard_targetDestroyed_1"] = __v) });
-    L_07CF:
+    L_079E:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
             case 368: goto L_0170;
-            case 2202: goto L_089A;
+            case 2153: goto L_0869;
             default: goto __halt;
         }
-    L_07D0:
+    L_079F:
         _ = H.Call("HasCampaignUpgrade", new Val[] { self, Val.Of(5), Val.Out(GetLocal(L, "CallFunc_HasCampaignUpgrade_doesIt_2"), __v => L["CallFunc_HasCampaignUpgrade_doesIt_2"] = __v) });
-    L_07E8:
-        if (!(GetLocal(L, "CallFunc_HasCampaignUpgrade_doesIt_2")).AsBool()) goto L_07FB;
-    L_07F6:
-        goto L_0736;
-    L_07FB:
+    L_07B7:
+        if (!(GetLocal(L, "CallFunc_HasCampaignUpgrade_doesIt_2")).AsBool()) goto L_07CA;
+    L_07C5:
+        goto L_0705;
+    L_07CA:
         _ = H.Call("GetOppositeSide", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide"), __v => L["CallFunc_GetOppositeSide_oppositeSide"] = __v) });
-    L_080E:
+    L_07DD:
         _ = H.Call("GetLocationCardBySide", new Val[] { H.GetMember(self, "cardFunction"), Val.Out(GetLocal(L, "CallFunc_GetLocationCardBySide_card"), __v => L["CallFunc_GetLocationCardBySide_card"] = __v), Val.Out(GetLocal(L, "CallFunc_GetLocationCardBySide_locationCardID"), __v => L["CallFunc_GetLocationCardBySide_locationCardID"] = __v), GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide") });
-    L_084D:
+    L_081C:
         _ = H.Call("DamageCard", new Val[] { H.GetMember(self, "cardFunction"), GetLocal(L, "CallFunc_GetLocationCardBySide_card"), Val.Of(3), H.GetMember(self, "cardID"), Val.False, Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_DamageCard_targetDestroyed"), __v => L["CallFunc_DamageCard_targetDestroyed"] = __v) });
-    L_0894:
+    L_0863:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
             case 368: goto L_0170;
-            case 2202: goto L_089A;
+            case 2153: goto L_0869;
             default: goto __halt;
         }
-    L_0895:
-        goto L_0617;
-    L_089A:
+    L_0864:
+        goto L_05E6;
+    L_0869:
         goto __halt;
-    L_089C:
+    L_086B:
         goto __halt;
     __halt:
         return __ret;
     __dispatch:
         switch ((int)L["EntryPoint"].AsInt())
         {
-            case 1587: // OnMoveToFrontline
-                goto L_0633;
-            case 2197: // OnCreateCardApplyCampaignUpgrades
-                goto L_0895;
+            case 1538: // OnMoveToFrontline
+                goto L_0602;
+            case 2148: // OnCreateCardApplyCampaignUpgrades
+                goto L_0864;
             default:
                 goto __halt;
         }
@@ -294,7 +294,7 @@ public static Val OnCreateCardApplyCampaignUpgrades(IHost H, Val self, Val[] arg
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
     L_0000:
-        _ = H.Call("ExecuteUbergraph_card_unit_361_light_regiment_cam1", new Val[] { self, Val.Of(2197) });
+        _ = H.Call("ExecuteUbergraph_card_unit_361_light_regiment_cam1", new Val[] { self, Val.Of(2148) });
     L_000F:
         goto __halt;
     L_0011:
@@ -313,11 +313,11 @@ public static Val OnMoveToFrontline(IHost H, Val self, Val[] args)
         L["ForceMove"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["moveCost"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_ForceMove", GetLocal(L, "ForceMove"));
+        H.SetVar(self, "K2Node_Event_ForceMove", GetLocal(L, "ForceMove"));
     L_0012:
-        H.SetVar("K2Node_Event_moveCost", GetLocal(L, "moveCost"));
+        H.SetVar(self, "K2Node_Event_moveCost", GetLocal(L, "moveCost"));
     L_0024:
-        _ = H.Call("ExecuteUbergraph_card_unit_361_light_regiment_cam1", new Val[] { self, Val.Of(1587) });
+        _ = H.Call("ExecuteUbergraph_card_unit_361_light_regiment_cam1", new Val[] { self, Val.Of(1538) });
     L_0033:
         goto __halt;
     L_0035:

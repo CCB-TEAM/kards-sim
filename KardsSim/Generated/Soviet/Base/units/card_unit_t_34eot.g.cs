@@ -36,7 +36,7 @@ public static Val ExecuteUbergraph_card_unit_t_34eot(IHost H, Val self, Val[] ar
     L_000A:
         _ = H.Call("DestroyCard", new Val[] { H.GetMember(self, "cardFunction"), self, self });
     L_0030:
-        goto L_00F1;
+        goto L_00C7;
     L_0035:
         _ = H.Call("IsLocatedOnBoard", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt"), __v => L["CallFunc_IsLocatedOnBoard_isIt"] = __v) });
     L_0048:
@@ -46,20 +46,16 @@ public static Val ExecuteUbergraph_card_unit_t_34eot(IHost H, Val self, Val[] ar
     L_005B:
         _ = H.Call("IsLocatedInHand", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedInHand_isIt"), __v => L["CallFunc_IsLocatedInHand_isIt"] = __v) });
     L_006E:
-        if (!(GetLocal(L, "CallFunc_IsLocatedInHand_isIt")).AsBool()) goto L_00F1;
+        if (!(GetLocal(L, "CallFunc_IsLocatedInHand_isIt")).AsBool()) goto L_00C7;
     L_007C:
         _ = H.Call("DiscardCardFromHand", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "cardID"), H.GetMember(self, "cardID"), Val.False, Val.True, Val.Out(GetLocal(L, "CallFunc_DiscardCardFromHand_success"), __v => L["CallFunc_DiscardCardFromHand_success"] = __v) });
     L_00BD:
-        goto L_00F1;
+        goto L_00C7;
     L_00C2:
-        _ = H.Call("IsSideActive", new Val[] { self, H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_IsSideActive_active"), __v => L["CallFunc_IsSideActive_active"] = __v) });
-    L_00DE:
-        if (!(GetLocal(L, "CallFunc_IsSideActive_active")).AsBool()) goto L_00F1;
-    L_00EC:
         goto L_0035;
-    L_00F1:
+    L_00C7:
         goto __halt;
-    L_00F3:
+    L_00C9:
         goto __halt;
     __halt:
         return __ret;
@@ -82,7 +78,7 @@ public static Val OnEndOfTurn(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["turnnumber"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
+        H.SetVar(self, "K2Node_Event_turnnumber", GetLocal(L, "turnnumber"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_t_34eot", new Val[] { self, Val.Of(194) });
     L_0021:

@@ -38,7 +38,7 @@ public static Val ExecuteUbergraph_card_unit_intel_fusiliers(IHost H, Val self, 
     L_001D:
         if (!(GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool()) goto L_0148;
     L_002B:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetVar("K2Node_Event_intelCard"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetVar(self, "K2Node_Event_intelCard"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_0067:
         if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool()) goto L_0148;
     L_0075:
@@ -79,9 +79,9 @@ public static Val OnIntelTriggered(IHost H, Val self, Val[] args)
         L["intelCard"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["intelValue"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_intelCard", GetLocal(L, "intelCard"));
+        H.SetVar(self, "K2Node_Event_intelCard", GetLocal(L, "intelCard"));
     L_0012:
-        H.SetVar("K2Node_Event_intelValue", GetLocal(L, "intelValue"));
+        H.SetVar(self, "K2Node_Event_intelValue", GetLocal(L, "intelValue"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_intel_fusiliers", new Val[] { self, Val.Of(323) });
     L_0033:

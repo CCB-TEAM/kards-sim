@@ -34,17 +34,21 @@ public static Val ExecuteUbergraph_card_unit_m24_chaffee(IHost H, Val self, Val[
             default: goto __halt;
         }
     L_000A:
-        _ = H.Call("SpawnNextToCard", new Val[] { H.GetMember(self, "cardFunction"), Val.Name("card_unit_m24_chaffee"), H.GetMember(self, "cardID"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_SpawnNextToCard_spawnedCardID"), __v => L["CallFunc_SpawnNextToCard_spawnedCardID"] = __v), Val.False, Val.False, H.GetMember(self, "salvageFaction"), Val.False });
-    L_0062:
+        _ = H.Call("DoesSideControlTheFrontline", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.Out(GetLocal(L, "CallFunc_DoesSideControlTheFrontline_doesHe"), __v => L["CallFunc_DoesSideControlTheFrontline_doesHe"] = __v) });
+    L_0040:
+        if (!(GetLocal(L, "CallFunc_DoesSideControlTheFrontline_doesHe")).AsBool()) goto L_00B6;
+    L_004E:
+        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, Val.Name("card_unit_m24_chaffee"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), H.GetMember(self, "salvageFaction"), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardOnBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardOnBattlefield_spawnedCardID"] = __v), Val.True });
+    L_00B6:
         goto __halt;
-    L_0064:
+    L_00B8:
         goto __halt;
     __halt:
         return __ret;
     __dispatch:
         switch ((int)L["EntryPoint"].AsInt())
         {
-            case 10: // OnMoveToFrontline
+            case 10: // OnPlayedFromHand
                 goto L_000A;
             default:
                 goto __halt;
@@ -52,18 +56,18 @@ public static Val ExecuteUbergraph_card_unit_m24_chaffee(IHost H, Val self, Val[
 }
 
 
-// ---- OnMoveToFrontline ----
-public static Val OnMoveToFrontline(IHost H, Val self, Val[] args)
+// ---- OnPlayedFromHand ----
+public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
 {
         var L = new Dictionary<string, Val>(StringComparer.Ordinal);
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
-        L["ForceMove"] = args.Length > 0 ? args[0] : Val.Nothing;
-        L["moveCost"] = args.Length > 1 ? args[1] : Val.Nothing;
+        L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_ForceMove", GetLocal(L, "ForceMove"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
-        H.SetVar("K2Node_Event_moveCost", GetLocal(L, "moveCost"));
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_m24_chaffee", new Val[] { self, Val.Of(10) });
     L_0033:
@@ -75,12 +79,78 @@ public static Val OnMoveToFrontline(IHost H, Val self, Val[] args)
 }
 
 
+// ---- ShouldHighlightInHand ----
+public static Val ShouldHighlightInHand(IHost H, Val self, Val[] args)
+{
+        var L = new Dictionary<string, Val>(StringComparer.Ordinal);
+        var __ef = new Stack<int>();
+        var __ret = Val.Nothing;
+        var __out_shouldHighlight = args.Length > 0 ? args[0].As<Action<Val>>() : null;
+        L["shouldHighlight"] = args.Length > 0 ? args[0].In : Val.Nothing;
+    L_0000:
+        __ef.Push(475);
+    L_0005:
+        _ = H.Call("GetAllCardsInFrontline", new Val[] { H.GetMember(self, "cardFunction"), Val.False, Val.Out(GetLocal(L, "CallFunc_GetAllCardsInFrontline_cards"), __v => L["CallFunc_GetAllCardsInFrontline_cards"] = __v) });
+    L_0033:
+        L["Temp_int_Loop_Counter_Variable"] = Val.Of(0);
+    L_004A:
+        L["Temp_int_Array_Index_Variable"] = Val.Of(0);
+    L_0061:
+        L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCardsInFrontline_cards") });
+    L_009C:
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
+    L_00C2:
+        if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool()) goto L_0181;
+    L_00D0:
+        L["Temp_int_Array_Index_Variable"] = GetLocal(L, "Temp_int_Loop_Counter_Variable");
+    L_00EB:
+        __ef.Push(401);
+    L_00F0:
+        _ = H.Call("Array_Get", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCardsInFrontline_cards"), GetLocal(L, "Temp_int_Array_Index_Variable"), Val.Out(GetLocal(L, "CallFunc_Array_Get_Item"), __v => L["CallFunc_Array_Get_Item"] = __v) });
+    L_012B:
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
+    L_0167:
+        if (!(GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool())
+        {
+            if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
+            switch (__ef.Pop())
+            {
+                case 401: goto L_0191;
+                case 475: goto L_01DB;
+                default: goto __halt;
+            }
+        }
+    L_0171:
+        L["shouldHighlight"] = Val.True;
+    L_017C:
+        goto L_01DB;
+    L_0181:
+        L["shouldHighlight"] = Val.False;
+    L_018C:
+        goto L_01DB;
+    L_0191:
+        L["CallFunc_Add_IntInt_ReturnValue"] = (GetLocal(L, "Temp_int_Loop_Counter_Variable") + Val.Of(1));
+    L_01BB:
+        L["Temp_int_Loop_Counter_Variable"] = GetLocal(L, "CallFunc_Add_IntInt_ReturnValue");
+    L_01D6:
+        goto L_0061;
+    L_01DB:
+        goto __halt;
+    L_01DD:
+        goto __halt;
+    __halt:
+        __out_shouldHighlight?.Invoke(L["shouldHighlight"]);
+        return __ret;
+}
+
+
 public static class Registry
 {
     public static readonly Dictionary<string, Func<IHost, Val, Val[], Val>> Fns = new(StringComparer.Ordinal)
     {
         ["ExecuteUbergraph_card_unit_m24_chaffee"] = ExecuteUbergraph_card_unit_m24_chaffee,
-        ["OnMoveToFrontline"] = OnMoveToFrontline,
+        ["OnPlayedFromHand"] = OnPlayedFromHand,
+        ["ShouldHighlightInHand"] = ShouldHighlightInHand,
     };
 }
 }

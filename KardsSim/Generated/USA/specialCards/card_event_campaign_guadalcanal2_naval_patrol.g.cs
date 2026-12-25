@@ -28,7 +28,7 @@ public static Val ExecuteUbergraph_card_event_campaign_guadalcanal2_naval_patrol
         var __ret = Val.Nothing;
         L["EntryPoint"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        __ef.Push(2012);
+        __ef.Push(2081);
     L_0005:
         switch ((int)(GetLocal(L, "EntryPoint")).AsInt())
         {
@@ -36,8 +36,8 @@ public static Val ExecuteUbergraph_card_event_campaign_guadalcanal2_naval_patrol
             case 769: goto L_0301;
             case 1033: goto L_0409;
             case 1484: goto L_05CC;
-            case 1988: goto L_07C4;
-            case 2012: goto L_07DC;
+            case 2057: goto L_0809;
+            case 2081: goto L_0821;
             default: goto __halt;
         }
     L_000F:
@@ -49,12 +49,12 @@ public static Val ExecuteUbergraph_card_event_campaign_guadalcanal2_naval_patrol
             switch (__ef.Pop())
             {
                 case 769: goto L_0301;
-                case 2012: goto L_07DC;
+                case 2081: goto L_0821;
                 default: goto __halt;
             }
         }
     L_0034:
-        _ = H.Call("GetCardFromID", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar("K2Node_Event_spawnedCardID"), Val.Out(GetLocal(L, "CallFunc_GetCardFromID_card"), __v => L["CallFunc_GetCardFromID_card"] = __v) });
+        _ = H.Call("GetCardFromID", new Val[] { H.GetMember(self, "cardFunction"), H.GetVar(self, "K2Node_Event_spawnedCardID"), Val.Out(GetLocal(L, "CallFunc_GetCardFromID_card"), __v => L["CallFunc_GetCardFromID_card"] = __v) });
     L_006A:
         H.SetMember(self, "tmpCard", GetLocal(L, "CallFunc_GetCardFromID_card"));
     L_007D:
@@ -66,7 +66,7 @@ public static Val ExecuteUbergraph_card_event_campaign_guadalcanal2_naval_patrol
             switch (__ef.Pop())
             {
                 case 769: goto L_0301;
-                case 2012: goto L_07DC;
+                case 2081: goto L_0821;
                 default: goto __halt;
             }
         }
@@ -77,7 +77,7 @@ public static Val ExecuteUbergraph_card_event_campaign_guadalcanal2_naval_patrol
         switch (__ef.Pop())
         {
             case 769: goto L_0301;
-            case 2012: goto L_07DC;
+            case 2081: goto L_0821;
             default: goto __halt;
         }
     L_00F8:
@@ -97,9 +97,9 @@ public static Val ExecuteUbergraph_card_event_campaign_guadalcanal2_naval_patrol
     L_01FF:
         _ = H.Call("GetOppositeSide", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide"), __v => L["CallFunc_GetOppositeSide_oppositeSide"] = __v) });
     L_0212:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "side"), GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_2"] = Val.Of((H.GetMember(GetLocal(L, "CallFunc_Array_Get_Item"), "side")).AsInt().CompareTo((GetLocal(L, "CallFunc_GetOppositeSide_oppositeSide")).AsInt()) == 0);
     L_024E:
-        L["CallFunc_BooleanAND_ReturnValue_5"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_1")).AsBool());
+        L["CallFunc_BooleanAND_ReturnValue_5"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_2")).AsBool());
     L_0274:
         if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue_5")).AsBool())
         {
@@ -107,7 +107,7 @@ public static Val ExecuteUbergraph_card_event_campaign_guadalcanal2_naval_patrol
             switch (__ef.Pop())
             {
                 case 769: goto L_0301;
-                case 2012: goto L_07DC;
+                case 2081: goto L_0821;
                 default: goto __halt;
             }
         }
@@ -120,7 +120,7 @@ public static Val ExecuteUbergraph_card_event_campaign_guadalcanal2_naval_patrol
         switch (__ef.Pop())
         {
             case 769: goto L_0301;
-            case 2012: goto L_07DC;
+            case 2081: goto L_0821;
             default: goto __halt;
         }
     L_0301:
@@ -130,7 +130,7 @@ public static Val ExecuteUbergraph_card_event_campaign_guadalcanal2_naval_patrol
     L_0346:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCards_cards") });
     L_0381:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_03A7:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -138,7 +138,7 @@ public static Val ExecuteUbergraph_card_event_campaign_guadalcanal2_naval_patrol
             switch (__ef.Pop())
             {
                 case 769: goto L_0301;
-                case 2012: goto L_07DC;
+                case 2081: goto L_0821;
                 default: goto __halt;
             }
         }
@@ -171,7 +171,7 @@ public static Val ExecuteUbergraph_card_event_campaign_guadalcanal2_naval_patrol
             switch (__ef.Pop())
             {
                 case 769: goto L_0301;
-                case 2012: goto L_07DC;
+                case 2081: goto L_0821;
                 default: goto __halt;
             }
         }
@@ -180,11 +180,11 @@ public static Val ExecuteUbergraph_card_event_campaign_guadalcanal2_naval_patrol
     L_04C9:
         _ = H.Call("IsLocatedInHand", new Val[] { H.GetMember(self, "tmpCard"), Val.Out(GetLocal(L, "CallFunc_IsLocatedInHand_isIt_1"), __v => L["CallFunc_IsLocatedInHand_isIt_1"] = __v) });
     L_04F2:
-        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "tmpCard"), "side"), H.GetMember(self, "side")) != 0);
+        L["CallFunc_NotEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(self, "tmpCard"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) != 0);
     L_052E:
-        L["CallFunc_BooleanOR_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_IsLocatedInHand_isIt_1")).AsBool() || (GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool());
+        L["CallFunc_BooleanOR_ReturnValue_2"] = Val.Of((GetLocal(L, "CallFunc_IsLocatedInHand_isIt_1")).AsBool() || (GetLocal(L, "CallFunc_IsLocatedOnBoard_isIt")).AsBool());
     L_0554:
-        L["CallFunc_BooleanAND_ReturnValue_2"] = Val.Of((GetLocal(L, "CallFunc_BooleanOR_ReturnValue_1")).AsBool() && (GetLocal(L, "CallFunc_NotEqual_ByteByte_ReturnValue")).AsBool());
+        L["CallFunc_BooleanAND_ReturnValue_2"] = Val.Of((GetLocal(L, "CallFunc_BooleanOR_ReturnValue_2")).AsBool() && (GetLocal(L, "CallFunc_NotEqual_ByteByte_ReturnValue")).AsBool());
     L_057A:
         if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue_2")).AsBool())
         {
@@ -192,7 +192,7 @@ public static Val ExecuteUbergraph_card_event_campaign_guadalcanal2_naval_patrol
             switch (__ef.Pop())
             {
                 case 769: goto L_0301;
-                case 2012: goto L_07DC;
+                case 2081: goto L_0821;
                 default: goto __halt;
             }
         }
@@ -203,70 +203,74 @@ public static Val ExecuteUbergraph_card_event_campaign_guadalcanal2_naval_patrol
         switch (__ef.Pop())
         {
             case 769: goto L_0301;
-            case 2012: goto L_07DC;
+            case 2081: goto L_0821;
             default: goto __halt;
         }
     L_05CC:
-        H.SetMember(self, "tmpCard", H.GetVar("K2Node_Event_cardPlayed"));
+        H.SetMember(self, "tmpCard", H.GetVar(self, "K2Node_Event_cardPlayed"));
     L_05DF:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetVar("K2Node_Event_method"), Val.Of(3)) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetVar(self, "K2Node_Event_method")).AsInt().CompareTo((Val.Of(3)).AsInt()) == 0);
     L_05FE:
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue_1"] = Val.Of((H.GetVar(self, "K2Node_Event_method")).AsInt().CompareTo((Val.Of(6)).AsInt()) == 0);
+    L_061D:
+        L["CallFunc_BooleanOR_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool() || (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue_1")).AsBool());
+    L_0643:
         _ = H.Call("CustomName2HasAttribute", new Val[] { self, Val.Of("played"), Val.Out(GetLocal(L, "CallFunc_CustomName2HasAttribute_doesIt_1"), __v => L["CallFunc_CustomName2HasAttribute_doesIt_1"] = __v) });
-    L_0619:
-        L["CallFunc_BooleanAND_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_CustomName2HasAttribute_doesIt_1")).AsBool());
-    L_063F:
+    L_065E:
+        L["CallFunc_BooleanAND_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_BooleanOR_ReturnValue_1")).AsBool() && (GetLocal(L, "CallFunc_CustomName2HasAttribute_doesIt_1")).AsBool());
+    L_0684:
         if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue_1")).AsBool())
         {
             if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
             switch (__ef.Pop())
             {
                 case 769: goto L_0301;
-                case 2012: goto L_07DC;
+                case 2081: goto L_0821;
                 default: goto __halt;
             }
         }
-    L_0649:
-        L["CallFunc_NotEqual_ByteByte_ReturnValue_1"] = Val.Of(Val.Cmp(H.GetMember(self, "side"), H.GetMember(H.GetMember(self, "tmpCard"), "side")) != 0);
-    L_0685:
+    L_068E:
+        L["CallFunc_NotEqual_ByteByte_ReturnValue_1"] = Val.Of((H.GetMember(self, "side")).AsInt().CompareTo((H.GetMember(H.GetMember(self, "tmpCard"), "side")).AsInt()) != 0);
+    L_06CA:
         _ = H.Call("IsLocatedInHand", new Val[] { H.GetMember(self, "tmpCard"), Val.Out(GetLocal(L, "CallFunc_IsLocatedInHand_isIt_2"), __v => L["CallFunc_IsLocatedInHand_isIt_2"] = __v) });
-    L_06AE:
+    L_06F3:
         _ = H.Call("IsLocatedInDeck", new Val[] { H.GetMember(self, "tmpCard"), Val.Out(GetLocal(L, "CallFunc_IsLocatedInDeck_isIt_1"), __v => L["CallFunc_IsLocatedInDeck_isIt_1"] = __v) });
-    L_06D7:
-        L["CallFunc_BooleanOR_ReturnValue_2"] = Val.Of((GetLocal(L, "CallFunc_IsLocatedInDeck_isIt_1")).AsBool() || (GetLocal(L, "CallFunc_IsLocatedInHand_isIt_2")).AsBool());
-    L_06FD:
+    L_071C:
+        L["CallFunc_BooleanOR_ReturnValue_3"] = Val.Of((GetLocal(L, "CallFunc_IsLocatedInDeck_isIt_1")).AsBool() || (GetLocal(L, "CallFunc_IsLocatedInHand_isIt_2")).AsBool());
+    L_0742:
         _ = H.Call("IsUnit", new Val[] { H.GetMember(self, "tmpCard"), Val.Out(GetLocal(L, "CallFunc_IsUnit_isIt_1"), __v => L["CallFunc_IsUnit_isIt_1"] = __v) });
-    L_0726:
-        L["CallFunc_BooleanAND_ReturnValue_3"] = Val.Of((GetLocal(L, "CallFunc_NotEqual_ByteByte_ReturnValue_1")).AsBool() && (GetLocal(L, "CallFunc_BooleanOR_ReturnValue_2")).AsBool());
-    L_074C:
+    L_076B:
+        L["CallFunc_BooleanAND_ReturnValue_3"] = Val.Of((GetLocal(L, "CallFunc_NotEqual_ByteByte_ReturnValue_1")).AsBool() && (GetLocal(L, "CallFunc_BooleanOR_ReturnValue_3")).AsBool());
+    L_0791:
         L["CallFunc_BooleanAND_ReturnValue_4"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue_3")).AsBool() && (GetLocal(L, "CallFunc_IsUnit_isIt_1")).AsBool());
-    L_0772:
+    L_07B7:
         if (!(GetLocal(L, "CallFunc_BooleanAND_ReturnValue_4")).AsBool())
         {
             if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
             switch (__ef.Pop())
             {
                 case 769: goto L_0301;
-                case 2012: goto L_07DC;
+                case 2081: goto L_0821;
                 default: goto __halt;
             }
         }
-    L_077C:
+    L_07C1:
         _ = H.Call("ChangeKreditCost", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "tmpCard"), H.GetMember(self, "cardID"), Val.Of(1), Val.Of(1), Val.False, Val.Out(GetLocal(L, "CallFunc_ChangeKreditCost_qqq_2"), __v => L["CallFunc_ChangeKreditCost_qqq_2"] = __v) });
-    L_07C3:
+    L_0808:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
         {
             case 769: goto L_0301;
-            case 2012: goto L_07DC;
+            case 2081: goto L_0821;
             default: goto __halt;
         }
-    L_07C4:
-        H.SetMember(self, "tmpCard", H.GetVar("K2Node_Event_cardLeaving"));
-    L_07D7:
+    L_0809:
+        H.SetMember(self, "tmpCard", H.GetVar(self, "K2Node_Event_cardLeaving"));
+    L_081C:
         goto L_047B;
-    L_07DC:
+    L_0821:
         goto __halt;
-    L_07DE:
+    L_0823:
         goto __halt;
     __halt:
         return __ret;
@@ -279,8 +283,8 @@ public static Val ExecuteUbergraph_card_event_campaign_guadalcanal2_naval_patrol
                 goto L_0409;
             case 1484: // OnOtherCardEnterPlay
                 goto L_05CC;
-            case 1988: // OnAfterOtherCardLeaveBoardOrOwner
-                goto L_07C4;
+            case 2057: // OnAfterOtherCardLeaveBoardOrOwner
+                goto L_0809;
             default:
                 goto __halt;
         }
@@ -296,11 +300,11 @@ public static Val OnAfterOtherCardLeaveBoardOrOwner(IHost H, Val self, Val[] arg
         L["cardLeaving"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["oldLocation"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardLeaving", GetLocal(L, "cardLeaving"));
+        H.SetVar(self, "K2Node_Event_cardLeaving", GetLocal(L, "cardLeaving"));
     L_0012:
-        H.SetVar("K2Node_Event_oldLocation", GetLocal(L, "oldLocation"));
+        H.SetVar(self, "K2Node_Event_oldLocation", GetLocal(L, "oldLocation"));
     L_0024:
-        _ = H.Call("ExecuteUbergraph_card_event_campaign_guadalcanal2_naval_patrol", new Val[] { self, Val.Of(1988) });
+        _ = H.Call("ExecuteUbergraph_card_event_campaign_guadalcanal2_naval_patrol", new Val[] { self, Val.Of(2057) });
     L_0033:
         goto __halt;
     L_0035:
@@ -319,9 +323,9 @@ public static Val OnOtherCardEnterPlay(IHost H, Val self, Val[] args)
         L["cardPlayed"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["method"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
+        H.SetVar(self, "K2Node_Event_cardPlayed", GetLocal(L, "cardPlayed"));
     L_0012:
-        H.SetVar("K2Node_Event_method", GetLocal(L, "method"));
+        H.SetVar(self, "K2Node_Event_method", GetLocal(L, "method"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_campaign_guadalcanal2_naval_patrol", new Val[] { self, Val.Of(1484) });
     L_0033:
@@ -342,9 +346,9 @@ public static Val OnOtherCardSpawnedInHand(IHost H, Val self, Val[] args)
         L["spawnedCardID"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["spawnedSide"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_spawnedCardID", GetLocal(L, "spawnedCardID"));
+        H.SetVar(self, "K2Node_Event_spawnedCardID", GetLocal(L, "spawnedCardID"));
     L_0012:
-        H.SetVar("K2Node_Event_spawnedSide", GetLocal(L, "spawnedSide"));
+        H.SetVar(self, "K2Node_Event_spawnedSide", GetLocal(L, "spawnedSide"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_campaign_guadalcanal2_naval_patrol", new Val[] { self, Val.Of(15) });
     L_0033:
@@ -363,13 +367,16 @@ public static Val OnPlayedFromHand(IHost H, Val self, Val[] args)
         var __ef = new Stack<int>();
         var __ret = Val.Nothing;
         L["targetCard"] = args.Length > 0 ? args[0] : Val.Nothing;
+        L["secondTargetCard"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_targetCard", GetLocal(L, "targetCard"));
+        H.SetVar(self, "K2Node_Event_targetCard", GetLocal(L, "targetCard"));
     L_0012:
+        H.SetVar(self, "K2Node_Event_secondTargetCard", GetLocal(L, "secondTargetCard"));
+    L_0024:
         _ = H.Call("ExecuteUbergraph_card_event_campaign_guadalcanal2_naval_patrol", new Val[] { self, Val.Of(1033) });
-    L_0021:
+    L_0033:
         goto __halt;
-    L_0023:
+    L_0035:
         goto __halt;
     __halt:
         return __ret;

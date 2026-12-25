@@ -120,13 +120,13 @@ public static Val ExecuteUbergraph_card_unit_5_panzergrenadier(IHost H, Val self
             }
         }
     L_0089:
-        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "tempCard"), "side"), H.GetMember(self, "side")) == 0);
+        L["CallFunc_EqualEqual_ByteByte_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(self, "tempCard"), "side")).AsInt().CompareTo((H.GetMember(self, "side")).AsInt()) == 0);
     L_00C5:
         _ = H.Call("hasActivePincerEffect", new Val[] { H.GetMember(self, "tempCard"), Val.Out(GetLocal(L, "CallFunc_hasActivePincerEffect_doesIt"), __v => L["CallFunc_hasActivePincerEffect_doesIt"] = __v) });
     L_00EE:
         L["CallFunc_BooleanAND_ReturnValue"] = Val.Of((GetLocal(L, "CallFunc_hasActivePincerEffect_doesIt")).AsBool() && (GetLocal(L, "CallFunc_EqualEqual_ByteByte_ReturnValue")).AsBool());
     L_0114:
-        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of(Val.Cmp(H.GetMember(H.GetMember(self, "tempCard"), "cardID"), H.GetMember(H.GetMember(self, "survivor"), "cardID")) != 0);
+        L["CallFunc_NotEqual_IntInt_ReturnValue"] = Val.Of((H.GetMember(H.GetMember(self, "tempCard"), "cardID")).AsInt().CompareTo((H.GetMember(H.GetMember(self, "survivor"), "cardID")).AsInt()) != 0);
     L_0166:
         L["CallFunc_BooleanAND_ReturnValue_1"] = Val.Of((GetLocal(L, "CallFunc_BooleanAND_ReturnValue")).AsBool() && (GetLocal(L, "CallFunc_NotEqual_IntInt_ReturnValue")).AsBool());
     L_018C:
@@ -159,7 +159,7 @@ public static Val ExecuteUbergraph_card_unit_5_panzergrenadier(IHost H, Val self
     L_026A:
         L["CallFunc_Array_Length_ReturnValue"] = H.Call("Array_Length", new Val[] { Val.Ref("KismetArrayLibrary"), GetLocal(L, "CallFunc_GetAllCardsOnBoard_cards") });
     L_02A5:
-        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "Temp_int_Loop_Counter_Variable"), GetLocal(L, "CallFunc_Array_Length_ReturnValue")) < 0);
+        L["CallFunc_Less_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "Temp_int_Loop_Counter_Variable")).AsInt().CompareTo((GetLocal(L, "CallFunc_Array_Length_ReturnValue")).AsInt()) < 0);
     L_02CB:
         if (!(GetLocal(L, "CallFunc_Less_IntInt_ReturnValue")).AsBool())
         {
@@ -184,7 +184,7 @@ public static Val ExecuteUbergraph_card_unit_5_panzergrenadier(IHost H, Val self
     L_0328:
         goto L_02F5;
     L_032D:
-        _ = H.Call("CustomAbilityAdd", new Val[] { H.GetMember(self, "cardFunction"), Val.Of("trigger"), H.GetMember(H.GetVar("K2Node_Event_card_1"), "cardID"), H.GetMember(self, "cardID"), Val.False, Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_CustomAbilityAdd_qqq"), __v => L["CallFunc_CustomAbilityAdd_qqq"] = __v) });
+        _ = H.Call("CustomAbilityAdd", new Val[] { H.GetMember(self, "cardFunction"), Val.Of("trigger"), H.GetMember(H.GetVar(self, "K2Node_Event_card_1"), "cardID"), H.GetMember(self, "cardID"), Val.False, Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_CustomAbilityAdd_qqq"), __v => L["CallFunc_CustomAbilityAdd_qqq"] = __v) });
     L_038E:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -194,7 +194,7 @@ public static Val ExecuteUbergraph_card_unit_5_panzergrenadier(IHost H, Val self
             default: goto __halt;
         }
     L_038F:
-        _ = H.Call("CustomAbilityRemove", new Val[] { H.GetMember(self, "cardFunction"), Val.Of("trigger"), H.GetMember(H.GetVar("K2Node_Event_card"), "cardID"), H.GetMember(self, "cardID"), Val.False, Val.Out(GetLocal(L, "CallFunc_CustomAbilityRemove_qqq"), __v => L["CallFunc_CustomAbilityRemove_qqq"] = __v) });
+        _ = H.Call("CustomAbilityRemove", new Val[] { H.GetMember(self, "cardFunction"), Val.Of("trigger"), H.GetMember(H.GetVar(self, "K2Node_Event_card"), "cardID"), H.GetMember(self, "cardID"), Val.False, Val.Out(GetLocal(L, "CallFunc_CustomAbilityRemove_qqq"), __v => L["CallFunc_CustomAbilityRemove_qqq"] = __v) });
     L_03EE:
         if (__ef.Count == 0) { H.Log("[transpiler] 执行流栈下溢"); goto __halt; }
         switch (__ef.Pop())
@@ -236,7 +236,7 @@ public static Val ExecuteUbergraph_card_unit_5_panzergrenadier(IHost H, Val self
     L_04A9:
         goto L_0311;
     L_04AE:
-        _ = H.Call("HasCustomAbilityFromCard", new Val[] { H.GetVar("K2Node_Event_survivor"), Val.Of("trigger"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_HasCustomAbilityFromCard_doesIt_1"), __v => L["CallFunc_HasCustomAbilityFromCard_doesIt_1"] = __v) });
+        _ = H.Call("HasCustomAbilityFromCard", new Val[] { H.GetVar(self, "K2Node_Event_survivor"), Val.Of("trigger"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "CallFunc_HasCustomAbilityFromCard_doesIt_1"), __v => L["CallFunc_HasCustomAbilityFromCard_doesIt_1"] = __v) });
     L_04E9:
         if (!(GetLocal(L, "CallFunc_HasCustomAbilityFromCard_doesIt_1")).AsBool())
         {
@@ -249,7 +249,7 @@ public static Val ExecuteUbergraph_card_unit_5_panzergrenadier(IHost H, Val self
             }
         }
     L_04F3:
-        H.SetMember(self, "survivor", H.GetVar("K2Node_Event_survivor"));
+        H.SetMember(self, "survivor", H.GetVar(self, "K2Node_Event_survivor"));
     L_0506:
         goto L_0429;
     L_050B:
@@ -284,9 +284,9 @@ public static Val OnOtherCardSurvivedCombat(IHost H, Val self, Val[] args)
         L["survivor"] = args.Length > 0 ? args[0] : Val.Nothing;
         L["cardCombated"] = args.Length > 1 ? args[1] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_survivor", GetLocal(L, "survivor"));
+        H.SetVar(self, "K2Node_Event_survivor", GetLocal(L, "survivor"));
     L_0012:
-        H.SetVar("K2Node_Event_cardCombated", GetLocal(L, "cardCombated"));
+        H.SetVar(self, "K2Node_Event_cardCombated", GetLocal(L, "cardCombated"));
     L_0024:
         _ = H.Call("ExecuteUbergraph_card_unit_5_panzergrenadier", new Val[] { self, Val.Of(1198) });
     L_0033:
@@ -306,7 +306,7 @@ public static Val OnPincerEffectApplied(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["card"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_card_1", GetLocal(L, "card"));
+        H.SetVar(self, "K2Node_Event_card_1", GetLocal(L, "card"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_5_panzergrenadier", new Val[] { self, Val.Of(813) });
     L_0021:
@@ -326,7 +326,7 @@ public static Val OnPincerEffectRemoved(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["card"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_card", GetLocal(L, "card"));
+        H.SetVar(self, "K2Node_Event_card", GetLocal(L, "card"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_5_panzergrenadier", new Val[] { self, Val.Of(911) });
     L_0021:
@@ -346,7 +346,7 @@ public static Val OnSurvivedCombat(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["cardCombated"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_cardCombated_1", GetLocal(L, "cardCombated"));
+        H.SetVar(self, "K2Node_Event_cardCombated_1", GetLocal(L, "cardCombated"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_5_panzergrenadier", new Val[] { self, Val.Of(1007) });
     L_0021:

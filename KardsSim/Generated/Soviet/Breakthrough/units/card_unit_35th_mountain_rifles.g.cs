@@ -32,18 +32,18 @@ public static Val OnAttemptedDiscard(IHost H, Val self, Val[] args)
     L_0000:
         _ = H.Call("IsLocatedInDeck", new Val[] { self, Val.Out(GetLocal(L, "CallFunc_IsLocatedInDeck_isIt"), __v => L["CallFunc_IsLocatedInDeck_isIt"] = __v) });
     L_0013:
-        if (!(GetLocal(L, "CallFunc_IsLocatedInDeck_isIt")).AsBool()) goto L_0091;
+        if (!(GetLocal(L, "CallFunc_IsLocatedInDeck_isIt")).AsBool()) goto L_0092;
     L_0021:
-        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, Val.Name("card_unit_35th_mountain_rifles"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID"] = __v) });
-    L_0081:
+        _ = H.Call("SpawnCardOnBattlefield", new Val[] { H.GetMember(self, "cardFunction"), H.GetMember(self, "side"), Val.False, Val.Name("card_unit_35th_mountain_rifles"), H.GetMember(self, "cardID"), Val.Out(GetLocal(L, "Temp_text_Variable"), __v => L["Temp_text_Variable"] = __v), Val.False, Val.Of(-1), Val.Of(0), Val.False, Val.False, Val.Out(GetLocal(L, "CallFunc_SpawnCardonBattlefield_spawnedCardID"), __v => L["CallFunc_SpawnCardonBattlefield_spawnedCardID"] = __v), Val.False });
+    L_0082:
         L["cancelDiscard"] = Val.False;
-    L_008C:
-        goto L_009C;
-    L_0091:
+    L_008D:
+        goto L_009D;
+    L_0092:
         L["cancelDiscard"] = Val.False;
-    L_009C:
+    L_009D:
         goto __halt;
-    L_009E:
+    L_009F:
         goto __halt;
     __halt:
         __out_cancelDiscard?.Invoke(L["cancelDiscard"]);

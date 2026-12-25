@@ -34,7 +34,7 @@ public static Val OnCardDealDamage(IHost H, Val self, Val[] args)
         var __out_qqq = args.Length > 5 ? args[5].As<Action<Val>>() : null;
         L["qqq"] = args.Length > 5 ? args[5].In : Val.Nothing;
     L_0000:
-        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of(Val.Cmp(GetLocal(L, "damage"), Val.Of(0)) > 0);
+        L["CallFunc_Greater_IntInt_ReturnValue"] = Val.Of((GetLocal(L, "damage")).AsInt().CompareTo((Val.Of(0)).AsInt()) > 0);
     L_0022:
         L["CallFunc_IsValid_ReturnValue"] = H.Call("IsValid", new Val[] { Val.Ref("KismetSystemLibrary"), GetLocal(L, "toCard") });
     L_003F:

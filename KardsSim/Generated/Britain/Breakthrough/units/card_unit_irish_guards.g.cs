@@ -111,11 +111,11 @@ public static Val ExecuteUbergraph_card_unit_irish_guards(IHost H, Val self, Val
     L_00F3:
         goto L_0128;
     L_00F8:
-        H.SetMember(self, "tempCard", H.GetVar("K2Node_Event_card_1"));
+        H.SetMember(self, "tempCard", H.GetVar(self, "K2Node_Event_card_1"));
     L_010B:
         goto L_000A;
     L_0110:
-        H.SetMember(self, "tempCard", H.GetVar("K2Node_Event_card"));
+        H.SetMember(self, "tempCard", H.GetVar(self, "K2Node_Event_card"));
     L_0123:
         goto L_0081;
     L_0128:
@@ -145,7 +145,7 @@ public static Val OnPincerEffectApplied(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["card"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_card_1", GetLocal(L, "card"));
+        H.SetVar(self, "K2Node_Event_card_1", GetLocal(L, "card"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_irish_guards", new Val[] { self, Val.Of(248) });
     L_0021:
@@ -165,7 +165,7 @@ public static Val OnPincerEffectRemoved(IHost H, Val self, Val[] args)
         var __ret = Val.Nothing;
         L["card"] = args.Length > 0 ? args[0] : Val.Nothing;
     L_0000:
-        H.SetVar("K2Node_Event_card", GetLocal(L, "card"));
+        H.SetVar(self, "K2Node_Event_card", GetLocal(L, "card"));
     L_0012:
         _ = H.Call("ExecuteUbergraph_card_unit_irish_guards", new Val[] { self, Val.Of(272) });
     L_0021:
