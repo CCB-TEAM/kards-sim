@@ -5,23 +5,8 @@ using KardsSim.Kismet;
 
 namespace KardsSim.Bridge;
 
-/// <summary>
-/// 直译产物 ↔ 游戏引擎 的桥。
-///
-/// <para>
-/// **为什么不是把 226 个宿主 API 重新实现一遍**：<c>cardFunction.*</c> 的 292 个函数本身
-/// 也是蓝图，已经被转译成 C# 了（BP_CardFunctions.g.cs）。所以这里的做法是
-/// <b>把调用转回去</b>：<c>cardFunction.DamageCard(...)</c> → 调用转译出来的
-/// <c>BP_CardFunctions.DamageCard(host, cardFunctionObj, args)</c>，它会继续做 H.Call，
-/// 最终落到少数几个真正碰游戏状态的原语上。
-/// </para>
-///
-/// <para>
-/// 于是「要手写多少」从 226 个降到了几十个原语 —— 那些直接改 GameState 的叶子函数。
-/// 其余全自动。
-/// </para>
-/// </summary>
-public sealed class EngineHost : Host
+/// <summary>Executes generated client blueprints against one game's state.</summary>
+public sealed partial class EngineHost : Host
 {
     public readonly GameEngine Engine;
 
@@ -131,10 +116,18 @@ public sealed class EngineHost : Host
         // 少了 CardFunctions 这一侧的反向指针，转发壳里的接收者会算成 none，
         // 分派器只好回落到「没有接收者」的兜底分支，又找回 BP_CardFunctions 的
         // 同名壳 —— 无限递归到栈溢出。
+        _match.Set("GameStateRef", Val.Ref(GameStateRef));
+        _match.Set("cardFunctions", Val.Ref(CardFunctions));
         GameStateRef.Set("cardFunction", Val.Ref(CardFunctions));
+        // The reflected right-hand field is spelled SidEffectHolderRight in the client.
+        GameStateRef.Set("SideEffectHolderLeft", Val.Ref(_leftEffects));
+        GameStateRef.Set("SidEffectHolderRight", Val.Ref(_rightEffects));
         CardFunctions.Set("GameStateRef", Val.Ref(GameStateRef));
         CardFunctions.Set("CardFunctionsNotifier", Val.Ref(Notifier));
         CardFunctions.Set("GameState_Battle", Val.Ref(GameStateRef));
+        // 不同的空字符串键会互相覆盖。两个边缘位置需能独立置位及清除。
+        CardFunctions.Set("WasLeftMostWhenPlayedFromHandKey", Val.Of("WasLeftMostWhenPlayedFromHand"));
+        CardFunctions.Set("WasRightMostWhenPlayedFromHandKey", Val.Of("WasRightMostWhenPlayedFromHand"));
 
         // BP_Logic 是「游戏模式」，规则库经它拿 GameStateRef 和当前阵营。
         // 镜像成引擎侧的权威对象，规则库读到的就是真实状态。
@@ -147,14 +140,23 @@ public sealed class EngineHost : Host
         HqLeft.Set("isHq", Val.True);
         HqLeft.Set("side", Val.Of((int)Side.Left));
         HqLeft.Set("location", Val.Of(5));
-        HqLeft.Set("cardID", Val.Of(0));
+        HqLeft.Set("cardID", Val.Of(LeftHqId));
         HqRight.Set("isHq", Val.True);
         HqRight.Set("side", Val.Of((int)Side.Right));
         HqRight.Set("location", Val.Of(6));
-        HqRight.Set("cardID", Val.Of(0));
+        HqRight.Set("cardID", Val.Of(RightHqId));
+        foreach (var hq in new[] { HqLeft, HqRight })
+        {
+            hq.Id = (int)hq.Get("cardID").AsInt();
+            hq.Set("originalSide", hq.Get("side"));
+            hq.Set("type", Val.Of(ClientType(CardType.Location)));
+            hq.Set("cardFunction", Val.Ref(CardFunctions));
+            hq.Set("GameStateRef", Val.Ref(GameStateRef));
+        }
 
         RuleDispatch = Handle;
         Logger = _ => { };
+        InitializeTriggerRegistry();
     }
 
     // ===================== 对象映射 =====================
@@ -175,9 +177,45 @@ public sealed class EngineHost : Host
         // 不写的话读出来是空值，候选列表变成一串空串。
         k.Set("name", Val.Of(c.Id ?? ""));
         SeedCdoFields(k, c.Def);
+        if (c.GrantedMoveAttack)
+        {
+            var current = k.Get("customName1").AsStr();
+            if (!current.Contains(MoveAttackTag, StringComparison.OrdinalIgnoreCase))
+                k.Set("customName1", Val.Of(current.Length == 0 ? MoveAttackTag : current + "," + MoveAttackTag));
+        }
+        k.Set("isBeingGuarded", Val.Of(c.IsBeingGuarded));
         _byId[c.InstanceId] = k;
         _byObj[k] = c;
         return k;
+    }
+
+    // An unreferenced card need not acquire a complete script object just
+    // because a neighbour moved. Obj initializes this field on first use.
+    internal void SyncGuarded(Card c)
+    {
+        if (_byId.TryGetValue(c.InstanceId, out var obj))
+            obj.Set("isBeingGuarded", Val.Of(c.IsBeingGuarded));
+    }
+
+    internal Val CurrentHq(Side side)
+    {
+        var obj = HqOf(side);
+        obj.Set("defense", Val.Of(Engine.S.Player(side).Hq));
+        obj.Set("locationNumber", Val.Of(Engine.S.Player(side).HqIndex));
+        if (!obj.Has("maxDefense")) obj.Set("maxDefense", Val.Of(Rules.HqDefense));
+        return Val.Ref(obj);
+    }
+
+    private Val CardList(Val[] args, IEnumerable<Card> cards, bool includeCovert,
+        Side hq = Side.None, bool bothHqs = false)
+    {
+        var list = new KArr();
+        foreach (var c in cards)
+            if (includeCovert || !c.Covert) list.Items.Add(Val.Ref(Obj(c)));
+        if (bothHqs || hq == Side.Left) list.Items.Add(CurrentHq(Side.Left));
+        if (bothHqs || hq == Side.Right) list.Items.Add(CurrentHq(Side.Right));
+        Val.TrySetOut(args[^1], Val.Ref(list));
+        return Val.Nothing;
     }
 
     /// <summary>
@@ -203,7 +241,9 @@ public sealed class EngineHost : Host
     /// </summary>
     private static void SeedCdoFields(KObj k, CardDef def)
     {
-        if (def?.Raw is null) return;
+        if (def is null) return;
+        k.Set("GameplayTags", Val.Ref(new KArr(def.GameplayTags.Select(Val.Name))));
+        if (def.Raw is null) return;
         foreach (var kv in def.Raw)
         {
             switch (kv.Value.ValueKind)
@@ -224,7 +264,7 @@ public sealed class EngineHost : Host
     public Card Card_(Val v)
     {
         if (v.O is KObj k && _byObj.TryGetValue(k, out var c)) return c;
-        if (v.K == VKind.Int) return Engine.S.FindCard((int)v.AsInt());
+        if (v.K is VKind.Int or VKind.Float) return Engine.S.FindCard((int)v.AsInt());
         return null;
     }
 
@@ -280,6 +320,7 @@ public sealed class EngineHost : Host
         k.Set("CardFunctionsNotifier", Val.Ref(Notifier));
         k.Set("defId", Val.Of(def.Id));
         k.Set("name", Val.Of(def.Id));
+        SeedCdoFields(k, def);
         k.Set("attack", Val.Of(def.Attack));
         k.Set("defense", Val.Of(def.Defense));
         k.Set("kredits", Val.Of(def.Kredits));
@@ -287,9 +328,9 @@ public sealed class EngineHost : Host
         k.Set("heavyArmor", Val.Of(def.HeavyArmor));
         k.Set("range", Val.Of(def.Range));
         k.Set("type", Val.Of(ClientType(def.Type)));
+        k.Set("faction", Val.Of(ClientFaction(def.Faction)));
         k.Set("rarity", Val.Of((int)def.Rarity));
         k.Set("customName", Val.Of(""));
-        SeedCdoFields(k, def);
         WriteKeywords(k, def.Keywords);
         _staticCache[def.Id] = k;
         _staticById[k.Id] = k;
@@ -322,6 +363,8 @@ public sealed class EngineHost : Host
         k.Set("hasShock", Val.Of(kw.HasFlag(Kw.Shock)));
         k.Set("hasImmune", Val.Of(kw.HasFlag(Kw.Immune)));
         k.Set("hasPincer", Val.Of(kw.HasFlag(Kw.Pincer)));
+        k.Set("hasSalvage", Val.Of(kw.HasFlag(Kw.Salvage)));
+        k.Set("hasAlpine", Val.Of(kw.HasFlag(Kw.Alpine)));
     }
 
     /// <summary>
@@ -348,6 +391,8 @@ public sealed class EngineHost : Host
         ["hasShock"] = Kw.Shock,
         ["hasImmune"] = Kw.Immune,
         ["hasPincer"] = Kw.Pincer,
+        ["hasSalvage"] = Kw.Salvage,
+        ["hasAlpine"] = Kw.Alpine,
     };
 
     /// <summary>
@@ -372,7 +417,7 @@ public sealed class EngineHost : Host
     /// </summary>
     public static int ClientLocation(Card c)
     {
-        if (c is null || c.Destroyed) return 0;   // NotAvailable
+        if (c is null) return 0;   // NotAvailable
         var left = c.Owner == Core.Side.Left;
         return c.Loc switch
         {
@@ -380,7 +425,7 @@ public sealed class EngineHost : Host
             Core.Loc.Hand => left ? 3 : 4,
             Core.Loc.Frontline => 7,
             Core.Loc.Board => left ? 5 : 6,
-            Core.Loc.Discard => 8,
+            Core.Loc.Discard or Core.Loc.Removed => 8,
             _ => 0,
         };
     }
@@ -409,6 +454,18 @@ public sealed class EngineHost : Host
         _ => 0,
     };
 
+    // 蓝图阵营常量与本地 Faction 的编号不同，例如英国为 2、苏联为 4。
+    private static int ClientFaction(Faction f) => f switch
+    {
+        Faction.Britain => 2,
+        Faction.Soviet => 4,
+        Faction.Neutral => 12,
+        _ => (int)f,
+    };
+
+    private CardDef Definition(Val v) => Card_(v)?.Def ??
+        (v.O is KObj obj ? CardDb.Get(obj.Get("defId").AsStr()) : null);
+
     /// <summary>
     /// 客户端规则库要读的字段里，有一部分引擎侧才是权威（位置、Guard 掩护状态、
     /// 本回合攻击次数…）。这里按需回填，避免镜像里的值过期。
@@ -418,44 +475,56 @@ public sealed class EngineHost : Host
         // BP_Logic 的 myRealSide 也要跟着当前行动方走，
         // 否则规则库会按「上一回合的阵营」判限制（IsThereGameplayRestriction 用它）。
         if (ReferenceEquals(k, Logic)) k.Set("myRealSide", Val.Of((int)Engine.S.Current));
+        if (IsHqObj(k)) { CurrentHq(HqSideOf(k)); return; }
         if (!_byObj.TryGetValue(k, out var c)) return;
         k.Set("location", Val.Of(ClientLocation(c)));
-        k.Set("locationNumber", Val.Of(c.LocationNumber));
+        k.Set("locationNumber", Val.Of(c.Loc == Loc.Hand ? Engine.S.Player(c.Owner).Hand.IndexOf(c) : c.LocationNumber));
         k.Set("isBeingGuarded", Val.Of(c.IsBeingGuarded));
 
         // 客户端规则库读的其余卡面字段。它们原本只在 Obj() 里写一次，
         // 之后的增益/关键字变更不会反映过去 —— 而未回填的字段读出来是 none，
         // 规则库把它当 0/false 用，判定就静默走偏（不是报错）。
         // 所以凡是规则库会读的，都要在这里按引擎权威值回填。
+        k.Set("defId", Val.Of(c.Id));
+        k.Set("name", Val.Of(c.Id));
         k.Set("range", Val.Of(c.Range));
         k.Set("type", Val.Of(ClientType(c.Type)));
+        k.Set("faction", Val.Of(ClientFaction(c.Def.Faction)));
         k.Set("attack", Val.Of(c.Attack));
+        k.Set("attackBuff", Val.Of(c.BuffAttack));
         k.Set("defense", Val.Of(c.Defense));
         k.Set("kredits", Val.Of(c.KreditCost));
+        k.Set("operationCost", Val.Of(c.OperationCost));
+        k.Set("operationCostBuff", Val.Of(c.BuffOperationCost));
         k.Set("heavyArmor", Val.Of(c.HeavyArmor));
         k.Set("enterPlayOnTurn", Val.Of(c.EnterPlayTurn));
-        k.Set("side", Val.Of((int)c.Owner));
+        k.Set("pinnedTurns", Val.Of(c.PinnedTurns));
+        k.Set("cipher", Val.Of(c.Cipher));
+        k.Set("cardSeen", Val.Of(c.CardSeen));
+        k.Set("maxDefense", Val.Of(c.MaxDefense));
+        k.Set("isSuppressed", Val.Of(c.Suppressed));
+        k.Set("isRevealed", Val.Of(c.IsRevealed));
+        k.Set("side", Val.Of((int)_pendingOwner.GetValueOrDefault(c.InstanceId, c.Owner)));
         // originalSide：卡牌「原本属于哪一方」。客户端用它算落点（回手牌走哪个位置、
         // 洗回谁的牌库）。宿主以前没 seed，读出来是空 → GetHandLocationBySide(Nothing)
         // 落到 else 分支返回 4（右手牌），于是「送回手牌」这条链会把牌算到对面去，
         // 甚至因为落点非法而整段不动（撤退在支援线满时的回手牌分支就是这样）。
-        // 这个模拟里阵营不换边，所以 Owner 就是 originalSide。
-        k.Set("originalSide", Val.Of((int)c.Owner));
+        k.Set("originalSide", Val.Of((int)c.OriginalOwner));
 
         // 行动次数：引擎侧用两个布尔建模，客户端读的是计数/标志位，这里换算过去。
         // 规则库的 has_already_attacked 读 attackCountThisTurn，
         // 卡牌逻辑的移动/攻击检查读 attackLeft / movementLeft。
-        k.Set("attackCountThisTurn", Val.Of(c.AttackedThisTurn ? 1 : 0));
+        k.Set("attackCountThisTurn", Val.Of(c.AttackCount));
         k.Set("hasAttackedThisTurn", Val.Of(c.AttackedThisTurn));
-        k.Set("hasEverAttacked", Val.Of(c.AttackedThisTurn));
-        k.Set("attackLeft", Val.Of(c.AttackedThisTurn ? 0 : 1));
-        k.Set("movementLeft", Val.Of(c.MovedThisTurn ? 0 : 1));
+        if (c.AttackedThisTurn) k.Set("hasEverAttacked", Val.True);
+        k.Set("attackLeft", Val.Of(c.AttacksLeft));
+        k.Set("movementLeft", Val.Of(c.MovesLeft));
         // 反制指令的激活序号（>0 = 已激活），客户端拿它当 activeGotchas 的键。
         k.Set("gotchaActivated", Val.Of(c.GotchaActivated));
         // 必须用 c.Keywords（实体当前值），不能用 c.Def.Keywords（卡面静态值）：
         // 关键字会被效果动态增删（CampaignAddGuard / 给单位 Shock …），
         // 用静态值回填会把刚加上的关键字冲掉。
-        WriteKeywords(k, c.Keywords);
+        WriteKeywords(k, c.Keywords | c.AuraKeywords | c.GrantedKeywords);
     }
 
     /// <summary>
@@ -465,70 +534,124 @@ public sealed class EngineHost : Host
     public override void SetMember(Val obj, string property, Val v)
     {
         var o = Resolve(obj);
+        if (ReferenceEquals(o, GameStateRef) && property is "FatigueDamageLeft" or "FatigueDamageRight")
+            (property == "FatigueDamageLeft" ? Engine.S.Left : Engine.S.Right).Fatigue = (int)v.AsInt() - 1;
         if (o is not null && KeywordFields.TryGetValue(property, out var kw) && _byObj.TryGetValue(o, out var c))
         {
             if (v.AsBool()) c.Keywords |= kw; else c.Keywords &= ~kw;
             WriteKeywords(o, c.Keywords);
             return;
         }
+        if (o != null && _byObj.TryGetValue(o, out var card))
+        {
+            switch (property)
+            {
+                // DrawTopCardFromDeck removes the ID from the deck, dispatches deck-change
+                // events and only then writes the destination (hand or full-hand discard).
+                case "location" when card.Loc == Loc.Hand && v.AsInt() == 8:
+                case "location" when card.Loc == Loc.Removed && v.AsInt() is 3 or 4 or 8:
+                    if (!Engine.WriteClientLocation(card, (int)v.AsInt(), (int)o.Get("locationNumber").AsInt(), card.Owner, 0))
+                        Engine.Unhandled.Add($"Invalid client destination {v} for {card}");
+                    break;
+                case "cipher": card.Cipher = (int)v.AsInt(); break;
+                case "cardSeen": card.CardSeen = v.AsBool(); break;
+                case "isSuppressed": card.Suppressed = v.AsBool(); break;
+                case "isRevealed": card.IsRevealed = v.AsBool(); break;
+                case "range": card.Range = (int)v.AsInt(); break;
+                case "maxDefense": card.MaxDefense = (int)v.AsInt(); break;
+                case "customJson":
+                    if (v.O is KObj json && json.Has("veteran"))
+                        card.Veteran = json.Get("veteran").AsBool();
+                    break;
+                case "attack": card.Attack = (int)v.AsInt(); break;
+                case "defense": card.Defense = (int)v.AsInt(); break;
+                case "kredits": card.KreditCost = (int)v.AsInt(); break;
+                case "operationCost": card.OperationCost = (int)v.AsInt(); break;
+                case "operationCostBuff": card.BuffOperationCost = (int)v.AsInt(); break;
+                case "enterPlayOnTurn": card.EnterPlayTurn = (int)v.AsInt(); break;
+                case "pinnedTurns":
+                    card.PinnedTurns = (int)v.AsInt();
+                    card.Pinned = card.PinnedTurns > 0;
+                    break;
+                case "movementLeft":
+                    card.ClientMovementLeft = Math.Max(0, (int)v.AsInt());
+                    if (card.ClientMovementLeft > 0) card.MovedThisTurn = false;
+                    break;
+                case "attackLeft": card.ClientAttackLeft = Math.Max(0, (int)v.AsInt()); break;
+                case "attackCountThisTurn": card.AttackCount = (int)v.AsInt(); break;
+                case "hasAttackedThisTurn": card.AttackedThisTurn = v.AsBool(); break;
+                case "side" when v.AsInt() is 1 or 2:
+                    if ((int)card.Owner != v.AsInt()) _pendingOwner[card.InstanceId] = (Side)v.AsInt();
+                    break;
+            }
+        }
         base.SetMember(obj, property, v);
     }
 
     /// <summary>
-    /// 把蓝图的原地属性写回引擎对象。蓝图的 attack/defense 是「基础值 + buff」，
-    /// 而引擎把它们分开存（Attack 基础值、BuffAttack 临时加成），所以这里要分开处理。
+    /// 重新读取实体状态，保留嵌套效果对同一张牌的修改。
     /// </summary>
     public void SyncBack(KObj k)
     {
-        if (!_byObj.TryGetValue(k, out var c)) return;
-        if (k.Has("attack")) c.Attack = (int)k.Get("attack").AsInt();
-        if (k.Has("defense")) c.Defense = (int)k.Get("defense").AsInt();
-        if (k.Has("kredits")) c.KreditCost = (int)k.Get("kredits").AsInt();
+        // SetMember 已同步写回。回调中可能有嵌套伤害或增益，不能再用入口快照覆盖实体。
+        RefreshMirror(k);
     }
 
     // ===================== 出牌管线 =====================
 
-    /// <summary>
-    /// 打出卡牌的效果入口：调卡牌自己的 <c>OnPlayedFromHand(targetCard)</c>。
-    ///
-    /// <para>
-    /// <b>为什么必须单独接一个入口</b>：卡牌效果的主入口叫 <c>OnPlayedFromHand</c>
-    /// （1638 张卡里 942 张有它），但它不是 <c>ERegisteredCardFunction</c> 的成员，
-    /// 所以按 Trigger 枚举名找函数的触发分发永远找不到它 —— 引擎原来把它写成
-    /// <c>RunCardEffect(c, Trigger.NotAvailable)</c>，而 <c>CardDispatch.Fire</c>
-    /// 对 <c>NotAvailable</c> 是直接 return false，于是这一步是空操作。
-    /// </para>
-    ///
-    /// <para>
-    /// 客户端走的是 <c>BP_CardFunctions.CardPlayedFromHand</c> → <c>OnPlayedFromHand</c>；
-    /// 无头模拟里出牌流程是引擎自己实现的，就必须自己补上这一步，
-    /// 否则所有 order（691 张）与部署效果（241 张）都不执行 —— 而且是静默的。
-    /// </para>
-    /// </summary>
-    public bool PlayCardFromHand(Card played, int targetCardId)
+    // None (-1), the enemy HQ (0), the friendly HQ (-2), or a real instance (>0).
+    private Val Target(Card played, int id) => id switch
     {
-        if (played?.Id is null) return false;
-        var fn = FnIndex.Find(played.Id, "OnPlayedFromHand");
-        if (fn is null) return false;
+        0 => CurrentHq(GameState.Foe(played.Owner)),
+        -2 => CurrentHq(played.Owner),
+        > 0 when Engine.S.FindCard(id) is { } c => Val.Ref(Obj(c)),
+        _ => Val.Nothing
+    };
 
-        var target = targetCardId > 0 ? Engine.S.FindCard(targetCardId) : null;
-        SetCurrentTarget(played, target);
-        ResetBudget();
-        try
-        {
-            fn(this, Val.Ref(Obj(played)), new Val[] { target is null ? Val.Nothing : Val.Ref(Obj(target)) });
-            SyncBack(Obj(played));
-            return true;
-        }
-        catch (EffectBudgetException) { NoteBudgetTrip(); return true; }
-        finally { SetCurrentTarget(played, null); }
+    internal void BeginTargets(Card c, int first, int second)
+    {
+        var k = Obj(c);
+        k.Set("targetOverride", Val.Nothing);
+        k.Set("secondTargetOverride", Val.Nothing);
+        k.Set("currentTarget", Target(c, first));
+        k.Set("secondTarget", Target(c, second));
     }
 
-    /// <summary>
-    /// 设置「本次出牌选中的目标」。客户端把选择存在卡上的 <c>currentTarget</c>，
-    /// 卡牌逻辑经 <c>GetTargetedCard</c> 读它 —— 出牌前必须写对，
-    /// 否则需要目标的卡会把目标读成空。
-    /// </summary>
+    /// <summary>Execute the client's play, counter, deployment and observer sequence once.</summary>
+    public bool PlayCardFromHand(Card played, int targetCardId, int secondId = -1)
+    {
+        if (played == null) return false;
+        int Id(int target) => (Target(played, target).O as KObj)?.Id ?? 0;
+        BeginTargets(played, targetCardId, secondId);
+        try
+        {
+            RunEvent("BP_GameState_Battle", GameStateRef, "updateCardsPlayedFromHandByTurn",
+                [Val.Of(Engine.S.ClientTurn), Val.Of(played.InstanceId)]);
+            CardEvent("CardPlayedFromHand", Val.Ref(Obj(played)), Val.Of(Id(targetCardId)), Val.Of(Id(secondId)));
+            if (!Engine.IsDone && !Engine.StopFurtherActions)
+            {
+                if (GameStateRef.Get("ShouldExecuteWaitPlayFromHand").AsBool())
+                {
+                    _waitingPlay = played;
+                    CompletePlayAfterChoice();
+                }
+                else if (played.Has(Kw.Alpine)) CardEvent("GiveAlpineBonus", Val.Ref(Obj(played)));
+            }
+            return true;
+        }
+        finally { BeginTargets(played, -1, -1); }
+    }
+
+    private Card _waitingPlay;
+    internal void CompletePlayAfterChoice(Card source = null, int target = 0)
+    {
+        if (_waitingPlay == null || Engine.IsDone ||
+            (source == null ? Engine.Pending != null : _waitingPlay != source)) return;
+        var card = _waitingPlay;
+        _waitingPlay = null;
+        CardEvent("AfterWaitCardPlayFromHand", Val.Ref(Obj(card)), Val.Of(target));
+    }
+
     public void SetCurrentTarget(Card c, Card target)
     {
         var k = Obj(c);
@@ -548,54 +671,57 @@ public sealed class EngineHost : Host
     /// </para>
     /// </summary>
     public bool CanPlayFromHand(Card c, Card target, out string reason)
+        => CheckPlay(c, target?.InstanceId ?? -1, -1, -1, out reason);
+
+    internal bool NeedsSecond(Card c, bool selected)
+    {
+        if (!selected) return false;
+        var fn = FnIndex.Find(c.Id, "ShouldUseSecondTarget");
+        if (fn == null) return true;
+        bool required = false;
+        ResetBudget();
+        try { fn(this, Val.Ref(Obj(c)), [Val.Out(v => required = v.AsBool())]); }
+        catch (EffectBudgetException) { NoteBudgetTrip(); }
+        return required;
+    }
+
+    // CanPlayFromHand may write targetOverride and choose-one state, even for a
+    // rejected candidate. A legality probe must not select a target for the next probe.
+    internal bool CheckPlay(Card c, int first, int second, int choice, out string reason)
     {
         reason = null;
         if (c?.Id is null) return false;
         var fn = FnIndex.Find(c.Id, "CanPlayFromHand");
-        if (fn is null) return true;
-
+        if (fn == null) return true;
         var k = Obj(c);
-        var prev = k.Get("currentTarget");
-        SetCurrentTarget(c, target);
+        var current = k.Get("currentTarget");
+        var other = k.Get("secondTarget");
+        var ov = k.Get("targetOverride");
+        var ov2 = k.Get("secondTargetOverride");
+        var branch = k.Get("ChooseOne");
+        BeginTargets(c, first, second);
+        if (choice >= 0) SetChooseOne(c, choice);
         ResetBudget();
         try
         {
-            var can = false;
-            var why = Val.Nothing;
-            fn(this, Val.Ref(k), new Val[]
-            {
-                Val.Out(v => can = v.AsBool()),
-                Val.Out(v => why = v),
-                Val.Out(_ => { }), Val.Out(_ => { }), Val.Out(_ => { }),
-            });
+            bool can = false;
+            Val why = Val.Nothing;
+            fn(this, Val.Ref(k), [Val.Out(v => can = v.AsBool()), Val.Out(v => why = v),
+                Val.Out(_ => { }), Val.Out(_ => { }), Val.Out(_ => { })]);
             reason = why.AsStr();
             return can;
         }
         catch (EffectBudgetException) { NoteBudgetTrip(); return false; }
-        catch (Exception ex)
+        finally
         {
-            var key = $"CanPlayFromHand 抛异常: {ex.GetType().Name}";
-            Unhandled[key] = Unhandled.TryGetValue(key, out var n) ? n + 1 : 1;
-            return true;
+            k.Set("currentTarget", current);
+            k.Set("secondTarget", other);
+            k.Set("targetOverride", ov);
+            k.Set("secondTargetOverride", ov2);
+            k.Set("ChooseOne", branch);
         }
-        finally { k.Set("currentTarget", prev); }
     }
 
-    /// <summary>
-    /// 通知蓝图「这张牌即将从手牌移到 newLocation」。
-    ///
-    /// <para>
-    /// 客户端在 <c>CardLocationMoved</c> 的第一步调 <c>SetRightLeftMostWhenPlayed</c>，
-    /// 记下「打出时是不是最左/最右」，有 10 张卡依赖这个标记
-    /// （"Deployment: … if deployed from left-most in hand" 之类）。
-    /// 引擎自己实现了出牌流程，就得自己补这次通知。
-    /// </para>
-    ///
-    /// <para>
-    /// <b>必须在牌离开手牌之前调</b>：那个函数的第一道守卫是
-    /// <c>card.location == 3/4</c>（还在自己手里），移出手牌之后再调永远不成立。
-    /// </para>
-    /// </summary>
     public void NotifyCardLocationChanged(Card c, int newLocation)
     {
         if (c?.Id is null) return;
@@ -682,10 +808,10 @@ public sealed class EngineHost : Host
             return false;
         }
 
-        ResetBudget();
+        if (!Engine.ActionInProgress) ResetBudget();
         try
         {
-            fn(this, Val.Ref(Obj(source)), new Val[] { Val.Of(chosenCardId), Val.Of(0) });
+            fn(this, Val.Ref(Obj(source)), new Val[] { Val.Of(chosenCardId), Val.Of(source.InstanceId) });
             SyncBack(Obj(source));
             return true;
         }
@@ -711,8 +837,8 @@ public sealed class EngineHost : Host
     public bool HasMoveAndAttackToken(Card c)
     {
         if (c?.Id is null) return false;
-        var v = Obj(c).Get("customName1").AsStr();
-        return v.Contains("CanMoveAndAttackInTheSameTurn", StringComparison.OrdinalIgnoreCase);
+        return HasPermission(c, MoveAttackTag) ||
+            Obj(c).Get("customName1").AsStr().Contains(MoveAttackTag, StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>
@@ -727,20 +853,6 @@ public sealed class EngineHost : Host
 
     /// <summary>这张卡是不是「三选一」卡（卡池里 48 张，每张 2 个分支）。</summary>
     public static int ChooseOneCount(Card c) => c?.Def?.ChooseOneCards?.Count ?? 0;
-
-    /// <summary>打出带 Intel 的卡时翻对手手牌并通知响应者。
-    ///
-    /// <para>
-    /// 客户端在 <c>CardPlayedFromHand</c> 里做这件事，而那条链路引擎不走
-    /// （<c>CardFunctionTriggers</c> 从没被填充过），所以引擎必须自己补一次。
-    /// 不做的话 Intel 卡与 <c>OnIntelTriggered</c> 响应者在对局里全是死的。
-    /// </para>
-    /// </summary>
-    public void ApplyIntel(Card played)
-    {
-        if (played is null || played.Cipher <= 0) return;
-        Intel(this, new Val[] { Val.Nothing, Val.Of(played.Cipher), Val.Of(played.InstanceId) });
-    }
 
     /// <summary>
     /// 用客户端自己的 <c>CalculateDamageDealt</c> 结算一次战斗伤害。
@@ -781,7 +893,7 @@ public sealed class EngineHost : Host
                 Val.Ref(Obj(dealer)),        // damageDealerCard
                 Val.Ref(Obj(reciever)),      // damageRecieverCard
                 Val.Of(dealerIsAttacker),    // damageDealerIsAttacker
-                Val.False,                   // ignoreAmbush
+                Val.Of(def.DefendedThisTurn), // 伏击仅限当回合第一次防御
                 Val.False,                   // ignoreHeavyArmor
                 Val.True,                    // applyBeforeAttackBuffs（与 BP_Logic 的调用一致）
                 Val.Out(v => dmg = (int)v.AsInt()),
@@ -801,12 +913,48 @@ public sealed class EngineHost : Host
     /// （<c>cardsCheckFunctions</c>）读的就是这些字段，不回填它会一直读到空值，
     /// 表现是规则静默失效（Guard 就是这么被发现整条不生效的）。
     /// </summary>
+    private static readonly HashSet<string> InstanceArrays = new(StringComparer.Ordinal)
+    {
+        "1CostUnits", "24thCards", "32ndCardid", "AffectedCards", "AncientEmpires",
+        "BuffsToRemoveEndOfTurn", "cardsBuffedByThisCard", "buffsFromCards", "receivedAbilitiesFromCards", "BuffMap", "cardsGivingAbility",
+        "Card IDs", "CardsToChek", "FriendlyAirUnits", "OppositeUnits", "OppositeUnitsFrontline",
+        "Possible Targets", "PossibleCards", "PossibleUnits", "ReceiverIDs", "Units",
+        "Units_InSameDeck", "_cardsToDamage", "_forecastOptions", "_possibleCardsToRetreat", "affectedCards",
+        "affectedCardsID", "affectedUnits", "alpineCards", "artilleryCardid", "boardFrontlineCardIDs",
+        "boardRightCardIDs", "bordLeftCardIDs", "cardIDS", "cardIDs", "cardsAffected",
+        "cardsToConvert", "cardsToDamage", "cardsToDestroy", "cardsToRandom", "cardsToRetreat",
+        "cardsToSpawn", "cardsToSuppress", "cards_ids_to_damage", "cards_to_damage", "cards_to_destroy",
+        "damagedCards", "dauntlessCardid", "fighterCardid", "friendliesInPlay", "frontlineCards",
+        "inactiveGotchasInHand", "infantryCardid", "infantryUnits", "lightInfantries", "locationIDs",
+        "mikuraCardid", "my_deck_units", "newAdjacentCardIDs", "notPinnedUnits", "orderCardid",
+        "possibleCards", "possibleCards1", "possibleCards2", "possibleCards3", "possibleDiscards",
+        "possibleOrders", "possiblePinUnits", "possibleTargets", "possibleUnits", "possible_cards",
+        "spitfireToDraw", "t34ToDraw", "tankCardid", "targets", "unitToDestroy",
+        "unitsToConvert", "unitsToDamage", "unitsToPlay", "unitsToRetreat", "unitsToSuppress",
+        "unitsToTrigger", "unitsToUnpin", "units_opposite",
+    };
+
     public override Val GetMember(Val obj, string property)
     {
         var o = Resolve(obj);
         if (o is null) return Val.Nothing;
+        if (ReferenceEquals(o, GameStateRef) && property is "FatigueDamageLeft" or "FatigueDamageRight")
+            return Val.Of((property == "FatigueDamageLeft" ? Engine.S.Left : Engine.S.Right).Fatigue + 1);
         RefreshMirror(o);
-        return o.Get(property);
+        var value = o.Get(property);
+        // 生成代码对空数组直接 Array_Add。仅在实际读取已知数组成员时分配，
+        // 每个实例维持独立数组，避免把枚举、数字等其他默认值当成数组。
+        if (value.K == VKind.Nothing && InstanceArrays.Contains(property))
+        {
+            var container = new KArr();
+            value = Val.Ref(container);
+            if (property == "receivedAbilitiesFromCards" && _byObj.TryGetValue(o, out var recipient))
+                container.OnMapChanged = () => UpdateGrantedKeywords(recipient, container);
+            if (property == "buffsFromCards" && _byObj.TryGetValue(o, out var target))
+                container.OnMapChanged = () => UpdateAttackSources(target, container);
+            o.Set(property, value);
+        }
+        return value;
     }
 
     /// <summary>
@@ -833,6 +981,9 @@ public sealed class EngineHost : Host
         //   库版（9 个实参）：{ 库, cardTargetting, targetCard, byPlayFromHand, __WorldContext, out,out,out,out }
         // 只按名字查表会把库版调用错路由到卡版实现上。所以这类名字按实参个数
         // 分流：个数对不上就放行给下面的接收者分派（最终到规则库）。
+        if (ClientLibrary(f, a) is { } result) return result;
+        if (ZoneBinding(f, a) is { } bound) return bound;
+        if (Client161(f, a) is { } handled) return handled;
         if (Primitives.TryGetValue(f, out var impl))
         {
             if (!PrimitiveArity.TryGetValue(f, out var arity) || a.Length == arity) return impl(this, a);
@@ -869,16 +1020,11 @@ public sealed class EngineHost : Host
             // 没覆盖不等于没实现，默认体必须执行（见 CardEventDefaults）。
             if (r is null && CardEventDefaults.TryGetValue(f, out var dflt)) return dflt(this, a);
 
-            // Dispatch 返回 null 表示没人接。但要区分两件完全不同的事：
-            //
-            //   (a) 这个名字压根不是任何蓝图函数 → 真的缺宿主实现，必须报出来；
-            //   (b) 名字是某个资产的函数，只是**这个接收者**（某张卡）没实现它
-            //       —— 蓝图里调用一个没实现的 BlueprintImplementableEvent 本来就是空操作。
-            //
-            // 不分的话 (b) 会淹没 (a)：例如 GainKreditSlot 会对场上每张卡调
-            // OnAfterExtraKreditSlotGain，而只有少数卡实现了它 —— 每张没实现的卡
-            // 都记一笔「未实现宿主调用」，smoke 因此常年刷红，真正的缺口反而看不见。
-            if (r is null && KnownAssetFunctions.Contains(f)) return Val.Nothing;
+            // BlueprintImplementableEvent is optional on a card. Missing dispatch on a
+            // library, game state or notifier should remain visible in diagnostics.
+            if (r is null && recv.O is KObj obj && (_byObj.ContainsKey(obj) || IsHqObj(obj))
+                && f.StartsWith("On", StringComparison.Ordinal) && KnownAssetFunctions.Contains(f))
+                return Val.Nothing;
             return r;
         }
         finally
@@ -940,6 +1086,18 @@ public sealed class EngineHost : Host
     private static readonly Dictionary<string, Func<EngineHost, Val[], Val?>> CardEventDefaults =
         new(StringComparer.Ordinal)
         {
+        // Query overrides on individual card assets take precedence over base-class defaults.
+        ["GetBeforeAttackDamage"] = (_, a) => Out(a, 0),
+        ["GetBeforeAttackAttackBuff"] = (_, a) => Out(a, 0),
+        ["GetBeforeAttackDefenseBuff"] = (_, a) => Out(a, 0),
+        ["GetPassiveDefenseBuff"] = (_, a) => Out(a, 0),
+        ["FilterCardsToScry"] = (_, a) => Out(a, true),
+        // CardPlayedFromHand 0x0323 是可选自事件。1.61 无卡覆盖它。
+        // 优先按资产分派，缺少覆盖时继续派送 OnOtherCovertCardPlayedFromHand。
+        ["OnCovertCardPlayedFromHand"] = (_, _) => Val.Nothing,
+        ["OnCardLocationMoved"] = (_, _) => Val.Nothing,
+        ["OnReceiveDamage"] = (_, _) => Val.Nothing,
+            ["OnBeforeGainDefense"] = (_, a) => Out(a, false),
             // void OnCardDealDamage_ModifyDamageDealt(UBaseCardObject* toCard, int32 damage,
             //        bool fromAttack, bool fromFight, int32& newDamage)
             // 实参（含接收者）：a[0]=接收者(这张卡) a[1]=toCard a[2]=damage
@@ -989,15 +1147,7 @@ public sealed class EngineHost : Host
     }
 
     /// <summary>
-    /// 调一张卡自己的资产函数，并在返回后把镜像写回实体。
-    ///
-    /// <para>
-    /// <b>为什么必须 SyncBack</b>：卡牌逻辑对 <c>attack</c>/<c>defense</c>/<c>kredits</c>
-    /// 是直接写镜像成员的，而 <see cref="RefreshMirror"/> 每次读成员都会用实体值回填镜像。
-    /// 调用点若不同步回实体，这次写入会在下一次读时被冲掉 ——
-    /// 经 <c>CardDispatch.Fire</c> 进来的触发有做同步，而蓝图侧直接
-    /// <c>H.Call("OnOtherCardXxx", …)</c> 进来的这条路径以前漏了。
-    /// </para>
+    /// 调用卡牌的资产函数并在返回后刷新镜像。
     /// </summary>
     private Val RunCardFn(Func<IHost, Val, Val[], Val> fn, KObj card, Val recv, Val[] rest)
     {
@@ -1012,6 +1162,7 @@ public sealed class EngineHost : Host
         // 2a. cardFunction.* → 转译出来的 BP_CardFunctions（它自己还会继续 H.Call）
         if (recv.O is KObj cf && ReferenceEquals(cf, CardFunctions))
         {
+            if (f == "ConvertCard" && rest.Length == 6) return ConvertInstances(recv, rest);
             var fn = FnIndex.Find("BP_CardFunctions", f);
             if (fn is not null) return fn(this, Val.Ref(CardFunctions), rest);
 
@@ -1029,6 +1180,9 @@ public sealed class EngineHost : Host
         }
 
         // 2c. 卡牌成员：先查卡自己的资产（事件与 ubergraph），再查 BP_CardFunctions
+        if (ReferenceEquals(recv.O, Notifier) &&
+            (f.StartsWith("Notify", StringComparison.Ordinal) || f == "HandleRemoveAlpine"))
+            return Val.Nothing;
         if (recv.O is KObj co)
         {
             // 事件存根转进 ubergraph 用的是 EX_LocalFinalFunction，
@@ -1043,15 +1197,21 @@ public sealed class EngineHost : Host
             if (!string.IsNullOrEmpty(assetId))
             {
                 var fn = FnIndex.Find(assetId, f);
-                if (fn is not null) return RunCardFn(fn, co, recv, rest);
+                if (fn is not null)
+                {
+                    if (card != null && CardDispatch.TryTrigger(f, out var trigger))
+                    {
+                        Engine.RecordBlueprintTrigger();
+                        if (TraceFire) OnTriggerFired?.Invoke(trigger, assetId);
+                    }
+                    return RunCardFn(fn, co, recv, rest);
+                }
             }
             var shared = FnIndex.Find("BP_CardFunctions", f);
             if (shared is not null) return shared(this, Val.Ref(CardFunctions), rest);
             return RuleLibraryFallback(f, rest);
         }
 
-        // 2d. Notifier：全部 no-op（无头模拟不需要 UI 通知）
-        if (recv.O is KObj nt && ReferenceEquals(nt, Notifier)) return Val.Nothing;
 
         // 2d. UtilityFunctions.* —— 蓝图里以「库引用」当接收者的静态工具函数
         //（GetLogic / GetGameState / FetchAllCardsWithEventTrigger …）。
@@ -1098,6 +1258,7 @@ public sealed class EngineHost : Host
 
     /// <summary>引擎原语表里的所有函数名（给完备性审计用）。</summary>
     public static IReadOnlyCollection<string> PrimitiveNames => Primitives.Keys.ToList();
+    internal static IEnumerable<string> OptionalEventNames => CardEventDefaults.Keys;
 
     /// <summary>
     /// 把引擎原语表暴露成只读名字集合。审计要判断「一个调用目标有没有地方接」，
@@ -1140,7 +1301,8 @@ public sealed class EngineHost : Host
             ["IsLocatedOnBoard"] = (h, a) =>
             {
                 var c = h.Card_(a[0]);
-                return Out(a, c is not null && c.Loc is Loc.Board or Loc.Frontline);
+                return Out(a, c is { Loc: Loc.Board or Loc.Frontline } ||
+                    a[0].O is KObj obj && h.IsHqObj(obj) && obj.Get("location").AsInt() is 5 or 6 or 7);
             },
 
             // 下面这几个在 UHT 里都是 `void X(bool& isIt)` —— 纯 out 形参，没有返回值。
@@ -1154,14 +1316,14 @@ public sealed class EngineHost : Host
             //   out 型   -> `H.Call("X", { ..., Val.Out(...) })`  必须写 out 槽
             //   返回型   -> `L[x] = H.Call("X", { ... })`         必须 return
             // 两者搞反都会静默恒 false。IsValid 就属于返回型（KismetSystemLibrary）。
-            ["IsUnit"] = (h, a) => Out(a, h.Card_(a[0])?.IsUnit ?? false),
-            ["IsInfantry"] = (h, a) => Out(a, h.Card_(a[0])?.Type == CardType.Infantry),
-            ["IsTank"] = (h, a) => Out(a, h.Card_(a[0])?.Type == CardType.Tank),
-            ["IsFighter"] = (h, a) => Out(a, h.Card_(a[0])?.Type == CardType.Fighter),
-            ["IsBomber"] = (h, a) => Out(a, h.Card_(a[0])?.Type == CardType.Bomber),
-            ["IsArtillery"] = (h, a) => Out(a, h.Card_(a[0])?.Type == CardType.Artillery),
-            ["IsOrder"] = (h, a) => Out(a, h.Card_(a[0])?.IsOrder ?? false),
-            ["IsLocation"] = (h, a) => Out(a, h.Card_(a[0])?.IsLocation ?? false),
+            ["IsUnit"] = (h, a) => Out(a, h.Definition(a[0])?.IsUnit ?? false),
+            ["IsInfantry"] = (h, a) => Out(a, h.Definition(a[0])?.Type == CardType.Infantry),
+            ["IsTank"] = (h, a) => Out(a, h.Definition(a[0])?.Type == CardType.Tank),
+            ["IsFighter"] = (h, a) => Out(a, h.Definition(a[0])?.Type == CardType.Fighter),
+            ["IsBomber"] = (h, a) => Out(a, h.Definition(a[0])?.Type == CardType.Bomber),
+            ["IsArtillery"] = (h, a) => Out(a, h.Definition(a[0])?.Type == CardType.Artillery),
+            ["IsOrder"] = (h, a) => Out(a, h.Definition(a[0])?.IsOrder ?? false),
+            ["IsLocation"] = (h, a) => Out(a, h.Card_(a[0])?.IsLocation == true || a[0].O is KObj obj && h.IsHqObj(obj)),
 
             ["GetCardFromID"] = (h, a) =>
             {
@@ -1169,7 +1331,9 @@ public sealed class EngineHost : Host
                 var c = h.Engine.S.FindCard(id);
                 // 静态卡（GetStaticCard 造的，负数 id）也要能按 id 找回来 ——
                 // Develop / 选手牌的第二段回调就是拿着候选卡的 id 回来的。
-                var v = c is not null ? Val.Ref(h.Obj(c))
+            var v = id == LeftHqId ? h.CurrentHq(Side.Left)
+                  : id == RightHqId ? h.CurrentHq(Side.Right)
+                  : c is not null ? Val.Ref(h.Obj(c))
                       : id < 0 && h._staticById.TryGetValue(id, out var sk) ? Val.Ref(sk)
                       : Val.Nothing;
                 Val.TrySetOut(a[^1], v);
@@ -1180,10 +1344,10 @@ public sealed class EngineHost : Host
         // 是 BaseCardObject 的成员，用 this 的阵营取反 —— a[0] 是卡，a[1] 是 out 槽。
         ["GetOppositeSide"] = (h, a) =>
         {
-            var s = (Side)(h.Card_(a[0])?.Owner ?? Side.None);
+                var s = h.Card_(a[0])?.Owner ?? (Side)Num(a[0], "side");
             return Out(a, (int)GameState.Foe(s));
         },
-            ["GetSide"] = (h, a) => Val.Of((int)h.Card_(a[0])!.Owner),
+            ["GetSide"] = (h, a) => Out(a, (int)(h.Card_(a[0])?.Owner ?? (Side)Num(a[0], "side"))),
 
             // ---------- 类型 / 属性判定（全部 out 形参，无返回值） ----------
             // 签名取自 UHT：void IsAirUnit(bool& isIt) 这类。
@@ -1194,7 +1358,7 @@ public sealed class EngineHost : Host
             ["IsVeteran"] = (h, a) =>
             {
                 var c = h.Card_(a[0]);
-                return Out(a, c is not null && (c.Veteran || h.Obj(c).Get("j_veteran").AsBool()));
+                return Out(a, c is not null && c.Veteran);
             },
             // getHasVeteranUpgrade 问的是「能不能升级成老兵」，不是「已经是老兵」。
             // 以前错读成 Veteran，导致 MakeVeteran 的守卫
@@ -1203,16 +1367,16 @@ public sealed class EngineHost : Host
             ["getHasVeteranUpgrade"] = (h, a) => Out(a, h.Card_(a[0])?.Def?.HasVeteranUpgrade ?? false),
             ["IsAirUnit"] = (h, a) =>
             {
-                var t = h.Card_(a[0])?.Type;
+                var t = h.Definition(a[0])?.Type;
                 return Out(a, t is CardType.Fighter or CardType.Bomber);
             },
             // void IsAntiAir(bool& isIt) —— UHT 原生。客户端 ETypeEnum 里有 antiair，
             // 但当前卡池 1906 张里没有任何一张是这个类型，所以实际恒为 false；
             // 仍然按类型判，数据一变就自动生效。
-            ["IsAntiAir"] = (h, a) => Out(a, h.Card_(a[0])?.Type == CardType.AntiAir),
+            ["IsAntiAir"] = (h, a) => Out(a, h.Definition(a[0])?.Type == CardType.AntiAir),
             ["IsGroundUnit"] = (h, a) =>
             {
-                var t = h.Card_(a[0])?.Type;
+                var t = h.Definition(a[0])?.Type;
                 return Out(a, t is CardType.Infantry or CardType.Tank or CardType.Artillery);
             },
             ["IsLocatedInHand"] = (h, a) => Out(a, h.Card_(a[0])?.Loc == Loc.Hand),
@@ -1223,18 +1387,18 @@ public sealed class EngineHost : Host
             },
             ["IsUnrevealedCovertCard"] = (h, a) =>
             {
-                // 隐蔽牌在未揭示前对对手不可见。引擎目前没有独立的「已揭示」位，
-                // 用 Covert 近似；这是已知偏差，不静默当成 false。
                 var c = h.Card_(a[0]);
                 return Out(a, c?.Covert == true);
             },
-            ["getHasAlpine"] = (h, a) => Out(a, h.Card_(a[0])?.Has(Kw.Guard) == true),
+            ["getHasAlpine"] = (h, a) => Out(a, h.Card_(a[0])?.Has(Kw.Alpine) == true),
             ["getHasGameplayTag"] = (h, a) =>
             {
                 // getHasGameplayTag(inputTag, out hasTag)
                 var c = h.Card_(a[0]);
-                var tag = a[1].AsStr();
-                return Out(a, c is not null && TagMatch(c, tag));
+                var tag = TagName(a[1]);
+                var explicitTags = a[0].O is KObj obj ? AsArr(obj.Get("GameplayTags")) : null;
+                if (explicitTags != null && explicitTags.Any(t => MatchesTag(t.AsStr(), tag, false))) return Out(a, true);
+                return Out(a, c != null && TagMatch(c, tag));
             },
             ["CustomName2HasAttribute"] = (h, a) =>
             {
@@ -1247,7 +1411,7 @@ public sealed class EngineHost : Host
             // getAndDecrypt* 系列：既要认场上的实体卡，也要认静态卡（老兵版本）。
         // 实体卡走 Card_ 拿实时值，静态卡退回镜像字段。
         ["getAndDecryptAttack"] = (h, a) => Out(a, h.Card_(a[0]) is { } ac ? ac.Attack : Num(a[0], "attack")),
-            ["getTotalAttack"] = (h, a) => Out(a, h.Card_(a[0]) is { } tc ? tc.TotalAttack : 0),
+            ["getTotalAttack"] = (h, a) => Out(a, h.Card_(a[0]) is { } tc ? GameEngine.CombatPower(tc) : 0),
             ["getTotalHeavyArmor"] = (h, a) => Out(a, h.Card_(a[0]) is { } hc ? hc.HeavyArmor : Num(a[0], "heavyArmor")),
             ["IsDamaged"] = (h, a) =>
             {
@@ -1305,7 +1469,7 @@ public sealed class EngineHost : Host
                     // （cards.json 里 5 张，串名与规则库的
                     //   cant_be_targeted_by_enemy_orders 对应。）
                     if (by is not null && by.IsOrder && by.Owner != target.Owner
-                        && AbilityOf(h, target).Contains("cantBeTargetedByEnemyOrder", StringComparison.OrdinalIgnoreCase))
+                        && HasAbilityToken(h, target, "cantBeTargetedByEnemyOrder"))
                     {
                         canIt = false;
                         reason = "cant_be_targeted_by_enemy_orders";
@@ -1364,20 +1528,26 @@ public sealed class EngineHost : Host
                 // 「撤退」（MakeCardRetreat）就是靠它决定「退到支援线」还是「支援线满了改回手牌」，
                 // 恒 false 会让所有撤退都往支援线塞，行容量被突破。
                 var loc = (int)a[1].AsInt();
-                var cap = loc is 3 or 4 ? Rules.MaxCardsOnHand : Rules.MaxCardsPerRow;
+                var cap = loc is 3 or 4 ? Rules.MaxCardsOnHand : loc is 5 or 6 ? Rules.MaxSupportUnits : Rules.MaxCardsPerRow;
                 var full = list.Count >= cap;
+                // The HQ occupies a slot in the client's ordered support line.
+                if (loc is 5 or 6)
+                {
+                    var side = loc == 5 ? Side.Left : Side.Right;
+                    vals.Insert(Math.Clamp(h.Engine.S.Player(side).HqIndex, 0, vals.Count), h.CurrentHq(side));
+                }
                 if (a.Length >= 7)
                 {
-                    Val.TrySetOut(a[^5], Val.Of(list.Count));
+                    Val.TrySetOut(a[^5], Val.Of(vals.Count));
                     Val.TrySetOut(a[^4], Val.Of(full));
                     Val.TrySetOut(a[^3], Val.Ref(new KArr(vals)));
                     Val.TrySetOut(a[^2], vals.Count > 0 ? vals[0] : Val.Nothing);
-                    Val.TrySetOut(a[^1], Val.Ref(new KArr(list.Select(c => Val.Of(c.InstanceId)))));
+                    Val.TrySetOut(a[^1], Val.Ref(new KArr(vals.Select(v => h.GetMember(v, "cardID")))));
                 }
                 else
                 {
                     // 老的三 out 形态（少数调用点）
-                    Val.TrySetOut(a[^3], Val.Of(list.Count));
+                    Val.TrySetOut(a[^3], Val.Of(vals.Count));
                     Val.TrySetOut(a[^2], Val.Of(full));
                     Val.TrySetOut(a[^1], Val.Ref(new KArr(vals)));
                 }
@@ -1413,7 +1583,7 @@ public sealed class EngineHost : Host
             {
                 var c = h.Card_(a[0]);
                 var ability = a[1].AsStr();
-                return Out(a, c is not null && AbilityOf(h, c).Contains(ability, StringComparison.OrdinalIgnoreCase));
+                return Out(a, c != null && (ability == "canOperateWhilePinned" && c.CanOperateWhilePinned || h.HasPermission(c, ability)));
             },
 
             // ---------- 原生「不能攻击 / 不能被攻击」判定 ----------
@@ -1440,26 +1610,16 @@ public sealed class EngineHost : Host
                 // HasCantBeAttackedBy(const FString& unitType, out bool hasIt)
                 var c = h.Card_(a[0]);
                 var type = a[1].AsStr();
-                return Out(a, c is not null && HasAbilityToken(h, c, "cantBeAttackedBy" + type));
+                return Out(a, c is not null && (HasAbilityToken(h, c, "cantBeAttackedBy:" + type)
+                    || HasAbilityToken(h, c, "cantBeAttackedBy" + type)));
             },
-            ["HasAttackLeft"] = (h, a) =>
-            {
-                // HasAttackLeft(out bool doesIt)：本回合还能不能再攻击。
-                // 客户端是 attackCountThisTurn < maxAttack；引擎单次攻击模型下
-                // 等价于「本回合没攻击过」，Fury 之类多次攻击的卡由字段驱动。
-                var c = h.Card_(a[0]);
-                if (c is null) return Out(a, false);
-                var max = (int)h.Obj(c).Get("maxAttack").AsInt();
-                if (max <= 0) max = 1;
-                var used = c.Has(Kw.Fury) ? 2 : 1;
-                return Out(a, max - (c.AttackedThisTurn ? 1 : 0) - (used - 1) > 0);
-            },
+            ["HasAttackLeft"] = (h, a) => Out(a, h.Card_(a[0])?.AttacksLeft > 0),
             ["HasCustomAbilityFromCard"] = (h, a) =>
             {
                 // HasCustomAbilityFromCard(ability, giverID, out doesIt)
                 var c = h.Card_(a[0]);
                 var ability = a[1].AsStr();
-                return Out(a, c is not null && AbilityOf(h, c).Contains(ability, StringComparison.OrdinalIgnoreCase));
+                return Out(a, c != null && h.HasPermission(c, ability, (int)a[2].AsInt()));
             },
             ["CustomName2Add"] = (h, a) =>
             {
@@ -1475,7 +1635,7 @@ public sealed class EngineHost : Host
             },
             ["HasCampaignUpgrade"] = (h, a) => Out(a, false),   // 战役升级：无头模拟里恒为未升级
             ["GetCampaignStrategy"] = (h, a) => Out(a, 0),
-            ["GetEnumeratorUserFriendlyName"] = (h, a) => Val.Of(a.Length > 1 ? a[1].AsStr() : ""),
+            ["GetEnumeratorUserFriendlyName"] = (h, a) => Val.Of(EnumLabel(a[1].AsStr(), a[2].AsInt())),
 
             // ---------- 纸牌属性（Has* 系列，客户端来自卡牌 CDO 的 tag/关键字）----------
             // 注意这些是「卡牌定义上的静态属性」，不是场上单位的临时状态。
@@ -1483,7 +1643,8 @@ public sealed class EngineHost : Host
             ["getHasGuard"] = (h, a) => Out(a, HasKw(h.Card_(a[0]), Kw.Guard)),
             ["getHasBlitz"] = (h, a) => Out(a, HasKw(h.Card_(a[0]), Kw.Blitz)),
             ["getHasSmokescreen"] = (h, a) => Out(a, HasKw(h.Card_(a[0]), Kw.Smokescreen)),
-            ["getHasAmbush"] = (h, a) => Out(a, HasKw(h.Card_(a[0]), Kw.Ambush)),
+            ["getHasAmbush"] = (h, a) => Out(a, h.Card_(a[0]) is { } ambusher && ambusher.Has(Kw.Ambush)
+                && (!h._depth.ContainsKey("CalculateDamageDealt") || !ambusher.DefendedThisTurn)),
             // Shock 在客户端是卡上的 hasShock 标志位（31 张卡带它，也会被效果动态赋予）。
             // 它在 CalculateDamageDealt 里决定「命中后压制目标」，缺了整条 Shock 机制失效。
             ["getHasShock"] = (h, a) => Out(a, HasKw(h.Card_(a[0]), Kw.Shock)),
@@ -1504,12 +1665,24 @@ public sealed class EngineHost : Host
                 var c = h.Card_(a[0]);
                 return Out(a, c is not null && c.GotchaActivated > 0);
             },
+            ["ApplyGameplayEffect"] = (h, a) => h.ApplySideEffect(a),
+            ["RemoveGameplayEffectByInstigator"] = (h, a) => h.RemoveSideEffect(a),
+            ["DoesEffectTagExist"] = (h, a) => Val.Of(h.EffectExists(a[0].O as KObj, TagName(a[1]))),
             ["ShouldGotchaTrigger"] = (h, a) =>
             {
                 // 参数：(triggerCard, out shouldIt)。只有已激活且还在场上的反制卡才响应。
                 var self = h.Card_(a[0]);
-                var should = self is not null && self.GotchaActivated > 0 && !self.Destroyed;
+                var trigger = h.Card_(a[1]);
+                var should = self is not null && self.GotchaActivated > 0 && !self.Destroyed &&
+                    !h.HasSideEffect(self.Owner, "sideeffect.blockgotcha") &&
+                    (trigger == null || trigger.Owner != self.Owner);
                 return Out(a, should);
+            },
+            ["NotifyGotchaTriggered"] = (h, a) =>
+            {
+                // 旧规则库会自行派发 OnCounterMeasureTriggered，这里只同步反制区。
+                if (h.Card_(a[1]) is { Loc: Loc.Counter } counter) h.Engine.Consume(counter, notify: false);
+                return Val.Nothing;
             },
             ["Get Is Server Config"] = (h, a) => Out(a, false),
             ["GetClientSide"] = (h, a) => Out(a, (int)h.Engine.Perspective),
@@ -1526,6 +1699,12 @@ public sealed class EngineHost : Host
                     c.Defense = Math.Max(0, (int)a[1].AsInt());
                     c.MaxDefense = Math.Max(c.MaxDefense, c.Defense);
                 }
+            else if (a[0].O is KObj hq && h.IsHqObj(hq))
+            {
+                var side = h.HqSideOf(hq);
+                h.Engine.S.Player(side).Hq = Math.Max(0, (int)a[1].AsInt());
+                h.CurrentHq(side);
+            }
                 return Val.Nothing;
             },
             ["getAndDecryptKreditBuff"] = (h, a) => Out(a, h.Card_(a[0])?.BuffCost ?? 0),
@@ -1553,7 +1732,7 @@ public sealed class EngineHost : Host
             // IsChooseOneCard(card, out isIt) —— 是不是「三选一」卡（卡池里 48 张）。
             ["IsChooseOneCard"] = (h, a) => Out(a, h.Card_(a[0])?.Def?.ChooseOneCards.Count > 0),
             ["getTotalKreditCost"] = (h, a) =>
-                Out(a, Math.Max(0, h.Card_(a[0])?.KreditCost ?? 0)),
+                Out(a, h.Card_(a[0]) is { } priced ? h.Engine.PlayCost(priced) : Num(a[0], "kredits")),
             ["getCardsBuffedByThisCard"] = (h, a) =>
             {
                 // getCardsBuffedByThisCard(out cards)：本卡给出的加成落在哪些卡上。
@@ -1561,8 +1740,8 @@ public sealed class EngineHost : Host
                 var me = h.Card_(a[0])?.InstanceId ?? -1;
                 var ids = me <= 0
                     ? Enumerable.Empty<Val>()
-                    : h.Engine.S.AllOnBoard()
-                        .Where(c => c.AttackBuffBySource.TryGetValue(me, out var v) && v != 0)
+                    : h.Engine.S.AllCards()
+                        .Where(c => h.HasBuffFrom(c, me))
                         .Select(c => Val.Of(c.InstanceId));
                 Val.TrySetOut(a[^1], Val.Ref(new KArr(ids)));
                 return Val.Nothing;
@@ -1625,10 +1804,10 @@ public sealed class EngineHost : Host
             // 逻辑层必须走引擎自己的 RNG，否则同一 seed 的复现性就没了。
             ["RandomIntegerInRangeFromStream"] = (h, a) =>
             {
-                var lo = (int)a[^3].AsInt();
-                var hi = (int)a[^2].AsInt();
+                // KismetMathLibrary 的签名是 (stream, min, max) -> int，没有 out 槽。
+                int lo = (int)a[^2].AsInt(), hi = (int)a[^1].AsInt();
                 if (hi < lo) (lo, hi) = (hi, lo);
-                return Out(a, lo + (int)(h.Engine.S.Rng.NextULong() % (ulong)(hi - lo + 1)));
+                return Val.Of((int)(lo + (long)(h.Engine.S.Rng.NextULong() % (ulong)((long)hi - lo + 1))));
             },
             ["GetFrameCount"] = (h, a) => Val.Of(h.Engine.Steps),
 
@@ -1645,14 +1824,10 @@ public sealed class EngineHost : Host
                 // a[0] 是接收者，实参整体后移一位。
                 var side = (Side)a[1].AsInt();
                 var name = a[3].AsStr();
-                var spawned = h.Engine.SpawnByName(side, name);
-                if (spawned is not null)
-                {
-                    if (a[2].AsBool()) h.Engine.TryPlaceOnFrontlinePublic(spawned);
-                    if (a[6].AsBool()) h.Obj(spawned).Set("blitz", Val.Of(true));
-                    if (a[9].AsBool()) spawned.Veteran = true;
-                }
-                Val.TrySetOut(a[^1], Val.Of(spawned?.InstanceId ?? 0));
+                var spawned = h.Engine.Muster(side, name, a[2].AsBool(), a[6].AsBool() ? Kw.Blitz : Kw.None,
+                    a.Length > 12 && a[12].AsBool() ? 6 : 3, (int)a[7].AsInt());
+                if (spawned != null && a[9].AsBool()) spawned.Veteran = true;
+                Val.TrySetOut(a[11], Val.Of(spawned?.InstanceId ?? 0));
                 return Val.Nothing;
             },
             ["SpawnObject"] = (h, a) => Val.Nothing,   // 表现层 Actor，无头模拟忽略
@@ -1662,47 +1837,26 @@ public sealed class EngineHost : Host
             // 所以这里也显式登记为 no-op，免得它混进「未实现调用」里污染完备性指标。
             ["CopyData"] = (h, a) => Val.Nothing,
 
-            // void NotifySelectCardToDrawPending(U_CardFunctionsNotifier* notifier, int32 selectingCardID,
-            //        bool, TArray<UBaseCardObject*> candidates, bool isEffect)
-            //
-            // 客户端这里只是「通知 UI 把候选列出来」，真正的效果在玩家点完之后由 UI 回调
-            // OnHandTargetSelected 执行（调用方忽略 selectCardToDraw 的返回值，所以延后是安全的）。
-            // 无头模拟没有 UI，所以宿主把它转成引擎的待决选择：动作列表里只剩候选项，
-            // 选定后引擎再回调 OnHandTargetSelected。见 GameEngine.PendingChoice。
-            ["NotifySelectCardToDrawPending"] = (h, a) =>
+            ["NotifySelectCardToDrawPending"] = (h, a) => h.QueueDrawChoice(a),
+            ["IsCardReserved"] = (h, a) => Out(a, CardDb.Resolve(a[1].AsStr())?.Pool == "reserve"),
+            ["GetAllActiveStaticCards"] = (h, a) =>
             {
-                var src = h.Engine.S.FindCard(a.Length > 1 ? (int)a[1].AsInt() : 0);
-                var opts = new List<ChoiceOption>();
-                foreach (var v in AsArr(a.Length > 3 ? a[3] : Val.Nothing)?.Items ?? new List<Val>())
-                {
-                    // 候选数组有两种载荷，两条路都要认：
-                    //  - 卡对象（牌库/占卜那条路，K2Node_MakeArray 装的是 UBaseCardObject*）
-                    //  - 卡名字符串（Develop 那条路，装的是 GetMember(item,"name")）
-                    if (v.O is KObj k)
-                    {
-                        var id = k.Get("defId").AsStr();
-                        opts.Add(new ChoiceOption
-                        {
-                            CardId = (int)k.Get("cardID").AsInt(),
-                            Name = id,
-                            Label = string.IsNullOrEmpty(id) ? k.ToString() : id,
-                        });
-                    }
-                    else
-                    {
-                        var nm = v.AsStr();
-                        if (string.IsNullOrEmpty(nm)) continue;
-                        opts.Add(new ChoiceOption { CardId = 0, Name = nm, Label = nm });
-                    }
-                }
-                if (src is not null)
-                    h.Engine.RaiseChoice(src, "selectCardToDraw", opts, a.Length > 4 && a[4].AsBool());
+                // 旧效果（例如雷达预警）通过这里筛选候选，再从中随机召集。
+                // 每次返回独立数组，避免某个效果原地删选后改变下一次查询。
+                bool derived = a[1].AsBool(), reserve = a[2].AsBool();
+                var pool = CardDb.All.Where(d => !d.Disabled && (d.StandardPool ||
+                    reserve && d.Pool == "reserve" || derived && d.Pool == "derived"));
+                Val.TrySetOut(a[^1], h.MakeArray(pool.OrderBy(d => d.Id, StringComparer.Ordinal)
+                    .Select(d => Val.Ref(h.ObjStatic(d)))));
                 return Val.Nothing;
             },
             // UBaseCardObject* GetStaticCard(FName cardName) —— 造一张「静态卡」对象：
             // 只作数值与身份来源，不代表场上的实体。Develop 类效果靠它列出候选卡
             //（例如 card_unit_hampshire_regiment 的 GetChooseSpawnCards 会连造 3 张）。
             // 以前返回 Nothing，于是候选列表恒为空、Develop 永远选不出东西。
+            // FunctionLibrary.GetStaticKredits reads the definition, ignoring
+            // any hand discounts or surcharges on a particular instance.
+            ["GetStaticKredits"] = (h, a) => Out(a, CardDb.Get(a[1].AsStr())?.Kredits ?? 0),
             ["GetStaticCard"] = (h, a) =>
             {
                 var def = Core.CardDb.Resolve(a.Length > 1 ? a[1].AsStr() : null);
@@ -1720,36 +1874,15 @@ public sealed class EngineHost : Host
                 var s = a[1].AsStr();
                 if (string.IsNullOrEmpty(s)) return Val.Of(0);
                 var def = CardDb.Resolve(s);
-                return Val.Of((int)(def?.Faction ?? Faction.Neutral));
+                return Val.Of(ClientFaction(def?.Faction ?? Faction.Neutral));
             },
             ["HasIntel"] = (h, a) => Out(a, (h.Card_(a[0])?.Cipher ?? 0) > 0),
             ["getIntel"] = (h, a) => Out(a, h.Card_(a[0])?.Cipher ?? 0),
-            ["AddIntelToCard"] = (h, a) =>
-            {
-                // 签名: AddIntelToCard(int32 CardID, int32 instigatorID, int32 amount, int32& qqq)
-                // a[0] 是接收者，实参从 a[1] 起。
-                var c = h.Engine.S.FindCard((int)a[1].AsInt());
-                if (c is null) return Val.Nothing;
-                c.Cipher = Math.Clamp(c.Cipher + (int)a[3].AsInt(), 0, 9);
-                Val.TrySetOut(a[^1], Val.Of(c.Cipher));
-                return Val.Nothing;
-            },
             // 「是否正在结算一个动作」。**不能恒 false**：规则库用它决定
             // 效果是立刻结算还是延后到事件循环。恒 false 会让 MakeVeteran 里
             // 「立刻发 OnBecomingVeteran」那一步被整段跳过 ——
             // 老兵变了，但本该打敌方 HQ 的 3 点没打。
-            ["IsActionProcess"] = (h, a) => Out(a, h.Engine.ActionInProgress),
-            ["SetCardsSeenByCipher"] = (h, a) => Intel(h, a),
-            ["RemoveGameplayTag"] = (h, a) =>
-            {
-                // GameplayTags 是卡的标签容器；引擎建模成 Cards 之外的字符串集合。
-                var c = h.Card_(a[0]);
-                var tag = a.Length > 2 ? a[2].AsStr() : "";   // (receiver, tags, tag)
-                var tags = h.Obj(c)?.Get("gameplayTags");
-                if (tags?.O is KArr arr && tag.Length > 0)
-                    arr.Items.RemoveAll(v => v.AsStr() == tag);
-                return Val.Of(true);
-            },
+            ["IsActionProcess"] = (h, a) => Out(a, h.Engine.ActionInProgress || h._eventDepth > 0),
 
             // ---------- 三选一：真实的决策点 ----------
             // 卡牌把选择存在自己的 ChooseOne 成员上（card_event_strategic_focus 就是这么
@@ -1768,7 +1901,7 @@ public sealed class EngineHost : Host
             },
 
             // ---------- 费用 / 老兵版本的读取 ----------
-            ["getAndDecryptKredit"] = (h, a) => Out(a, h.Card_(a[0])?.KreditCost ?? 0),
+            ["getAndDecryptKredit"] = (h, a) => Out(a, h.Card_(a[0])?.KreditCost ?? Num(a[0], "kredits")),
             ["getStaticVeteranUpgrade"] = (h, a) =>
             {
                 // 老兵版本的静态卡对象。MakeVeteran 从它身上读攻/防/重甲/关键字，
@@ -1839,7 +1972,7 @@ public sealed class EngineHost : Host
                 var side = (Side)a[1].AsInt();
                 var name = a[2].AsStr();
                 var c = h.Engine.SpawnByName(side, name);
-                Val.TrySetOut(a[^1], Val.Of(c?.InstanceId ?? 0));
+                Val.TrySetOut(a[10], Val.Of(c?.InstanceId ?? 0));
                 return Val.Nothing;
             },
 
@@ -1890,7 +2023,8 @@ public sealed class EngineHost : Host
             ["getTotalDefense"] = (h, a) =>
             {
                 var c = h.Card_(a[0]);
-                return Out(a, c is null ? 0 : c.TotalDefense);
+                return Out(a, a[0].O is KObj hq && h.IsHqObj(hq)
+                    ? h.Engine.S.Player(h.HqSideOf(hq)).Hq : c?.TotalDefense ?? 0);
             },
             // UtilityFunctions.GetGameState(__WorldContext, out GameState)
             // 规则库用它取对局状态来遍历「注册了某触发点的卡」。
@@ -1916,7 +2050,7 @@ public sealed class EngineHost : Host
             // （can=false 且 reason 为空 —— 因为判据本身没算出来）。
             // 引擎侧的实际费用 = 卡面费用 + 本回合的费用调整。
             ["getTotalOperationCost"] = (h, a) =>
-                Out(a, h.Card_(a[0]) is { } oc ? oc.KreditCost + oc.BuffCost : Num(a[0], "operationCost")),
+                Out(a, h.Card_(a[0]) is { } oc ? oc.TotalOperationCost : Num(a[0], "operationCost")),
 
             // OnAfterOperationCostChanged(cardToChangeRef, instigatorID) —— 客户端在
             // ChangeOperationCost 末尾调它，是「操作费用已变更」触发点(id=10)的分派入口。
@@ -1928,162 +2062,33 @@ public sealed class EngineHost : Host
                 return Val.Nothing;
             },
 
-            // UHT: void getAttackTempBuffAmount(int32 instigatorID, int32& tempAmount)
-            // 实参是 { 卡, instigatorID, out }。引擎只建模一个总加成，不分来源，
-            // 所以不区分 instigatorID。这里同样必须写 out 槽而不是直接返回。
-            ["getAttackTempBuffAmount"] = (h, a) => Out(a, h.Card_(a[0])?.BuffAttack ?? 0),
+            ["getAttackTempBuffAmount"] = (h, a) =>
+                Out(a, h.Card_(a[0])?.AttackBuffBySource.GetValueOrDefault((int)a[1].AsInt()) ?? 0),
 
             ["isBuffedByCard"] = (h, a) =>
             {
-                // 这是卡上的原生方法（UHT 里没有导出形参表），实参布局按调用点定：
-                //   card.isBuffedByCard(instigatorID, out isBuffed)
-                //   → a[0]=卡（接收者）a[1]=instigatorID a[2]=out
-                // 曾经按「a[1] 是卡」写，于是拿 instigatorID（一个整数）当卡查，
-                // 恒查不到 → 撤销光环的那道 !isBuffedByCard 守卫永远不通过。
-                //
-                // 客户端查的是卡上的 buffsFromCards 映射（键 instigatorID），所以这里
-                // 按来源记账精确回答。只有「没有任何按来源记录、但总额非零」时才退回
-                // 「总额非零」的近似 —— 那说明这笔加成是别的路径写进去的（例如效果
-                // 规划器直接加 BuffAttack），至少不比以前差。
-                var c = h.Card_(a[0]);
-                var instigator = a.Length > 1 ? (int)a[1].AsInt() : 0;
-                var yes = c is not null && (
-                    (c.AttackBuffBySource.TryGetValue(instigator, out var v) && v != 0)
-                    || (c.AttackBuffBySource.Count == 0 && c.BuffAttackFromNoSource == 0 && c.BuffAttack != 0));
+                var yes = h.HasBuffFrom(h.Card_(a[0]), (int)a[1].AsInt());
                 Val.TrySetOut(a[^1], Val.Of(yes));
                 return Val.Nothing;
             },
 
-            // ---------- 改数值 ----------
-            //
-            // AddBuffsToRemoveEndOfTurn(buffType, instigatorID) —— 客户端把它记在
-            // GameStateRef.BuffsToRemoveEndOfTurn（Map<buffType, struct{CardIDs}>），
-            // 回合结束时 RemoveBuffsEndOfTurn 遍历它、按来源撤销。
-            //
-            // 蓝图那份实现**在这里跑不通**，两个原因：
-            //   1. 成员 BuffsToRemoveEndOfTurn 没有 seed（读出来是 none，
-            //      Map_Add 会写进一个随即被丢掉的临时字典）；
-            //   2. 它往映射里存的 struct 是 MakeStruct 节点，转译产物里
-            //      K2Node_MakeStruct_CardIDs 从来没有被构造过（SetMember 打在 none 上），
-            //      于是存进去的是空值，清理时 Array_Length 恒为 0。
-            // 所以这里接成引擎原语：登记「谁给的」，回合结束时按来源精确撤销
-            // （见 GameEngine.ExpireTempBuffs / Card.AttackBuffBySource）。
-            // 只有 buffType 0（攻击）有对应的 API（AddAttackUntilEndOfTurn）。
-            ["AddBuffsToRemoveEndOfTurn"] = (h, a) =>
+            // BP_CardFunctions.ChangeAttack / ChangeDefense handle effects and bookkeeping.
+            ["getAndDecryptAttackBuff"] = (h, a) => Out(a, h.Card_(a[0])?.BuffAttack ?? 0),
+            ["setAndEncryptAttack"] = (h, a) =>
             {
-                if (a.Length >= 3 && (int)a[1].AsInt() == 0)
-                    h.Engine.RegisterTempAttackBuff((int)a[2].AsInt());
+                if (h.Card_(a[0]) is { } card) card.Attack = (int)a[1].AsInt();
                 return Val.Nothing;
             },
-
-            // ChangeAttack(card, instigatorID, amount, changeType, skipAction, out qqq)
-            // 形参名来自 UHT：见 Generated/_index.g.cs 的 ChangeAttack 条目。
-            //
-            // changeType 是客户端枚举 EChangeType（BattleUtilityFunctions 里能看到它的
-            // 成员名 tempBuffGive / tempBuffRemove）。实际用到的值：
-            //   0/1 = 给加成（0 与 1 都出现，池子里最多的是「amount 1, type 1」151 处）
-            //   2   = SetValue（把加成直接设成 amount）
-            //   4   = 撤销**该来源**的加成（64 处调用点都带自己的 cardID 当 instigatorID）
-            // 其余值按「加成」处理，与原来的兜底一致。
-            //
-            // **加成的存活期不看 changeType**：客户端是按来源登记的
-            // （AddAttackUntilEndOfTurn → AddBuffsToRemoveEndOfTurn，回合结束时
-            // RemoveBuffsEndOfTurn 对每个来源调 getCardsBuffedByThisCard 再逐张撤销）。
-            // 同一个 changeType 0 既被「本回合」的 AddAttackUntilEndOfTurn 用，
-            // 也被常驻光环（flaming_matilda）用 —— 区别只在于登记没登记。
-            //
-            // 关键点：**必须按 instigatorID 分开记账**。光环卡的撤销路径都是
-            // ChangeAttack(某张左邻, self.cardID, 0, 4)，只知道「撤销谁给的」，
-            // 不知道也不该知道总额。只记总额的话，两个光环叠在同一张卡上时，
-            // 先离场的那张会把另一张的加成一起清零；而 isBuffedByCard 也只能
-            // 用「总额非零」近似，让「还没被本光环加成过」的守卫误判。
-            ["ChangeAttack"] = (h, a) =>
+            ["setAndEncryptAttackBuff"] = (h, a) =>
             {
-                var c = h.Card_(a[1]);
-                var instigator = (int)a[2].AsInt();
-                var amount = (int)a[3].AsInt();
-                var ct = (int)a[4].AsInt();
-                // 排查加成/撤销时序时的开关：设 KARDS_TRACE_CA=1 就把每次改动的四元组打出来。
-                // 读一次环境变量存成静态字段 —— 这条路径在自对弈里要被调用几百万次。
-                if (TraceChangeAttack)
-                    Console.WriteLine($"    [CA] card={c?.InstanceId} inst={instigator} amount={amount} type={ct}");
-                if (c is not null)
+                if (h.Card_(a[0]) is { } card)
                 {
-                    switch (ct)
-                    {
-                        case 2: // SetValue：清掉全部来源，只留这一个
-                            c.AttackBuffBySource.Clear();
-                            c.BuffAttackFromNoSource = 0;
-                            AddSource(c, instigator, amount);
-                            break;
-                        case 4: // 撤销指定来源的加成
-                            RemoveSource(c, instigator);
-                            break;
-                        default: // 0 / 1 / 其它：按来源累加
-                            AddSource(c, instigator, amount);
-                            break;
-                    }
-                    WriteAttackBuff(h, c);
+                    card.BuffAttack = (int)a[1].AsInt();
+                    h.Obj(card).Set("attackBuff", Val.Of(card.BuffAttack));
                 }
-                Val.TrySetOut(a[^1], Val.True);
                 return Val.Nothing;
             },
-
-            ["ChangeDefense"] = (h, a) =>
-            {
-                // HQ 是合成镜像对象，没有 Card 实体：ChangeDefense(hqCard, …) 必须路由回
-                // PlayerState.Hq，否则「HQ 防御 +N」这类效果静默变成空操作
-                // （card_event_aans 的「Your HQ gets +3 defense」就是）。
-                if (a[1].O is KObj hq && h.IsHqObj(hq))
-                {
-                    var hs = h.HqSideOf(hq);
-                    var hp = h.Engine.S.Player(hs);
-                    hp.Hq = Math.Max(0, hp.Hq + (int)a[3].AsInt());
-                    hq.Set("defense", Val.Of(hp.Hq));
-                    hq.Set("maxDefense", Val.Of(Rules.HqDefense));
-                    Val.TrySetOut(a[^1], Val.True);
-                    return Val.Nothing;
-                }
-                var c = h.Card_(a[1]);
-                if (c is not null)
-                {
-                    var amount = (int)a[3].AsInt();
-                    c.Defense = Math.Max(0, c.Defense + amount);
-                    c.MaxDefense = Math.Max(c.MaxDefense, c.Defense);
-                }
-                Val.TrySetOut(a[^1], Val.True);
-                return Val.Nothing;
-            },
-
-            // UHT: void DamageCard(card, amount, damagerCardID, isRedirected,
-            //                      fromFight, isFightDefenderDamage, bool& targetDestroyed)
-            // 布局：a[0]=接收者 a[1]=card a[2]=amount a[3]=damagerCardID
-            //       a[4]=isRedirected a[5]=fromFight a[6]=isFightDefenderDamage a[7]=out
-            ["DamageCard"] = (h, a) =>
-            {
-                // HQ 的合成对象不是卡，必须在这里路由回 DamageHq ——
-                // 否则 DamageCard(hqCard, …) 静默变成空操作。
-                if (a[1].O is KObj hq && h.IsHqObj(hq))
-                {
-                    var hs = h.HqSideOf(hq);
-                    var hqAmount = (int)a[2].AsInt();
-                    h.Engine.DamageHq(hs, hqAmount, h.Card_(a[3]), a[5].AsBool(), a[6].AsBool(), a[4].AsBool());
-                    hq.Set("defense", Val.Of(h.Engine.S.Player(hs).Hq));
-                    Val.TrySetOut(a[^1], Val.Of(h.Engine.S.Player(hs).Hq <= 0));
-                    return Val.Nothing;
-                }
-                var c = h.Card_(a[1]);
-                if (c is null || c.Destroyed || c.Defense <= 0) { Val.TrySetOut(a[^1], Val.False); return Val.Nothing; }
-                var amount = (int)a[2].AsInt();
-                // fromFight 决定了 destroyedInCombat，而它正是「攻击并摧毁」类
-                // 效果（如 7. SCHÜTZEN 变老兵）的前置条件 —— 不能省。
-                var killer = h.Card_(a[3]);
-                h.Engine.DamageCard(c, amount, lethal: false,
-                    killer: killer, inCombat: a[5].AsBool(), counter: a[6].AsBool(), redirected: a[4].AsBool());
-                Val.TrySetOut(a[^1], Val.Of(c.Destroyed));
-                return Val.Nothing;
-            },
-
+            // 伤害计算、消灭和离场由 BP_CardFunctions 执行，宿主仅同步原生状态。
             ["HealCard"] = (h, a) =>
             {
                 // 同 ChangeDefense：HQ 的治疗也要路由回 PlayerState.Hq。
@@ -2091,7 +2096,7 @@ public sealed class EngineHost : Host
                 {
                     var hs = h.HqSideOf(hq);
                     var hp = h.Engine.S.Player(hs);
-                    hp.Hq = Math.Min(Rules.HqDefense, hp.Hq + (int)a[3].AsInt());
+                    h.Engine.ChangeHq(hs, Math.Clamp((int)a[3].AsInt(), 0, Math.Max(0, Rules.HqDefense - hp.Hq)));
                     hq.Set("defense", Val.Of(hp.Hq));
                     return Val.Nothing;
                 }
@@ -2103,50 +2108,6 @@ public sealed class EngineHost : Host
                     c.Defense = Math.Min(c.MaxDefense, c.Defense + (int)a[3].AsInt());
                     if (c.Defense != before) h.Engine.FireDefenseChangedTriggers(c);
                 }
-                return Val.Nothing;
-            },
-
-            // ---------- 钉住 / 压制 ----------
-            ["PinUnit"] = (h, a) =>
-            {
-                var c = h.Card_(a[1]);
-                if (c is not null && !c.Pinned)
-                {
-                    c.Pinned = true;
-                    h.Engine.FirePinTriggers(c, true);
-                }
-                return Val.Nothing;
-            },
-            // UHT: void RemovePin(UBaseCardObject* card, int32& qqq)
-            // 布局：a[0]=接收者 a[1]=card a[2]=out。漏写 out 会让调用方
-            // 以为操作失败（它们通常无条件继续，但布尔结果会被记进状态）。
-            ["RemovePin"] = (h, a) =>
-            {
-                var c = h.Card_(a[1]);
-                if (c is not null && c.Pinned)
-                {
-                    c.Pinned = false;
-                    h.Engine.FirePinTriggers(c, false);
-                }
-                return Out(a, c is not null);
-            },
-            // UHT: void SuppressUnit(int32 CardID, int32 instigatorID, bool& qqq)
-            // 注意第一个实参是 cardID（整数），不是卡对象。
-            ["SuppressUnit"] = (h, a) =>
-            {
-                var c = h.Engine.S.FindCard((int)a[1].AsInt());
-                if (c is not null && !c.Suppressed)
-                {
-                    c.Suppressed = true;
-                    h.Engine.FireSuppressTriggers(c);
-                }
-                return Out(a, c is not null);
-            },
-
-            ["DestroyCard"] = (h, a) =>
-            {
-                var c = h.Card_(a[1]);
-                if (c is not null) h.Engine.DestroyCard(c);
                 return Val.Nothing;
             },
 
@@ -2162,7 +2123,10 @@ public sealed class EngineHost : Host
             },
             ["setKreditBySide"] = (h, a) =>
             {
-                h.Engine.S.Player((Side)a[1].AsInt()).Kredits = (int)a[2].AsInt();
+                var p = h.Engine.S.Player((Side)a[1].AsInt());
+                int next = (int)a[2].AsInt();
+                p.KreditsSpentThisTurn += Math.Max(0, p.Kredits - next);
+                p.Kredits = next;
                 return Val.Nothing;
             },
             ["getKreditSlotBySide"] = (h, a) =>
@@ -2172,7 +2136,7 @@ public sealed class EngineHost : Host
             },
             ["setKreditSlotBySide"] = (h, a) =>
             {
-                h.Engine.S.Player((Side)a[1].AsInt()).KreditSlots = (int)a[2].AsInt();
+                h.Engine.SetSlots((Side)a[1].AsInt(), (int)a[2].AsInt(), notify: false);
                 return Val.Nothing;
             },
             ["getMaxPossibleKredits"] = (h, a) =>
@@ -2197,212 +2161,68 @@ public sealed class EngineHost : Host
 
             // ---------- 场地 ----------
             //
-            // SetCardLocationAndLocNumber(cardID, Location, LocationNumber)
-            //
-            // 客户端用它把「这张牌的客户端位置现在是 (location, locationNumber)」写进镜像。
-            // 无头模拟里位置是**引擎权威**（RefreshMirror 每次读成员都从实体回填），
-            // 所以这里反过来：让引擎的场面跟着变。
-            //
-            // 不这么做的话，卡牌效果自己挪牌（MakeCardRetreat → ApplyMakeCardRetreat →
-            // CardLocationMoved / MoveCardFromBoardToOwnersHand → 这里）就只挪了蓝图侧的镜像：
-            // KARDS 的「撤退」（从前线退到支援线，支援线满时回手牌）在引擎看来等于没发生，
-            // 依赖位移的后续效果（光环撤销）也不会被触发。
-            // 只做「撤退」用得到的那几支，见 GameEngine.ApplyEffectDrivenLocationChange。
-            //
-            // 蓝图那一半（写镜像的 location/locationNumber）仍然照跑，行为不变。
-            ["SetCardLocationAndLocNumber"] = (h, a) =>
+            // SetCardLocationAndLocNumber is handled together with CreateCardObject in ZoneBinding.
+            // 区域查询直接遍历目标行。转译脚本会在每一次循环内重新取全局实例表，
+            // 反复构造所有手牌和牌库的镜像，批量对局代价很高。
+            ["GetCardsOnBoardBySide"] = (h,a) =>
             {
-                if (a.Length >= 3)
-                {
-                    var card = h.Engine.S.FindCard((int)a[1].AsInt());
-                    if (TraceLocationChange)
-                        Console.WriteLine($"    [LOC] card={card?.Id}#{card?.InstanceId} newLoc={a[2]} " +
-                                          $"onFront={card?.OnFrontline} loc={card?.Loc}");
-                    if (card is not null) h.Engine.ApplyEffectDrivenLocationChange(card, (int)a[2].AsInt());
-                }
-                var fn = FnIndex.Find("BP_CardFunctions", "SetCardLocationAndLocNumber");
-                if (fn is null) return Val.Nothing;
-                return fn(h, Val.Ref(h.CardFunctions), a.Length > 1 ? a[1..] : a);
+                var side = (Side)a[1].AsInt();
+                var unitsOnly = a[2].AsBool();
+                return h.CardList(a, h.Engine.S.UnitsOnBoard(side).Where(c => c.TotalDefense > 0 && (!unitsOnly || c.IsUnit)),
+                    a[3].AsBool(), unitsOnly ? Side.None : side);
             },
-            ["GetCardsOnBoardBySide"] = (h, a) =>
+            ["GetCardsInSupportLineBySide"] = (h,a) =>
             {
-                var s = (Side)a[1].AsInt();
-                var arr = new KArr(h.Engine.S.UnitsOnBoard(s).Select(c => Val.Ref(h.Obj(c))));
-                Val.TrySetOut(a[^1], Val.Ref(arr));
-                return Val.Nothing;
+                var side = (Side)a[1].AsInt();
+                var unitsOnly = a[2].AsBool();
+                return h.CardList(a, h.Engine.S.Player(side).Board.Where(c => !unitsOnly || c.IsUnit),
+                    a[3].AsBool(), unitsOnly ? Side.None : side);
             },
-            // UHT: void GetLocationCardBySide(UBaseCardObject*& card,
-            //                                 int32& locationCardID, ESideEnum side)
-            //
-            // 布局：a[0]=接收者 a[1]=out card a[2]=out locationCardID a[3]=side
-            //
-            // 之前把 a[1] 当成 side、a[2] 当成位置、只写 a[^1]（也就是那个 side 实参），
-            // 三个位置全错：两个 out 槽没写，还把传入的 side 覆盖掉了。
-            // 依赖它的效果（变老兵打 HQ 3 点、穿透伤害转打 HQ）因此全部空转。
-            //
-            // 这里返回的是**HQ 的合成镜像对象**（引擎把 HQ 存成整数，见 HqLeft 的说明）。
+            ["GetCardsInFrontlineBySide"] = (h,a) => h.CardList(a, h.Engine.S.Frontline.Where(c => c.Owner == (Side)a[1].AsInt()), a[2].AsBool()),
+            ["GetCardsInHandBySide"] = (h,a) => h.CardList(a, h.Engine.S.Player((Side)a[1].AsInt()).Hand, true),
+            ["GetAllCardsInFrontline"] = (h,a) => h.CardList(a, h.Engine.S.Frontline, a[1].AsBool()),
+            ["GetAllCardsOnBoard"] = (h,a) => h.CardList(a, h.Engine.S.AllOnBoard(), a[1].AsBool(), bothHqs: true),
+            ["GetAllUnitsOnBoard"] = (h,a) => h.CardList(a, h.Engine.S.AllOnBoard().Where(c => c.IsUnit && c.TotalDefense > 0), a[1].AsBool()),
+            // BP_CardFunctions(out card, out id, side) 与 BP_GameState_Battle(side, out card, out id)。
             ["GetLocationCardBySide"] = (h, a) =>
             {
-                var s = (Side)a[3].AsInt();
-                var hq = h.HqOf(s);
-                hq.Set("defense", Val.Of(h.Engine.S.Player(s).Hq));
-                hq.Set("maxDefense", Val.Of(Rules.HqDefense));
-                Val.TrySetOut(a[1], Val.Ref(hq));
-                Val.TrySetOut(a[2], Val.Of(0));
+                bool gameState = ReferenceEquals(a[0].O, h.GameStateRef);
+                var side = (Side)a[gameState ? 1 : 3].AsInt();
+                Val.TrySetOut(a[gameState ? 2 : 1], h.CurrentHq(side));
+                Val.TrySetOut(a[gameState ? 3 : 2], h.HqOf(side).Get("cardID"));
                 return Val.Nothing;
             },
 
             ["GetAllCardInBattle"] = (h, a) =>
             {
-                var arr = new KArr(h.Engine.S.AllOnBoard().Select(c => Val.Ref(h.Obj(c))));
+                // 全局实例表。调用方会自行按 location 取手牌、牌库等区域。
+            if (h._bondCandidates != null)
+                {
+                    Val.TrySetOut(a[^1], Val.Ref(h._bondCandidates));
+                    return Val.Nothing;
+                }
+                var arr = new KArr(h.Engine.S.AllCards().Select(c => Val.Ref(h.Obj(c))));
+            arr.Items.Add(h.CurrentHq(Side.Left));
+            arr.Items.Add(h.CurrentHq(Side.Right));
                 Val.TrySetOut(a[^1], Val.Ref(arr));
                 return Val.Nothing;
             },
 
-            // ---------- 抽牌 ----------
-            // UHT: void DrawCardsFromDeckBySide(instigatorID, side, NumCards, cardSeen,
-            //                                   OpponentDraw, TArray<int32>& cardsIDs, drawDelay)
-            // 布局：a[0]=接收者 a[1]=instigatorID a[2]=side a[3]=NumCards
-            //       a[4]=cardSeen a[5]=OpponentDraw a[6]=out cardsIDs a[7]=drawDelay
-            // out 槽以前漏了：调用方拿不到抽到的牌 id，依赖它的效果会静默空转。
-            ["DrawCardsFromDeckBySide"] = (h, a) =>
-            {
-                var side = (Side)a[2].AsInt();
-                var n = (int)a[3].AsInt();
-                var before = h.Engine.S.Player(side).Hand.Count;
-                h.Engine.DrawTo(h.Engine.S.Player(side), n);
-                var hand = h.Engine.S.Player(side).Hand;
-                var ids = new List<Val>();
-                for (var i = Math.Min(before, hand.Count); i < hand.Count; i++)
-                    ids.Add(Val.Of(hand[i].InstanceId));
-                Val.TrySetOut(a[^1], Val.Ref(new KArr(ids)));
-                return Val.Nothing;
-            },
-            ["GetDeckSizeBySide"] = (h, a) =>
-                Val.Of(h.Engine.S.Player((Side)a[1].AsInt()).Deck.Count),            ["GetHandSizeBySide"] = (h, a) =>
-                Val.Of(h.Engine.S.Player((Side)a[1].AsInt()).Hand.Count),
-
-            // void DrawSpecificCardFromDeckBySide(int32 instigatorID, int32 CardID, ESideEnum side, bool cardSeen)
-            //
-            // 「把指定的那张卡抽到某方手里」——也就是 Develop 类效果的通用落点
-            //（selectCardToDraw 在候选唯一时先调它，再回调 OnHandTargetSelected）。
-            // 正数 cardID = 牌库里的实体卡；负数 = GetStaticCard 造的静态卡，按 defId 现造一张。
-            ["DrawSpecificCardFromDeckBySide"] = (h, a) =>
-            {
-                var side = (Side)a[3].AsInt();
-                var id = (int)a[2].AsInt();
-                var p = h.Engine.S.Player(side);
-
-                var existing = h.Engine.S.FindCard(id);
-                if (existing is not null)
-                {
-                    if (existing.Loc == Loc.Hand) return Val.Nothing;
-                    p.Deck.Remove(existing);
-                    p.Discard.Remove(existing);
-                    existing.Loc = Loc.Hand;
-                    if (p.Hand.Count < Rules.MaxCardsOnHand) p.Hand.Add(existing);
-                    else { existing.Loc = Loc.Discard; p.Discard.Add(existing); }
-                    h.Engine.FireTrigger(Trigger.OnOtherCardDrawnFromDeck, existing);
-                    return Val.Nothing;
-                }
-
-                if (id < 0 && h._staticById.TryGetValue(id, out var sk))
-                {
-                    var defId = sk.Get("defId").AsStr();
-                    if (!string.IsNullOrEmpty(defId)) h.Engine.SpawnByName(side, defId);
-                }
-                return Val.Nothing;
-            },
-
+            // 1.61 的指定抽牌、普通抽牌、对方抽牌及满手处理均由 BP_CardFunctions 驱动。
+            ["GetDeckSizeBySide"] = (h, a) => Val.Of(h.Engine.S.Player((Side)a[1].AsInt()).Deck.Count),
+            ["GetHandSizeBySide"] = (h, a) => Val.Of(h.Engine.S.Player((Side)a[1].AsInt()).Hand.Count),
+            ["GetTheOtherSide"] = (h, a) => Val.Of((int)GameState.Foe((Side)a[1].AsInt())),
             // ---------- 回合 ----------
             // UHT: void GetTurnNumber(int32& TurnNumber)（CardFunctionsStub）
-        ["GetTurnNumber"] = (h, a) => Out(a, h.Engine.S.Turn),
+        ["GetTurnNumber"] = (h, a) => Out(a, h.Engine.S.ClientTurn),
             ["GetFrontlineOwnerSide"] = (h, a) =>
                 Out(a, (int)h.Engine.S.FrontlineOwner),
             // UHT: void IsSideActive(ESideEnum SideToCheck, bool& Active)
         // 实参是 { self, side, out }，所以比较值在 a[1]。
         ["IsSideActive"] = (h, a) => Out(a, h.Engine.S.Current == (Side)a[1].AsInt()),
 
-            // ---------- 卡牌自状态（JSON_* / PersistCustomFields） ----------
-            // 蓝图用它们把「本卡自己的附加状态」挂在卡上。这里直接映射到 KObj 字段，
-            // 与客户端行为等价，且不需要真的序列化成 JSON。
-            // UHT: void JSON_GetInt(UBaseCardObject* card, const FString& VariableName,
-            //                      int32& Value, bool& Found)
-            // 布局：a[0]=接收者 a[1]=card a[2]=VariableName a[3]=out Value a[4]=out Found
-            // 以前只 return 了值，两个 out 槽都没写 —— 调用方读的是 out，
-            // 于是所有 JSON 计数器（倒计时、回合标记）都读到 0。
-            ["JSON_GetInt"] = (h, a) =>
-            {
-                var c = h.Card_(a[1]);
-                var f = c is null ? Val.Nothing : h.Obj(c).Get("j_" + a[2].AsStr());
-                Val.TrySetOut(a[^2], f.K == VKind.Nothing ? Val.Of(0) : Val.Of((int)f.AsInt()));
-                Val.TrySetOut(a[^1], Val.Of(f.K != VKind.Nothing));
-                return Val.Nothing;
-            },
-            // UHT: void JSON_GetBool(card, VariableName, bool& Value, bool& Found)
-            ["JSON_GetBool"] = (h, a) =>
-            {
-                var c = h.Card_(a[1]);
-                var f = c is null ? Val.Nothing : h.Obj(c).Get("j_" + a[2].AsStr());
-                Val.TrySetOut(a[^2], Val.Of(f.AsBool()));
-                Val.TrySetOut(a[^1], Val.Of(f.K != VKind.Nothing));
-                return Val.Nothing;
-            },
-            // UHT: void JSON_SetInt(card, VariableName, int32 Value, bool& Found)
-            ["JSON_SetInt"] = (h, a) =>
-            {
-                if (h.Card_(a[1]) is { } c) h.Obj(c).Set("j_" + a[2].AsStr(), Val.Of((int)a[3].AsInt()));
-                Val.TrySetOut(a[^1], Val.True);
-                return Val.Nothing;
-            },
-            // UHT: void JSON_SetBool(card, VariableName, bool Value, bool& Found)
-            ["JSON_SetBool"] = (h, a) =>
-            {
-                if (h.Card_(a[1]) is { } c)
-                {
-                    var key = a[2].AsStr();
-                    var v = a[3].AsBool();
-                    h.Obj(c).Set("j_" + key, Val.Of(v));
-                    // 老兵状态有两份：客户端把它存进卡的 JSON（MakeVeteran 里
-                    // JSON_SetBool(card,"veteran",true)），引擎自己的权威位是 Card.Veteran。
-                    // 不同步的话「变老兵」会只写进 JSON，而引擎侧的 IsVeteran /
-                    // 老兵换用属性表全都读不到 —— 表现为效果跑完但卡没变。
-                    if (string.Equals(key, "veteran", StringComparison.OrdinalIgnoreCase)) c.Veteran = v;
-                }
-                Val.TrySetOut(a[^1], Val.True);
-                return Val.Nothing;
-            },
-            // UHT: void JSON_Clear(card, const FString& VariableName, bool& Found)
-            // 清的是「指定那个键」，不是清空整张卡的所有 j_ 键。
-            // 布局：a[0]=接收者 a[1]=card a[2]=VariableName a[3]=out Found
-            ["JSON_Clear"] = (h, a) =>
-            {
-                var found = false;
-                if (h.Card_(a[1]) is { } c)
-                    found = h.Obj(c).Fields.Remove("j_" + a[2].AsStr());
-                Val.TrySetOut(a[^1], Val.Of(found));
-                return Val.Nothing;
-            },
+            // JSON_* 走 BP_CardFunctions。仅在内存保存，不写入外部档案。
             ["PersistCustomFields"] = (h, a) => Val.Nothing,
-
-            // ---------- JSON 值转换 ----------
-            // 蓝图用 JSON 值类型在中转自定义字段。模拟器里这些字段就存在 KObj.Fields，
-            // 不需要真的序列化，转换可以直接透传（数组则包成 KArr）。
-            ["Conv_JsonObjectToJsonValue"] = (h, a) => Val.Ref(new KObj("JsonValue")),
-            ["Conv_JsonValueToArray"] = (h, a) =>
-            {
-                Val.TrySetOut(a[^2], Val.Ref(new KArr()));
-                Val.TrySetOut(a[^1], Val.Of(0));
-                return Val.Nothing;
-            },
-            ["JsonHasTypedField"] = (h, a) => Out(a, false),
-            // JsonMakeInt / JsonMakeString(Value) -> JsonValue：值直接透传
-            //（模拟器里 JSON 值就是 KObj.Fields 里的一项，不需要真的装箱）。
-            ["JsonMakeInt"] = (h, a) => a.Length > 1 ? a[1] : Val.Nothing,
-            ["JsonMakeString"] = (h, a) => a.Length > 1 ? a[1] : Val.Nothing,
-            ["JsonMakeBool"] = (h, a) => a.Length > 1 ? a[1] : Val.Nothing,
-            ["JsonMakeFloat"] = (h, a) => a.Length > 1 ? a[1] : Val.Nothing,
-            // GetStaticText(cardName, out text) —— 静态卡面文案，从 cards.json 取。
             ["GetStaticText"] = (h, a) =>
             {
                 var txt = Core.CardDb.Resolve(a.Length > 1 ? a[1].AsStr() : null)?.Text ?? "";
@@ -2414,87 +2234,12 @@ public sealed class EngineHost : Host
             //（见 BP_CardFunctions 与 card_event_lightning_conquest_new 的调用点，
             // token 字符串就是从这里取的，不是猜的）。CDO 里也可能直接初始化。
             ["CanMoveAndAttackInTheSameTurn"] = (h, a) =>
-            {
-                var c = h.Card_(a[0]);
-                var has = c is not null && h.Obj(c).Get("customName1").AsStr()
-                              .Contains("CanMoveAndAttackInTheSameTurn", StringComparison.OrdinalIgnoreCase);
-                return Out(a, has);
-            },
-            ["JsonMakeArray"] = (h, a) => Val.Ref(new KObj("JsonValue")),
-            ["JsonMakeField"] = (h, a) => Val.Ref(new KObj("JsonValue")),
-            ["JsonHasField"] = (h, a) => Val.False,
-            ["JsonRemoveField"] = (h, a) => Val.Nothing,
+                Out(a, h.Engine.CanMoveAndAttackInTheSameTurn(h.Card_(a[0]))),
         };
 
     // ===================== 原语辅助 =====================
 
-    /// <summary>
-    /// 记一笔攻击加成（<c>ChangeAttack</c> 的加分支）。
-    ///
-    /// <para>
-    /// <paramref name="instigator"/> ≤ 0 表示没有来源的匿名加成，记在
-    /// <see cref="Card.BuffAttackFromNoSource"/> 上；有来源的记进
-    /// <see cref="Card.AttackBuffBySource"/>。两边都不直接改
-    /// <see cref="Card.BuffAttack"/> —— 总额由 <see cref="WriteAttackBuff"/> 重算，
-    /// 保证「总额 = 各来源之和」，不会出现账实不符。
-    /// </para>
-    /// </summary>
-    private static void AddSource(Card c, int instigator, int amount)
-    {
-        if (instigator > 0)
-        {
-            c.AttackBuffBySource.TryGetValue(instigator, out var cur);
-            var now = cur + amount;
-            if (now == 0) c.AttackBuffBySource.Remove(instigator);
-            else c.AttackBuffBySource[instigator] = now;
-        }
-        else c.BuffAttackFromNoSource += amount;
-    }
-
-    /// <summary>
-    /// 撤销 <paramref name="instigator"/> 这一个来源的攻击加成（<c>changeType == 4</c>）。
-    ///
-    /// <para>
-    /// 找不到该来源的记录时分两种可能：一是这笔加成根本不存在（撤销是幂等的空操作），
-    /// 二是加成来自不按来源记账的路径。后者按旧行为把总额清零，避免「撤销不掉、
-    /// 加成永久残留」——残留比多清更糟，它会让同一张卡越打越强。
-    /// </para>
-    /// </summary>
-    private static void RemoveSource(Card c, int instigator)
-    {
-        if (c.AttackBuffBySource.Remove(instigator)) return;
-        if (instigator > 0 && c.AttackBuffBySource.Count == 0 && c.BuffAttackFromNoSource == 0)
-        {
-            c.BuffAttack = 0;   // 没有任何按来源的账 → 退回旧的「清总额」语义
-        }
-    }
-
-    /// <summary>把按来源的账重算成总额，并同步镜像字段 <c>attackBuff</c>。</summary>
-    private static void WriteAttackBuff(EngineHost h, Card c)
-    {
-        var total = c.BuffAttackFromNoSource;
-        foreach (var v in c.AttackBuffBySource.Values) total += v;
-        c.BuffAttack = total;
-
-        var k = h.Obj(c);
-        k.Set("attackBuff", Val.Of(c.BuffAttack));
-        // 镜像里那份「单一来源」视图：只有恰好一个来源时才写得出来，
-        // 多来源没有等价表示，写 0 而不是随便挑一个（挑一个会让读它的逻辑看到假数据）。
-        k.Set("buffedBy", Val.Of(c.AttackBuffBySource.Count == 1 ? c.AttackBuffBySource.Keys.First() : 0));
-    }
-
-    /// <summary>供引擎侧按来源清账后同步镜像（见 <c>GameEngine.ExpireTempBuffs</c>）。</summary>
-    public void WriteMirrorAttackBuff(Card c) => WriteAttackBuff(this, c);
-
-    /// <summary>
-    /// 排查「加成/撤销时序」的开关（环境变量 <c>KARDS_TRACE_CA=1</c>）：
-    /// 每次 <c>ChangeAttack</c> 都打印 (目标卡, 来源, 增量, changeType)。
-    /// 静态只读，避免在热路径上反复查环境变量。
-    /// </summary>
-    private static readonly bool TraceChangeAttack =
-        Environment.GetEnvironmentVariable("KARDS_TRACE_CA") == "1";
-
-    /// <summary>同上，开关是 <c>KARDS_TRACE_LOC=1</c>：打印每次效果驱动的位移请求。</summary>
+    // Optional tracing for changes requested by client effects.
     private static readonly bool TraceLocationChange =
         Environment.GetEnvironmentVariable("KARDS_TRACE_LOC") == "1";
 
@@ -2543,48 +2288,9 @@ public sealed class EngineHost : Host
         return Val.Ref(o);
     }
 
-    // ---------- Intel（情报）----------
-
-    /// <summary>
-    /// Intel 的完整语义：打出带 Intel n 的卡时，随机把对手 n 张手牌标成「已明牌」，
-    /// 然后通知所有注册了 <c>OnIntelTriggered</c> 的卡。
-    ///
-    /// <para>
-    /// 客户端把「已明牌」记在卡的 <c>seenByCipher</c> 上，用 <c>SetCardsSeenByCipher</c>
-    /// 写入；这里是它的宿主实现。玩家自己的手牌永远是明的，所以只翻对手的。
-    /// </para>
-    /// <para>
-    /// 参数（含 a[0] 接收者）：a[1] 数量, a[2] 触发者ID。数量为 0 或对手手牌为空时什么都不做。
-    /// </para>
-    /// </summary>
-    private static Val? Intel(EngineHost h, Val[] a)
-    {
-        var seen = (int)a[1].AsInt();
-        var instigatorId = (int)a[2].AsInt();
-        // 调用点形态是 void SetCardsSeenByCipher(int32 cipher, int32 instigatorID, ... , bool& qqq)，
-        // 末尾那个 out 槽必须回写，否则调用方读到空值（会当成「翻牌失败」）。
-        if (seen <= 0) { Val.TrySetOut(a[^1], Val.True); return Val.Nothing; }
-
-        // 触发者是哪一方，就翻另一方的牌
-        var src = h.Engine.S.FindCard(instigatorId);
-        var viewer = src?.Owner ?? h.Engine.Perspective;
-        var foeHand = h.Engine.S.Player(GameState.Foe(viewer)).Hand;
-        if (foeHand.Count == 0) { Val.TrySetOut(a[^1], Val.True); return Val.Nothing; }
-
-        var n = Math.Min(seen, foeHand.Count);
-        // 洗一份下标再取前 n 个：直接洗牌会打乱对手手牌顺序（那是可见信息，不能动）
-        var idx = Enumerable.Range(0, foeHand.Count).ToList();
-        h.Engine.S.Rng.Shuffle(idx);
-        foreach (var i in idx.Take(n))
-            h.Obj(foeHand[i]).Set("seenByCipher", Val.Of(true));
-
-        h.Engine.FireIntelTriggers(src, n);
-        Val.TrySetOut(a[^1], Val.True);
-        return Val.Nothing;
-    }
-
     // ---------- 自定义名后缀（逗号分隔的标记串）----------
 
+    private const string MoveAttackTag = "CanMoveAndAttackInTheSameTurn";
     private static void SuffixAdd(EngineHost h, Val[] a, string field)
     {
         var c = h.Card_(a[0]);
@@ -2593,6 +2299,7 @@ public sealed class EngineHost : Host
         var tag = a[1].AsStr();
         var cur = k.Get(field).AsStr();
         if (tag.Length > 0 && cur.Split(',').Contains(tag)) return;   // 幂等
+        if (field == "customName1" && tag == MoveAttackTag) c.GrantedMoveAttack = true;
         k.Set(field, Val.Of(cur.Length == 0 ? tag : cur + "," + tag));
     }
 
@@ -2605,6 +2312,7 @@ public sealed class EngineHost : Host
         var kept = k.Get(field).AsStr()
                     .Split(',', StringSplitOptions.RemoveEmptyEntries)
                     .Where(x => x != tag);
+        if (field == "customName1" && tag == MoveAttackTag) c.GrantedMoveAttack = false;
         k.Set(field, Val.Of(string.Join(",", kept)));
     }
 
@@ -2650,7 +2358,7 @@ public sealed class EngineHost : Host
     /// </summary>
     private static bool HasAbilityToken(EngineHost h, Card c, string token)
         => !string.IsNullOrEmpty(token)
-           && AbilityOf(h, c).Contains(token, StringComparison.OrdinalIgnoreCase);
+           && (h.HasPermission(c, token) || AbilityOf(h, c).Contains(token, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>
     /// GameplayTag 匹配。完整的 tag 语义要 GameplayTags 子系统，
@@ -2659,8 +2367,10 @@ public sealed class EngineHost : Host
     private static bool TagMatch(Card c, string tag)
     {
         if (string.IsNullOrEmpty(tag)) return false;
-        var k = c.Keywords;
+        if (c.Def.Tags.Any(t => !c.Def.GameplayTags.Contains(t) && MatchesTag(t, tag, false))) return true;
+        var k = c.Keywords | c.AuraKeywords | c.GrantedKeywords;
         // 已知的常用 tag 直接映射到关键字位，避免只靠字符串猜。
+        if (tag.Contains("Alpine", StringComparison.OrdinalIgnoreCase)) return k.HasFlag(Kw.Alpine);
         if (tag.Contains("Guard", StringComparison.OrdinalIgnoreCase)) return k.HasFlag(Kw.Guard);
         if (tag.Contains("Blitz", StringComparison.OrdinalIgnoreCase)) return k.HasFlag(Kw.Blitz);
         if (tag.Contains("Smokescreen", StringComparison.OrdinalIgnoreCase)) return k.HasFlag(Kw.Smokescreen);

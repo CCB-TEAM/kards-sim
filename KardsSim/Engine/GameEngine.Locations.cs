@@ -4,35 +4,19 @@ using KardsSim.Kismet;
 
 namespace KardsSim.Engine;
 
-/// <summary>
-/// 位置与掩护状态维护。
-///
-/// <para>
-/// 客户端有一整套「按行内位置相邻」的判定（Guard 只掩护紧邻的牌、
-/// 若干卡按左右邻取值），它依赖卡上的 <c>locationNumber</c>。
-/// 引擎自己的 <see cref="Loc"/> 没有位置概念，所以这里负责把
-/// <c>locationNumber</c> 维护成客户端期望的形状，并驱动
-/// <c>BP_CardFunctions.UpdateGuarded</c> 重算掩护状态。
-/// </para>
-///
-/// <para>
-/// <b>为什么不自己在引擎里算 Guard</b>：客户端的 Guard 语义比「有 Guard 就保护全排」
-/// 复杂得多 —— <c>UpdateGuarded</c> 只处理支援线（location 5/6），
-/// <c>GetAdjacentCards</c> 按 <c>locationNumber±1</c> 取紧邻，
-/// 还要排掉未明牌的 Covert。自己写一份必然和真实规则漂移，
-/// 所以这里只负责喂数据，判定交给客户端自己的实现。
-/// </para>
-/// </summary>
+/// <summary>总部占用一个支援线位置。位置变动时重算光环和相邻掩护。</summary>
 public sealed partial class GameEngine
 {
     /// <summary>
-    /// 重排某一方支援线的 locationNumber（0..n-1，与 <c>Board</c> 列表顺序一致），
+    /// 重排某一方支援线的 locationNumber（跳过总部的实际位置），
     /// 然后让客户端实现重算掩护状态。
     /// </summary>
     public void RefreshLocationNumbers(Side side)
     {
         var p = S.Player(side);
-        for (var i = 0; i < p.Board.Count; i++) p.Board[i].LocationNumber = i;
+        p.HqIndex = Math.Clamp(p.HqIndex, 0, p.Board.Count);
+        for (var i = 0; i < p.Board.Count; i++) p.Board[i].LocationNumber = p.SupportPosition(i);
+        Host?.HqOf(side).Set("locationNumber", Val.Of(p.HqIndex));
         // 前线是共享格，客户端按进入序给号
         var n = 0;
         foreach (var c in S.Frontline) c.LocationNumber = n++;
@@ -43,48 +27,36 @@ public sealed partial class GameEngine
     {
         RefreshLocationNumbers(Side.Left);
         RefreshLocationNumbers(Side.Right);
+        UpdateAuras();
         UpdateGuarded();
     }
 
-    /// <summary>
-    /// 调客户端自己的 <c>BP_CardFunctions.UpdateGuarded</c>（逐个 location）。
-    ///
-    /// <para>
-    /// 只跑 5 / 6（双方支援线）—— 客户端实现里也是只处理这两个值，
-    /// 前线不加掩护（前线本来就挡在前面）。
-    /// </para>
-    /// </summary>
+    // 同一排相邻的非守护单位和总部受保护。隐藏、已被消灭的单位不提供掩护。
+    internal static bool GrantsGuard(Card c) => c.IsUnit && !c.Destroyed && !c.Covert &&
+        c.Has(Kw.Guard) && !c.Suppressed;
+
     public void UpdateGuarded()
     {
-        if (Host is null) return;
-        var fn = Generated.FnIndex.Find("BP_CardFunctions", "UpdateGuarded");
-        if (fn is null) return;   // 没转译就退化成「无掩护」，不是错误
-
-        var cf = Host.CardFunctions;
-        foreach (var loc in stackalloc[] { 5, 6 })
+        void Update(List<Card> row)
         {
-            try
+            foreach (var c in row)
             {
-                // self = BP_CardFunctions 单例；真实实参只有 location
-                fn(Host, Val.Ref(cf), new Val[] { Val.Of(loc) });
-            }
-            catch (Exception ex)
-            {
-                Unhandled.Add($"UpdateGuarded({loc}) 抛异常: {ex.GetType().Name}: {ex.Message}");
+                c.IsBeingGuarded = false;
+                if (!c.Has(Kw.Guard) && !c.Covert)
+                    foreach (var u in row)
+                        if (GrantsGuard(u) && Math.Abs(u.LocationNumber - c.LocationNumber) == 1)
+                        {
+                            c.IsBeingGuarded = true;
+                            break;
+                        }
+                Host?.SyncGuarded(c);
             }
         }
-        // 客户端写的是镜像里的 isBeingGuarded，同步回引擎实体
-        SyncGuardedFromMirror(Side.Left);
-        SyncGuardedFromMirror(Side.Right);
-    }
-
-    private void SyncGuardedFromMirror(Side side)
-    {
-        foreach (var c in S.Player(side).Board)
-        {
-            var k = Host.Obj(c);
-            c.IsBeingGuarded = k.Get("isBeingGuarded").AsBool();
-        }
+        Update(S.Left.Board);
+        Update(S.Right.Board);
+        Update(S.Frontline);
+        Host?.HqOf(Side.Left).Set("isBeingGuarded", Val.Of(HqIsGuarded(Side.Right)));
+        Host?.HqOf(Side.Right).Set("isBeingGuarded", Val.Of(HqIsGuarded(Side.Left)));
     }
 
     /// <summary>

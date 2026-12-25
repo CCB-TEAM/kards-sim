@@ -28,8 +28,7 @@ public static class ApiAudit
 {
     public static int Run(string[] args)
     {
-        var genDir = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "Generated");
-        if (!Directory.Exists(genDir)) genDir = "Generated";
+        var genDir = Path.Combine(TriggerAudit.SourceRoot ?? ".", "Generated");
         if (!Directory.Exists(genDir))
         {
             Console.Error.WriteLine($"找不到 Generated 目录: {genDir}");
@@ -45,6 +44,7 @@ public static class ApiAudit
         foreach (var f in files)
         {
             var cur = "(top)";
+            var asset = Path.GetFileName(f)[..^".g.cs".Length];
             foreach (var line in File.ReadLines(f))
             {
                 var d = rxDecl.Match(line);
@@ -54,13 +54,21 @@ public static class ApiAudit
                     var name = m.Groups[1].Value;
                     if (!callers.TryGetValue(name, out var s))
                         callers[name] = s = new HashSet<string>(StringComparer.Ordinal);
-                    if (s.Count < 4) s.Add(cur);
+                    s.Add($"{asset}.{cur}");
                 }
             }
         }
 
         // ---- 2. 三类接收方 ----
-        var prims = EngineHost.PrimitiveNames;          // 引擎原语
+        var prims = EngineHost.PrimitiveNames.Concat(EngineHost.OptionalEventNames).ToHashSet(StringComparer.Ordinal);
+        // Client-specific switch handlers are separate from the primitive table.
+        // This is a name inventory only. Smoke and replay exercise the actual calls.
+        var bridge = Path.Combine(TriggerAudit.SourceRoot ?? ".", "Bridge");
+        if (Directory.Exists(bridge))
+            foreach (var file in Directory.EnumerateFiles(bridge, "EngineHost.*.cs"))
+                foreach (var line in File.ReadLines(file))
+                    if (Regex.Match(line, @"^\s*case ""(\w+)""(?:\s+when\s|:)") is { Success: true } match)
+                        prims.Add(match.Groups[1].Value);          // 引擎原语
         var builtin = Host.BuiltinNames;                // 引擎库内建
         // 转译产物：任何资产里存在同名函数就算有实现
         var transpiled = new HashSet<string>(StringComparer.Ordinal);
@@ -86,22 +94,20 @@ public static class ApiAudit
         Console.WriteLine($"无实现        : {missing.Count}");
         Console.WriteLine();
 
-        // 366 个缺口里绝大多数是 UI 控件 / 日期 / 向量运算 —— 无头模拟永远不会调到。
-        // 真正要紧的是「卡牌逻辑链上够得着」的那些：从卡牌 ubergraph 或
-        // BP_CardFunctions / BP_GameState_Battle 直接发起的调用。
+        // 以资产名区分卡牌逻辑与其他引用，避免按同名函数误分类。
         static bool IsGameLogic(string caller) =>
-            caller.StartsWith("ExecuteUbergraph_card_", StringComparison.Ordinal) ||
             caller.StartsWith("card_", StringComparison.Ordinal) ||
-            caller is "BP_CardFunctions" or "BP_GameState_Battle" or "(top)";
-
+            caller.StartsWith("BP_CardFunctions.", StringComparison.Ordinal) ||
+            caller.StartsWith("BP_Logic.", StringComparison.Ordinal) ||
+            caller.StartsWith("BP_GameState_Battle.", StringComparison.Ordinal);
         var critical = missing.Where(m => m.Callers.Any(IsGameLogic)).ToList();
         var cosmetic = missing.Count - critical.Count;
 
-        Console.WriteLine($"--- 卡牌逻辑可达（{critical.Count} 个）—— 这些会真的影响对局 ---");
+        Console.WriteLine($"--- 卡牌或公共规则蓝图直接调用（{critical.Count} 个，含特殊模式和可选事件） ---");
         foreach (var (name, cs) in critical.OrderBy(x => x.Name, StringComparer.Ordinal))
-            Console.WriteLine($"  {name,-42} {string.Join(", ", cs.OrderBy(x => x, StringComparer.Ordinal).Take(3))}");
+            Console.WriteLine($"  {name,-42} {string.Join(", ", cs.OrderByDescending(IsGameLogic).ThenBy(x => x, StringComparer.Ordinal).Take(3))}");
         Console.WriteLine();
-        Console.WriteLine($"--- 仅 UI / 平台 / 界面可达（{cosmetic} 个，无头模拟不会走到）---");
+        Console.WriteLine($"--- 其余资产引用（{cosmetic} 个，包含界面与平台相关调用）---");
 
         return 0;
     }

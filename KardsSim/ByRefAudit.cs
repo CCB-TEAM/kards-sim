@@ -51,8 +51,7 @@ public static class ByRefAudit
 {
     public static int Run(string[] args)
     {
-        var genDir = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "Generated");
-        if (!Directory.Exists(genDir)) genDir = "Generated";
+        var genDir = Path.Combine(TriggerAudit.SourceRoot ?? ".", "Generated");
         if (!Directory.Exists(genDir))
         {
             Console.Error.WriteLine($"找不到 Generated 目录: {genDir}");

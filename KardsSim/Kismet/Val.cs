@@ -160,7 +160,7 @@ public readonly struct Val
     /// <summary>相等判定：字符串/对象按引用或值比，数值按数值比。Kismet 的 EqualEqual_* 语义。</summary>
     public static int Cmp(Val a, Val b)
     {
-        if (a.K == VKind.Str || b.K == VKind.Str) return string.CompareOrdinal(a.AsStr(), b.AsStr());
+        if (a.K is VKind.Str or VKind.Name || b.K is VKind.Str or VKind.Name) return string.CompareOrdinal(a.AsStr(), b.AsStr());
         if (a.K == VKind.Obj || b.K == VKind.Obj) return ReferenceEquals(a.O, b.O) ? 0 : 1;
         if (a.K == VKind.Nothing || b.K == VKind.Nothing) return a.K == b.K ? 0 : 1;
         if (a.K == VKind.Float || b.K == VKind.Float)

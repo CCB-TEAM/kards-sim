@@ -6,6 +6,9 @@ namespace KardsSim.Engine;
 
 public sealed partial class GameEngine
 {
+    // 开启时为单位枚举插入位置。旧客户端仍可按默认最右端出牌。
+    public bool OfferPlacement { get; set; }
+
     // ---------- 合法动作 ----------
 
     /// <summary>枚举当前行动方的全部合法动作。</summary>
@@ -13,6 +16,15 @@ public sealed partial class GameEngine
     {
         var res = new List<GameAction>();
         if (S.Done) return res;
+
+        if (OpeningMulligan)
+        {
+            var n = S.Player(S.Current).Hand.Count;
+            var count = 1 << n;
+            for (var mask = 0; mask < count; mask++)
+                res.Add(new GameAction { Type = ActionType.Mulligan, ChoiceIndex = mask });
+            return res;
+        }
 
         // 二段式抉择的第二段：有待决选择时，动作列表里**只剩候选项**。
         // 不返回别的动作是刻意的 —— 选择没结算完，对局不该继续往下走。
@@ -37,25 +49,14 @@ public sealed partial class GameEngine
         for (var i = 0; i < p.Hand.Count; i++)
         {
             var c = p.Hand[i];
-            if (c.KreditCost > p.Kredits) continue;
-            if (!HasRoomFor(c)) continue;
-
-            var choices = PlayChoiceCount(c);
-            var targets = NeedsPlayTarget(c) ? PlayTargetsFor(c) : new List<int>();
-            // 找不到合法目标时不带目标出牌，绝不因此把这张牌判成不能出 ——
-            // 候选集覆盖不到的目标类型（手牌 / 牌库 / HQ）还有很多。
-            if (targets.Count == 0) targets.Add(-1);
-
-            for (var ch = 0; ch < choices; ch++)
-                foreach (var t in targets)
-                    res.Add(new GameAction
-                    {
-                        Type = ActionType.PlayCard,
-                        HandIndex = i,
-                        SourceId = c.InstanceId,
-                        TargetId = t,
-                        ChoiceIndex = choices > 1 ? ch : -1,
-                    });
+            foreach (var option in PlayOptions(c))
+            for (int slot = -1; slot < (OfferPlacement && c.Def.IsOnBoard ? p.Board.Count + 1 : 0); slot++)
+                res.Add(new GameAction
+                {
+                    Type = ActionType.PlayCard, Placement = slot,
+                    HandIndex = i, SourceId = c.InstanceId,
+                    TargetId = option.First, SecondTargetId = option.Second, ChoiceIndex = option.Choice,
+                });
         }
 
         // 攻击
@@ -70,9 +71,8 @@ public sealed partial class GameEngine
         foreach (var u in S.UnitsOnBoard(me))
         {
             if (CanMoveToFrontline(u))
-                res.Add(new GameAction { Type = ActionType.MoveToFrontline, SourceId = u.InstanceId });
-            if (CanMoveToSupport(u))
-                res.Add(new GameAction { Type = ActionType.MoveToSupport, SourceId = u.InstanceId });
+                for (int slot = -1; slot < (OfferPlacement ? S.Frontline.Count : 0); slot++)
+                    res.Add(new GameAction { Type = ActionType.MoveToFrontline, SourceId = u.InstanceId, Placement = slot });
         }
 
         res.Add(new GameAction { Type = ActionType.EndTurn });
@@ -80,69 +80,34 @@ public sealed partial class GameEngine
     }
 
     /// <summary>从手牌部署先放支援线。进军是独立的移动动作。</summary>
-    public bool HasRoomFor(Card c) => !c.Def.IsOnBoard || SupportCount(c.Owner) < Rules.MaxCardsPerRow;
+    public bool HasRoomFor(Card c) => !c.Def.IsOnBoard || SupportCount(c.Owner) < Rules.MaxSupportUnits;
 
     /// <summary>
     /// 出这张牌时需要几个「三选一」分支可选（1 = 不需要选）。
     /// 卡池里 48 张 choose-one 卡，每张 2 个分支（cards.json 的 chooseOneCards）。
     /// </summary>
-    public int PlayChoiceCount(Card c)
-        => Host is null ? 1 : Math.Max(1, Bridge.EngineHost.ChooseOneCount(c));
+    public int PlayChoiceCount(Card c) => Host == null ? 1 : Math.Max(1, Bridge.EngineHost.ChooseOneCount(c));
 
-    /// <summary>
-    /// 出这张牌是否需要指定目标。
-    ///
-    /// <para>
-    /// 优先用客户端自己的信号：CDO 字段 <c>selectTargetOnPlayedFromHand</c>
-    /// （<b>401 张卡</b>带它），其次是卡上有没有 <c>CanPlayFromHand</c>。
-    /// 没有直译产物（<c>--legacy</c>）时退回旧的文本解析表。
-    /// </para>
-    /// </summary>
-    public bool NeedsPlayTarget(Card c)
-    {
-        if (Host is null) return NeedsDeployTarget(c);
-        if (Host.Obj(c).Get("selectTargetOnPlayedFromHand").AsBool()) return true;
-        return Host.HasCanPlayFromHand(c);
-    }
+    public bool NeedsPlayTarget(Card c) => Host is null ? NeedsDeployTarget(c)
+        : c.Def.Flag("selectTargetOnPlayedFromHand") || c.Def.ChoiceTargets.Any(t => t.First);
 
-    /// <summary>
-    /// 出这张牌时可以指定的目标（卡牌 instanceId）。
-    ///
-    /// <para>
-    /// 候选集 = 双方场上单位。判定逐个交给卡牌自己的 <c>CanPlayFromHand</c>，
-    /// 引擎不重写规则 —— 与攻击目标走 <c>cardsCheckFunctions.CanAttack</c> 同一原则。
-    /// </para>
-    ///
-    /// <para>
-    /// <b>已知边界</b>：候选不含手牌 / 牌库 / HQ。「弃对手一张手牌」这类需要
-    /// 非场上目标的卡，目前仍由卡牌逻辑自己兜底选，不在动作空间里。
-    /// </para>
-    /// </summary>
-    public List<int> PlayTargetsFor(Card c)
-    {
-        var res = new List<int>();
-        if (Host is null) { res.AddRange(DeployTargets(c)); return res; }
-
-        var me = c.Owner;
-        var foe = GameState.Foe(me);
-        foreach (var u in S.UnitsOnBoard(foe))
-            if (!u.Destroyed && Host.CanPlayFromHand(c, u, out _)) res.Add(u.InstanceId);
-        foreach (var u in S.UnitsOnBoard(me))
-            if (!u.Destroyed && Host.CanPlayFromHand(c, u, out _)) res.Add(u.InstanceId);
-        return res;
-    }
+    public List<int> PlayTargetsFor(Card c) =>
+        PlayOptions(c).Select(o => o.First).Where(id => id != -1).Distinct().ToList();
 
     public bool CanAttack(Card u)
     {
         if (u == null || u.Destroyed || !u.IsUnit) return false;
         if (u.Owner != S.Current) return false;
-        if (!u.CanAct) return false;
-        if (u.AttackedThisTurn) return false;
+        if (!CanOperate(u) || Host?.HasPermission(u, "cantAttack") == true) return false;
+        if (u.AttacksLeft == 0) return false;
+        if (u.Type is not (CardType.Bomber or CardType.Fighter) && Host?.Restricted(u.Owner, 4) == true)
+            return false;
         // 移动与攻击默认二选一；坦克与带 CanMoveAndAttackInTheSameTurn 的单位例外。
-        if (u.MovedThisTurn && !CanMoveAndAttackInTheSameTurn(u)) return false;
+        // An attack can spend the movement allowance too. Fury still grants the second attack.
+        if (u.ClientAttackLeft == null && u.MovedThisTurn && !u.AttackedThisTurn && !CanMoveAndAttackInTheSameTurn(u)) return false;
         // 召唤失调独立于攻击次数。进场后才获得闪击也能行动。
         if (u.SummonedThisTurn && !u.Has(Kw.Blitz)) return false;
-        if (u.TotalAttack <= 0) return false;
+        if (CombatPower(u) <= 0) return false;
         // 射程不在这里判。客户端的 not_enough_range 是
         //   defender.location != 7 && attacker.location != 7 && attacker.range < 2
         // —— 只有「双方都不在前线」时才要求射程 ≥ 2。也就是说支援线上的射程 1 单位
@@ -164,13 +129,8 @@ public sealed partial class GameEngine
         return FrontlineCount(u.Owner) < Rules.MaxCardsPerRow;
     }
 
-    /// <summary>能否从前线退回支援线。</summary>
-    public bool CanMoveToSupport(Card u)
-    {
-        if (!CanMoveAtAll(u)) return false;
-        if (!u.OnFrontline) return false;
-        return SupportCount(u.Owner) < Rules.MaxCardsPerRow;
-    }
+    /// <summary>普通行动不能退回支援线。卡牌撤退由效果路径结算，不收行动费。</summary>
+    public bool CanMoveToSupport(Card u) => false;
 
     /// <summary>
     /// 这个单位能不能在同一回合里既移动又攻击。
@@ -199,10 +159,10 @@ public sealed partial class GameEngine
     private bool CanMoveAtAll(Card u)
     {
         if (u == null || u.Destroyed || !u.IsUnit) return false;
-        if (u.Owner != S.Current || !u.CanAct) return false;
-        if (u.MovedThisTurn) return false;
+        if (u.Owner != S.Current || !CanOperate(u) || Host?.HasPermission(u, "cantMove") == true) return false;
+        if (u.MovesLeft == 0) return false;
         // 已经攻击过就不能再移动（除非这个单位两者都能做）
-        if (u.AttackedThisTurn && !CanMoveAndAttackInTheSameTurn(u)) return false;
+        if (u.ClientMovementLeft == null && u.AttackedThisTurn && !CanMoveAndAttackInTheSameTurn(u)) return false;
         // 与 CanAttack 同一处例外：Blitz 当回合可以行动。
         // 客户端把这条拆在 CanAttack 的 deployment_sickness 和移动判定里，
         // 引擎集中在这里表述。
@@ -210,51 +170,15 @@ public sealed partial class GameEngine
         return true;
     }
 
-    /// <summary>
-    /// 可攻击的目标。
-    ///
-    /// <para>
-    /// 分两层，<b>职责不能混</b>：
-    /// </para>
-    /// <list type="number">
-    /// <item>
-    /// <b>结构可达性</b>（这一层留在引擎）：前线被占时后排与 HQ 打不到、
-    /// HQ 是否暴露。这是「棋盘结构」问题，客户端把它放在选目标 UI 的过滤里，
-    /// 不在逐对判定函数内。
-    /// </item>
-    /// <item>
-    /// <b>逐对否决权</b>（这一层交给客户端）：<c>cardsCheckFunctions.CanAttack</c>。
-    /// Guard 掩护、烟幕、战斗机保护、自定义禁令、射程、召唤失调、
-    /// 费用不足……全在里面。这是权威实现，引擎不再自己重写一遍。
-    /// </item>
-    /// </list>
-    ///
-    /// <para>
-    /// 之前这两层都是手写的，结果 18 条客户端规则里有 11 条没实现
-    /// （Guard 整条链是空的）。现在逐对判定走客户端实现，
-    /// <c>--mode rules</c> 会验证两边一致。
-    /// </para>
-    /// </summary>
+    /// <summary>敌方占据前线不改变远程单位的射程。掩护、烟幕与拦截按所在行检查。</summary>
     public List<int> AttackTargetsFor(Card attacker)
     {
         var res = new List<int>();
         var foe = GameState.Foe(attacker.Owner);
-        var enemyFront = S.Frontline.Where(c => c.Owner == foe).ToList();
-
-        if (enemyFront.Count > 0)
-        {
-            // 前线被占：只能打前线。但仍然要过客户端的逐对判定
-            // （Guard/烟幕/自定义禁令在前线同样生效）。
-            foreach (var t in enemyFront)
-                if (ClientCanAttack(attacker, t)) res.Add(t.InstanceId);
-            return res;    // 前线被占，HQ 与支援线打不到
-        }
-
-        if (HqExposed(foe) || S.FrontlineOwner != attacker.Owner)
-        {
-            if (ClientCanAttackHq(attacker)) res.Add(0);   // 0 约定代表敌方 HQ
-        }
-
+        foreach (var t in S.Frontline)
+            if (t.Owner == foe && ClientCanAttack(attacker, t)) res.Add(t.InstanceId);
+        if (!attacker.OnFrontline && attacker.Range < Rules.SupportLineAttackRange) return res;
+        if (ClientCanAttackHq(attacker)) res.Add(0);
         foreach (var t in S.Player(foe).Board)
             if (ClientCanAttack(attacker, t)) res.Add(t.InstanceId);
         return res;
@@ -295,7 +219,10 @@ public sealed partial class GameEngine
         try
         {
             var can = false;
-            var cardsInLoc = Val.Nothing;
+            // cardsInAttackedLocation 是带输入的引用。空数组会漏掉同排战斗机。
+            var cardsInLoc = atk.Type == CardType.Bomber
+                ? Val.Ref(new KArr((def == null ? S.Opponent(atk.Owner).Board : Row(def)).Where(c => !c.Destroyed).Select(c => Val.Ref(Host.Obj(c)))))
+                : Val.Nothing;
             var reason = Val.Nothing;
             var p1 = Val.Nothing;
             Probe?.Invoke($"CanAttack 入参: atk={atk.Id}#{atk.InstanceId} loc={Host.GetMember(Val.Ref(Host.Obj(atk)), "location")} " +
@@ -304,10 +231,10 @@ public sealed partial class GameEngine
             fn(Host, Val.Nothing, new Val[]
             {
                 Val.Ref(Host.Obj(atk)),
-                def is null ? Val.Nothing : Val.Ref(Host.Obj(def)),
+                def is null ? Host.CurrentHq(GameState.Foe(atk.Owner)) : Val.Ref(Host.Obj(def)),
                 Val.Of(S.Player(atk.Owner).Kredits),
-                Val.Of(S.Turn),
-                Val.Out(v => cardsInLoc = v),
+                Val.Of(S.ClientTurn),
+                Val.Out(cardsInLoc, v => cardsInLoc = v),
                 Val.Nothing,                       // __WorldContext
                 Val.Out(v => can = v.AsBool()),
                 Val.Out(v => reason = v),
@@ -324,44 +251,32 @@ public sealed partial class GameEngine
         }
     }
 
-    /// <summary>
-    /// 攻方能否直击敌方 HQ。
-    ///
-    /// <para>
-    /// 客户端把 HQ 也当成一张「地点卡」走同一条 <c>CanAttack</c> 判定
-    /// （<c>hq_is_being_garded</c> 就是这么来的：守方 HQ 的 <c>isBeingGuarded</c> 为真 → 否决）。
-    /// 但引擎把 HQ 建模成一个整数血量、没有卡对象，所以这里只判结构条件，
-    /// 真正的 HQ 掩护由 <see cref="HqIsGuarded"/> 补上。
-    /// </para>
-    /// </summary>
-    public bool ClientCanAttackHq(Card atk) =>
-        (atk.OnFrontline || atk.Range >= Rules.SupportLineAttackRange) && !HqIsGuarded(atk.Owner);
-
-    /// <summary>
-    /// 敌方 HQ 是否被 Guard 掩护。
-    ///
-    /// <para>
-    /// 客户端 <c>IsLocation</c> 判定的是「目标是不是地点卡」——
-    /// 引擎没有地点卡对象，所以用等价条件：<b>对方支援线上存在未被禁止的 Guard 单位</b>。
-    /// 这是客户端 <c>hq_is_being_garded</c> 那一条的对应实现。
-    /// </para>
-    /// </summary>
-    public bool HqIsGuarded(Side attacker)
+    public bool ClientCanAttackHq(Card atk)
     {
-        var foe = GameState.Foe(attacker);
-        return S.Player(foe).Board.Any(c =>
-            !c.Destroyed && c.Has(Kw.Guard) &&
-            Host?.Obj(c).Get("isBeingGuarded").AsBool() != true &&
-            !hqGuardBypassed(c));
+        if (!atk.OnFrontline && atk.Range < Rules.SupportLineAttackRange) return false;
+        if (Host != null) return ClientCanAttack(atk, null);
+        var support = S.Opponent(atk.Owner).Board;
+        if (atk.Type == CardType.Bomber && support.Any(c => !c.Destroyed && !c.Covert &&
+            c.Type == CardType.Fighter)) return false;
+        return atk.Type is CardType.Bomber or CardType.Artillery || !HqIsGuarded(atk.Owner);
     }
 
-    private static bool hqGuardBypassed(Card c) => c.Has(Kw.Covert);
+    public bool HqIsGuarded(Side attacker)
+    {
+        var p = S.Opponent(attacker);
+        return p.Board.Any(c => GrantsGuard(c) && Math.Abs(c.LocationNumber - p.HqIndex) == 1);
+    }
 
     // ---------- 执行 ----------
 
     public bool Apply(GameAction a)
     {
-        if (S.Done || Pending != null && a.Type != ActionType.ChooseCard) return false;
+        if (S.Done || a == null || Pending != null && a.Type != ActionType.ChooseCard) return false;
+        if (OpeningMulligan != (a.Type == ActionType.Mulligan)) return false;
+        if (a.Placement < -1 || a.Placement >= 0 && (!OfferPlacement ||
+            a.Type is not (ActionType.PlayCard or ActionType.MoveToFrontline))) return false;
+        if (a.Type is not (ActionType.PlayCard or ActionType.Mulligan) &&
+            (a.SecondTargetId != -1 || a.ChoiceIndex != -1)) return false;
         // 每次动作重置效果调用预算：卡牌逻辑里存在「重试直到成功」的循环，
         // 依赖的数据缺失时会死循环，预算把它变成一次可记账的中断而不是挂死。
         Host?.ResetBudget();
@@ -378,12 +293,18 @@ public sealed partial class GameEngine
                 ActionType.EndTurn => DoEndTurn(),
                 ActionType.PlayCard => DoPlayCard(a),
                 ActionType.Attack => DoAttack(a),
-                ActionType.MoveToFrontline => DoMove(a, true),
-                ActionType.MoveToSupport => DoMove(a, false),
+                ActionType.MoveToFrontline => DoMove(a),
                 ActionType.ChooseCard => DoChooseCard(a),
+                ActionType.Mulligan => DoMulligan(a),
                 _ => false,
             };
-            if (ok) Steps++;
+            if (ok)
+            {
+                if (!OpeningMulligan && !S.Done) Host?.ExecuteAutoPlay();
+                Steps++;
+                UpdateAuras();
+                UpdateGuarded();
+            }
             return ok;
         }
         finally { ActionInProgress = false; }
@@ -394,6 +315,38 @@ public sealed partial class GameEngine
     /// 规则库用它决定效果是立刻结算还是延后到事件循环。
     /// </summary>
     public bool ActionInProgress { get; private set; }
+
+    private bool DoMulligan(GameAction a)
+    {
+        if (!OpeningMulligan || a.HandIndex != -1 || a.ChoiceIndex < 0 ||
+            a.SourceId != -1 || a.TargetId != -1 || a.SecondTargetId != -1) return false;
+        var p = S.Player(S.Current);
+        var handCount = p.Hand.Count;
+        if (handCount == 0 || a.ChoiceIndex >= (1 << handCount)) return false;
+
+        // Mulliganed cards remain outside the deck while replacements are drawn.
+        var returned = new List<Card>();
+        for (var i = handCount - 1; i >= 0; i--)
+        {
+            if ((a.ChoiceIndex & (1 << i)) == 0) continue;
+            var c = p.Hand[i];
+            p.Hand.RemoveAt(i);
+            c.Loc = Loc.Deck;
+            returned.Add(c);
+        }
+        if (returned.Count > 0) DrawTo(p, returned.Count, opening: true);
+        foreach (var c in returned) p.Deck.Add(c);
+        if (returned.Count > 0) S.Rng.Shuffle(p.Deck);
+        S.Log.Line($"  {p.Side} mulligan replaced={returned.Count}");
+
+        if (S.Current == Side.Left)
+        {
+            S.Current = Side.Right;
+            return true;
+        }
+        BeginBattleAfterMulligan();
+        return true;
+    }
 
     private bool DoEndTurn()
     {
@@ -407,7 +360,7 @@ public sealed partial class GameEngine
     /// </summary>
     private int NewClientLocation(Card c)
     {
-        if (c.IsOrder) return 8;
+        if (c.IsOrder || c.Type == CardType.Gotcha) return 8;
         return c.Owner == Side.Left ? 5 : 6;
     }
 
@@ -417,38 +370,21 @@ public sealed partial class GameEngine
         if (a.HandIndex < 0 || a.HandIndex >= p.Hand.Count) return false;
         var c = p.Hand[a.HandIndex];
         if (a.SourceId > 0 && a.SourceId != c.InstanceId) return false;
-        if (c.KreditCost > p.Kredits || !HasRoomFor(c)) return false;
-
-        // 需要目标的牌必须带一个合法目标：合法动作枚举与执行必须一致，
-        // 否则 AI 会拿到一个「枚举时合法、执行时失败」的动作。
-        // 候选集为空时不带目标出牌（见 LegalActions 的说明），不因此禁掉这张牌。
-        var needsTarget = NeedsPlayTarget(c);
-        var targets = needsTarget ? PlayTargetsFor(c) : new List<int>();
-        if (targets.Count > 0)
-        {
-            if (!targets.Contains(a.TargetId)) return false;
-        }
-        else a.TargetId = -1;
-
-        // 三选一：分支必须在效果体执行之前写进卡里 ——
-        // 卡牌逻辑是同步的，没有挂起/恢复机制，选择只能是出牌前的决策。
-        var choices = PlayChoiceCount(c);
-        if (choices > 1)
-        {
-            if (a.ChoiceIndex < 0 || a.ChoiceIndex >= choices) return false;
-            Host.SetChooseOne(c, a.ChoiceIndex);
-        }
+        if (a.Placement >= 0 && (!c.Def.IsOnBoard || a.Placement > p.Board.Count)) return false;
+        var option = new PlayOption(a.TargetId, a.SecondTargetId, a.ChoiceIndex);
+        if (!PlayOptions(c).Contains(option)) return false;
+        var cost = PlayCost(c);
+        StopFurtherActions = EndRequested = false;
+        if (a.ChoiceIndex >= 0) Host?.SetChooseOne(c, a.ChoiceIndex);
+        Host?.BeginTargets(c, a.TargetId, a.SecondTargetId);
 
         // 通知蓝图这次落点（"最左/最右手牌"标记）—— 必须在牌离开手牌之前调，
         // 那个函数的守卫是「牌当前还在自己手里」。
         if (Host is not null) Host.NotifyCardLocationChanged(c, NewClientLocation(c));
 
         p.Hand.RemoveAt(a.HandIndex);
-        p.Kredits -= c.KreditCost;
-        p.KreditsSpentThisTurn += c.KreditCost;
-        S.Log.Line($"  {S.Current} plays {c.Id} (-{c.KreditCost}K)");
-        if (a.TargetId > 0) S.Log.Line($"    target -> {a.TargetId}");
-        if (choices > 1) S.Log.Line($"    choose -> {a.ChoiceIndex}");
+        Spend(p, cost);
+        S.Log.Line($"  {S.Current} plays {c.Id} (-{cost}K) {a}");
 
         // 反制指令（Gotcha）：打出即「激活」。
         //
@@ -457,74 +393,66 @@ public sealed partial class GameEngine
         // 不激活的话 IsGotcha / ShouldGotchaTrigger 恒假，50 张反制指令全是死的。
         if (c.Type == CardType.Gotcha && c.GotchaActivated <= 0)
         {
+            c.Loc = Loc.Counter;
+            p.Counters.Add(c);
             c.GotchaActivated = ++S.NextGotchaOrder;
             S.Log.Line($"    gotcha activated #{c.GotchaActivated}");
         }
 
         c.ChosenTargetId = a.TargetId;
+        c.EnterPlayTurn = S.ClientTurn;
 
         if (c.IsOrder)
         {
             PlayOrder(c);
+            if (c.Def.IsWeather) p.PlayedWeather = c.Id;
         }
-        else
+        else if (c.Type != CardType.Gotcha)
         {
             c.Loc = Loc.Board;
             c.SummonedThisTurn = true;
-            c.EnterPlayTurn = S.Turn;   // 客户端规则库靠它判召唤失调
-            c.AttackedThisTurn = c.MovedThisTurn = false;
+            c.EnterPlayTurn = S.ClientTurn;   // 客户端规则库靠它判召唤失调
+            c.ResetOperationsForTurn();
             c.OnFrontline = false;
-            p.Board.Add(c);
+            p.InsertSupport(c, a.Placement);
             AfterBoardChange();
+            FireLocationMovedTriggers(c, p.Side == Side.Left ? 3 : 4);
         }
 
-        // 客户端裸自事件 OnEnterPlay(card, method=OnPlayedFromHand=1)。
-        // 这些不是 ERegisteredCardFunction，不能靠 CardDispatch.Fire 找到；
-        // 光环/位置型卡（70 张定义它）靠这个入口建立持久 buff。
-        if (Host is not null) Host.InvokeOnEnterPlay(c, 1);
-
-        FirePlayTriggers(c);
-        FireEnterPlayTriggers(c);
-
-        // 部署效果
-        if (c.Has(Kw.Deployment))
+        if (Host != null)
         {
-            RunCardEffect(c, Trigger.OnDeploymentEffectTriggered);
-            FireTrigger(Trigger.OnDeploymentEffectTriggered, c);
-        }
-
-        // 卡牌自己的效果入口 OnPlayedFromHand。
-        //
-        // 客户端这一步由 BP_CardFunctions.CardPlayedFromHand 触发；而引擎自己实现了
-        // 出牌流程（没有走蓝图那条链），所以必须显式补上。以前写的是
-        // RunCardEffect(c, Trigger.NotAvailable)，而 CardDispatch.Fire 对
-        // NotAvailable 直接 return false —— 于是 691 张 order 与 241 张部署单位的
-        // 效果全都不执行，且不报错。
-        if (Host is not null)
-        {
-            Host.PlayCardFromHand(c, a.TargetId);
-            // Intel 同理：客户端在 CardPlayedFromHand 里翻牌，那条链引擎不走，
-            // 所以引擎自己发一次（ApplyIntel 内部会去重：cipher<=0 直接返回）。
-            Host.ApplyIntel(c);
+            Host.RecordPlay(c);
+            if (c.Type != CardType.Gotcha) Host.PlayCardFromHand(c, a.TargetId, a.SecondTargetId);
+            else Host.BeginTargets(c, -1, -1);
         }
         else
         {
+            FirePlayTriggers(c);
+            if (StopFurtherActions || S.Done) return true;
+            FireEnterPlayTriggers(c);
+            if (c.Has(Kw.Deployment)) FireTrigger(Trigger.OnDeploymentEffectTriggered, c);
             RunCardEffectLegacy(c, Trigger.NotAvailable);
         }
+        if (c.Def.Tags.Contains("subtype.sunny")) p.PlayedSunny = true;
+        if (EndRequested && !S.Done) { EndRequested = false; EndTurn(); }
         return true;
     }
 
     /// <summary>
     /// 把一张单位放到前线。
     /// </summary>
-    private bool TryPlaceOnFrontline(Card c, bool forceMove = false, int moveCost = 0)
+    private bool TryPlaceOnFrontline(Card c, bool forceMove = false, int moveCost = 0, int placement = -1)
     {
-        if (!c.IsUnit) return false;
+        if (!c.IsUnit || c.OnFrontline || c.Destroyed) return false;
         if (!CanEnterFrontline(c.Owner)) return false;
         if (FrontlineCount(c.Owner) >= Rules.MaxCardsPerRow) return false;
+        var player = S.Player(c.Owner);
+        player.RemoveSupport(c);
+        player.Hand.Remove(c);
         c.OnFrontline = true;
         c.Loc = Loc.Frontline;
-        S.Frontline.Add(c);
+        if (placement < 0) S.Frontline.Add(c);
+        else S.Frontline.Insert(Math.Min(placement, S.Frontline.Count), c);
         var before = S.FrontlineOwner;
         if (S.FrontlineOwner == Side.None) S.FrontlineOwner = c.Owner;
         if (before != S.FrontlineOwner) S.Log.Line($"  frontline owner: {before} -> {S.FrontlineOwner}");
@@ -534,9 +462,9 @@ public sealed partial class GameEngine
         // 编号先排好：事件体会按 locationNumber 找左右邻（光环 / 位置型卡），
         // 编号还停在上一条行里的话读到的是错的位置。
         RenumberRows();
-        Host?.InvokeOnMoveToFrontline(c, forceMove, moveCost);
         FireMoveToFrontlineTriggers(c, forceMove, moveCost);
         FireLocationMovedTriggers(c, c.Owner == Side.Left ? 5 : 6);
+        LoseSmokescreen(c);
         AfterBoardChange();
         return true;
     }
@@ -551,35 +479,44 @@ public sealed partial class GameEngine
         // 那时攻击已经算消耗掉了——不能回头报「非法动作」，否则合法动作枚举与执行会不一致。
         var def = a.TargetId == 0 ? null : S.FindCard(a.TargetId);
 
-        // 「本次攻击的合法目标」必须在标记已攻击**之前**取。
-        // AttackTargetsFor 走的是客户端规则库，而它的 CanAttack 里有
-        // has_already_attacked 这一道门（读 attackCountThisTurn，镜像自
-        // AttackedThisTurn）。先标记再复查的话，复查必然被自己刚设的标志否掉，
-        // 于是每次攻击都在下面第 368 行「fizzled (target gone)」——
-        // 表现是攻击永不结算、单位永远死不了，而且日志还会误报成目标消失。
-        var legalTargets = AttackTargetsFor(atk);
+        if (Host != null)
+        {
+            // AttackCard can switch targets or cancel an attack before it charges the player.
+            var defender = def?.InstanceId ?? Host.HqOf(GameState.Foe(atk.Owner)).Id;
+            bool success = false;
+            Host.CardEvent("AttackCard", Val.Of(atk.InstanceId),
+                Val.Out(Val.Of(defender), v => defender = (int)v.AsInt()),
+                Val.Out(v => success = v.AsBool()));
+            if (success) S.Log.Line($"  {atk.Id} attacks #{defender}");
+            return success;
+        }
 
+        int cost = PayOperation(atk);
         atk.AttackedThisTurn = true;
+        atk.AttackCount++;
+        LoseSmokescreen(atk);
         FireAttackStartTriggers(atk, def);
         FireTargetConfirmTriggers(atk, def);
-
-        if (a.TargetId == 0)
+        if (InPlay(atk) && (def == null || InPlay(def)))
         {
-            var foe = GameState.Foe(atk.Owner);
-            S.Log.Line($"  {atk.Id} ({atk.TotalAttack}) attacks {foe} HQ");
-            var amount = atk.TotalAttack;
-            DamageHq(foe, amount, atk, inCombat: true);
-            FireAttackEndTriggers(atk, null, amount);
-            return true;
+            int dealt;
+            if (def == null)
+            {
+                dealt = CombatPower(atk);
+                DamageHq(GameState.Foe(atk.Owner), dealt, atk, inCombat: true);
+            }
+            else
+            {
+                dealt = Fight(atk, def);
+            }
+            FireAttackEndTriggers(atk, def, dealt, cost);
         }
+        return true;
+    }
 
-        // 触发期间目标已消失：攻击照旧消耗，但不再结算战斗
-        if (def == null || def.Destroyed || !legalTargets.Contains(a.TargetId))
-        {
-            S.Log.Line($"    {atk.Id} attack fizzled (target gone)");
-            FireAttackEndTriggers(atk, null);
-            return true;
-        }
+    private int Fight(Card atk, Card def)
+    {
+        if (!InPlay(atk) || !InPlay(def)) return 0;
 
         // 伤害优先用客户端自己的 CalculateDamageDealt（就在转译产物里）：
         // 它带 Shock / 伏击 / 免疫 / 重甲 / 伤害修正触发（id=37），
@@ -594,6 +531,9 @@ public sealed partial class GameEngine
             atkDies = dmgToAtk > 0 && dmgToAtk >= atk.TotalDefense;
         }
 
+        def.DefendedThisTurn = true;
+        defDies = dmgToDef >= def.TotalDefense;
+        atkDies = dmgToAtk >= atk.TotalDefense;
         S.Log.Line($"  {atk.Id} ({atk.TotalAttack}) attacks {def.Id} ({def.TotalDefense}) cost={dmgToAtk}");
         S.Log.Line($"    => {atk.Id} takes {dmgToAtk}, {def.Id} takes {dmgToDef}");
 
@@ -607,10 +547,7 @@ public sealed partial class GameEngine
         // 是「攻击并摧毁单位后触发」这类效果（如 7. SCHÜTZEN 变老兵）的唯一入口条件。
         if (defDies) DestroyCard(def, killer: atk, inCombat: true, alsoDying: atkDies ? atk : null);
         if (atkDies) DestroyCard(atk, killer: def, inCombat: true);
-        else if (dmgToAtk == 0 && dmgToDef == 0) { /* 双方都打不动 */ }
-
-        FireAttackEndTriggers(atk, def, dmgToDef);
-        return true;
+        return dmgToDef;
     }
 
     /// <summary>
@@ -637,17 +574,8 @@ public sealed partial class GameEngine
     /// （<c>DoPlayCard</c> / <c>TryPlaceOnFrontline</c>）负责，这里遇到就直接返回 false。
     /// </para>
     ///
-    /// <para>
-    /// <b>只补蓝图没发的那几个通知</b>：<c>CardLocationMoved</c> 自己会调
-    /// <c>ExecuteOnCardLocationMoved</c>（注册触发点 <c>OnOtherCardLocationMoved</c>）与
-    /// <c>ExecuteOnCardMoveFromFrontline</c>（注册触发点 <c>OnOtherCardMoveFromFrontline</c>），
-    /// 所以引擎不再发这两个；但**裸自事件** <c>OnMoveFromFrontline</c> 在这条路上没人调
-    /// （它只由 <c>ExecuteOnMoveFromFrontlineCardEffects</c> 发，而那个函数的唯一调用者是
-    /// 「支援线→前线」那个动作），所以由引擎补 —— 光环卡正是靠它撤销自己发出去的加成。
-    /// </para>
-    ///
-    /// <para>离场那几支的顺序与 <see cref="DestroyCard"/> 一致：先在牌还站在场上时发
-    /// 「离场前」的裸自事件，再从占位里摘掉、归档、发离场的注册触发点、重排位置号。</para>
+    /// <para>蓝图执行撤退与离场时会发送位移和离场通知，这里只更新占位，避免重复触发。
+    /// 效果使支援线单位进军时走 <c>TryPlaceOnFrontline</c>，和普通进军共享触发逻辑。</para>
     /// </summary>
     /// <param name="newClientLocation">客户端位置枚举：1/2 牌库、3/4 手牌、5/6 支援线、7 前线、8 弃牌堆。</param>
     public bool ApplyEffectDrivenLocationChange(Card c, int newClientLocation)
@@ -661,7 +589,9 @@ public sealed partial class GameEngine
         // ── 前线 → 支援线（「撤退」的主路径） ─────────────────────────────
         if (newClientLocation is 5 or 6)
         {
-            if (!c.OnFrontline) return false;             // 已经在支援线，没什么可做
+            if (!c.OnFrontline) return false;
+            if (p.Board.Count >= Rules.MaxSupportUnits)
+                return ApplyEffectDrivenLocationChange(c, c.OriginalOwner == Side.Left ? 3 : 4);
             S.Frontline.Remove(c);
             if (S.Frontline.Count == 0) S.FrontlineOwner = Side.None;
             c.OnFrontline = false;
@@ -681,8 +611,8 @@ public sealed partial class GameEngine
             return true;
         }
 
-        // 回场上（7）或其它枚举：不在范围内
-        if (newClientLocation is 7) return false;
+        // 由效果驱动的进军同样触发进军效果。
+        if (newClientLocation is 7) return TryPlaceOnFrontline(c, forceMove: true);
         if (newClientLocation is not (1 or 2 or 3 or 4 or 8)) return false;
 
         // ── 场上 → 场外：送回手牌 / 洗回牌库 / 丢弃 ──────────────────────
@@ -700,10 +630,16 @@ public sealed partial class GameEngine
             S.Frontline.Remove(c);
             if (S.Frontline.Count == 0) S.FrontlineOwner = Side.None;
         }
-        else p.Board.Remove(c);
+        else p.RemoveSupport(c);
         c.OnFrontline = false;
 
-        // 落点用引擎自己的 Owner，不看蓝图的 originalSide —— 那个字段宿主没 seed
+        ClearAuras(c);
+        if (newClientLocation is 1 or 2 or 3 or 4)
+        {
+            c.Owner = c.OriginalOwner;
+            p = S.Player(c.Owner);
+            if (newClientLocation is 3 or 4 && p.Hand.Count >= Rules.MaxCardsOnHand) newClientLocation = 8;
+        }
         switch (newClientLocation)
         {
             case 3 or 4: c.Loc = Loc.Hand; p.Hand.Add(c); S.Log.Line($"    {c.Id} retreats to hand"); break;
@@ -716,36 +652,26 @@ public sealed partial class GameEngine
         return true;
     }
 
-    private bool DoMove(GameAction a, bool toFront)
+    private void LoseSmokescreen(Card c)
+    {
+        if (!c.Has(Kw.Smokescreen)) return;
+        c.Keywords &= ~Kw.Smokescreen;
+        FireSmokescreenLossTriggers(c);
+    }
+
+    private bool DoMove(GameAction a)
     {
         var u = S.FindCard(a.SourceId);
-        if (toFront ? !CanMoveToFrontline(u) : !CanMoveToSupport(u)) return false;
-
-        if (toFront)
+        if (!CanMoveToFrontline(u) || a.Placement >= S.Frontline.Count) return false;
+        if (Host != null)
         {
-            if (u.OnFrontline) return false;
-            S.Player(u.Owner).Board.Remove(u);
-            if (!TryPlaceOnFrontline(u)) { S.Player(u.Owner).Board.Add(u); return false; }
+            int slot = a.Placement < 0 ? S.Frontline.Count : a.Placement;
+            Host.CardEvent("MoveCardToFrontline", Val.Of(u.InstanceId), Val.Of(u.InstanceId),
+                Val.Of(u.Owner == Side.Left ? 5 : 6), Val.Of(7), Val.Of(slot), Val.Of(slot), Val.False);
+            return true;
         }
-        else
-        {
-            if (!u.OnFrontline) return false;
-            if (SupportCount(u.Owner) >= Rules.MaxCardsPerRow) return false;
-            S.Frontline.Remove(u);
-            u.OnFrontline = false;
-            u.Loc = Loc.Board;
-            S.Player(u.Owner).Board.Add(u);
-            var hadOwner = S.FrontlineOwner;
-            if (S.Frontline.Count == 0) S.FrontlineOwner = Side.None;
-            S.Log.Line($"  {u.Id} retreats to support line");
-            // 同上：换到支援线之后先把编号排好，再问这张牌自己的离场事件。
-            RenumberRows();
-            if (Host is not null) Host.InvokeOnMoveFromFrontline(u);
-            FireMoveFromFrontlineTriggers(u);
-            if (hadOwner != S.FrontlineOwner) FireFrontlineChanged(u, hadOwner);
-            FireLocationMovedTriggers(u, 7);
-            FireRetreatTriggers(u);
-        }
+        int cost = PayOperation(u);
+        if (!TryPlaceOnFrontline(u, moveCost: cost, placement: a.Placement)) return false;
         u.MovedThisTurn = true;
         AfterBoardChange();
         return true;
@@ -759,8 +685,8 @@ public sealed partial class GameEngine
     /// </summary>
     public (int toDefender, int toAttacker) CalculateDamage(Card atk, Card def)
     {
-        var a = atk.TotalAttack;
-        var d = def.TotalAttack;
+        var a = CombatPower(atk);
+        var d = CombatPower(def);
 
         // 目标的重甲减免
         a = Math.Max(0, a - Math.Max(0, def.HeavyArmor));
@@ -769,7 +695,7 @@ public sealed partial class GameEngine
         var canFightBack = true;
         if (atk.Type == CardType.Artillery) canFightBack = false;
         if (atk.Type == CardType.Bomber && def.Type is not (CardType.Fighter or CardType.Artillery)) canFightBack = false;
-        if (atk.Pinned || atk.Suppressed) canFightBack = false;
+        if (!def.CanAct) canFightBack = false;
         if (!canFightBack) d = 0;
 
         d = Math.Max(0, d - Math.Max(0, atk.HeavyArmor));
@@ -783,7 +709,10 @@ public sealed class GameAction
     public ActionType Type;
     public int SourceId = -1;
     public int TargetId = -1;
+    public int SecondTargetId = -1;
     public int HandIndex = -1;
+    /// <summary>目标行的物理插入位置（包含总部），-1 表示最右端。</summary>
+    public int Placement = -1;
     /// <summary>「三选一」的分支下标；-1 = 这张牌不需要选（或这个动作类型没有选择）。</summary>
     public int ChoiceIndex = -1;
 
@@ -791,12 +720,14 @@ public sealed class GameAction
     {
         ActionType.EndTurn => "EndTurn",
         ActionType.PlayCard => $"Play(hand={HandIndex}"
-                               + (TargetId > 0 ? $",target={TargetId}" : "")
+            + (TargetId != -1 ? $",target={TargetId}" : "")
+                               + (SecondTargetId > 0 ? $",second={SecondTargetId}" : "")
                                + (ChoiceIndex >= 0 ? $",choose={ChoiceIndex}" : "") + ")",
         ActionType.Attack => $"Attack({SourceId}->{(TargetId == 0 ? "HQ" : TargetId.ToString())})",
         ActionType.MoveToFrontline => $"MoveFront({SourceId})",
         ActionType.MoveToSupport => $"MoveSupport({SourceId})",
         ActionType.ChooseCard => $"Choose(#{HandIndex} id={TargetId})",
+        ActionType.Mulligan => $"Mulligan(mask={ChoiceIndex})",
         ActionType.UseAbility => $"Ability({SourceId})",
         _ => Type.ToString(),
     };

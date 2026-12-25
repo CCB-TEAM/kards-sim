@@ -7,6 +7,9 @@ namespace KardsSim.Core;
 public sealed class Rng
 {
     private ulong _s0, _s1;
+    // Only compared within a disposable simulated branch. Never in the player observation.
+    public long Draws { get; private set; }
+    internal Rng Branch() => (Rng)MemberwiseClone();
 
     public Rng(int seed)
     {
@@ -18,6 +21,7 @@ public sealed class Rng
 
     public ulong NextULong()
     {
+        Draws++;
         var x = _s0;
         var y = _s1;
         var r = x + y;

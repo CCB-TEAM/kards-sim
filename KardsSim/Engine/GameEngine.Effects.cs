@@ -27,9 +27,9 @@ public sealed partial class GameEngine
         var payload = Bridge.TriggerPayload.Of(subject);
         fill?.Invoke(payload);
 
-        foreach (var c in TriggerOrder())
+        foreach (var c in TriggerOrder(t))
         {
-            if (c.Destroyed) continue;
+            if (c.Destroyed || c.Suppressed || c == subject && t is Trigger.OnOtherCardLeaveBoardOrOwner or Trigger.OnAfterOtherCardLeaveBoardOrOwner) continue;
             if (Host is not null)
             {
                 if (!Bridge.CardDispatch.Has(c, t)) continue;
@@ -55,13 +55,22 @@ public sealed partial class GameEngine
     /// </summary>
     public void FireTrigger(Trigger t, Card subject) => FireTrigger(t, subject, null);
 
-    internal IEnumerable<Card> TriggerOrder()
+    internal IEnumerable<Card> TriggerOrder(Trigger t = Trigger.NotAvailable)
     {
         var order = new List<Card>();
         foreach (var side in new[] { S.Current, GameState.Foe(S.Current) })
         {
+            foreach (var c in S.Player(side).Counters) order.Add(c);
             foreach (var c in S.Player(side).Board) order.Add(c);
             foreach (var c in S.Frontline.Where(x => x.Owner == side)) order.Add(c);
+            if (Host == null || t == Trigger.NotAvailable) continue;
+            // Hand effects check IsLocatedInHand in the graph. Played orders can
+            // listen to later events through the abilities they have granted.
+            var p = S.Player(side);
+            foreach (var c in p.Hand)
+                if (c.Def.Triggers.Contains(t) && Host.ListensInHand(c, t)) order.Add(c);
+            foreach (var c in p.Discard)
+                if (c.IsOrder && c.EnterPlayTurn > 0 && c.Def.Triggers.Contains(t)) order.Add(c);
         }
         return order;
     }

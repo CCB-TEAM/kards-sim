@@ -31,14 +31,14 @@ public static class TriggerRuntimeAudit
         for (var i = 0; i < games; i++)
         {
             var g = new Engine.GameEngine(1000 + i, null, null, false);
-            var h = new EngineHost(g) { TraceFire = true };
+            var h = g.Host;
+            h.TraceFire = true;
             h.OnTriggerFired = (t, asset) =>
             {
                 hit[t] = hit.TryGetValue(t, out var n) ? n + 1 : 1;
                 if (!cards.TryGetValue(t, out var s)) cards[t] = s = new HashSet<string>();
                 if (asset is not null) s.Add(asset);
             };
-            g.Host = h;
 
             var n = 0;
             while (!g.IsDone && n < 2000)

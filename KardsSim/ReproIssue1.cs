@@ -57,7 +57,7 @@ public static class ReproIssue1
         void RunScene(string scene, string id, int first)
         {
             var g = new GameEngine(310284);
-            var host = g.Host = new EngineHost(g);
+            var host = g.Host;
             g.S.Current = Side.Right;
             g.S.Right.Kredits = g.S.Right.KreditSlots = 10;
             Card target = null;
@@ -121,7 +121,7 @@ public static class ReproIssue1
     private static void ScenarioA()
     {
         var g = new Engine.GameEngine(310284, null, null, false);
-        var h = new EngineHost(g);
+        var h = g.Host;
         g.Host = h;
 
         var schutzenDef = CardDb.Get("card_unit_7_schutzen");
@@ -202,8 +202,8 @@ public static class ReproIssue1
             atk.Veteran,
             $"Veteran={atk.Veteran}  attack={atk.TotalAttack} defense={atk.TotalDefense}");
 
-        Check("摧毁事件保留支援线原位置", h.GetVar("K2Node_Event_destroyedLocation").AsInt() == 5,
-            $"位置={h.GetVar("K2Node_Event_destroyedLocation")}");
+        Check("摧毁事件保留支援线原位置", h.GetVar(Val.Ref(h.Obj(atk)), "K2Node_Event_destroyedLocation").AsInt() == 5,
+            $"位置={h.GetVar(Val.Ref(h.Obj(atk)), "K2Node_Event_destroyedLocation")}");
         var hqAfter = g.S.Player(Side.Left).Hq;
         Check("敌方 HQ 掉了 3 点（OnBecomingVeteran 的效果真的跑了）",
             hqBefore - hqAfter == 3,
@@ -231,7 +231,7 @@ public static class ReproIssue1
     private static void ScenarioB()
     {
         var g = new Engine.GameEngine(310285, null, null, false);
-        var h = new EngineHost(g);
+        var h = g.Host;
         g.Host = h;
 
         var schutzenDef = CardDb.Get("card_unit_7_schutzen");
@@ -260,7 +260,7 @@ public static class ReproIssue1
     private static void ScenarioMutualKill()
     {
         var g = new GameEngine(310286);
-        var h = g.Host = new EngineHost(g);
+        var h = g.Host;
         g.S.Left.Kredits = 12;
         var target = g.S.NewCard(CardDb.Get("card_unit_m16_halftrack"), Side.Right);
         target.Attack = 8;
@@ -272,8 +272,8 @@ public static class ReproIssue1
         Check("闪击步兵同回合攻击敌方前线，双方同归于尽", g.Apply(attack) && unit.Destroyed && target.Destroyed,
             $"攻击方={unit.TotalDefense} 防守方={target.TotalDefense}");
         Check("同归于尽不升老兵，不对敌方 HQ 造成伤害", !unit.Veteran && g.S.Right.Hq == Rules.HqDefense, $"HQ={g.S.Right.Hq}");
-        Check("摧毁时收到前线位置和同时阵亡标志", h.GetVar("K2Node_Event_destroyedLocation").AsInt() == 7
-            && h.GetVar("K2Node_Event_selfIsAlsoGettingDestroyed").AsBool(), "缺少对应载荷");
+        Check("摧毁时收到前线位置和同时阵亡标志", h.GetVar(Val.Ref(h.Obj(unit)), "K2Node_Event_destroyedLocation").AsInt() == 7
+            && h.GetVar(Val.Ref(h.Obj(unit)), "K2Node_Event_selfIsAlsoGettingDestroyed").AsBool(), "缺少对应载荷");
     }
 
     private static void Check(string what, bool ok, string detail)

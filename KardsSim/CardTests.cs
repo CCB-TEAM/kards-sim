@@ -14,7 +14,7 @@ namespace KardsSim;
 /// 所以每个机制都要有一个能失败的断言。
 /// </para>
 /// </summary>
-public static class CardTests
+public static partial class CardTests
 {
     private static int _pass, _fail;
 
@@ -49,6 +49,8 @@ public static class CardTests
         DeckCodeTableIsCaseSensitive();
         DeckCodeHandlesLegacyAndGarbage();
         DeckPresetsAndLists();
+        ExpansionRegression();
+        ForecastRegression();
 
         Console.WriteLine();
         Console.WriteLine($"通过 {_pass} / 失败 {_fail}");
@@ -80,18 +82,23 @@ public static class CardTests
         var foeOrder = foeHand.Select(c => c.InstanceId).ToList();
 
         // 清掉可能已有的标记
-        foreach (var c in myHand.Concat(foeHand)) h.Obj(c).Set("seenByCipher", Val.False);
+        foreach (var c in myHand.Concat(foeHand)) c.CardSeen = false;
 
-        // 直接走宿主原语，等价于 CardPlayedFromHand 里的调用
-        h.Call("SetCardsSeenByCipher", new Val[]
-        {
-            Val.Ref(h.Obj(played)), Val.Of(played.Cipher), Val.Of(played.InstanceId),
-        });
+        void Reveal() => h.CardEvent("SetCardsSeenByCipher", Val.Of(played.Cipher),
+            Val.Of(played.InstanceId), Val.Of((int)played.Owner), Val.Nothing);
+        Reveal();
 
-        var foeSeen = foeHand.Count(c => h.Obj(c).Get("seenByCipher").AsBool());
-        var mySeen = myHand.Count(c => h.Obj(c).Get("seenByCipher").AsBool());
+        var foeSeen = foeHand.Count(c => c.CardSeen);
+        var mySeen = myHand.Count(c => c.CardSeen);
 
         Check("Intel 翻牌张数 = cipher", foeSeen == Math.Min(3, foeHand.Count), $"期望 {Math.Min(3, foeHand.Count)}, 实得 {foeSeen}");
+        Reveal();
+        Check("再次获取情报只选择未展示的手牌",
+            foeHand.Count(c => c.CardSeen) == Math.Min(6, foeHand.Count), "");
+        h.CardEvent("AddIntelToCard", Val.Of(played.InstanceId), Val.Of(played.InstanceId), Val.Of(8), Val.Nothing);
+        bool capped = played.Cipher == 9;
+        h.CardEvent("AddIntelToCard", Val.Of(played.InstanceId), Val.Of(played.InstanceId), Val.Of(-12), Val.Nothing);
+        Check("情报值按蓝图限制在 0 至 9 之间", capped && played.Cipher == 0, "");
         Check("Intel 不翻自己的牌", mySeen == 0, $"自己的手牌被翻了 {mySeen} 张");
         Check("Intel 不改对手手牌顺序",
             foeHand.Select(c => c.InstanceId).SequenceEqual(foeOrder),
@@ -135,7 +142,7 @@ public static class CardTests
 
         try
         {
-            h.Call("SetCardsSeenByCipher", new Val[] { Val.Nothing, Val.Of(2), Val.Of(board.InstanceId) });
+            h.CardEvent("SetCardsSeenByCipher", Val.Of(2), Val.Of(board.InstanceId), Val.Of((int)board.Owner), Val.Nothing);
             Check($"{responder}.OnIntelTriggered 能跑完不抛异常", true, null);
         }
         catch (Exception ex)
@@ -163,7 +170,7 @@ public static class CardTests
     {
         // sign 1：形参表必须有 OnOtherCardDestroyed，且参数名与 UE 侧一致
         var p = Generated.FnIndex.ParamsOf("OnOtherCardDestroyed");
-        Check("OnOtherCardDestroyed 有形参表", p.Length == 6, $"实得 {p.Length} 个: [{string.Join(",", p)}]");
+        Check("OnOtherCardDestroyed 有形参表", p.Length == 7 && p[6] == "destroyedInFight", $"实得 {p.Length} 个: [{string.Join(",", p)}]");
         Check("OnOtherCardDestroyed 第 4 参是 destroyedLocation",
             p.Length > 3 && p[3] == "destroyedLocation", $"实得 '{string.Join(",", p)}'");
         Check("OnOtherCardDestroyed 第 6 参是 destroyedInCombat",
@@ -174,17 +181,19 @@ public static class CardTests
         var relative = Path.Combine("Generated", "Germany", "BrothersInArms",
             "units", "card_unit_7_schutzen.g.cs");
         var f = DataFiles.Find(relative) ?? relative;
-        if (!File.Exists(f))
+        using var fixture = typeof(CardTests).Assembly.GetManifestResourceStream("TestFixture.7_schutzen.cs");
+        if (!File.Exists(f) && fixture == null)
         {
             Check("能找到 card_unit_7_schutzen 的生成代码", false, $"路径不存在: {f}");
             return;
         }
-        var src = File.ReadAllText(f);
+        using var reader = fixture != null ? new StreamReader(fixture) : File.OpenText(f);
+        var src = reader.ReadToEnd();
         var badReads = System.Text.RegularExpressions.Regex.Matches(
             src, @"GetLocal\(L, ""K2Node_Event_").Count;
         Check("持久帧读取不走 GetLocal", badReads == 0, $"仍有 {badReads} 处读不到值");
         Check("持久帧读取走 GetVar",
-            System.Text.RegularExpressions.Regex.IsMatch(src, @"H\.GetVar\(""K2Node_Event_destroyedInCombat""\)"),
+            System.Text.RegularExpressions.Regex.IsMatch(src, @"H\.GetVar\(self, ""K2Node_Event_destroyedInCombat""\)"),
             "没看到 destroyedInCombat 的 GetVar 读取");
     }
 
@@ -207,10 +216,10 @@ public static class CardTests
         Check("老兵版本指向 _vet 卡", def.VeteranUpgradeId == "card_unit_7_schutzen_vet",
             $"实得 '{def.VeteranUpgradeId}'");
 
-        // sign：全卡池应当有 41 张可升级（与 <id>_vet 命名推断一致）。
+        // sign：全卡池应当有 44 张可升级（与 <id>_vet 命名推断一致）。
         // 数字变了说明 spawnCardName 的解析规则被我改坏了。
         var n = CardDb.All.Count(d => d.HasVeteranUpgrade);
-        Check("全卡池老兵可升级数 = 41", n == 41, $"实得 {n}");
+        Check("全卡池老兵可升级数 = 44", n == 44, $"实得 {n}");
 
         // sign：老兵卡自己不该再有升级（不会递归）
         var vet = CardDb.Get("card_unit_7_schutzen_vet");
@@ -252,7 +261,6 @@ public static class CardTests
         foreach (var id in new[] { "card_unit_m20_scout_car", "card_unit_sd_kfz_10_38", "card_unit_m16_halftrack" })
         {
             var g = new GameEngine(310284);
-            g.Host = new EngineHost(g);
             g.S.Left.Kredits = 12;
             var u = PlaceInHand(g, Side.Left, CardDb.Get(id));
             var play = g.LegalActions().FirstOrDefault(a => a.SourceId == u.InstanceId);
@@ -279,7 +287,7 @@ public static class CardTests
         static string Sequence(int seed)
         {
             var g = new GameEngine(seed);
-            var h = g.Host = new EngineHost(g);
+            var h = g.Host;
             var list = new KArr(Enumerable.Range(0, 16).Select(i => Val.Of(i)).ToArray());
             h.Call("Array_ShuffleFromStream", new[] { Val.Ref("KismetArrayLibrary"), Val.Ref(list), Val.Nothing });
             return string.Join(",", list.Items.Select(v => v.AsInt()));
@@ -292,7 +300,6 @@ public static class CardTests
     private static void PlayerViewHidesPrivateCards()
     {
         var g = new GameEngine(77);
-        g.Host = new EngineHost(g);
         var enemy = g.S.NewCard(CardDb.Get("card_unit_m16_halftrack"), Side.Right);
         enemy.Loc = Loc.Board;
         enemy.Covert = true;
@@ -514,10 +521,13 @@ public static class CardTests
         // 模拟「已经攻击过」之后还能不能移动
         tank.AttackedThisTurn = true;
         inf.AttackedThisTurn = true;
-        var tankCanMove = g.CanMoveToSupport(tank);
-        var infCanMove = g.CanMoveToSupport(inf);
-        Check("攻击过的坦克仍可移动", tankCanMove, "被二选一规则挡住了");
-        Check("攻击过的步兵不可移动", !infCanMove, "二选一规则没生效");
+        Check("坦克和步兵均不可主动撤回", !g.CanMoveToSupport(tank) && !g.CanMoveToSupport(inf) &&
+            !g.LegalActions().Any(m => m.Type == ActionType.MoveToSupport), "出现主动撤退");
+        var advanceTank = PutSupport(tankDef, Side.Left);
+        var advanceInf = PutSupport(infDef, Side.Left);
+        advanceTank.AttackedThisTurn = advanceInf.AttackedThisTurn = true;
+        Check("攻击过的坦克仍可进军", g.CanMoveToFrontline(advanceTank), "被二选一规则挡住了");
+        Check("攻击过的步兵不可进军", !g.CanMoveToFrontline(advanceInf), "二选一规则没生效");
 
         // 反向：已经移动过之后还能不能攻击
         tank.AttackedThisTurn = false; tank.MovedThisTurn = true;
@@ -604,13 +614,7 @@ public static class CardTests
     /// </summary>
     private static void TwoPhaseChoiceIsAnActionDimension()
     {
-        // 优先用「一次列多个候选」的卡（Develop 三选一，一定会走 Notify 分支）；
-        // 否则退回任意「自己实现 OnHandTargetSelected 且会发起选牌」的卡。
-        var def = CardDb.Get("card_event_bpf")
-                  ?? CardDb.All.FirstOrDefault(d =>
-                      Generated.FnIndex.Find(d.Id, "OnHandTargetSelected") is not null
-                      && Generated.FnIndex.Find(d.Id, "OnPlayedFromHand") is not null);
-        if (def is null) { Check("找得到会发起选牌的卡", false, "没有"); return; }
+        var def = CardDb.Get("card_event_bpf");
 
         var g = new Engine.GameEngine(101, null, null, true);
         var h = new Bridge.EngineHost(g);
@@ -623,32 +627,26 @@ public static class CardTests
         var ok = g.Apply(new GameAction { Type = ActionType.PlayCard, HandIndex = hi, SourceId = c.InstanceId, TargetId = -1 });
         Check($"{def.Id} 能打出", ok, "Apply 返回 false");
 
-        if (g.Pending is null)
-        {
-            var tail = string.Join(" | ", g.S.Log.Text.Split('\n').Where(l => l.Trim().Length > 0).TakeLast(6));
-            Check($"{def.Id} 发起了待决选择（该卡候选唯一，跳过）", true, "");
-            Console.WriteLine($"        [诊断] 手牌={g.S.Left.Hand.Count} 未实现={string.Join(",", h.Unhandled.Keys)}");
-            foreach (var n in new[] { "selectCardToDraw", "GetChooseSpawnCards", "NotifySelectCardToDrawPending", "Array_Add", "OnPlayedFromHand", "ExecuteUbergraph_card_event_bpf" })
-                Console.WriteLine($"        [诊断] 分派 {n} = {(h.DispatchByClass.TryGetValue(n, out var dv) ? dv : 0)}");
-            Console.WriteLine($"        [诊断] 日志尾={tail}");
-            return;
-        }
-
-        Check($"{def.Id} 发起了待决选择", true, "");
-        Check("待决选择有候选", g.Pending.Options.Count > 0, $"{g.Pending.Options.Count} 个");
+        Check($"{def.Id} 发起三选一", g.Pending?.Kind == "Develop" &&
+            g.Pending.Options.Select(o => o.Name).ToHashSet().SetEquals(
+                ["card_event_blast", "card_event_plan", "card_event_production"]), "首轮候选不符");
+        if (g.Pending is null) return;
 
         var legal = g.LegalActions();
         Check("待决期间动作列表只剩 ChooseCard",
             legal.Count > 0 && legal.All(a => a.Type == ActionType.ChooseCard),
             string.Join(",", legal.Select(a => a.Type).Distinct()));
 
-        var pick = legal[0];
-        var resolved = g.Apply(pick);
-        Check("选择能被结算", resolved, "Apply 返回 false");
-        Check("结算后待决状态被清掉", g.Pending is null, "Pending 还在");
-        Check("回调 OnHandTargetSelected 没有报未实现",
-            !h.Unhandled.Keys.Any(k => k.Contains("OnHandTargetSelected")),
-            string.Join(",", h.Unhandled.Keys.Where(k => k.Contains("OnHandTargetSelected"))));
+        var first = g.Pending.Options[0].Name;
+        Check("英国太平洋舰队第一轮选牌入手后继续开发皇家海军卡",
+            g.Apply(legal[0]) && g.S.Left.Hand.Last().Id == first && g.Pending?.Source == c &&
+            g.Pending.Options.Count == 3 && g.Pending.Options.All(o => o.Name.StartsWith("card_event_hms_")), "");
+        if (g.Pending == null) return;
+        var second = g.Pending.Options[1].Name;
+        Check("第二轮开发结算后清空抉择，第一轮效果没有重复执行",
+            g.Apply(g.LegalActions()[1]) && g.Pending == null && g.S.Left.Hand.Count == hi + 2 &&
+            g.S.Left.Hand.TakeLast(2).Select(x => x.Id).SequenceEqual(new[] { first, second }) &&
+            h.Unhandled.Count == 0 && g.Unhandled.Count == 0, string.Join(",", h.Unhandled.Keys));
     }
 
     /// <summary>
@@ -698,7 +696,7 @@ public static class CardTests
         });
         Check($"flaming_matilda({def.Id})能打出", played, "Apply 返回 false");
         Check("matilda 落在支援线最右（左侧才有邻牌可加）",
-            matilda.Loc == Loc.Board && matilda.LocationNumber == 2,
+            matilda.Loc == Loc.Board && matilda.LocationNumber == g.S.Left.SupportPosition(2),
             $"onFrontline={matilda.OnFrontline} locationNumber={matilda.LocationNumber}");
 
         Check("左邻 1 拿到光环 +2", left0.TotalAttack == base0 + 2,
@@ -806,7 +804,10 @@ public static class CardTests
         {
             Type = ActionType.MoveToSupport, SourceId = matilda.InstanceId, TargetId = -1,
         });
-        Check("退回支援线的动作被接受", back, "Apply 返回 false");
+        Check("不接受无效果的主动撤回", !back && matilda.OnFrontline, "允许主动撤回");
+        var retreat = g.ApplyEffectDrivenLocationChange(matilda, 5);
+        if (retreat) h.InvokeOnMoveFromFrontline(matilda);
+        Check("效果撤回支援线", retreat && !matilda.OnFrontline, "撤回失败");
         Check("退回支援线后光环被撤销", left0.TotalAttack == base0 && left1.TotalAttack == base1,
             $"{left0.TotalAttack}/{left1.TotalAttack}");
         Check("移动/撤销全程没有未实现的宿主调用",
@@ -958,10 +959,13 @@ public static class CardTests
         Check("移动动作被接受",
             g2.Apply(new GameAction { Type = ActionType.MoveToFrontline, SourceId = mineB.InstanceId, TargetId = -1 }),
             "Apply 返回 false");
-        // 每回合只能移动一次、且步兵移动会消耗攻击，这里清掉标记代表「下一回合」
-        mineB.MovedThisTurn = false;
-        mineB.AttackedThisTurn = false;
-        g2.RefreshAllLocations();
+        // Advance actual turns so all operation allowances are restored by the turn handler.
+        g2.S.Left.KreditSlots = 10;
+        Check("步兵进军后等待己方下回合恢复攻击",
+            mineB.AttacksLeft == 0 && !mineB.AttackedThisTurn &&
+            g2.Apply(new GameAction { Type = ActionType.EndTurn }) &&
+            g2.Apply(new GameAction { Type = ActionType.EndTurn }) &&
+            g2.S.Current == Side.Left && mineB.AttacksLeft == 1 && !mineB.MovedThisTurn, "");
 
         Check("上了前线之后，射程 1 也够得到敌方支援线",
             g2.AttackTargetsFor(mineB).Contains(foeSupport.InstanceId),
@@ -976,10 +980,7 @@ public static class CardTests
     ///
     /// <para>
     /// <c>actions[i]</c> 与 <c>indices[i]</c> 都从 <c>Enc.Mask</c> 的同一份列表来。
-    /// 以前 <c>actions</c> 取的是 <c>LegalActions()</c> 原始列表，而 <c>Enc.Mask</c> 会丢掉
-    /// 「没有动作槽位」的动作（手牌上限 9 张，出牌区只编码 <c>handIndex &lt; 5</c>），
-    /// 两者长度不同 —— 按下标 zip 会静默错位。这条用真的 HTTP 路由跑一遍：
-    /// 手牌 6 张时原始列表比下标列表多一条，而对齐后的两者必须等长。
+    /// 通过 HTTP 路由验证第六张手牌也在编码范围内，防止原始列表和掩码错位。
     /// </para>
     /// </summary>
     private static void HttpActionListIsAligned()
@@ -995,8 +996,8 @@ public static class CardTests
         using (var doc = System.Text.Json.JsonDocument.Parse(json))
             sid = doc.RootElement.GetProperty("sessionId").GetString();
 
-        // 各结束一次回合 → 轮到 Left 第 2 回合，手牌 6 张（出牌区只编码前 5 张）
-        for (var i = 0; i < 2; i++)
+        // 先手 4 张，第 2、3 轮开头各抽 1 张，验证第 6 个槽位。
+        for (var i = 0; i < 4; i++)
         {
             var (sc, sj) = srv.Route("POST", $"/games/{sid}/step", q, "{\"action\":{\"type\":\"EndTurn\"}}");
             if (sc != 200) { Check("EndTurn 推进成功", false, $"{sc}: {sj}"); return; }
@@ -1019,7 +1020,7 @@ public static class CardTests
                 $"mask={maskLen} actionSize={Ai.Encoder.ActionSize}");
             Check("/legal: mask 非零个数 = indices 个数", maskOn == indices,
                 $"maskOn={maskOn} indices={indices}");
-            Check("/legal: 原始列表 allActions 更多（手牌第 6 张起没有动作槽位）", all > indices,
+            Check("/legal: 第 6 张手牌也有动作槽位", all == indices,
                 $"allActions={all} indices={indices}");
         }
 
@@ -1034,10 +1035,10 @@ public static class CardTests
             var all = root.GetProperty("allActions").GetArrayLength();
             var frontOwner = root.GetProperty("frontline").GetProperty("owner").GetString();
 
-            Check("观测里手牌确实是 6 张（能触发长度差）", hand == 6, $"handCount={hand}");
+            Check("观测里手牌确实是 6 张（覆盖扩展动作区）", hand == 6, $"handCount={hand}");
             Check("观测: legalActions 与 legalIndices 一一对应（等长）", legal == indices,
                 $"legalActions={legal} legalIndices={indices}");
-            Check("观测: allActions 保留了没有槽位的那些", all > indices,
+            Check("观测: 所有合法动作均有编码", all == indices,
                 $"allActions={all} legalIndices={indices}");
             Check("观测: 前线是共享的一条（owner + cards）", frontOwner is not null,
                 "没有 frontline 字段");
@@ -1182,7 +1183,7 @@ public static class CardTests
             $"frontline={g.S.Frontline.Count} support={g.S.Left.Board.Count} loc={matilda.Loc} onFront={matilda.OnFrontline}");
         Check("前线清空后归属回到无主", g.S.FrontlineOwner == Side.None, g.S.FrontlineOwner.ToString());
         Check("支援线里的顺序与前线一致（位置号重排过）",
-            matilda.LocationNumber == 2 && g.S.Left.Board[2] == matilda,
+            matilda.LocationNumber == g.S.Left.SupportPosition(2) && g.S.Left.Board[2] == matilda,
             $"locNum={matilda.LocationNumber}");
 
         // 光环**跟着换行**：事件体的语义是「先全撤自己发的加成，再按新位置的左右邻重加」。
@@ -1194,7 +1195,7 @@ public static class CardTests
 
         // ── 支援线满时那一支：撤退改为「回手牌」 ────────────────────────────
         // 先把支援线填满（再退就没位置了），前线放回两张，光环重新挂给左边那张。
-        while (g.S.Left.Board.Count < Rules.MaxCardsPerRow)
+        while (g.S.Left.Board.Count < Rules.MaxSupportUnits)
         {
             var filler = g.S.NewCard(sample, Side.Left);
             filler.Loc = Loc.Board;
@@ -1211,7 +1212,7 @@ public static class CardTests
             Val.Of(b1.InstanceId), Val.Of(2), Val.Of(0), Val.False, Val.Out(_ => { }),
         });
         Check("前置：支援线已满、前线两张且光环挂在左边那张",
-            g.S.Left.Board.Count == Rules.MaxCardsPerRow && b0.TotalAttack == b0Base + 2,
+            g.S.Left.Board.Count == Rules.MaxSupportUnits && b0.TotalAttack == b0Base + 2,
             $"support={g.S.Left.Board.Count} atk={b0.TotalAttack}");
 
         var order2 = PlaceInHand(g, Side.Left, orderDef);
@@ -1226,12 +1227,9 @@ public static class CardTests
         Check("  两张都进了手牌、前线空了",
             g.S.Left.Hand.Contains(b0) && g.S.Left.Hand.Contains(b1) && g.S.Frontline.Count == 0,
             $"inHand={g.S.Left.Hand.Contains(b0)}/{g.S.Left.Hand.Contains(b1)} frontline={g.S.Frontline.Count}");
-        // 已知怪相（与客户端同源，不当作正确行为）：一批牌是一张一张搬的 ——
-        // 先搬走的 b0 已经不在场上，等后搬的 matilda 用「我左边有谁」去找自己加过 buff 的牌时
-        // 已经找不到它，于是 +2 留在了一张已经在手牌里的牌上。
-        // 要彻底修得让「撤掉某个来源的加成」按来源查全场（而不是按左右邻），那是另一件事。
-        Check("已知怪相：一批一起撤时，先搬走那张不会被后搬的光环卡撤掉",
-            b0.TotalAttack == b0Base + 2, $"{b0.TotalAttack}（已知会带 +2 回手牌）");
+        Check("批量撤退回手牌后移除光环来源，不保留失效的 +2 攻击",
+            b0.TotalAttack == b0Base && !b0.AttackBuffBySource.ContainsKey(b1.InstanceId),
+            $"{b0.TotalAttack}，初始 {b0Base}");
         Check("撤退效果没有留下未实现的宿主调用", h.Unhandled.Count == 0,
             string.Join(",", h.Unhandled.Keys.Take(5)));
     }
@@ -1381,10 +1379,10 @@ public static class CardTests
               && !agg.Counts.ContainsKey("card_unit_lancaster_bal"),
               string.Join(",", agg.Counts.Keys));
 
-        // 缺牌是「卡牌导出不全」，必须报出来：德芬车少 2 种、只剩 35 张
+        // 此预设原来有两种牌只在码表中存在。
         var cars = DeckCode.Parse(DeckPresets.Find("ger-fin-cars").Code);
-        Check("缺牌：如实报告（德芬车 35/39、缺 2 种）",
-              cars.Total == 35 && cars.MissingCards.Count == 2 && !cars.Complete,
+        Check("德芬车：补齐缺牌后可完整导入",
+              cars.Total == 39 && cars.MissingCards.Count == 0 && cars.Complete,
               $"{cars.Total} missing={string.Join(",", cars.MissingCards)}");
 
         var bad = new List<string>();

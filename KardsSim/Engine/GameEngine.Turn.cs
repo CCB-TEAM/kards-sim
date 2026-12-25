@@ -11,41 +11,64 @@ public sealed partial class GameEngine
     private void BeginTurn()
     {
         var p = S.Player(S.Current);
-        p.KreditSlots = Math.Min(Rules.MaxKredits, p.KreditSlots + 1);
+        if (p.KreditSlots < Rules.MaxKredits && (Host?.TurnAllowed("CanSideGainKreditSlots", p.Side) ?? true))
+            p.KreditSlots++;
+        S.Left.StartHq = S.Left.Hq;
+        S.Right.StartHq = S.Right.Hq;
+        Host?.SnapshotTurn(p.Side);
+        foreach (var u in S.AllOnBoard()) u.UsedOnce = u.DefendedThisTurn = false;
         p.Kredits = p.KreditSlots;
         p.KreditsSpentThisTurn = 0;
 
         foreach (var u in S.UnitsOnBoard(S.Current))
         {
-            u.AttackedThisTurn = false;
+            u.ResetOperationsForTurn();
             u.SummonedThisTurn = false;
-            u.MovedThisTurn = false;
         }
 
         S.Log.Line($"--- turn {S.Turn} ({S.Current}) kredits={p.Kredits}/{p.KreditSlots} ---");
 
-        FireTurnStartTriggers();
-        DrawTo(p, 1, startOfTurn: true);
+        // BP_Logic.StartTurnBySide 0x03E9..0x0532. 动员选项排队时常规抽牌已完成。
+        if (Host != null) Host.CardEvent("ExecuteBeforeStartOfTurnEvents");
+        else Fire(Trigger.OnBeforeStartOfTurn);
+        if (S.Done) return;
+        if (Host?.TurnAllowed("CanSideDrawCards", p.Side) ?? (S.ClientTurn != 1))
+            DrawTo(p, 1, startOfTurn: true);
+        if (S.Done) return;
+        if (Host != null)
+        {
+            if (S.UnitsOnBoard(p.Side).Any(c => !c.Suppressed && c.Has(Kw.Mobilize)))
+                Host.LogicEvent("GiveMobilizeBonus");
+            if (!S.Done) Host.CardEvent("ExecuteStartOfTurnEvents", Kismet.Val.Of(S.ClientTurn));
+            Host.AdvanceRestrictions();
+        }
+        else Fire(Trigger.OnStartofTurn, null, e => e.SetInt("turnnumber", S.ClientTurn));
     }
 
     /// <summary>结束当前方回合并交给对手；连续两方都结束则回合数 +1。</summary>
     private void EndTurn()
     {
         var p = S.Player(S.Current);
-        FireTurnEndTriggers();
+        if (Host != null) Host.CardEvent("ExecuteEndOfTurnEvents");
+        else Fire(Trigger.OnEndOfTurn, null, e => e.SetInt("turnnumber", S.ClientTurn));
+        if (S.Done) return;
+        Host?.DecrementPins();
+        EndEffects(p);
+        Host?.ClearTurn();
+        p.PlayedSunny = p.OrdersBlocked = false;
+        p.PlayedWeather = null;
+        p.LossesSinceEnd = 0;
+        foreach (var u in S.AllCards())
+        {
+            u.FreeOperation = false;
+            u.WeatherAttack = u.WeatherDiscount = 0;
+        }
         // 回合结束清除临时状态
         foreach (var u in S.UnitsOnBoard(S.Current))
         {
-            u.Pinned = false;
-            u.Suppressed = false;
+            if (u.PinnedTurns == 0) u.Pinned = false;
         }
-        // 「本回合 +N 攻击」要在这里过期。
-        //
-        // 客户端把这类加成记在 GameStateRef.BuffsToRemoveEndOfTurn（buffType=0 = 攻击），
-        // 回合结束时 ExecuteEndOfTurnQueue 走完队列后调 RemoveBuffsEndOfTurn：
-        // 对每个登记过的来源取 getCardsBuffedByThisCard(来源) 再逐张撤销。
-        // 那条链在无头模拟里跑不到（ExecuteEndOfTurnEvents 没有任何调用者），
-        // 所以引擎自己在这一步做同样的事 —— 见 ExpireTempBuffs()。
+        // 还要清理来自本地原语和已离场来源的临时攻击加成。
         ExpireTempBuffs();
 
         if (S.Current == Side.Right) S.Turn++;
@@ -54,60 +77,25 @@ public sealed partial class GameEngine
         BeginTurn();
     }
 
-    /// <summary>
-    /// 本回合登记过的「临时加成」来源（<c>AddAttackUntilEndOfTurn</c> 会登记）。
-    ///
-    /// <para>
-    /// 客户端登记的是 <c>(buffType, instigatorID)</c> 对，只有 buffType 0（攻击）存在
-    /// 对应的 API。这里只留 instanceId —— 「谁加的」就够撤销了，
-    /// 撤销走 <see cref="Card.AttackBuffBySource"/> 那本账（按来源精确扣）。
-    /// </para>
-    /// </summary>
-    private readonly HashSet<int> _tempAttackBuffSources = new();
-
-    /// <summary>
-    /// 登记一个「本回合有效」的攻击加成来源（宿主原语 AddBuffsToRemoveEndOfTurn 调它）。
-    /// </summary>
-    public void RegisterTempAttackBuff(int instigatorId)
-    {
-        if (instigatorId > 0) _tempAttackBuffSources.Add(instigatorId);
-    }
-
-    /// <summary>
-    /// 撤销所有登记过的临时攻击加成，并清空登记表。
-    ///
-    /// <para>
-    /// 两个方向都要顾到：<b>加过的牌</b>要扣掉那一份（可能已经退回手牌 / 进弃牌堆，
-    /// 所以扫全场而不只是场上），以及<b>登记表本身</b>要清空 —— 不清的话下一回合结束时
-    /// 会再撤一次（幂等，但如果那个来源后来又给了永久加成，就会被误撤）。
-    /// </para>
-    /// </summary>
-    public void ExpireTempBuffs()
-    {
-        if (_tempAttackBuffSources.Count == 0) return;
-        foreach (var c in S.AllCards())
-        {
-            var hit = false;
-            foreach (var src in _tempAttackBuffSources)
-                if (c.AttackBuffBySource.ContainsKey(src)) { c.AttackBuffBySource.Remove(src); hit = true; }
-            if (!hit) continue;
-            var total = c.BuffAttackFromNoSource;
-            foreach (var v in c.AttackBuffBySource.Values) total += v;
-            c.BuffAttack = total;
-            // 镜像字段也要跟上：客户端规则库读的是 attackBuff。
-            if (Host is not null) Host.WriteMirrorAttackBuff(c);
-        }
-        _tempAttackBuffSources.Clear();
-    }
-
+    public void ExpireTempBuffs() => Host?.CardEvent("RemoveBuffsEndOfTurn");
     /// <summary>
     /// 抽 n 张牌。牌库空时改为疲劳伤害（每次递增）。
     /// 手牌上限 9：超出则爆牌进弃牌堆（burn）。
     /// </summary>
-    public void DrawTo(PlayerState p, int n, bool startOfTurn = false)
+    public void DrawTo(PlayerState p, int n, bool startOfTurn = false, List<int> drawnIds = null, bool opening = false)
     {
         for (var i = 0; i < n; i++)
         {
+            if (!opening && Host != null)
+            {
+                int id = 0;
+                Host.CardEvent("DrawTopCardFromDeck", Kismet.Val.Of((int)p.Side), Kismet.Val.Of(0),
+                    Kismet.Val.False, Kismet.Val.False, Kismet.Val.Of(startOfTurn), Kismet.Val.Of(0),
+                    Kismet.Val.False, Kismet.Val.Out(v => id = (int)v.AsInt()));
+                if (id > 0) drawnIds?.Add(id);
+                if (S.Done) return;
+                continue;
+            }
             if (p.Deck.Count == 0)
             {
                 p.Fatigue++;
@@ -130,8 +118,9 @@ public sealed partial class GameEngine
                 continue;
             }
             p.Hand.Add(c);
+            drawnIds?.Add(c.InstanceId);
             S.Log.Line($"  {p.Side} draws {c.Id}");
-            FireDrawnTriggers(c, startOfTurn);
+            if (!opening) FireDrawnTriggers(c, startOfTurn);
             if (S.Done) return;
         }
     }
@@ -153,8 +142,9 @@ public sealed partial class GameEngine
         }
     }
 
-    private void Finish(Side winner)
+    internal void Finish(Side winner)
     {
+        if (S.Done) return;
         S.Done = true;
         S.Winner = winner;
         S.Log.Line($"=== {winner} wins (turn {S.Turn}) ===");
@@ -164,7 +154,7 @@ public sealed partial class GameEngine
     /// 对一张场上牌造成伤害。伤害 >= TotalDefense 即摧毁。
     /// 已与客户端 CalculateDamageDealt 的语义对齐。
     /// </summary>
-    public void DamageCard(Card c, int amount, bool lethal = false, Card killer = null, bool inCombat = false, bool counter = false, bool redirected = false)
+    public void DamageCard(Card c, int amount, bool lethal = false, Card killer = null, bool inCombat = false, bool counter = false, bool redirected = false, bool inFight = false)
     {
         if (c == null || c.Destroyed || amount <= 0 && !lethal) return;
         FireDamageModifyTriggers(killer, c, amount, inCombat, counter, redirected);      // 结算前让卡牌改伤害
@@ -172,11 +162,11 @@ public sealed partial class GameEngine
         S.Log.Line($"    {c.Id} takes {amount} -> {c.Defense}");
         FireDamageTakenTriggers(killer, c, amount, inCombat, counter, redirected);
         var dies = lethal && amount > 0 || c.TotalDefense <= 0;
-        if (dies) DestroyCard(c, killer, inCombat);
+        if (dies) DestroyCard(c, killer, inCombat, inFight: inFight);
     }
 
     /// <summary>摧毁一张牌：进弃牌堆，清空其占位并触发相关事件。</summary>
-    public void DestroyCard(Card c, Card killer = null, bool inCombat = false, Card alsoDying = null)
+    public void DestroyCard(Card c, Card killer = null, bool inCombat = false, Card alsoDying = null, bool inFight = false)
     {
         if (c == null || c.Destroyed) return;
 
@@ -197,7 +187,7 @@ public sealed partial class GameEngine
             removed = S.Frontline.Remove(c);
             if (S.Frontline.Count == 0) S.FrontlineOwner = Side.None;
         }
-        else removed = p.Board.Remove(c);
+        else removed = p.RemoveSupport(c);
 
         if (removed)
         {
@@ -208,7 +198,8 @@ public sealed partial class GameEngine
         }
         if (S.Frontline.Count == 0) S.FrontlineOwner = Side.None;
         if (oldOwner != S.FrontlineOwner) FireFrontlineChanged(c, oldOwner);
-        FireDestroyTriggers(c, killer, inCombat, location, alsoDying);   // OtherCardDestroyed + DestructionEffect + LeaveBoard(before/after)
+        FireDestroyTriggers(c, killer, inCombat, location, alsoDying, inFight);
+        if (removed && c.IsUnit) p.LossesSinceEnd++;
         AfterBoardChange();       // 有人离场 → 掩护范围变了
     }
 }

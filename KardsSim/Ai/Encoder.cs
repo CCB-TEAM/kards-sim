@@ -55,31 +55,27 @@ public static class Encoder
     /// <summary>EndTurn 的下标。</summary>
     public const int EndTurnIndex = PlayBlock + UnitBlock;
 
-    /// <summary>「待决选择」的候选槽位数（客户端目前最多一次列 3 张，8 足够）。</summary>
-    public const int ChoiceSlots = 8;
-
-    /// <summary>抉择区起始下标。</summary>
+    // 保留旧的 0..298。追加第九个候选、手牌第 6..9 张、指向敌方 HQ、双目标。
+    public const int ChoiceSlots = Rules.MaxCardsOnHand;
     public const int ChoiceBlock = EndTurnIndex + 1;
-
-    /// <summary>
-    /// 动作空间：
-    ///   出牌区（5 手牌 × 16 目标 × 2 三选一分支）+ 单位区（10 × 13）+ EndTurn + 抉择区（8）。
-    ///
-    /// <para>
-    /// 出牌从「一张牌一个下标」扩成「一张牌 × 一个目标 × 一个三选一分支」，
-    /// 这样「打谁」和「选哪支」都是模型能学的维度 —— 以前 TargetId 恒为 -1、
-    /// WhichChooseOne 恒为 0，需要目标或需要选择的牌等于没有决策权。
-    /// 抉择区对应二段式选择（Develop / 选手牌）：效果跑到一半要求选牌时，
-    /// 动作列表里只剩这一区（见 <see cref="Engine.PendingChoice"/>）。
-    /// </para>
-    /// </summary>
-    public const int ActionSize = ChoiceBlock + ChoiceSlots;
+    public const int ExtraHands = ChoiceBlock + ChoiceSlots;
+    public const int HqPlays = ExtraHands + (Rules.MaxCardsOnHand - PerRow) * PlaySlotsPerCard;
+    public const int PairPlays = HqPlays + Rules.MaxCardsOnHand;
+    private const int BoardSlots = PlayTargetSlots - 1;
+    private const int FriendlyHq = PairPlays + Rules.MaxCardsOnHand * BoardSlots * BoardSlots * ChooseSlots;
+    // Preserve every base index, including EndTurn=290. Append masks for the
+    // opening hand and distinct physical placements (the HQ occupies one slot).
+    private const int BaseSize = FriendlyHq + Rules.MaxCardsOnHand * (2 * ChooseSlots - 1);
+    public const int MulliganBase = BaseSize;
+    private const int MoreChoices = MulliganBase + (1 << (Rules.StartingHand + 1));
+    private const int PlacementBase = MoreChoices + 128;
+    public const int ActionSize = PlacementBase + Rules.MaxSupportUnits * BaseSize;
 
     public static float[] Encode(GameEngine g) => Encode(g, g.S.Current, playerView: false);
 
     // 只让策略使用公开信息。对潜伏单位保留占位，移除身份、属性和汇总中的数值。
     public static bool Concealed(Card card, Side viewer) =>
-        card.Owner != viewer && (card.Covert || card.Has(Kw.Covert));
+        card.Owner != viewer && card.Covert;
 
     public static float[] EncodeForPlayer(GameEngine g, Side viewer) => Encode(g, viewer, playerView: true);
 
@@ -117,8 +113,8 @@ public static class Encoder
         v[i++] = mp.Fatigue / 10f;
         v[i++] = fp.Fatigue / 10f;
         // 手牌平均费用（粗略的手牌质量信号）
-        v[i++] = mp.Hand.Count > 0 ? (float)(mp.Hand.Average(c => c.KreditCost) / (double)Rules.MaxKredits) : 0f;
-        v[i++] = !playerView && fp.Hand.Count > 0 ? (float)(fp.Hand.Average(c => c.KreditCost) / (double)Rules.MaxKredits) : 0f;
+        v[i++] = mp.Hand.Count > 0 ? (float)(mp.Hand.Average(g.PlayCost) / (double)Rules.MaxKredits) : 0f;
+        v[i++] = !playerView && fp.Hand.Count > 0 ? (float)(fp.Hand.Average(g.PlayCost) / (double)Rules.MaxKredits) : 0f;
         v[i++] = g.S.UnitsOnBoard(me).Sum(c => c.TotalAttack) / 30f;
         v[i++] = g.S.UnitsOnBoard(foe).Sum(c => playerView && Concealed(c, me) ? 0 : c.TotalAttack) / 30f;
         v[i++] = g.S.UnitsOnBoard(me).Sum(c => c.TotalDefense) / 60f;
@@ -161,13 +157,13 @@ public static class Encoder
     public static (float[] mask, List<GameAction> actions) Mask(GameEngine g)
     {
         var mask = new float[ActionSize];
-        var acts = new List<GameAction>(ActionSize);
+        var acts = new List<GameAction>();
         var legal = g.LegalActions();
         foreach (var a in legal)
         {
             var idx = Index(g, a);
-            if (idx < 0 || idx >= ActionSize) continue;
-            if (mask[idx] > 0) continue;
+            if ((uint)idx >= ActionSize || mask[idx] > 0)
+                throw new InvalidDataException($"Invalid or duplicate action index {idx}: {a}, placement={a.Placement}");
             mask[idx] = 1f;
             acts.Add(a);
         }
@@ -181,9 +177,22 @@ public static class Encoder
     ///   160..289  ：己方 10 个位置（前线 5 + 支援 5），每个 13 个动作
     ///               （11 个攻击目标：0..9 是敌方单位槽，10 是 HQ；11 前移；12 后退）
     ///   290       ：EndTurn
-    ///   291..298  ：待决选择的候选（HandIndex 即候选序号）
+    ///   291..299  ：待决选择的候选。后续各段见 ExtraHands / HqPlays / PairPlays。
     /// </summary>
     public static int Index(GameEngine g, GameAction a)
+    {
+        if (a.Type == ActionType.Mulligan)
+            return a.ChoiceIndex is >= 0 and < (1 << (Rules.StartingHand + 1)) ? MulliganBase + a.ChoiceIndex : -1;
+        if (a.Type == ActionType.ChooseCard && a.HandIndex >= ChoiceSlots)
+            return a.HandIndex < ChoiceSlots + 128 ? MoreChoices + a.HandIndex - ChoiceSlots : -1;
+        var index = BaseIndex(g, a);
+        if (a.Placement == -1 || index < 0) return index;
+        if (a.Placement < 0 || a.Placement >= Rules.MaxSupportUnits ||
+            a.Type is not (ActionType.PlayCard or ActionType.MoveToFrontline)) return -1;
+        return PlacementBase + a.Placement * BaseSize + index;
+    }
+
+    private static int BaseIndex(GameEngine g, GameAction a)
     {
         if (a.Type == ActionType.EndTurn) return EndTurnIndex;
 
@@ -192,12 +201,25 @@ public static class Encoder
 
         if (a.Type == ActionType.PlayCard)
         {
-            if (a.HandIndex is < 0 or >= PerRow) return -1;
+            if (a.HandIndex is < 0 or >= Rules.MaxCardsOnHand) return -1;
+            if (a.TargetId == 0 && a.ChoiceIndex <= 0) return HqPlays + a.HandIndex;
+            if (a.TargetId is 0 or -2)
+                return FriendlyHq + a.HandIndex * (2 * ChooseSlots - 1) +
+                    (a.TargetId == -2 ? Math.Max(0, a.ChoiceIndex) : ChooseSlots + a.ChoiceIndex - 1);
             var ps = PlaySlot(g, a.TargetId);
             if (ps < 0) return -1;
             var ch = a.ChoiceIndex < 0 ? 0 : a.ChoiceIndex;
             if (ch >= ChooseSlots) return -1;
-            return a.HandIndex * PlaySlotsPerCard + ps * ChooseSlots + ch;
+            if (a.SecondTargetId > 0)
+            {
+                var second = PlaySlot(g, a.SecondTargetId);
+                if (ps <= 0 || second <= 0 || ps == second) return -1;
+                int pair = (a.HandIndex * BoardSlots + ps - 1) * BoardSlots + second - 1;
+                return PairPlays + pair * ChooseSlots + ch;
+            }
+            int start = a.HandIndex < PerRow ? a.HandIndex * PlaySlotsPerCard
+                : ExtraHands + (a.HandIndex - PerRow) * PlaySlotsPerCard;
+            return start + ps * ChooseSlots + ch;
         }
 
         var slot = SlotOf(g, a.SourceId);

@@ -26,20 +26,11 @@ public static class SmokeAll
         var limit = int.Parse(args.FirstOrDefault(a => a.StartsWith("--limit="))?[8..] ?? "0");
         var verbose = args.Contains("--verbose");
 
-        var host = new EngineHost(new Engine.GameEngine(12345, null, null, false))
-        {
-            Verbose = false,
-            Logger = _ => { },
-        };
-        var engine = host.Engine;
-
-        // 场上放两个对立的单位，好让「对某个目标生效」的效果有作用对象
-        var left = MakeUnit(engine, Side.Left, "card_unit_panzer_iii_e");
-        var right = MakeUnit(engine, Side.Right, "card_unit_t_34_cam1");
-        engine.S.Player(Side.Left).Board.Add(left);
-        engine.S.Player(Side.Right).Board.Add(right);
-        left.Loc = Loc.Board;
-        right.Loc = Loc.Board;
+        var standard = args.Contains("--standard");
+        var expansion = args.Contains("--cta");
+        long calls = 0;
+        var tables = new HashSet<string>();
+        var affected = new HashSet<string>();
 
         var cards = Generated.FnIndex.Assets.Keys
             .Where(k => k.StartsWith("card_", StringComparison.Ordinal))
@@ -55,7 +46,16 @@ public static class SmokeAll
         {
             var def = CardDb.Get(asset) ?? CardDb.All.FirstOrDefault(c => c.Id == asset);
             if (def is null) continue;
+            if (standard && !def.StandardPool || expansion && (def.CardSet != "CallToArms" || def.IsLocation)) continue;
             ran++;
+            // Each asset starts in a clean game. An earlier fixture cannot silence
+            // the remaining triggers by reaching a terminal state or filling a row.
+            var engine = new Engine.GameEngine(12345);
+            var host = engine.Host;
+            var left = MakeUnit(engine, Side.Left, "card_unit_panzer_iii_e");
+            var right = MakeUnit(engine, Side.Right, "card_unit_t_34_cam1");
+            engine.S.Left.Board.Add(left);
+            engine.S.Right.Board.Add(right);
 
             var self = engine.S.NewCard(def, Side.Left);
             self.Loc = Loc.Board;
@@ -78,18 +78,20 @@ public static class SmokeAll
                 }
             }
 
-            engine.S.Player(Side.Left).Board.Remove(self);
-            if (self.OnFrontline) engine.S.Frontline.Remove(self);
+            calls += host.CallCount;
+            if (host.Unhandled.Count > 0 || host.MissingTables.Count > 0) affected.Add(asset);
+            foreach (var kv in host.Unhandled)
+                missTotal[kv.Key] = kv.Value + missTotal.GetValueOrDefault(kv.Key);
+            tables.UnionWith(host.MissingTables);
         }
 
-        foreach (var kv in host.Unhandled)
-            missTotal[kv.Key] = kv.Value;
-
-        Console.WriteLine($"=== 全卡强制演练 ===");
+        Console.WriteLine($"=== {(expansion ? "战火号召" : standard ? "现役卡池" : "全部资产")}强制触发演练 ===");
+        Console.WriteLine($"缺失数据表 {tables.Count} {string.Join(", ", tables.Order())}");
+        if (affected.Count > 0) Console.WriteLine($"依赖未覆盖的资产 {string.Join(", ", affected.Order())}");
         Console.WriteLine($"卡牌: {ran} 张");
         Console.WriteLine($"触发点调用: {fired} 次真的产生了宿主调用");
         Console.WriteLine($"异常: {failed} 次");
-        Console.WriteLine($"宿主调用总数: {host.CallCount}");
+        Console.WriteLine($"宿主调用总数: {calls}");
         Console.WriteLine($"未实现函数种类: {missTotal.Count}");
         Console.WriteLine();
 
@@ -110,7 +112,7 @@ public static class SmokeAll
 
         // 未实现调用是静默的：宿主返回 Nothing，调用方当 0/false 继续跑，
         // 结果看着合理但是错的。所以这里当失败处理，不能只打印。
-        return failed == 0 && missTotal.Count == 0 ? 0 : 1;
+        return failed == 0 && missTotal.Count == 0 && tables.Count == 0 ? 0 : 1;
     }
 
     private static Card MakeUnit(Engine.GameEngine e, Side s, string id)
@@ -125,7 +127,7 @@ public static class SmokeAll
     {
         if (!Generated.FnIndex.Assets.TryGetValue(asset, out var m)) yield break;
         foreach (var fn in m.Keys)
-            if (Enum.TryParse<Trigger>(fn, out var t) && t != Trigger.NotAvailable)
+            if (CardDispatch.TryTrigger(fn, out var t) && t != Trigger.NotAvailable)
                 yield return t;
     }
 }

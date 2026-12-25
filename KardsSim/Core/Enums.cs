@@ -12,6 +12,7 @@ public enum Loc
     Board = 3,
     Discard = 4,
     Removed = 5,
+    Counter = 6,
     /// <summary>前线是双方共享的一个格子（Board_Frontline=7），归属由第一张牌决定。</summary>
     Frontline = 7,
 }
@@ -59,6 +60,7 @@ public enum Kw
     Immune = 1 << 18,
     /// <summary>Pincer（钳形）：与配对的单位一起触发额外效果。CDO 字段 hasPincer，15 张卡带它。</summary>
     Pincer = 1 << 19,
+    Alpine = 1 << 20,
 }
 
 /// <summary>玩家可用的动作种类。</summary>

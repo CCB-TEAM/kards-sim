@@ -8,8 +8,8 @@ namespace KardsSim.Bridge;
 /// 一次触发要传给卡牌逻辑的载荷，按<b>形参名</b>存。
 ///
 /// <para>
-/// 为什么要具名而不是位置：事件形参个数从 0 到 6 不等
-/// （<c>OnOtherCardDestroyed</c> 有 6 个），而引擎调用点各不相同。
+/// 为什么要具名而不是位置：事件形参个数从 0 到 7 不等
+/// （<c>OnOtherCardDestroyed</c> 有 7 个），而引擎调用点各不相同。
 /// 用具名载荷 + 生成好的形参表（<see cref="FnIndex.EventParams"/>），
 /// 就能保证「值落在正确的槽位」，而不是靠调用方记住顺序。
 /// </para>
@@ -82,6 +82,8 @@ public static class CardDispatch
     // 枚举的拼写和蓝图注册表（Ordinal）并不总是一致。
     private static string EventName(Trigger t) => t switch
     {
+        Trigger.OnOtherCardAblitiesChanged => "OnOtherCardAbilitiesChanged",
+        Trigger.OnOtherUnitUnPinned => "OnOtherUnitUnpinned",
         Trigger.OnStartofTurn => "OnStartOfTurn",
         Trigger.OnOtherCardOperationKreditSpent => "OnOtherCardOperationKreditsSpent",
         _ => t.ToString(),
@@ -187,6 +189,11 @@ public static class CardDispatch
     }
 
     /// <summary>这张卡是否注册了某个触发点（用于引擎侧裁剪，避免无谓调用）。</summary>
+    private static readonly Dictionary<string, Trigger> ByName = Enum.GetValues<Trigger>()
+        .Where(t => t != Trigger.NotAvailable).ToDictionary(EventName, t => t, StringComparer.OrdinalIgnoreCase);
+
+    internal static bool TryTrigger(string name, out Trigger t) => ByName.TryGetValue(name, out t);
+
     public static bool Has(Card card, Trigger t)
         => card?.Id is not null && FnIndex.Find(card.Id, EventName(t)) is not null;
 
@@ -196,7 +203,7 @@ public static class CardDispatch
         if (card?.Id is null || !FnIndex.Assets.TryGetValue(card.Id, out var m)) yield break;
         foreach (var name in m.Keys)
         {
-            if (Enum.TryParse<Trigger>(name, out var t) && t != Trigger.NotAvailable)
+            if (TryTrigger(name, out var t) && t != Trigger.NotAvailable)
                 yield return t;
         }
     }

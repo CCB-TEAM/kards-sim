@@ -35,6 +35,9 @@ public sealed class ParsedDeck
     /// <summary>其它可疑之处（超过 4 张、组数过多、尾字符落单…）。</summary>
     public readonly List<string> Warnings = new();
 
+    /// <summary>现役卡池审计独立于旧码完整性检查。经典卡组仍可解析。</summary>
+    public readonly List<string> OutOfPool = new();
+    public bool InStandardPool => Complete && OutOfPool.Count == 0;
     public int Total => Cards.Count;
     public int UniqueCount => Counts.Count;
     /// <summary>39 张（真实构筑卡组的牌数，HQ 另有 1 张、不在卡组码的组里）。</summary>
@@ -147,6 +150,7 @@ public static class DeckCode
                 map[p.Name] = new[] { p.Value.GetString() };
             }
         }
+        Expansion.Current.MergeCodes(map);
         return map;
     }
 
@@ -246,6 +250,9 @@ public static class DeckCode
         foreach (var kv in r.Counts)
             if (kv.Value > 4) r.Warnings.Add($"同一张卡超过 4 张：{kv.Key} = {kv.Value}");
 
+        foreach (var id in r.Counts.Keys)
+            if (CardDb.Get(id) is { StandardPool: false } d)
+                r.OutOfPool.Add($"{id} ({(d.Disabled ? "disabled" : d.Pool)})");
         FinishHq(r);
         return r;
     }

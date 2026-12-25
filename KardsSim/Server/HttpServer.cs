@@ -50,7 +50,6 @@ public sealed class HttpServer
     private static GameEngine NewEngine(int seed, string leftDeck, string rightDeck, bool log)
     {
         var g = new GameEngine(seed, leftDeck, rightDeck, log);
-        g.Host = new EngineHost(g);
         return g;
     }
 
@@ -193,6 +192,10 @@ public sealed class HttpServer
 
             return (404, J(new { error = "unknown route", path = p, method }));
         }
+        catch (ArgumentException ex)
+        {
+            return (400, J(new { error = ex.Message }));
+        }
         catch (Exception ex)
         {
             return (500, J(new { error = ex.Message, type = ex.GetType().Name }));
@@ -202,6 +205,7 @@ public sealed class HttpServer
     private object Info() => new
     {
         name = "KardsSim",
+        expansion = Expansion.Current.Name, releaseDate = Expansion.Current.Date,
         description = "KARDS 对局模拟器 —— 用于训练/评测 AI 后端",
         cards = CardDb.All.Count,
         stateSize = Enc.StateSize,
@@ -210,7 +214,7 @@ public sealed class HttpServer
         endpoints = new[]
         {
             "GET  /",
-            "GET  /cards?q=&limit=",
+            "GET  /cards?q=&limit=&set=&pool=&code=&collectible=true",
             "GET  /cards/{name}",
             "GET  /stats",
             "GET  /decks",
@@ -219,7 +223,7 @@ public sealed class HttpServer
             "GET  /games/{id}",
             "GET  /games/{id}/state",
             "GET  /games/{id}/legal",
-            "POST /games/{id}/step {index:N} 或 {action:{type,sourceId,targetId,handIndex}}",
+            "POST /games/{id}/step {index:N} 或 {action:{type,sourceId,targetId,secondTargetId,choiceIndex,handIndex}}",
             "POST /games/{id}/reset {seed?}",
             "GET  /games/{id}/log",
             "DELETE /games/{id}",
@@ -232,12 +236,21 @@ public sealed class HttpServer
     {
         q.TryGetValue("q", out var text);
         var limit = q.TryGetValue("limit", out var ls) && int.TryParse(ls, out var l) ? Math.Clamp(l, 1, 2000) : 100;
-        var items = CardDb.All
+        q.TryGetValue("pool", out var pool);
+        q.TryGetValue("set", out var set);
+        bool collectible = bool.TryParse(q.GetValueOrDefault("collectible"), out var enabled) && enabled;
+        q.TryGetValue("code", out var code);
+        var cards = CardDb.All
+            .Where(c => !collectible || !c.IsLocation && c.Pool is "active" or "reserve")
+            .Where(c => string.IsNullOrEmpty(pool) || pool.Equals(c.Pool, StringComparison.OrdinalIgnoreCase))
+            .Where(c => string.IsNullOrEmpty(set) || set.Equals(c.CardSet, StringComparison.OrdinalIgnoreCase))
+            .Where(c => string.IsNullOrEmpty(code) || c.ImportId == code)
             .Where(c => string.IsNullOrEmpty(text)
                         || (c.Id?.Contains(text, StringComparison.OrdinalIgnoreCase) ?? false)
                         || (c.Name?.Contains(text, StringComparison.OrdinalIgnoreCase) ?? false))
-            .Take(limit).Select(Brief).ToList();
-        return new { total = CardDb.All.Count, returned = items.Count, items };
+            .ToList();
+        var items = cards.Take(limit).Select(Brief).ToList();
+        return new { total = CardDb.All.Count, matched = cards.Count, returned = items.Count, items };
     }
 
     private (int, string) Card(string name)
@@ -252,13 +265,13 @@ public sealed class HttpServer
             type = d.Type.ToString(),
             faction = d.Faction.ToString(),
             rarity = d.Rarity.ToString(),
-            d.CardSet,
+            d.CardSet, d.Pool, d.ReturnSet, d.ImportId, d.Disabled, d.Permanent, d.StandardPool,
             d.Kredits,
             d.Attack,
             d.Defense,
             d.Range,
             d.OperationCost,
-            d.HeavyArmor,
+            d.HeavyArmor, d.Cipher, d.VeteranUpgradeId, d.NativeRules,
             keywords = d.Keywords.ToString(),
             triggers = d.Triggers.Select(t => t.ToString()).ToArray(),
             tags = d.Tags.ToArray(),
@@ -272,6 +285,7 @@ public sealed class HttpServer
     {
         d.Id,
         d.Name,
+        d.CardSet, d.Pool, d.ReturnSet, d.ImportId, d.Disabled, d.StandardPool, d.OperationCost,
         type = d.Type.ToString(),
         faction = d.Faction.ToString(),
         d.Kredits,
@@ -297,6 +311,8 @@ public sealed class HttpServer
         public int Unique { get; set; }
         public bool Complete { get; set; }
         public bool Legal { get; set; }
+        public bool InStandardPool { get; set; }
+        public string[] OutOfPool { get; set; } = [];
         public string[] Missing { get; set; } = Array.Empty<string>();
         public string[] Unknown { get; set; } = Array.Empty<string>();
         public string[] Ambiguous { get; set; } = Array.Empty<string>();
@@ -309,7 +325,7 @@ public sealed class HttpServer
 
     /// <summary>
     /// 预设卡组清单（decks.json）。每条都带上「这套牌在当前卡库里能不能打完整」，
-    /// 训练前先看一眼这里，比跑起来发现牌库只有 35 张强。
+    /// 分别报告可还原的牌数与超出现役卡池的条目。
     /// </summary>
     private object DecksList()
     {
@@ -339,6 +355,8 @@ public sealed class HttpServer
             s.Unique = d.UniqueCount;
             s.Complete = d.Complete;
             s.Legal = d.Legal;
+            s.InStandardPool = d.InStandardPool;
+            s.OutOfPool = d.OutOfPool.ToArray();
             s.Missing = d.MissingCards.ToArray();
             s.Unknown = d.UnknownCodes.ToArray();
             s.Ambiguous = d.Ambiguous.ToArray();
@@ -406,6 +424,7 @@ public sealed class HttpServer
             deckSize = Rules.StandardDeckSize,
             complete = d.Complete,
             legal = d.Legal,
+            inStandardPool = d.InStandardPool, outOfPool = d.OutOfPool,
             missing = d.MissingCards.ToArray(),
             unknown = d.UnknownCodes.ToArray(),
             ambiguous = d.Ambiguous.ToArray(),
@@ -424,6 +443,9 @@ public sealed class HttpServer
         return new
         {
             cards = CardDb.All.Count,
+            expansion = Expansion.Current.Name, releaseDate = Expansion.Current.Date,
+            byPool = CardDb.All.GroupBy(c => c.Pool).ToDictionary(g => g.Key, g => g.Count()),
+            standard = CardDb.All.Count(d => d.StandardPool),
             triggered = CardDb.All.Count(c => c.Triggers.Count > 0),
             withSpawn = CardDb.All.Count(c => c.SpawnCardNames.Count > 0),
             byType,
@@ -492,7 +514,15 @@ public sealed class HttpServer
                 s.Illegal++;
                 return new { ok = false, reason = "PlayCard needs handIndex or sourceId", obs = Observation(s), done = s.Engine.IsDone };
             }
-            action = new GameAction { Type = at, SourceId = src, TargetId = tgt, HandIndex = hi };
+            if (at == ActionType.ChooseCard && s.Engine.Pending is { } pending &&
+                hi >= 0 && hi < pending.Options.Count && JInt(aEl, "targetId") == null)
+                tgt = pending.Options[hi].CardId;
+            action = new GameAction
+            {
+                Type = at, SourceId = src, TargetId = tgt, HandIndex = hi,
+                SecondTargetId = JInt(aEl, "secondTargetId") ?? -1,
+                ChoiceIndex = JInt(aEl, "choiceIndex") ?? -1,
+            };
         }
         else
         {
@@ -581,7 +611,7 @@ public sealed class HttpServer
         return new
         {
             id = s.Id,
-            actions = acts.Select(a => new { text = a.ToString(), a.Type, a.SourceId, a.TargetId, a.HandIndex }).ToArray(),
+            actions = acts.Select(a => new { text = a.ToString(), a.Type, a.SourceId, a.TargetId, a.SecondTargetId, a.ChoiceIndex, a.HandIndex }).ToArray(),
             indices = acts.Select(a => Enc.Index(s.Engine, a)).ToArray(),
             mask,
             allActions = s.Engine.LegalActions().Select(a => a.ToString()).ToArray(),
@@ -616,9 +646,9 @@ public sealed class HttpServer
             {
                 owner = g.S.FrontlineOwner.ToString(),
                 count = g.S.Frontline.Count,
-                cards = g.S.Frontline.Select(CardView).ToArray(),
+                cards = g.S.Frontline.Select(c => CardView(g, c)).ToArray(),
             },
-            legalActions = acts.Select(a => new { text = a.ToString(), a.Type, a.SourceId, a.TargetId, a.HandIndex }).ToArray(),
+            legalActions = acts.Select(a => new { text = a.ToString(), a.Type, a.SourceId, a.TargetId, a.SecondTargetId, a.ChoiceIndex, a.HandIndex }).ToArray(),
             allActions = g.LegalActions().Select(a => a.ToString()).ToArray(),
             stats = new { illegal = s.Illegal, triggers = g.TriggerFireCount, unhandled = g.Unhandled.Count },
             // 抉择预览：效果跑到一半要求选牌时，这里给出候选项，
@@ -648,16 +678,17 @@ public sealed class HttpServer
             handCount = p.Hand.Count,
             deckCount = p.Deck.Count,
             discardCount = p.Discard.Count,
+            counterCount = p.Counters.Count,
             fatigue = p.Fatigue,
             // 这一方在前线上的单位 —— 前线是共享的一条，所以这里通常是空的，
             // 完整信息看观测里的顶层 frontline。
-            frontline = g.S.Frontline.Where(c => c.Owner == side).Select(CardView).ToArray(),
-            board = p.Board.Select(CardView).ToArray(),
-            hand = p.Hand.Select(CardView).ToArray(),
+            frontline = g.S.Frontline.Where(c => c.Owner == side).Select(c => CardView(g, c)).ToArray(),
+            board = p.Board.Select(c => CardView(g, c)).ToArray(),
+            hand = p.Hand.Select(c => CardView(g, c)).ToArray(),
         };
     }
 
-    private static object CardView(Card c) => new
+    private static object CardView(GameEngine g, Card c) => new
     {
         id = c.Id,
         instanceId = c.InstanceId,
@@ -665,11 +696,12 @@ public sealed class HttpServer
         type = c.Type.ToString(),
         owner = c.Owner.ToString(),
         onFrontline = c.OnFrontline,
-        kredits = c.KreditCost,
+        kredits = g.PlayCost(c),
+        operationCost = c.TotalOperationCost,
         attack = c.TotalAttack,
         defense = c.TotalDefense,
         range = c.Range,
-        keywords = c.Keywords.ToString(),
+        keywords = (c.Keywords | c.AuraKeywords).ToString(),
         attacked = c.AttackedThisTurn,
         pinned = c.Pinned,
         suppressed = c.Suppressed,
@@ -693,15 +725,19 @@ public sealed class HttpServer
         return doc.RootElement.Clone();
     }
 
+    // /legal 返回的 PascalCase 动作也可原样送回 /step。
+    private static bool TryField(JsonElement e, string name, out JsonElement value) =>
+        e.TryGetProperty(name, out value) || e.TryGetProperty(char.ToUpperInvariant(name[0]) + name[1..], out value);
+
     private static int? JInt(JsonElement? e, string k)
-        => e != null && e.Value.ValueKind == JsonValueKind.Object && e.Value.TryGetProperty(k, out var v)
+        => e != null && e.Value.ValueKind == JsonValueKind.Object && TryField(e.Value, k, out var v)
            && v.ValueKind == JsonValueKind.Number ? v.GetInt32() : null;
 
     private static string JStr(JsonElement? e, string k)
-        => e != null && e.Value.ValueKind == JsonValueKind.Object && e.Value.TryGetProperty(k, out var v)
+        => e != null && e.Value.ValueKind == JsonValueKind.Object && TryField(e.Value, k, out var v)
            && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
 
     private static bool? JBool(JsonElement? e, string k)
-        => e != null && e.Value.ValueKind == JsonValueKind.Object && e.Value.TryGetProperty(k, out var v)
+        => e != null && e.Value.ValueKind == JsonValueKind.Object && TryField(e.Value, k, out var v)
            && v.ValueKind is JsonValueKind.True or JsonValueKind.False ? v.GetBoolean() : null;
 }

@@ -29,7 +29,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="cards.json" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Core/call-to-arms.json" />
+    <EmbeddedResource Include="Generated/Germany/BrothersInArms/units/card_unit_7_schutzen.g.cs"
+                      LogicalName="TestFixture.7_schutzen.cs" />
+    <None Include="../cards.json;../decks.json" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../deckcodes.json" Link="deckcodes.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

@@ -11,6 +11,7 @@ public sealed partial class GameEngine
     public GameState S { get; private set; }
     public readonly List<string> Unhandled = new();
     public int TriggerFireCount { get; private set; }
+    internal void RecordBlueprintTrigger() => TriggerFireCount++;
     public int Steps { get; private set; }
 
     /// <summary>
@@ -51,29 +52,41 @@ public sealed partial class GameEngine
     /// <summary>给宿主用的前线放置入口（<c>TryPlaceOnFrontline</c> 是 private）。</summary>
     public bool TryPlaceOnFrontlinePublic(Card c) => TryPlaceOnFrontline(c);
 
-    public GameEngine(int seed, string leftDeck = null, string rightDeck = null, bool log = false)
+    /// <summary>是否仍处于开局换牌阶段。仅本地 Preview 入口启用，旧测试入口保持兼容。</summary>
+    public bool OpeningMulligan { get; private set; }
+
+    public GameEngine(int seed, string leftDeck = null, string rightDeck = null, bool log = false, bool enableMulligan = false, bool useBlueprints = true)
     {
         S = new GameState(seed, leftDeck, rightDeck, log);
-        Start();
+        if (useBlueprints) Host = new Bridge.EngineHost(this);
+        Start(enableMulligan);
     }
+
 
     private GameEngine(GameState s) { S = s; }
 
     public static GameEngine FromState(GameState s) => new(s) { Steps = 0 };
 
-    /// <summary>开局：双方各抽 4 张，Left 先手，第 1 回合只有 1 个 kredit 槽由回合流程给出。</summary>
-    private void Start()
+    // 发起手牌与回合抽牌分开。跳过换牌等同于双方选择保留全部手牌。
+    private void Start(bool enableMulligan)
     {
         S.Log.Line($"=== 对局开始 seed={S.Seed} ===");
-        foreach (var side in new[] { Side.Left, Side.Right })
-        {
-            var p = S.Player(side);
-            for (var i = 0; i < Rules.StartingHand; i++) DrawTo(p, 1);
-        }
         S.Current = Side.Left;
         S.Turn = 1;
-        BeginTurn();
-        FireTrigger(Trigger.OnStartOfGame, null);
+        DrawTo(S.Left, Rules.StartingHand, opening: true);
+        DrawTo(S.Right, Rules.StartingHand + 1, opening: true);
+        if (!enableMulligan) { BeginBattleAfterMulligan(); return; }
+        OpeningMulligan = true;
+        S.Log.Line("--- opening mulligan: Left then Right ---");
+    }
+
+    private void BeginBattleAfterMulligan()
+    {
+        OpeningMulligan = false;
+        S.Current = Side.Left;
+        if (Host != null) Host.LogicEvent("StartOfGameEffects");
+        else FireTrigger(Trigger.OnStartOfGame, null);
+        if (!S.Done) BeginTurn();
     }
 
     // ---------- 查询 ----------
